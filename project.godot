@@ -11,6 +11,23 @@ run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+EventBus="*res://scripts/autoload/event_bus.gd"
+GameFlow="*res://scripts/autoload/game_flow.gd"
+Profile="*res://scripts/autoload/profile.gd"
+Economy="*res://scripts/autoload/economy.gd"
+Audio="*res://scripts/autoload/audio.gd"
+Debug="*res://scripts/autoload/debug.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/unsafe_property_access=1
+gdscript/warnings/unsafe_method_access=1
+gdscript/warnings/unsafe_call_argument=1
+gdscript/warnings/exclude_addons=true
+
 [display]
 
 window/size/viewport_width=1080

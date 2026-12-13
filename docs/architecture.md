@@ -15,6 +15,8 @@ Meta (persistent)                        Profile (save/load/migrate), Economy (w
 Data (resources/*.tres)                  every tunable number
 ```
 
+Type safety: `debug/gdscript/warnings/untyped_declaration` is set to **error** in project.godot, so untyped code does not load. Unsafe property, method and argument access are warnings, which the smoke test treats as failures.
+
 Rule of thumb: everything except the Presentation layer must be testable headless with no scene tree UI.
 
 ## Autoloads (singletons), registered in `project.godot`
@@ -34,7 +36,7 @@ Gameplay managers (`RunManager` and the rest) are **nodes inside the Run scene**
 
 ```
 # run
-run_started(run_id: String, seed: int)
+run_started(run_id: String, run_seed: int)
 wave_started(wave: int, biome_id: StringName, variant: int)
 wave_cleared(wave: int, reward: Dictionary)
 biome_changed(biome_id: StringName)
@@ -55,6 +57,12 @@ item_dropped(item_id: StringName, rarity: int)
 currency_changed(currency: StringName, run_amount: int, banked_amount: int)
 settlement_completed(run_id: String)
 purchase_completed(upgrade_id: StringName, level: int)
+# app lifecycle (GameFlow)
+app_backgrounded()
+app_resumed()
+# debug (dev builds only)
+debug_skip_wave()
+debug_add_currency(currency: StringName, amount: int)
 ```
 
 Signals are added as features need them; keep this list in sync.

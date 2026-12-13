@@ -225,10 +225,10 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 2.1 ✅ | Pin and install **GdUnit4** in `addons/` (needs approval, D-013); one passing sample test | — |
 | 2.2 ✅ | `Makefile`: `import`, `lint`, `format`, `test`, `smoke`, `apk`; a pre-commit hook (gdformat, gdlint); gdtoolkit pinned | 2.1 |
 | 2.3 ✅ | GitHub Actions CI (§1.5) with a pinned Godot 4.8 headless build and export templates | 2.2 |
-| 2.4 | Autoload stubs: `EventBus` (signals from architecture.md), `GameFlow`, `Profile`, `Economy`, `Audio`, `Debug` (needs approval: edits project.godot) | 2.1 |
+| 2.4 ✅ | Autoload stubs: `EventBus` (signals from architecture.md), `GameFlow`, `Profile`, `Economy`, `Audio`, `Debug` (needs approval: edits project.godot) | 2.1 |
 | 2.5 ✅ | Data classes and wave-1 `.tres` files from `balance_data.md` | 2.4 |
 | 2.6 | `Pool` utility plus tests | 2.4 |
-| 2.7 | **Debug overlay early**: FPS, frame time, enemy count, node count, seed, and buttons for god mode, skip wave and add currency (dev builds only) | 2.4 |
+| 2.7 ✅ | **Debug overlay early**: FPS, frame time, enemy count, node count, seed, and buttons for god mode, skip wave and add currency (dev builds only) | 2.4 |
 | 2.8 | Android export preset (debug keystore only, outside Git) → APK on phone via adb | 2.3 |
 | 2.9 | iOS export → Xcode → run on iPhone (dev signing) | 2.3 |
 | 2.11 | Localization scaffolding: `localization/strings.csv`, `tr()` helper, lint check for hard-coded UI strings | 2.4 |

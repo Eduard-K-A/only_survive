@@ -5,6 +5,8 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Autoloads: EventBus (all planned signals), GameFlow (lifecycle signals), Profile, Economy, Audio stubs, and Debug overlay (FPS, frame time, nodes, enemies, seed; god mode, skip wave, add currency; F3 toggle; dev builds only)
+- Untyped GDScript declarations are now errors; unsafe access is a warning
 - Data classes (HeroData, WeaponData, EnemyData, WaveTable, WaveMixBand, BiomeData, UpgradeData, PermanentUpgradeData, EquipmentData, RewardTable, BalanceConfig, RunSummary, Stats) and 37 `.tres` files with the approved balance values; validation and formula tests
 - GdUnit4 6.2.3 test framework with a sample test suite
 - Makefile (`import`, `lint`, `format`, `test`, `smoke`, `check`, `hooks`), gdlint config, pre-commit hook
