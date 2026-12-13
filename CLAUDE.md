@@ -1,9 +1,12 @@
-# CLAUDE.md — Only You Survive (Godot 4.8)
+# CLAUDE.md — ONLY SURVIVE (Godot 4.8)
 
 ## Project
 Portrait, offline, single-player survivors-like for Android + iOS.
-Source of truth: docs/PROJECT_HANDOFF.md (Part C = GDD; Part A §A.3 = locked decisions).
-Toolchain and art pipeline: docs/toolchain.md. UI designs: Figma file linked in README.
+Read before any task: docs/roadmap.md (what to do next, gates, sanity checks) and docs/architecture.md.
+Precedence on conflict: docs/decisions.md > docs/roadmap.md > docs/gdd_mvp.md > docs/workflow.md.
+Numbers: docs/balance_data.md (then .tres). Checklists: docs/acceptance.md. Tools: docs/toolchain.md.
+Equipment: docs/equipment_spec.md. UI designs: Figma file linked in README.
+docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 
 ## Tech rules
 - Godot 4.8 stable (exact version in docs/toolchain.md). Mobile renderer. 1080x1920 portrait.
@@ -30,7 +33,7 @@ assets/ art_src/ (not exported) tests/ tools/ docs/ addons/
 - Touch keystores, signing, provisioning, store credentials (never commit secrets)
 - Change save schema without a migration + test
 
-## Definition of done (every task)
+## Definition of done (every task): see roadmap.md §1.3 sanity checks S1-S9
 1. Plan proposed and approved
 2. Code typed, lint clean (make lint)
 3. Tests added/updated and passing (make test)

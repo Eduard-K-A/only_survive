@@ -1,4 +1,6 @@
-# PROJECT HANDOFF — Survivors-Like Mobile Game (MVP)
+# PROJECT HANDOFF — Survivors-Like Mobile Game (MVP) — ARCHIVE
+
+> **Archived 2026-12-13.** Split into docs/roadmap.md, decisions.md, gdd_mvp.md, workflow.md, architecture.md, acceptance.md, balance_data.md. Those files are canonical. Title is now **ONLY SURVIVE** (D-001).
 
 > **For Claude Code:** This file contains the full context from the planning phase: the project brief, locked decisions, tech stack, production workflow, and the complete Game Design Document (GDD MVP v2.0) as an appendix. Read it fully before doing anything. Then follow **Section A.6 — First tasks for Claude Code**.
 
@@ -24,7 +26,7 @@ If Part B and Part C conflict on gameplay, **Part C (the GDD) wins**, except whe
 - **Visual direction:** original art in a chunky, thick-outline, hand-drawn cartoon style inspired by Brotato's readability. **No copied assets, names or UI** from Brotato, Survivor.io or any other game.
 - **Platforms:** Android (Google Play) and iOS (App Store).
 - **Team:** **one developer** working with AI coding agents (Claude Code). The developer directs, reviews, playtests and makes the art; agents draft code, data, tests and docs.
-- **Working title:** TBD.
+- **Working title:** ONLY SURVIVE (decided 2026-12-13).
 
 ## A.2 History of the planning conversation
 
