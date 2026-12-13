@@ -1,0 +1,29 @@
+# Godot
+.godot/
+.import/
+export.cfg
+export_credentials.cfg
+*.translation
+mono_crash.*.json
+
+# Builds
+/build/
+*.apk
+*.aab
+*.ipa
+
+# Signing (never commit)
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+
+# Krita autosave / backups
+*.kra~
+*.png~
