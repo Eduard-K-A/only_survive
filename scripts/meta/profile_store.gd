@@ -95,10 +95,11 @@ func save_profile(data: Dictionary) -> Error:
 func _read(path: String) -> Variant:
 	if not FileAccess.file_exists(path):
 		return null
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not parsed is Dictionary:
+	# JSON.new().parse() reports errors without printing them: a corrupt save is an expected case.
+	var json: JSON = JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
 		return null
-	var data: Dictionary = parsed
+	var data: Dictionary = json.data
 	var version: int = int(data.get("schema_version", 0))
 	if version < 1 or version > _schema_version:
 		return null

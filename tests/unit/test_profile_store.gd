@@ -102,33 +102,24 @@ func test_missing_keys_are_filled_from_defaults() -> void:
 	assert_str(loaded["equipment"]["equipped"]["boots"]).is_equal("")
 
 
+func _double_coins(d: Dictionary) -> Dictionary:
+	d["wallet"]["coins"] = int(d["wallet"]["coins"]) * 2
+	return d
+
+
+func _add_one_coin(d: Dictionary) -> Dictionary:
+	d["wallet"]["coins"] = int(d["wallet"]["coins"]) + 1
+	return d
+
+
 func test_migrations_run_in_order() -> void:
 	# Simulates a future schema 3 with two migrations, using a v1 file on disk.
 	_write_raw(PATH, '{"schema_version": 1, "wallet": {"coins": 10, "diamonds": 0}}')
-	var migrations: Dictionary[int, Callable] = {
-		1:
-		func(d: Dictionary) -> Dictionary:
-# Save safety (D-040, acceptance §D): atomic write + .bak, corrupt/negative/future files rejected,
-# missing keys defaulted, migrations applied in order.
-
-			# Simulates a future schema 3 with two migrations, using a v1 file on disk.
-
-			d["wallet"]["coins"] = int(d["wallet"]["coins"]) * 2
-			return d,
-		2:
-		func(d: Dictionary) -> Dictionary:
-# Save safety (D-040, acceptance §D): atomic write + .bak, corrupt/negative/future files rejected,
-# missing keys defaulted, migrations applied in order.
-
-			# Simulates a future schema 3 with two migrations, using a v1 file on disk.
-
-			d["wallet"]["coins"] = int(d["wallet"]["coins"]) + 1
-			return d,
-	}
+	var migrations: Dictionary[int, Callable] = {1: _double_coins, 2: _add_one_coin}
 	var store: ProfileStore = ProfileStore.new(PATH, 3, migrations)
 	var loaded: Dictionary = store.load_profile()
 	assert_int(store.last_source).is_equal(ProfileStore.Source.FILE)
-	assert_int(loaded["wallet"]["coins"]).is_equal(21)
+	assert_int(loaded["wallet"]["coins"]).is_equal(21)  # (10 x 2) + 1: order matters
 	assert_int(loaded["schema_version"]).is_equal(3)
 
 
