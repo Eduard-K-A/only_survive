@@ -57,6 +57,23 @@ func settle_run(summary: RunSummary = null) -> Settlement.Result:
 	return result
 
 
+## Buys one level. Works on a copy of the profile and keeps it only if the save succeeds, so a
+## failed write never leaves coins spent without the upgrade (all-or-nothing, GDD §7.4).
+func purchase_permanent(upgrade: PermanentUpgradeData) -> PermanentShop.Outcome:
+	var draft: Dictionary = Profile.data.duplicate(true)
+	var outcome: PermanentShop.Outcome = PermanentShop.purchase(draft, upgrade)
+	if outcome != PermanentShop.Outcome.OK:
+		return outcome
+	var previous: Dictionary = Profile.data
+	Profile.data = draft
+	if Profile.save() != OK:
+		Profile.data = previous
+		return PermanentShop.Outcome.SAVE_FAILED
+	EventBus.purchase_completed.emit(upgrade.id, PermanentShop.level_of(draft, upgrade))
+	_emit_currency()
+	return outcome
+
+
 ## Call once after Profile.load_from_disk() at boot.
 func recover_on_launch() -> Settlement.Result:
 	var had_pending: bool = Profile.data.get("pending_run") is Dictionary
