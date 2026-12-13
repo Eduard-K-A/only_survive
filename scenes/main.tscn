@@ -13,6 +13,6 @@ offset_right = 1080.0
 offset_bottom = 1020.0
 theme_override_colors/font_color = Color(0.952941, 0.901961, 0.784314, 1)
 theme_override_font_sizes/font_size = 64
-text = "ONLY YOU SURVIVE"
+text = "UI_TITLE"
 horizontal_alignment = 1
 vertical_alignment = 1
