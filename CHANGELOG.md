@@ -5,6 +5,9 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Localization: `localization/strings.csv` (English) with every data key; title uses `UI_TITLE`; `tools/check_strings.py` blocks hard-coded UI text
+- `tools/check_assets.py`: asset naming lint, and `--release` placeholder (`_ph`) check; `make check-release`
+- Project version 0.1.0
 - `Pool`: fixed-size node pool with acquire/release hooks and tests
 - Autoloads: EventBus (all planned signals), GameFlow (lifecycle signals), Profile, Economy, Audio stubs, and Debug overlay (FPS, frame time, nodes, enemies, seed; god mode, skip wave, add currency; F3 toggle; dev builds only)
 - Untyped GDScript declarations are now errors; unsafe access is a warning

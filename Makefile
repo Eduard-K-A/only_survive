@@ -4,7 +4,7 @@ SRC_DIRS := scripts scenes tests tools
 GDUNIT := addons/gdUnit4/runtest.sh
 SCENE ?= res://scenes/main.tscn
 
-.PHONY: help import lint format format-check test smoke check hooks apk
+.PHONY: help import lint format format-check test smoke check check-release hooks apk
 
 help:
 	@echo "make import        Import project headless (S1)"
@@ -13,6 +13,7 @@ help:
 	@echo "make test          Run GdUnit4 tests headless (S3)"
 	@echo "make smoke         Run SCENE headless for ~10 s, fail on errors (S4)"
 	@echo "make check         import + lint + test + smoke (what CI runs)"
+	@echo "make check-release check + fail on placeholder (_ph) assets"
 	@echo "make hooks         Install the git pre-commit hook"
 
 import:
@@ -20,6 +21,12 @@ import:
 
 lint: format-check
 	gdlint $(SRC_DIRS)
+	python3 tools/check_strings.py
+	python3 tools/check_assets.py
+
+# Release-only checks: also fails on placeholder (_ph) assets referenced anywhere (D-058).
+check-release: check
+	python3 tools/check_assets.py --release
 
 format:
 	gdformat $(SRC_DIRS)
