@@ -1,0 +1,75 @@
+# CI: every push and PR must pass import, format, lint and tests (roadmap §1.5, D-051).
+name: CI
+
+on:
+  push:
+    branches: [main, "claude/**", "feature/**", "hotfix/**", "release/**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8"            # pinned: docs/toolchain.md (D-010)
+  GODOT_RELEASE: "4.8-stable"
+  GDTOOLKIT_VERSION: "4.5.0"
+
+jobs:
+  check:
+    name: Import · Lint · Test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout (with LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install gdtoolkit
+        run: pip install "gdtoolkit==${GDTOOLKIT_VERSION}"
+
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_RELEASE }}-linux
+
+      - name: Download Godot ${{ env.GODOT_RELEASE }}
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -sSLf -o /tmp/godot.zip \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}/Godot_v${GODOT_RELEASE}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_RELEASE}_linux.x86_64 ~/godot/godot
+          chmod +x ~/godot/godot
+
+      - name: Verify Godot version
+        run: ~/godot/godot --version | grep -q "^${GODOT_VERSION}.stable"
+
+      - name: Import project (S1)
+        run: make import GODOT=$HOME/godot/godot
+
+      - name: Format check + lint (S2)
+        run: make lint
+
+      - name: Tests (S3)
+        run: make test GODOT=$HOME/godot/godot
+
+      - name: Smoke main scene (S4)
+        run: make smoke GODOT=$HOME/godot/godot
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: reports/
+          if-no-files-found: ignore

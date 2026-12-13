@@ -11,8 +11,8 @@ Pin exact versions once installed. Do not upgrade mid-production.
 | Git + Git LFS | Version control; LFS for .png .kra .wav .ogg | git-lfs 3.8.1 | Installed, `git lfs install` done |
 | Android SDK (platform 36), ADB, scrcpy | Android builds and device testing | adb 37.0.1 (~/Library/Android/sdk) | Installed; platform 36 + build-tools to verify |
 | Xcode 26+ (Apple Silicon Mac) | iOS builds | Xcode 27.1 (27A9275) | Installed |
-| GdUnit4 | Unit tests | TBD | Not installed |
-| gdtoolkit (gdlint/gdformat) | Lint/format | TBD | Not installed |
+| GdUnit4 | Unit tests (`addons/gdUnit4`, MIT) | 6.2.3 | Installed; verified on Godot 4.8 (officially lists ≤ 4.7.1). CLI needs `--ignoreHeadlessMode` |
+| gdtoolkit (gdlint/gdformat) | Lint/format (`gdlintrc`) | 4.5.0 | Install: `pip install "gdtoolkit==4.5.0"` |
 | jsfxr / Audacity / LMMS | Audio | TBD | Not installed |
 
 ## Art pipeline

@@ -27,3 +27,6 @@ Thumbs.db
 # Krita autosave / backups
 *.kra~
 *.png~
+
+# Test reports
+reports/

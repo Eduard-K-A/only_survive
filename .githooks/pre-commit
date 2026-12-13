@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Format-check and lint staged GDScript (addons excluded). Emergency bypass only: git commit --no-verify
+set -euo pipefail
+files=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.gd$' | grep -v '^addons/' || true)
+[ -z "$files" ] && exit 0
+if ! command -v gdformat >/dev/null; then
+  echo "pre-commit: gdtoolkit not installed. Run: pip install 'gdtoolkit==4.5.0'"
+  exit 1
+fi
+# shellcheck disable=SC2086
+gdformat --check $files || { echo "pre-commit: run 'make format' and re-stage."; exit 1; }
+# shellcheck disable=SC2086
+gdlint $files

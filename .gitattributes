@@ -7,3 +7,8 @@
 *.ogg filter=lfs diff=lfs merge=lfs -text
 *.ttf filter=lfs diff=lfs merge=lfs -text
 *.otf filter=lfs diff=lfs merge=lfs -text
+
+# Third-party addons: keep as regular git files (not LFS)
+addons/** -filter -diff -merge
+addons/**/*.png binary
+addons/**/*.svg text eol=lf
