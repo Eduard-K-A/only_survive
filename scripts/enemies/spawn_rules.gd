@@ -1,0 +1,101 @@
+class_name SpawnRules
+extends RefCounted
+## Spawning decisions for EnemySpawner (GDD §5.4, balance_data.md "Waves"). Pure logic driven by
+## WaveTable and the run RNG, so a seed reproduces every spawn.
+##
+## Per physics tick the spawner calls `spawns_due(delta)` and, for each due spawn,
+## `choose_enemy`, `roll_elite`, `spawn_position` and `enemy_stats`. The live cap is checked
+## per spawn so the cap is never exceeded even with batches.
+
+## Extra distance beyond the screen corner so enemies never pop in on screen.
+const OFFSCREEN_MARGIN_PX: float = 64.0
+
+var _table: WaveTable
+var _config: BalanceConfig
+var _rng: RandomNumberGenerator
+var _spawn_timer_s: float = 0.0
+
+
+func _init(table: WaveTable, config: BalanceConfig, rng: RandomNumberGenerator) -> void:
+	_table = table
+	_config = config
+	_rng = rng
+
+
+## Call at each wave start so the first spawn waits one full interval.
+func reset_timer() -> void:
+	_spawn_timer_s = 0.0
+
+
+## Advances the spawn timer and returns how many enemies to spawn now, respecting the live cap.
+func spawns_due(delta: float, wave: int, live_count: int) -> int:
+	_spawn_timer_s += delta
+	var interval: float = _table.spawn_interval(wave)
+	var due: int = 0
+	while _spawn_timer_s >= interval:
+		_spawn_timer_s -= interval
+		due += _table.batch(wave)
+	return clampi(due, 0, maxi(0, _table.live_cap(wave) - live_count))
+
+
+## Weighted pick of an enemy id from the wave's mix. Ids missing from `available` are skipped.
+func choose_enemy(wave: int, available: Dictionary[StringName, EnemyData]) -> StringName:
+	var weights: Dictionary[StringName, float] = _table.mix(wave)
+	var total: float = 0.0
+	for id: StringName in weights:
+		if available.has(id):
+			total += weights[id]
+	if total <= 0.0:
+		return &""
+	# Walk the cumulative weights; keys are sorted so iteration order never changes the result.
+	var roll: float = _rng.randf() * total
+	var keys: Array[StringName] = weights.keys()
+	keys.sort_custom(func(a: StringName, b: StringName) -> bool: return String(a) < String(b))
+	var last: StringName = &""
+	for id: StringName in keys:
+		if not available.has(id) or weights[id] <= 0.0:
+			continue
+		last = id
+		roll -= weights[id]
+		if roll < 0.0:
+			return id
+	return last
+
+
+func roll_elite(wave: int) -> bool:
+	return _rng.randf() < _table.elite_chance(wave)
+
+
+## A point on a ring around the player: at least min_spawn_distance and always off screen.
+## `view_half_size` is half the visible area in world units.
+func spawn_position(player_pos: Vector2, view_half_size: Vector2) -> Vector2:
+	var radius: float = maxf(
+		_table.min_spawn_distance_px, view_half_size.length() + OFFSCREEN_MARGIN_PX
+	)
+	var angle: float = _rng.randf() * TAU
+	return player_pos + Vector2.from_angle(angle) * radius
+
+
+func enemy_stats(data: EnemyData, wave: int, is_elite: bool) -> EnemyStats:
+	var s: EnemyStats = EnemyStats.new()
+	s.id = data.id
+	s.is_elite = is_elite
+	s.hp = data.hp * _table.hp_multiplier(wave)
+	s.contact_damage = data.contact_damage * _table.damage_multiplier(wave)
+	s.speed = data.speed
+	s.radius_px = data.radius_px
+	s.xp = data.xp
+	s.coin_chance = data.coin_chance
+	s.diamond_chance = data.diamond_chance
+	s.item_chance = data.item_chance
+	if is_elite:
+		s.hp *= _config.elite_hp_multiplier
+		s.contact_damage *= _config.elite_damage_multiplier
+		s.radius_px *= _config.elite_radius_multiplier
+		s.xp = _config.elite_xp
+		s.coin_chance = 1.0
+		s.coins_min = _config.elite_coins_min
+		s.coins_max = _config.elite_coins_max
+		s.diamond_chance = _config.elite_diamond_chance
+		s.item_chance = _config.elite_item_chance
+	return s
