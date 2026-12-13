@@ -16,11 +16,17 @@ class Result:
 	var items_upgraded: int = 0
 	var items_salvaged: int = 0
 	var salvage_coins: int = 0
+	## Null when settled without a summary (crash recovery has no summary).
+	var new_bests: RunRecords.NewBests = null
 
 
 ## Mutates `profile`. Returns a Result whose `settled` is false if this run was already banked.
+## `summary` (optional) also updates records, inside the same exactly-once guard.
 static func settle(
-	profile: Dictionary, wallet: RunWallet, salvage_table: PackedInt32Array
+	profile: Dictionary,
+	wallet: RunWallet,
+	salvage_table: PackedInt32Array,
+	summary: RunSummary = null
 ) -> Result:
 	var result: Result = Result.new()
 	if wallet.run_id == "":
@@ -42,6 +48,8 @@ static func settle(
 			InventoryRules.Outcome.SALVAGED:
 				result.items_salvaged += 1
 				result.salvage_coins += InventoryRules.salvage_coins_for(rarity, salvage_table)
+	if summary != null:
+		result.new_bests = RunRecords.apply(profile, summary)
 	profile["last_settled_run_id"] = wallet.run_id
 	var pending: Variant = profile.get("pending_run")
 	if pending is Dictionary and str(pending.get("run_id", "")) == wallet.run_id:

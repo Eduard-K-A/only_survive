@@ -45,10 +45,10 @@ func snapshot_pending() -> void:
 	Profile.save()
 
 
-## Banks the current run once and saves. Returns the Result (settled=false if already banked).
-func settle_run() -> Settlement.Result:
+## Banks the current run, and its records if a summary is given, exactly once; then saves.
+func settle_run(summary: RunSummary = null) -> Settlement.Result:
 	var result: Settlement.Result = Settlement.settle(
-		Profile.data, wallet, REWARD_TABLE.salvage_coins
+		Profile.data, wallet, REWARD_TABLE.salvage_coins, summary
 	)
 	if result.settled:
 		Profile.save()
