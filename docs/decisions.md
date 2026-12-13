@@ -71,11 +71,19 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-058 | **Placeholders** carry the `_ph` suffix; release export fails if any are referenced | No placeholder shipped (BP-53) | 2026-12-13 | Locked |
 | D-059 | **Keys & backups**: Play App Signing on; keys in password manager + offline drive; 3-2-1 for art sources | Irrecoverable-loss prevention (BP-84/85) | 2026-12-13 | Locked |
 
+## Accounts
+
+| ID | Decision | Why | Date | Status |
+|---|---|---|---|---|
+| D-060 | Google Play: **personal account**, so production access needs a closed test with **≥ 12 testers opted in for 14 consecutive days**. Recruit 20–25 testers during P6 | Developer choice (closes O-001) | 2026-12-13 | Locked |
+| D-061 | Apple Developer and Play Console accounts are created **when publishing gets close**: Play Console by the start of P7 (identity verification can take days, and the 14-day test runs in P8); Apple Developer by the start of P8 (TestFlight). Until then, iPhone builds use free Apple ID signing (7-day profiles) | Defer cost until needed | 2026-12-13 | Locked |
+| D-062 | `balance_data.md` starting values approved | Developer approval | 2026-12-13 | Locked |
+
 ## Open (must be decided by the phase shown)
 
 | ID | Question | Needed by |
 |---|---|---|
-| O-001 | Google Play account: **personal** (needs 14-day closed test with ≥12 testers) or **organization** (D-U-N-S, exempt)? | End of P0 |
+| ~~O-001~~ | Closed by D-060 (personal account) | Closed |
 | O-002 | Hero and weapon names/designs (original) | P1 style lock |
 | O-003 | Store/domain availability check for "Only Survive" | End of P0 |
 | O-004 | Test devices actually owned (low-end Android, iPhone model) | P2 smoke test |

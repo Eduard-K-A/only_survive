@@ -1,6 +1,6 @@
 # Balance Data — starting values
 
-> **Status: Proposed starting values** (D-015). Every number here is a playtest starting point, not a promise.
+> **Status: Approved starting values** (D-062, 2026-12-13). Every number here is a playtest starting point, not a promise.
 > Sources: GDD §5–7, §22.3 and workflow §4. Values marked **[C]** were filled in by Claude where the plan gave none. Approve or edit before P3.
 > Once the `.tres` Resources exist (P2 task 2.5), the `.tres` files are canonical. Log every change in `docs/balance_log.md` (one variable family at a time).
 

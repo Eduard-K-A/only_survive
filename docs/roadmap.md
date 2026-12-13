@@ -145,14 +145,14 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | ID | Task | Owner | Depends on |
 |---|---|---|---|
 | 0.1 | Split the handoff into `gdd_mvp.md`, `workflow.md`, `architecture.md`, `acceptance.md`, `decisions.md` | Claude | — ✅ |
-| 0.2 | Approve or edit every **Proposed** decision (O-005), including `equipment_spec.md` | Dev | 0.1 |
-| 0.3 | Approve or edit `balance_data.md` starting values | Dev | 0.1 |
-| 0.4 | Decide the Play account type: personal or organization (O-001) | Dev | — |
+| 0.2 ✅ | Approve or edit every **Proposed** decision (O-005), including `equipment_spec.md` | Dev | 0.1 |
+| 0.3 ✅ | Approve or edit `balance_data.md` starting values | Dev | 0.1 |
+| 0.4 ✅ | Decide the Play account type: personal (D-060) | Dev | — |
 | 0.5 | Check store and domain availability for "Only Survive" (O-003) | Dev | — |
 | 0.6 | Wireframes at 1080×1920 in Figma: Hub, Inventory, Item detail, HUD, Level-Up, Pause, Wave toast, Results, Permanent Upgrades, Stats, Settings, Tutorial overlay | Dev (Claude reviews with ui-review skills) | — |
 | 0.7 | Screen-flow diagram: Boot → Hub ↔ (Inventory, Upgrades, Stats, Settings) → Run (HUD ↔ Level-Up ↔ Pause) → Results → Hub / Run Again | Dev / Claude | 0.6 |
 | 0.8 | Asset list and ledger (`docs/asset_ledger.md`): id, type, states, size, status, author, licence, AI use | Claude drafts, Dev owns | — |
-| 0.9 | Create accounts: Apple Developer (US$99/yr), Play Console (US$25) | Dev | 0.4 |
+| 0.9 | Create accounts: deferred by D-061 (Play Console by the start of P7, Apple by the start of P8) | Dev | — |
 | 0.10 | Trademark and store name search for "Only Survive" (legal_and_store.md) | Dev | — |
 | 0.11 | Set GitHub branch protection on `main` (PR + CI required) and labels (sev, prio, area) | Dev | — |
 | 0.12 | Fill in `asset_ledger.md` from workflow §5.3; first pass of `risk_register.md` scores | Claude drafts, Dev approves | 0.8 |
