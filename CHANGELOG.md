@@ -5,6 +5,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Graybox Hub (scenes/hub.tscn, HubModel, GameCatalog, GameFlow.boot): stats strip, Play, Gear/Upgrades/Records/Settings tabs, slot equip lists; main scene now shows the Hub.
 - Headless balance simulator (`make sim`, tools/run_simulator.gd, tools/sim_run.gd) with determinism tests; baseline in docs/balance_log.md.
 - Game rules as tested logic classes: StatAggregator (layered stats), RunStateMachine (exact 45 s waves, overlays, non-blocking transition), LevelProgress, UpgradePicker, RunUpgrades, SpawnRules + EnemyStats, DropRoller, WeaponLogic
 - Save and economy: ProfileStore (atomic write, .bak fallback, validation, migrations), RunWallet, Settlement (exactly-once banking, crash recovery), InventoryRules (add / upgrade / salvage); Profile and Economy autoloads wired to them

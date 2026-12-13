@@ -5,6 +5,7 @@ extends Node
 @warning_ignore_start("unused_signal")
 
 # Run
+signal play_requested
 signal run_started(run_id: String, run_seed: int)
 signal wave_started(wave: int, biome_id: StringName, variant: int)
 signal wave_cleared(wave: int, reward: Dictionary)

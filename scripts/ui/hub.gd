@@ -1,0 +1,208 @@
+class_name Hub
+extends Control
+## Graybox Hub (roadmap 4.9). Draws HubModel and forwards presses; holds no game rules.
+## Built in code so the layout stays in one reviewable file until the Figma pass (P5) replaces
+## it with a designed scene. Every label is a tr() key (D-053).
+
+## Emitted with the open tab and slot after every rebuild, so tests can follow navigation.
+signal refreshed
+
+const MARGIN: int = 48
+const SPACING: int = 24
+const BUTTON_HEIGHT: int = 120
+const PLAY_HEIGHT: int = 200
+const FONT_SIZE: int = 40
+
+var model: HubModel
+var catalog: GameCatalog
+
+var _header: Label
+var _stats_grid: GridContainer
+var _content: VBoxContainer
+
+
+func _ready() -> void:
+	GameFlow.boot()
+	catalog = GameCatalog.load_default()
+	model = HubModel.new(catalog, Profile.data)
+	_build_frame()
+	EventBus.currency_changed.connect(_on_currency_changed)
+	refresh()
+
+
+## Rebuilds every changing part from the model. Cheap: the Hub has a few dozen nodes.
+func refresh() -> void:
+	_header.text = (
+		"%s  %d    %s  %d" % [tr("UI_COINS"), model.coins(), tr("UI_BEST_WAVE"), model.best_wave()]
+	)
+	_fill_stats()
+	_clear(_content)
+	match model.tab:
+		HubModel.Tab.EQUIPMENT:
+			_fill_equipment()
+		HubModel.Tab.UPGRADES:
+			_fill_upgrades()
+		HubModel.Tab.STATS:
+			_fill_records()
+		HubModel.Tab.SETTINGS:
+			_content.add_child(_label(tr("UI_COMING_SOON")))
+	refreshed.emit()
+
+
+func press_play() -> void:
+	EventBus.play_requested.emit()
+
+
+func press_tab(t: HubModel.Tab) -> void:
+	model.select_tab(t)
+	refresh()
+
+
+func press_slot(slot: EquipmentData.Slot) -> void:
+	model.open_equip_list(slot)
+	refresh()
+
+
+func press_item(item: EquipmentData) -> void:
+	if model.choose_item(item):
+		Profile.save()
+	refresh()
+
+
+func press_clear_slot(slot: EquipmentData.Slot) -> void:
+	model.clear_slot(slot)
+	Profile.save()
+	refresh()
+
+
+func press_buy(upgrade: PermanentUpgradeData) -> void:
+	# Economy owns the purchase (wallet check, atomic save); the Hub only redraws after.
+	Economy.purchase_permanent(upgrade)
+	refresh()
+
+
+func _build_frame() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var margin: MarginContainer = MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side: String in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, MARGIN)
+	add_child(margin)
+	var root: VBoxContainer = VBoxContainer.new()
+	root.add_theme_constant_override("separation", SPACING)
+	margin.add_child(root)
+
+	var title: Label = _label(tr("UI_TITLE"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(title)
+	_header = _label("")
+	_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(_header)
+	_stats_grid = GridContainer.new()
+	_stats_grid.columns = 2
+	root.add_child(_stats_grid)
+
+	var play: Button = _button(tr("UI_PLAY"), press_play)
+	play.name = "PlayButton"
+	play.custom_minimum_size.y = PLAY_HEIGHT
+	root.add_child(play)
+
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(scroll)
+	_content = VBoxContainer.new()
+	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_content)
+
+	var tabs: HBoxContainer = HBoxContainer.new()
+	for t: HubModel.Tab in HubModel.Tab.values():
+		var b: Button = _button(tr(HubModel.tab_key(t)), press_tab.bind(t))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tabs.add_child(b)
+	root.add_child(tabs)
+
+
+func _fill_stats() -> void:
+	_clear(_stats_grid)
+	var stats: StatAggregator = model.stats()
+	for stat: StringName in HubModel.STAT_ROWS:
+		_stats_grid.add_child(_label(tr(HubModel.stat_key(stat))))
+		_stats_grid.add_child(_label(HubModel.format_stat(stat, stats.get_stat(stat))))
+
+
+func _fill_equipment() -> void:
+	if model.open_slot >= 0:
+		_fill_equip_list(model.open_slot as EquipmentData.Slot)
+		return
+	for slot: EquipmentData.Slot in EquipmentData.EXPOSED_SLOTS:
+		var id: StringName = model.equipped_in(slot)
+		var item_name: String = tr("UI_EMPTY")
+		if catalog.equipment.has(id):
+			item_name = tr(catalog.equipment[id].name_key)
+		var text: String = "%s: %s" % [tr(HubModel.slot_key(slot)), item_name]
+		_content.add_child(_button(text, press_slot.bind(slot)))
+
+
+func _fill_equip_list(slot: EquipmentData.Slot) -> void:
+	_content.add_child(_label(tr(HubModel.slot_key(slot))))
+	var items: Array[EquipmentData] = model.owned_for_slot(slot)
+	if items.is_empty():
+		_content.add_child(_label(tr("UI_NO_ITEMS")))
+	for item: EquipmentData in items:
+		_content.add_child(_button(tr(item.name_key), press_item.bind(item)))
+	_content.add_child(_button(tr("UI_UNEQUIP"), press_clear_slot.bind(slot)))
+	_content.add_child(_button(tr("UI_BACK"), _close_list))
+
+
+func _fill_upgrades() -> void:
+	for upgrade: PermanentUpgradeData in catalog.permanent:
+		var level: int = PermanentShop.level_of(Profile.data, upgrade)
+		var text: String = (
+			"%s  %s %d/%d" % [tr(upgrade.name_key), tr("UI_LEVEL"), level, upgrade.max_level]
+		)
+		var b: Button
+		if level >= upgrade.max_level:
+			b = _button("%s  %s" % [text, tr("UI_MAX")], press_buy.bind(upgrade))
+			b.disabled = true
+		else:
+			var cost: int = upgrade.cost(level)
+			b = _button("%s  %d %s" % [text, cost, tr("UI_COINS")], press_buy.bind(upgrade))
+			b.disabled = model.coins() < cost
+		_content.add_child(b)
+
+
+func _fill_records() -> void:
+	var records: Dictionary = Profile.data["records"]
+	for key: String in records:
+		_content.add_child(_label("%s  %d" % [tr("RECORD_" + key.to_upper()), int(records[key])]))
+
+
+func _close_list() -> void:
+	model.close_equip_list()
+	refresh()
+
+
+func _on_currency_changed(_currency: StringName, _run: int, _banked: int) -> void:
+	refresh()
+
+
+func _label(text: String) -> Label:
+	var l: Label = Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", FONT_SIZE)
+	return l
+
+
+func _button(text: String, on_press: Callable) -> Button:
+	var b: Button = Button.new()
+	b.text = text
+	b.custom_minimum_size.y = BUTTON_HEIGHT
+	b.add_theme_font_size_override("font_size", FONT_SIZE)
+	b.pressed.connect(on_press)
+	return b
+
+
+static func _clear(node: Node) -> void:
+	for child: Node in node.get_children():
+		node.remove_child(child)
+		child.queue_free()

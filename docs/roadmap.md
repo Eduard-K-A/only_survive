@@ -316,7 +316,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 4.6 | **Lifecycle & recovery** ★ | Auto-pause on focus loss; snapshot `pending_run` at wave clear and on background; recover on launch (D-041) | Kill-before/after-settle fixtures | 4.2 |
 | 4.7 ◐ | **Permanent upgrade shop** ★ | Validate wallet and cap; atomic deduct + level + save; max-level state | No mutation on failure, cost curve, persistence | 4.1, 3.1 |
 | 4.8 ◐ | **Equipment & inventory** ★ | `equipment_spec.md` in full | All spec tests | 4.2, 3.1 |
-| 4.9 | **Hub (graybox)** | Stats strip shows aggregated values; Play; tabs navigate; slots open equip list | Navigation smoke | 4.7, 4.8 |
+| 4.9 ✅ | **Hub (graybox)** | Stats strip shows aggregated values; Play; tabs navigate; slots open equip list | Navigation smoke | 4.7, 4.8 |
 | 4.10 | **Pause overlay + run summary** | Freezes sim; restores level-up choices; Restart and Return confirm and settle (D-026) | Pause during level-up | 4.2 |
 | 4.11 ✅ | **Simulator `tools/sim_run.gd`** | N seeded bot runs → CSV: death wave, level times, coins per run, upgrade picks | Runs headless in CI (small N) | 4.5 |
 
