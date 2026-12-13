@@ -5,6 +5,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Headless balance simulator (`make sim`, tools/run_simulator.gd, tools/sim_run.gd) with determinism tests; baseline in docs/balance_log.md.
 - Game rules as tested logic classes: StatAggregator (layered stats), RunStateMachine (exact 45 s waves, overlays, non-blocking transition), LevelProgress, UpgradePicker, RunUpgrades, SpawnRules + EnemyStats, DropRoller, WeaponLogic
 - Save and economy: ProfileStore (atomic write, .bak fallback, validation, migrations), RunWallet, Settlement (exactly-once banking, crash recovery), InventoryRules (add / upgrade / salvage); Profile and Economy autoloads wired to them
 - Localization: `localization/strings.csv` (English) with every data key; title uses `UI_TITLE`; `tools/check_strings.py` blocks hard-coded UI text

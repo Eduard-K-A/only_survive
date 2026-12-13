@@ -4,7 +4,7 @@ SRC_DIRS := scripts scenes tests tools
 GDUNIT := addons/gdUnit4/runtest.sh
 SCENE ?= res://scenes/main.tscn
 
-.PHONY: help import lint format format-check test smoke check check-release hooks apk
+.PHONY: help import lint format format-check test smoke check check-release hooks sim apk
 
 help:
 	@echo "make import        Import project headless (S1)"
@@ -15,6 +15,7 @@ help:
 	@echo "make check         import + lint + test + smoke (what CI runs)"
 	@echo "make check-release check + fail on placeholder (_ph) assets"
 	@echo "make hooks         Install the git pre-commit hook"
+	@echo "make sim RUNS=200  Balance simulator summary + reports/sim.csv"
 
 import:
 	$(GODOT) --headless --path . --import
@@ -46,6 +47,12 @@ check: import lint test smoke
 hooks:
 	git config core.hooksPath .githooks
 	@echo "Pre-commit hook installed (.githooks/pre-commit)"
+
+RUNS ?= 200
+SEED ?= 1
+
+sim:
+	$(GODOT) --headless --path . -s res://tools/sim_run.gd -- --runs $(RUNS) --seed $(SEED)
 
 apk:
 	@echo "Not available yet: needs the Android export preset (roadmap task 2.8)."

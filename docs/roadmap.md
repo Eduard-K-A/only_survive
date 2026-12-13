@@ -311,14 +311,14 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 4.1 ✅ (pending dev review) | **Profile save** ★ | Schema v1 (architecture.md); atomic tmp → rename + `.bak`; corrupt → `.bak` → defaults; migration framework; integer currencies validated | Save/load round-trip, corrupt file, missing file, migration fixture, negative values rejected | P3 |
 | 4.2 ✅ (pending dev review) | **Economy: run wallet + settlement** ★ | Run wallet (coins, diamonds, pending items); `settle(run_id)` banks everything and sets `last_settled_run_id` in the same write; repeat call is a no-op | Double settlement, settle-after-crash, every exit path (death, camp, restart, run-again) | 4.1 |
 | 4.3 | **Wave-clear reward + toasts** | Once per wave; non-blocking; separate rare-drop toast | No duplicate on pause/resume or restart | 4.2, 3.7 |
-| 4.4 | **BiomeManager** | A/B/C variant per wave; biome every 3 waves; rotation after 9; deterministic | Schedule table test | 3.7 |
-| 4.5 | **Results screen + score + records** ★ | Score formula; best and lifetime stats updated; Bank/Return and Run Again both settle first | Records update, score maths | 4.2 |
+| 4.4 ◐ | **BiomeManager** | A/B/C variant per wave; biome every 3 waves; rotation after 9; deterministic | Schedule table test | 3.7 |
+| 4.5 ◐ | **Results screen + score + records** ★ | Score formula; best and lifetime stats updated; Bank/Return and Run Again both settle first | Records update, score maths | 4.2 |
 | 4.6 | **Lifecycle & recovery** ★ | Auto-pause on focus loss; snapshot `pending_run` at wave clear and on background; recover on launch (D-041) | Kill-before/after-settle fixtures | 4.2 |
-| 4.7 | **Permanent upgrade shop** ★ | Validate wallet and cap; atomic deduct + level + save; max-level state | No mutation on failure, cost curve, persistence | 4.1, 3.1 |
-| 4.8 | **Equipment & inventory** ★ | `equipment_spec.md` in full | All spec tests | 4.2, 3.1 |
+| 4.7 ◐ | **Permanent upgrade shop** ★ | Validate wallet and cap; atomic deduct + level + save; max-level state | No mutation on failure, cost curve, persistence | 4.1, 3.1 |
+| 4.8 ◐ | **Equipment & inventory** ★ | `equipment_spec.md` in full | All spec tests | 4.2, 3.1 |
 | 4.9 | **Hub (graybox)** | Stats strip shows aggregated values; Play; tabs navigate; slots open equip list | Navigation smoke | 4.7, 4.8 |
 | 4.10 | **Pause overlay + run summary** | Freezes sim; restores level-up choices; Restart and Return confirm and settle (D-026) | Pause during level-up | 4.2 |
-| 4.11 | **Simulator `tools/sim_run.gd`** | N seeded bot runs → CSV: death wave, level times, coins per run, upgrade picks | Runs headless in CI (small N) | 4.5 |
+| 4.11 ✅ | **Simulator `tools/sim_run.gd`** | N seeded bot runs → CSV: death wave, level times, coins per run, upgrade picks | Runs headless in CI (small N) | 4.5 |
 
 **Sanity checks:** S1–S9. For every ★ task, the developer reads the diff line by line.
 
