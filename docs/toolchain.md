@@ -4,13 +4,13 @@ Pin exact versions once installed. Do not upgrade mid-production.
 
 | Tool | Purpose | Version | Status |
 |---|---|---|---|
-| Godot | Engine (Mobile renderer, typed GDScript) | 4.7.x — exact patch TBD | To verify on dev machine |
-| Godot export templates | Android/iOS builds | must match Godot version | To verify |
-| Krita | Concepts, sprites, frame animation, environments, VFX, store art | TBD | Installed |
+| Godot | Engine (Mobile renderer, typed GDScript) | 4.8.stable.official.6b1d9928d | Installed (Homebrew cask, /Applications/Godot.app) |
+| Godot export templates | Android/iOS builds | 4.8.stable (must match Godot exactly) | Not installed |
+| Krita | Concepts, sprites, frame animation, environments, VFX, store art | TBD (check Help → About) | Installed |
 | Figma | UI kit, icons, wireframes, palette/type styles | web | File: https://www.figma.com/design/HQE9LqTSW5MWAe69Km0LXK/only-you-survive |
-| Git + Git LFS | Version control; LFS for .png .kra .wav .ogg | TBD | To verify |
-| Android SDK (platform 36), ADB, scrcpy | Android builds and device testing | TBD | To verify |
-| Xcode 26+ (Apple Silicon Mac) | iOS builds | TBD | To verify |
+| Git + Git LFS | Version control; LFS for .png .kra .wav .ogg | git-lfs 3.8.1 | Installed, `git lfs install` done |
+| Android SDK (platform 36), ADB, scrcpy | Android builds and device testing | adb 37.0.1 (~/Library/Android/sdk) | Installed; platform 36 + build-tools to verify |
+| Xcode 26+ (Apple Silicon Mac) | iOS builds | Xcode 27.1 (27A9275) | Installed |
 | GdUnit4 | Unit tests | TBD | Not installed |
 | gdtoolkit (gdlint/gdformat) | Lint/format | TBD | Not installed |
 | jsfxr / Audacity / LMMS | Audio | TBD | Not installed |
@@ -22,3 +22,9 @@ Pin exact versions once installed. Do not upgrade mid-production.
 - Figma: UI pieces exported as PNG at 1080-wide reference, 4 px outlines, 9-slice-ready. Keep palette
   (charcoal #2B2A2E, cream #F3E6C8, ...) and type as Figma styles.
 - Godot: linear filtering, atlases max 2048x2048, `SpriteFrames` per character.
+
+## Dev machine
+
+Apple Silicon Mac (arm64), macOS (Darwin 27). Homebrew.
+
+**Do not run `brew upgrade` on the `godot` cask** — it would move the pinned engine version. Upgrade only as a deliberate, documented decision.

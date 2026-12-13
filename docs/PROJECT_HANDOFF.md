@@ -37,13 +37,13 @@ If Part B and Part C conflict on gameplay, **Part C (the GDD) wins**, except whe
 
 | Topic | Decision |
 |---|---|
-| Engine | **Godot 4.7.x stable** (latest patch; 4.7.2 was current in Aug 2026). Pin the exact version in `docs/toolchain.md`; don't upgrade mid-production. |
+| Engine | **Godot 4.8.stable.official (6b1d9928d)** — installed via Homebrew on the dev Mac, Dec 2026. Supersedes the earlier 4.7.x choice (no code existed yet). Pinned in `docs/toolchain.md`; don't upgrade mid-production. |
 | Language | GDScript, **fully statically typed**. No C# (iOS export is less mature). GDExtension/C++ only if profiling proves a need. |
 | Renderer | **Mobile** renderer. Keep a Compatibility (GLES3) build as a fallback test. |
 | Orientation / canvas | Portrait, 1080×1920 reference, stretch `canvas_items`, aspect `expand`, safe-area aware. |
 | Backend / network | **None** for MVP. Fully offline. No ads, IAP, analytics or accounts. |
 | Equipment | 6 slots defined in data, **4 exposed in MVP** (weapon, head, body, boots). Inventory and item drops from waves/enemies are MVP. **Diamond equipment boxes are post-MVP (P1).** |
-| Min OS | Android min SDK 26 (8.0), **target SDK 36** (required since 31 Aug 2026). iOS: A12 devices or newer (Godot Metal default); build with **Xcode 26+ / iOS 26 SDK** (required since 28 Apr 2026). |
+| Min OS | Android min SDK 26 (8.0), **target SDK 36** (required since 31 Aug 2026). iOS: A12 devices or newer (Godot Metal default); build with **Xcode 26+ / iOS 26 SDK** (dev Mac has Xcode 27.1) (required since 28 Apr 2026). |
 | Android 16 KB pages | Required for app updates from **1 Feb 2027**. Godot 4.5+ supports it; verify at release. |
 | Performance | 60 FPS on a ~2021 mid-range Android; stable 30 FPS fallback mode on low-end. |
 | Art tools | **Krita** (all sprites, animation, environments, VFX, store art) · **Figma** (UI kit, icons, wireframes, palette/type styles): https://www.figma.com/design/HQE9LqTSW5MWAe69Km0LXK/only-you-survive · Aseprite/Pixelorama/Inkscape/Penpot dropped. |
@@ -55,7 +55,7 @@ If Part B and Part C conflict on gameplay, **Part C (the GDD) wins**, except whe
 
 ## A.4 Tech stack summary
 
-**Runtime:** Godot 4.7.x · typed GDScript · Mobile renderer · custom `Resource` data (.tres) · JSON saves · 2D physics with collision layers and simple steering (no navmesh) · object pooling · texture atlases · one shared UI `Theme` · physics interpolation on · preloaded OGG SFX.
+**Runtime:** Godot 4.8 · typed GDScript · Mobile renderer · custom `Resource` data (.tres) · JSON saves · 2D physics with collision layers and simple steering (no navmesh) · object pooling · texture atlases · one shared UI `Theme` · physics interpolation on · preloaded OGG SFX.
 
 **Dev tools:** Claude Code · one community Godot MCP server (pinned version, scoped to the project folder only) · GitHub MCP · VS Code + godot-tools · Git + Git LFS + private GitHub repo · GdUnit4 · GitHub Actions with headless Godot · gdtoolkit (`gdlint`/`gdformat`) · Krita (art + animation) · jsfxr, Audacity, LMMS · Figma (UI, icons, wireframes) · Android SDK (platform 36), ADB, scrcpy · Apple Silicon Mac with Xcode 26+ · Godot Profiler, Android GPU Inspector/Perfetto, Xcode Instruments.
 
@@ -77,7 +77,7 @@ If Part B and Part C conflict on gameplay, **Part C (the GDD) wins**, except whe
 
 We're at the start of **Phase P0 → P2** (pre-production and project foundation). Work through these in order, confirming with the user at each checkpoint:
 
-1. **Confirm the environment.** Ask which OS the user is on, whether Godot 4.7.x, Git, Git LFS and the Android SDK are installed, and whether a Mac is available for iOS. Report what's missing.
+1. **Confirm the environment.** Ask which OS the user is on, whether Godot 4.8, Git, Git LFS and the Android SDK are installed, and whether a Mac is available for iOS. Report what's missing.
 2. **Create the repo skeleton** (after approval):
    - Godot project with the settings in Part B §6.1 (Mobile renderer, 1080×1920 portrait, `canvas_items`/`expand`, physics interpolation on, 60 Hz physics).
    - Folders: `scenes/`, `scripts/{managers,player,enemies,combat,pickups,upgrades,ui}/`, `resources/{heroes,weapons,enemies,waves,biomes,upgrades,equipment,rewards}/`, `assets/`, `art_src/`, `tests/`, `tools/`, `docs/`, `addons/`.
@@ -100,14 +100,14 @@ We're at the start of **Phase P0 → P2** (pre-production and project foundation
 ## A.7 Starter `CLAUDE.md`
 
 ```markdown
-# CLAUDE.md — Survivors-Like Mobile (Godot 4.7.x)
+# CLAUDE.md — Survivors-Like Mobile (Godot 4.8)
 
 ## Project
 Portrait, offline, single-player survivors-like for Android + iOS. Source of truth: docs/gdd_mvp.md.
 Workflow & build order: docs/workflow.md. Architecture: docs/architecture.md. Acceptance: docs/acceptance.md.
 
 ## Tech rules
-- Godot 4.7.x (exact version in docs/toolchain.md). Mobile renderer. 1080x1920 portrait.
+- Godot 4.8 (exact version in docs/toolchain.md). Mobile renderer. 1080x1920 portrait.
 - GDScript only, fully statically typed (typed vars, params, returns). No C#.
 - Gameplay logic never depends on UI. Cross-system communication via EventBus signals.
 - All tunable numbers live in Resource (.tres) data classes. No magic numbers in scripts.
@@ -147,7 +147,7 @@ Asset names: chr_hero_run_03.png, enm_tank_death_05.png, ico_upg_magnet.png, ui_
 
 **Core principle (GDD §15.1):** prove the graybox loop is fun before producing final art.
 
-**Locked MVP baseline:** portrait 9:16, single-player offline, Godot 4.7.x + typed GDScript, bottom-center joystick, auto-attack, 45 s waves, biome every 3 waves with A/B/C variants, level-up 1-of-3, coins + diamonds banked at settlement, equipment hub main menu, 1 hero, 1 weapon, 3 enemies + elite, 3 biomes.
+**Locked MVP baseline:** portrait 9:16, single-player offline, Godot 4.8 + typed GDScript, bottom-center joystick, auto-attack, 45 s waves, biome every 3 waves with A/B/C variants, level-up 1-of-3, coins + diamonds banked at settlement, equipment hub main menu, 1 hero, 1 weapon, 3 enemies + elite, 3 biomes.
 
 (Decisions on the GDD's open items: see Part A §A.3.)
 
@@ -186,7 +186,7 @@ Asset names: chr_hero_run_03.png, enm_tank_death_05.png, ico_upg_magnet.png, ui_
 
 | Layer | Choice | Why |
 |---|---|---|
-| Engine | Godot 4.7.x stable, pinned | Light runtime, strong 2D, text scenes agents can read and diff |
+| Engine | Godot 4.8 stable, pinned | Light runtime, strong 2D, text scenes agents can read and diff |
 | Renderer | **Mobile** (Vulkan/Metal); Compatibility (GLES3) as fallback test build | Tuned for phones |
 | Language | GDScript, fully statically typed | Faster, errors caught at parse time |
 | Hot paths | GDScript first; GDExtension (C++) only if profiling proves it | Avoids native build complexity |
@@ -338,7 +338,7 @@ Asset names: chr_hero_run_03.png, enm_tank_death_05.png, ico_upg_magnet.png, ui_
 
 ### 6.1 Godot project
 
-- Godot 4.7.x, **Mobile** renderer, 1080×1920 portrait, `canvas_items` / `expand`.
+- Godot 4.8, **Mobile** renderer, 1080×1920 portrait, `canvas_items` / `expand`.
 - 60 physics ticks, **physics interpolation on**, vsync on, max FPS 60 (30 option in settings).
 - Autoloads (4 max): `EventBus`, `GameFlow`, `Profile`, `Audio`.
 - Collision layers: world, player, enemy, player_projectile, pickup, pickup_magnet.
@@ -393,7 +393,7 @@ Context: <modules, signals, data classes>
 Files allowed to change: <paths>
 Acceptance criteria: <testable bullets>
 Non-goals: <what not to touch>
-Constraints: Godot 4.7.x, typed GDScript, mobile perf, save compatibility
+Constraints: Godot 4.8, typed GDScript, mobile perf, save compatibility
 Tests to add/run: <unit/integration>
 Verification: launch <scene>, screenshot, zero errors
 Report: files changed, behaviour, tests, risks, follow-ups
