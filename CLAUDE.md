@@ -5,7 +5,7 @@ Portrait, offline, single-player survivors-like for Android + iOS.
 Read before any task: docs/roadmap.md (what to do next, gates, sanity checks) and docs/architecture.md.
 Precedence on conflict: docs/decisions.md > docs/roadmap.md > docs/gdd_mvp.md > docs/workflow.md.
 Numbers: docs/balance_data.md (then .tres). Checklists: docs/acceptance.md. Tools: docs/toolchain.md.
-Equipment: docs/equipment_spec.md. UI designs: Figma file linked in README.
+Equipment: docs/equipment_spec.md. Practices: docs/best_practices.md (BP-xx). QA: docs/qa_process.md. Git/release: docs/release_process.md. UI designs: Figma file linked in README.
 docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 
 ## Tech rules
@@ -15,6 +15,8 @@ docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 - All tunable numbers live in Resource (.tres) data classes. No magic numbers in scripts.
 - Pool frequently spawned nodes (enemies, projectiles, pickups, damage numbers).
 - One seeded RandomNumberGenerator per run (seed exposed in debug builds).
+- All player-facing text via tr() keys in localization/strings.csv (D-053). No hard-coded UI strings.
+- Placeholder assets use the _ph suffix (D-058).
 - Saves: user://profile.json, schema_version, atomic write (tmp -> rename) + .bak. Settlement idempotent via run_id.
 
 ## Art
@@ -41,4 +43,7 @@ assets/ art_src/ (not exported) tests/ tools/ docs/ addons/
 5. Report: files changed, behaviour, tests, assumptions, risks, manual test steps
 
 ## Git
-- Plain descriptive commit messages. No AI co-author/contributor trailers.
+- Branch feature/<issue>-<slug>; squash-merge to main; main always green (D-051).
+- Conventional Commits: feat|fix|test|docs|chore|perf|refactor|art|audio|balance|ci(<scope>): summary.
+- Commits authored by the developer. No AI co-author/contributor trailers.
+- Update CHANGELOG.md in the same PR. Fill in .github/pull_request_template.md.

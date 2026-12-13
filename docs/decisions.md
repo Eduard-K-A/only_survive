@@ -56,6 +56,21 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-042 | Android min SDK 26, **target SDK 36**, 16 KB page support verified at RC. iOS: A12+, Xcode 26+ (dev Mac has 27.1) | Store requirements | 2026-12-07 | Locked |
 | D-043 | Performance: 60 FPS on ~2021 mid-range Android; 30 FPS fallback mode on low-end; live enemy cap starts at 150 | GDD/workflow budget | 2026-12-07 | Locked |
 
+## Process & best practices (see best_practices.md)
+
+| ID | Decision | Why | Date | Status |
+|---|---|---|---|---|
+| D-050 | **Pillar filter**: every feature serves ≥ 1 GDD pillar (§1.3) and harms none, or it goes to backlog.md | Scope control (BP-01) | 2026-12-13 | Proposed |
+| D-051 | **Trunk-based Git**: short feature branches, squash-merge, protected green `main`; Conventional Commits; SemVer + one shared build number | Releasable main, traceable bugs (BP-30/31) | 2026-12-13 | Proposed |
+| D-052 | **20–30% schedule buffer** and an ordered cut list (backlog.md); slips trigger cuts, never crunch | Solo sustainability (BP-05/10) | 2026-12-13 | Proposed |
+| D-053 | **Localization-ready**: all player-facing strings via `tr()` + `localization/strings.csv`; ship English only | Cheap now, expensive later (BP-38) | 2026-12-13 | Proposed |
+| D-054 | **Accessibility target**: Game Accessibility Guidelines Basic tier + left-handed, scalable joystick, reduced motion | Reach + store featuring (BP-70–75) | 2026-12-13 | Proposed |
+| D-055 | **Retrospective at every phase gate** in docs/retros/ | Continuous improvement (BP-08) | 2026-12-13 | Proposed |
+| D-056 | **Freezes**: feature freeze at Alpha (end P7), content freeze at Beta start, code freeze at RC (blockers only) | Stability before release (BP-07) | 2026-12-13 | Proposed |
+| D-057 | **Marketing starts at the vertical slice**: store page + pre-registration in P5–P6 | Discoverability risk R-14 (BP-86) | 2026-12-13 | Proposed |
+| D-058 | **Placeholders** carry the `_ph` suffix; release export fails if any are referenced | No placeholder shipped (BP-53) | 2026-12-13 | Proposed |
+| D-059 | **Keys & backups**: Play App Signing on; keys in password manager + offline drive; 3-2-1 for art sources | Irrecoverable-loss prevention (BP-84/85) | 2026-12-13 | Proposed |
+
 ## Open (must be decided by the phase shown)
 
 | ID | Question | Needed by |

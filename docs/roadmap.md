@@ -3,6 +3,7 @@
 > **The execution plan.** It says what to build, in what order, how to check it, and when a phase is done.
 > What the game is: `gdd_mvp.md` · decisions: `decisions.md` · numbers: `balance_data.md` · code structure: `architecture.md` · checklists: `acceptance.md` · tools: `toolchain.md` · background: `workflow.md`.
 > Precedence on conflict: **decisions.md > roadmap.md > gdd_mvp.md > workflow.md**.
+> Practices: `best_practices.md` (BP-xx). Process: `qa_process.md`, `release_process.md`. Live trackers: `risk_register.md`, `backlog.md`, `asset_ledger.md`, `device_log.md`, `balance_log.md`, `CHANGELOG.md`. Business: `legal_and_store.md`.
 
 ---
 
@@ -13,6 +14,28 @@
 - A phase is **done only when its exit gate passes**. Write the result in the Phase Log (§13) with the date, evidence and decision (pass / pass-with-follow-ups / fail).
 - If an exit gate fails, **do not start the next phase.** Apply the phase's stop rule.
 - Phases may overlap only where marked **∥** (for example, art P1 alongside code P2/P3). Code never waits on final art; it uses shapes or placeholders.
+
+### Milestone map (industry terms, BP-02)
+
+| Industry milestone | Our gate | Tag |
+|---|---|---|
+| Concept / pre-production | P0 exit | — |
+| Prototype ("find the fun") | P3 exit | `v0.3.0-graybox` |
+| Vertical slice | P1 + P4 exit (one biome fully playable with final art) | `v0.5.0-slice` |
+| Alpha (feature complete, **feature freeze**) | P7 exit | `v0.8.0-alpha` |
+| Beta (content complete, **content freeze**, bug fixing) | P8 | `v0.9.0-beta.N` |
+| Release candidate (**code freeze**) | P9 | `v1.0.0-rc.N` |
+| Gold / launch | P9 exit → P10 | `v1.0.0` |
+
+### Timeboxes
+
+The week estimates include a **20–30% buffer** (D-052). If a phase runs past 120% of its timebox, apply the cut list in `backlog.md` top-down and record it in `decisions.md`. Never crunch.
+
+### Every phase gate also requires
+
+- [ ] Retrospective written in `docs/retros/` (D-055)
+- [ ] `risk_register.md` reviewed; every risk scoring ≥ 6 has a mitigation task
+- [ ] `CHANGELOG.md` updated and the milestone tag pushed (where listed)
 
 ### Status board
 
@@ -68,6 +91,8 @@ Template: `workflow.md` §7.2.
 | S7 | Gameplay does not reference UI nodes | review |
 | S8 | Diff ≤ ~300 lines, or split | `git diff --stat` |
 | S9 | Report written: files, behaviour, tests, assumptions, risks, manual steps | task report |
+| S10 | Player-facing text goes through `tr()` keys (D-053) | review |
+| S11 | Serves at least one pillar (D-050); CHANGELOG updated | PR template |
 
 ### 1.4 Test pyramid
 
@@ -128,6 +153,9 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 0.7 | Screen-flow diagram: Boot → Hub ↔ (Inventory, Upgrades, Stats, Settings) → Run (HUD ↔ Level-Up ↔ Pause) → Results → Hub / Run Again | Dev / Claude | 0.6 |
 | 0.8 | Asset list and ledger (`docs/asset_ledger.md`): id, type, states, size, status, author, licence, AI use | Claude drafts, Dev owns | — |
 | 0.9 | Create accounts: Apple Developer (US$99/yr), Play Console (US$25) | Dev | 0.4 |
+| 0.10 | Trademark and store name search for "Only Survive" (legal_and_store.md) | Dev | — |
+| 0.11 | Set GitHub branch protection on `main` (PR + CI required) and labels (sev, prio, area) | Dev | — |
+| 0.12 | Fill in `asset_ledger.md` from workflow §5.3; first pass of `risk_register.md` scores | Claude drafts, Dev approves | 0.8 |
 
 **Tests:** none (no code yet).
 
@@ -203,6 +231,8 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 2.7 | **Debug overlay early**: FPS, frame time, enemy count, node count, seed, and buttons for god mode, skip wave and add currency (dev builds only) | 2.4 |
 | 2.8 | Android export preset (debug keystore only, outside Git) → APK on phone via adb | 2.3 |
 | 2.9 | iOS export → Xcode → run on iPhone (dev signing) | 2.3 |
+| 2.11 | Localization scaffolding: `localization/strings.csv`, `tr()` helper, lint check for hard-coded UI strings | 2.4 |
+| 2.12 | CI: build number stamping; `_ph` placeholder check on release export; asset-name lint | 2.3 |
 | 2.10 | Godot MCP server proposal (pinned version, project-only scope) → developer approval → `.mcp.json` | — |
 
 **Tests**
@@ -308,6 +338,8 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 **Goal:** 100% of the asset ledger delivered, licensed and imported.
 
 **Entry criteria:** P1 exit passed (style proven).
+
+**Marketing (D-057):** once one biome has final art, set up the Play pre-registration and App Store pre-order pages and the press kit (`legal_and_store.md`).
 
 **Order:** enemies + biome tints → pickups and icons → biome grounds, props, A/B/C layouts → UI kit (Figma) → VFX → hub character and camp → audio → store art (last, from real gameplay).
 
@@ -454,6 +486,7 @@ Follow workflow §13: watch vitals daily; halt the rollout on spikes; hotfix fro
 
 | Date | Phase | Result | Evidence | Follow-ups |
 |---|---|---|---|---|
+| 2026-12-13 | P0 | Best-practice process adopted (best_practices.md, D-050–D-059) | this commit | Dev approval |
 | 2026-12-13 | P2 (partial) | Skeleton imported headless with zero errors (Godot 4.8) | commit "Add Godot 4.8 project skeleton…" | GdUnit4, CI, autoloads |
 | 2026-12-13 | P0 0.1 | Docs split; contradictions resolved in decisions.md | this commit | Dev approval O-005 |
 
