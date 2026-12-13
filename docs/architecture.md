@@ -19,6 +19,19 @@ Type safety: `debug/gdscript/warnings/untyped_declaration` is set to **error** i
 
 Rule of thumb: everything except the Presentation layer must be testable headless with no scene tree UI.
 
+**Pattern: logic class + thin node.** Each system's rules live in a `RefCounted` class with no scene dependencies (tested in `tests/unit/`). The Godot node for that system holds references, calls the logic from `_physics_process`, and relays signals to `EventBus`.
+
+| Logic class (tested) | File | Used by (node, P3/P4) |
+|---|---|---|
+| `StatAggregator` | scripts/managers/stat_aggregator.gd | Player, Hub stats |
+| `RunStateMachine` | scripts/managers/run_state_machine.gd | RunManager |
+| `LevelProgress`, `UpgradePicker`, `RunUpgrades` | scripts/upgrades/ | RunManager, Level-Up screen |
+| `SpawnRules`, `EnemyStats` | scripts/enemies/ | EnemySpawner, EnemyController |
+| `DropRoller` | scripts/pickups/drop_roller.gd | PickupSystem, wave reward |
+| `WeaponLogic` | scripts/combat/weapon_logic.gd | WeaponSystem |
+| `ProfileStore` | scripts/meta/profile_store.gd | `Profile` autoload |
+| `RunWallet`, `Settlement`, `InventoryRules` | scripts/meta/ | `Economy` autoload |
+
 ## Autoloads (singletons), registered in `project.godot`
 
 | Autoload | Responsibility | Owns state? |
@@ -115,7 +128,7 @@ One `RandomNumberGenerator` per run, seeded from `run_id` (or a forced debug see
 ## Folder map
 
 ```
-scenes/{boot,hub,run,ui,debug}/   scripts/{autoload,data,managers,player,enemies,combat,pickups,upgrades,ui,debug}/
+scenes/{boot,hub,run,ui,debug}/   scripts/{autoload,core,data,managers,meta,player,enemies,combat,pickups,upgrades,ui}/
 resources/{heroes,weapons,enemies,waves,biomes,upgrades,equipment,rewards}/   tests/{unit,integration,fixtures}/
 tools/ (sim_run.gd, scripts)      assets/ (exported art/audio)   art_src/ (Krita sources)
 ```

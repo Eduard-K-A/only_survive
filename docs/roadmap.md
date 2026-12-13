@@ -263,18 +263,20 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 
 **Entry criteria:** P2 exit passed; P0 decisions approved; balance data approved.
 
+**Legend:** ✅ done · ◐ logic = rules done and unit-tested; the scene/node part still needs building and phone feel-testing.
+
 **Tasks.** This is the reordered build order. Each task has its own tests and a ⚑ marks a checkpoint you play on the phone.
 
 | ID | System | Acceptance criteria | Tests | Depends on |
 |---|---|---|---|---|
-| 3.1 | **StatAggregator** | base + permanent + equipment + run layers; add within a layer, multiply between layers; clamps | Table-driven stat tests | 2.5 |
+| 3.1 ✅ | **StatAggregator** | base + permanent + equipment + run layers; add within a layer, multiply between layers; clamps | Table-driven stat tests | 2.5 |
 | 3.2 | **Joystick + PlayerController** ⚑ | Bottom-center floating zone, safe-area aware, analog, dead zone and radius from data, left-handed hook; camera follow; arena bounds | Vector maths, dead zone, clamp | 3.1 |
-| 3.3 | **WeaponSystem** | Nearest target in range (squared distance), cooldown, pooled projectiles, pierce, spread for count > 1 | Targeting, cooldown timing | 3.1, 2.6 |
+| 3.3 ◐ logic | **WeaponSystem** | Nearest target in range (squared distance), cooldown, pooled projectiles, pierce, spread for count > 1 | Targeting, cooldown timing | 3.1, 2.6 |
 | 3.4 | **EnemyController ×4** ⚑ | Steering to player, contact damage + player i-frames, hit flash, death → `enemy_killed`; Elite aura + telegraph | HP/damage, i-frames, elite multipliers | 3.1 |
-| 3.5 | **EnemySpawner + WaveConfig** | Off-screen ring ≥ 600 px, interval clamp, mix weights, live cap, pooling, HP/damage scaling | Spawn distance, cap never exceeded, mix distribution (seeded) | 3.4 |
-| 3.6 | **PickupSystem** | XP, coin, diamond, item pickups; magnet radius; pooled; seeded drop tables | Drop rates within ±1% over 100k rolls | 3.5 |
-| 3.7 | **RunManager state machine** ⚑ | D-022 states; exactly 45.0 active s; frozen on pause and level-up; transition non-blocking | Timer exactness, transitions, freeze | 3.5 |
-| 3.8 | **XP + UpgradeManager + Level-Up (graybox UI)** ⚑ | XP curve; 3 distinct eligible cards; stack caps; fallback card; queued multi-level-ups; same choices after pause | Candidate generation, caps, fallback, queue | 3.1, 3.7 |
+| 3.5 ◐ logic | **EnemySpawner + WaveConfig** | Off-screen ring ≥ 600 px, interval clamp, mix weights, live cap, pooling, HP/damage scaling | Spawn distance, cap never exceeded, mix distribution (seeded) | 3.4 |
+| 3.6 ◐ logic | **PickupSystem** | XP, coin, diamond, item pickups; magnet radius; pooled; seeded drop tables | Drop rates within ±1% over 100k rolls | 3.5 |
+| 3.7 ◐ logic | **RunManager state machine** ⚑ | D-022 states; exactly 45.0 active s; frozen on pause and level-up; transition non-blocking | Timer exactness, transitions, freeze | 3.5 |
+| 3.8 ◐ logic | **XP + UpgradeManager + Level-Up (graybox UI)** ⚑ | XP curve; 3 distinct eligible cards; stack caps; fallback card; queued multi-level-ups; same choices after pause | Candidate generation, caps, fallback, queue | 3.1, 3.7 |
 | 3.9 | **Graybox HUD** | HP, timer, wave, coins, diamonds, pause button (functional) | — (visual) | 3.7 |
 | 3.10 | **Integration test: seeded 3-wave run** | Headless, fixed seed: 3 waves advance, no errors, deterministic kill count | Integration | 3.1–3.9 |
 
@@ -306,8 +308,8 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 
 | ID | System | Acceptance criteria | Tests | Depends on |
 |---|---|---|---|---|
-| 4.1 | **Profile save** ★ | Schema v1 (architecture.md); atomic tmp → rename + `.bak`; corrupt → `.bak` → defaults; migration framework; integer currencies validated | Save/load round-trip, corrupt file, missing file, migration fixture, negative values rejected | P3 |
-| 4.2 | **Economy: run wallet + settlement** ★ | Run wallet (coins, diamonds, pending items); `settle(run_id)` banks everything and sets `last_settled_run_id` in the same write; repeat call is a no-op | Double settlement, settle-after-crash, every exit path (death, camp, restart, run-again) | 4.1 |
+| 4.1 ✅ (pending dev review) | **Profile save** ★ | Schema v1 (architecture.md); atomic tmp → rename + `.bak`; corrupt → `.bak` → defaults; migration framework; integer currencies validated | Save/load round-trip, corrupt file, missing file, migration fixture, negative values rejected | P3 |
+| 4.2 ✅ (pending dev review) | **Economy: run wallet + settlement** ★ | Run wallet (coins, diamonds, pending items); `settle(run_id)` banks everything and sets `last_settled_run_id` in the same write; repeat call is a no-op | Double settlement, settle-after-crash, every exit path (death, camp, restart, run-again) | 4.1 |
 | 4.3 | **Wave-clear reward + toasts** | Once per wave; non-blocking; separate rare-drop toast | No duplicate on pause/resume or restart | 4.2, 3.7 |
 | 4.4 | **BiomeManager** | A/B/C variant per wave; biome every 3 waves; rotation after 9; deterministic | Schedule table test | 3.7 |
 | 4.5 | **Results screen + score + records** ★ | Score formula; best and lifetime stats updated; Bank/Return and Run Again both settle first | Records update, score maths | 4.2 |
@@ -486,6 +488,7 @@ Follow workflow §13: watch vitals daily; halt the rollout on spikes; hotfix fro
 
 | Date | Phase | Result | Evidence | Follow-ups |
 |---|---|---|---|---|
+| 2026-12-13 | P2 → P3 | **Deviation (approved by dev):** P3/P4 logic started while the P2 exit gate (device builds 2.8/2.9) is pending; no Mac access this week. All logic is unit-tested in CI | 108 tests green | Device builds before any P3 ⚑ checkpoint |
 | 2026-12-13 | P0 | Best-practice process adopted (best_practices.md, D-050–D-059) | this commit | Dev approval |
 | 2026-12-13 | P2 (partial) | Skeleton imported headless with zero errors (Godot 4.8) | commit "Add Godot 4.8 project skeleton…" | GdUnit4, CI, autoloads |
 | 2026-12-13 | P0 0.1 | Docs split; contradictions resolved in decisions.md | this commit | Dev approval O-005 |
