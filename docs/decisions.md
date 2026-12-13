@@ -20,9 +20,9 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-010 | **Godot 4.8.stable.official.6b1d9928d**, Mobile renderer, Compatibility build as fallback test. Supersedes 4.7.x | Installed on dev Mac; no code existed yet | 2026-12-13 | Locked |
 | D-011 | GDScript, fully statically typed; no C#. GDExtension only if profiling proves a need | iOS export maturity; agent readability | 2026-12-07 | Locked |
 | D-012 | Art: **Krita** (all sprites, animation, environments, VFX, store art). UI: **Figma** (UI kit, icons, wireframes, styles) | Developer choice | 2026-12-13 | Locked |
-| D-013 | Test framework: **GdUnit4** (pinned version, headless in CI). GUT not used | Closes "GdUnit4 or GUT"; GdUnit4 has headless CLI + rich assertions | 2026-12-13 | Proposed |
+| D-013 | Test framework: **GdUnit4** (pinned version, headless in CI). GUT not used | Closes "GdUnit4 or GUT"; GdUnit4 has headless CLI + rich assertions | 2026-12-13 | Locked |
 | D-014 | Lint/format: gdtoolkit 4.x (`gdlint`, `gdformat`) in pre-commit and CI | Consistency for agent-written code | 2026-12-13 | Locked |
-| D-015 | Balance numbers live in `docs/balance_data.md` (human source) → `.tres` Resources (runtime source). Once .tres exist, they are canonical and the doc is regenerated from them | Single source of truth; no magic numbers | 2026-12-13 | Proposed |
+| D-015 | Balance numbers live in `docs/balance_data.md` (human source) → `.tres` Resources (runtime source). Once .tres exist, they are canonical and the doc is regenerated from them | Single source of truth; no magic numbers | 2026-12-13 | Locked |
 
 ## Gameplay (resolves GDD conflicts)
 
@@ -30,11 +30,11 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 |---|---|---|---|---|
 | D-020 | Joystick: **bottom-center**, safe-area aware, floating within a bottom zone; left-handed option shifts it. (GDD §4.1 "lower-left" is superseded by §21.3) | v2.0 UI spec is newer | 2026-12-13 | Locked |
 | D-021 | Wave transition: **automatic and non-blocking** (GDD §21.6). 1.5 s toast; next wave after 1.5 s while combat continues. The §3.4 wave banner/summary is removed | Survival rhythm | 2026-12-07 | Locked |
-| D-022 | Run state machine: `RUN_START → WAVE_ACTIVE ⇄ WAVE_TRANSITION`, overlays `LEVEL_UP` and `PAUSED` freeze sim + timer; `PLAYER_DEAD → RESULTS`. WAVE_TRANSITION does **not** freeze sim; it only holds spawning/timer | Merges GDD §3.2 and §22.3 | 2026-12-13 | Proposed |
+| D-022 | Run state machine: `RUN_START → WAVE_ACTIVE ⇄ WAVE_TRANSITION`, overlays `LEVEL_UP` and `PAUSED` freeze sim + timer; `PLAYER_DEAD → RESULTS`. WAVE_TRANSITION does **not** freeze sim; it only holds spawning/timer | Merges GDD §3.2 and §22.3 | 2026-12-13 | Locked |
 | D-023 | Wave timer counts **active time only**; level-up, pause and app background never consume it | GDD §3.3 | 2026-12-07 | Locked |
 | D-024 | Healing pickup: **off by default** (data flag); decide in P7 playtests | Avoid luck-dependent survival | 2026-12-07 | Locked |
-| D-025 | Upgrade rarity: **off in MVP** (all cards Common). Data field exists | GDD §6.5 says optional; reduces scope | 2026-12-13 | Proposed |
-| D-026 | Pause → "Return to Camp" **ends the run and settles it** exactly like death (coins/diamonds/items banked). "Restart Run" also settles first | No silent reward loss; one settlement path | 2026-12-13 | Proposed |
+| D-025 | Upgrade rarity: **off in MVP** (all cards Common). Data field exists | GDD §6.5 says optional; reduces scope | 2026-12-13 | Locked |
+| D-026 | Pause → "Return to Camp" **ends the run and settles it** exactly like death (coins/diamonds/items banked). "Restart Run" also settles first | No silent reward loss; one settlement path | 2026-12-13 | Locked |
 | D-027 | Score = kills×10 + waves_completed×100 + survival_seconds×2 + coins_collected×5 (data-driven) | GDD §3.5 | 2026-12-07 | Locked |
 
 ## Economy & equipment (resolves §A.3 vs GDD Appendix A)
@@ -43,8 +43,8 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 |---|---|---|---|---|
 | D-030 | Equipment, inventory and item drops **are MVP** (overrides GDD Appendix A content baseline). Spec: `docs/equipment_spec.md` | §A.3 locked decision | 2026-12-07 | Locked |
 | D-031 | 6 slots in data; **4 exposed**: weapon, head, body, boots | Scope | 2026-12-07 | Locked |
-| D-032 | Diamond equipment boxes are **post-MVP**. In MVP diamonds are **earned, banked and displayed**, with no sink yet; the Hub shows a "coming soon" lock on the box | Keeps future sink without loot-box/odds work now | 2026-12-13 | Proposed |
-| D-033 | Duplicate equipment salvages into **coins** (no new currency) | Avoid a currency with no sink | 2026-12-13 | Proposed |
+| D-032 | Diamond equipment boxes are **post-MVP**. In MVP diamonds are **earned, banked and displayed**, with no sink yet; the Hub shows a "coming soon" lock on the box | Keeps future sink without loot-box/odds work now | 2026-12-13 | Locked |
+| D-033 | Duplicate equipment salvages into **coins** (no new currency) | Avoid a currency with no sink | 2026-12-13 | Locked |
 | D-034 | Currencies are integers, validated non-negative on load | Save safety | 2026-12-07 | Locked |
 
 ## Save & platform
@@ -52,7 +52,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | ID | Decision | Why | Date | Status |
 |---|---|---|---|---|
 | D-040 | `user://profile.json`, `schema_version`, atomic write (tmp → flush → rename) + `.bak`; settlement idempotent via `run_id` / `last_settled_run_id` in the same write | Corruption & duplication safety | 2026-12-07 | Locked |
-| D-041 | Mid-run app kill: on next launch, **recover the unbanked run wallet** (settle the snapshot); do not resume the run itself in MVP | Simpler than full run resume; never loses rewards | 2026-12-13 | Proposed |
+| D-041 | Mid-run app kill: on next launch, **recover the unbanked run wallet** (settle the snapshot); do not resume the run itself in MVP | Simpler than full run resume; never loses rewards | 2026-12-13 | Locked |
 | D-042 | Android min SDK 26, **target SDK 36**, 16 KB page support verified at RC. iOS: A12+, Xcode 26+ (dev Mac has 27.1) | Store requirements | 2026-12-07 | Locked |
 | D-043 | Performance: 60 FPS on ~2021 mid-range Android; 30 FPS fallback mode on low-end; live enemy cap starts at 150 | GDD/workflow budget | 2026-12-07 | Locked |
 
@@ -60,16 +60,16 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 
 | ID | Decision | Why | Date | Status |
 |---|---|---|---|---|
-| D-050 | **Pillar filter**: every feature serves ≥ 1 GDD pillar (§1.3) and harms none, or it goes to backlog.md | Scope control (BP-01) | 2026-12-13 | Proposed |
-| D-051 | **Trunk-based Git**: short feature branches, squash-merge, protected green `main`; Conventional Commits; SemVer + one shared build number | Releasable main, traceable bugs (BP-30/31) | 2026-12-13 | Proposed |
-| D-052 | **20–30% schedule buffer** and an ordered cut list (backlog.md); slips trigger cuts, never crunch | Solo sustainability (BP-05/10) | 2026-12-13 | Proposed |
-| D-053 | **Localization-ready**: all player-facing strings via `tr()` + `localization/strings.csv`; ship English only | Cheap now, expensive later (BP-38) | 2026-12-13 | Proposed |
-| D-054 | **Accessibility target**: Game Accessibility Guidelines Basic tier + left-handed, scalable joystick, reduced motion | Reach + store featuring (BP-70–75) | 2026-12-13 | Proposed |
-| D-055 | **Retrospective at every phase gate** in docs/retros/ | Continuous improvement (BP-08) | 2026-12-13 | Proposed |
-| D-056 | **Freezes**: feature freeze at Alpha (end P7), content freeze at Beta start, code freeze at RC (blockers only) | Stability before release (BP-07) | 2026-12-13 | Proposed |
-| D-057 | **Marketing starts at the vertical slice**: store page + pre-registration in P5–P6 | Discoverability risk R-14 (BP-86) | 2026-12-13 | Proposed |
-| D-058 | **Placeholders** carry the `_ph` suffix; release export fails if any are referenced | No placeholder shipped (BP-53) | 2026-12-13 | Proposed |
-| D-059 | **Keys & backups**: Play App Signing on; keys in password manager + offline drive; 3-2-1 for art sources | Irrecoverable-loss prevention (BP-84/85) | 2026-12-13 | Proposed |
+| D-050 | **Pillar filter**: every feature serves ≥ 1 GDD pillar (§1.3) and harms none, or it goes to backlog.md | Scope control (BP-01) | 2026-12-13 | Locked |
+| D-051 | **Trunk-based Git**: short feature branches, squash-merge, protected green `main`; Conventional Commits; SemVer + one shared build number | Releasable main, traceable bugs (BP-30/31) | 2026-12-13 | Locked |
+| D-052 | **20–30% schedule buffer** and an ordered cut list (backlog.md); slips trigger cuts, never crunch | Solo sustainability (BP-05/10) | 2026-12-13 | Locked |
+| D-053 | **Localization-ready**: all player-facing strings via `tr()` + `localization/strings.csv`; ship English only | Cheap now, expensive later (BP-38) | 2026-12-13 | Locked |
+| D-054 | **Accessibility target**: Game Accessibility Guidelines Basic tier + left-handed, scalable joystick, reduced motion | Reach + store featuring (BP-70–75) | 2026-12-13 | Locked |
+| D-055 | **Retrospective at every phase gate** in docs/retros/ | Continuous improvement (BP-08) | 2026-12-13 | Locked |
+| D-056 | **Freezes**: feature freeze at Alpha (end P7), content freeze at Beta start, code freeze at RC (blockers only) | Stability before release (BP-07) | 2026-12-13 | Locked |
+| D-057 | **Marketing starts at the vertical slice**: store page + pre-registration in P5–P6 | Discoverability risk R-14 (BP-86) | 2026-12-13 | Locked |
+| D-058 | **Placeholders** carry the `_ph` suffix; release export fails if any are referenced | No placeholder shipped (BP-53) | 2026-12-13 | Locked |
+| D-059 | **Keys & backups**: Play App Signing on; keys in password manager + offline drive; 3-2-1 for art sources | Irrecoverable-loss prevention (BP-84/85) | 2026-12-13 | Locked |
 
 ## Open (must be decided by the phase shown)
 
@@ -79,4 +79,4 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | O-002 | Hero and weapon names/designs (original) | P1 style lock |
 | O-003 | Store/domain availability check for "Only Survive" | End of P0 |
 | O-004 | Test devices actually owned (low-end Android, iPhone model) | P2 smoke test |
-| O-005 | Approve or change every **Proposed** row above | Before P3 starts |
+| ~~O-005~~ | All Proposed rows approved by developer 2026-12-13 | Closed |
