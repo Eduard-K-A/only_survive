@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PermanentUpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/permanent_upgrade_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"starting_health"
+name_key = "PERM_STARTING_HEALTH_NAME"
+stat = &"max_hp"
+op = 0
+value_per_level = 5.0
+max_level = 20
+cost_base = 20
+cost_exponent = 1.6
+cost_rounding = 5

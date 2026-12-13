@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/equipment_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"boots_01"
+name_key = "EQ_BOOTS_01_NAME"
+slot = 4
+primary_stat = &"move_speed"
+primary_op = 1
+primary_values = PackedFloat32Array(0.03, 0.06, 0.1)
+secondary_stat = &"pickup_radius"
+secondary_op = 1
+secondary_value = 0.05

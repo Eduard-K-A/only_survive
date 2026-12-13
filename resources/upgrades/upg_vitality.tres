@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"vitality"
+name_key = "UPG_VITALITY_NAME"
+desc_key = "UPG_VITALITY_DESC"
+stat = &"max_hp"
+op = 0
+value = 20.0
+max_stacks = 5
+heal_on_pick = 20.0

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PermanentUpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/permanent_upgrade_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"starting_damage"
+name_key = "PERM_STARTING_DAMAGE_NAME"
+stat = &"atk"
+op = 1
+value_per_level = 0.03
+max_level = 20
+cost_base = 20
+cost_exponent = 1.6
+cost_rounding = 5

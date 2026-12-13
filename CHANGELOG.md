@@ -5,6 +5,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Data classes (HeroData, WeaponData, EnemyData, WaveTable, WaveMixBand, BiomeData, UpgradeData, PermanentUpgradeData, EquipmentData, RewardTable, BalanceConfig, RunSummary, Stats) and 37 `.tres` files with the approved balance values; validation and formula tests
 - GdUnit4 6.2.3 test framework with a sample test suite
 - Makefile (`import`, `lint`, `format`, `test`, `smoke`, `check`, `hooks`), gdlint config, pre-commit hook
 - GitHub Actions CI: Godot 4.8 headless import, format check, lint, tests, smoke

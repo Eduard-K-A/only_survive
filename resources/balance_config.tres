@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BalanceConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/balance_config.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+wave_duration_s = 45.0
+wave_transition_s = 1.5
+waves_per_biome = 3
+xp_base = 5.0
+xp_growth = 1.25
+score_per_kill = 10
+score_per_wave = 100
+score_per_second = 2
+score_per_coin = 5
+elite_hp_multiplier = 6.0
+elite_damage_multiplier = 1.3
+elite_radius_multiplier = 1.3
+elite_xp = 15
+elite_coins_min = 3
+elite_coins_max = 5
+elite_diamond_chance = 0.1
+elite_item_chance = 0.08
+healing_pickup_enabled = false
+upgrade_rarity_enabled = false

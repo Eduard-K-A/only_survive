@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HeroData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/hero_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"hero_default"
+name_key = "HERO_DEFAULT_NAME"
+max_hp = 100
+atk = 10.0
+def = 0
+move_speed = 220.0
+move_speed_max = 400.0
+pickup_radius = 60.0
+pickup_radius_max = 240.0
+iframes_s = 0.5
+hp_regen = 0.0

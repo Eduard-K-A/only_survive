@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RewardTable" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/reward_table.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+wave_coins_min = 8
+wave_coins_max = 15
+wave_diamond_every_n = 3
+wave_diamonds = 1
+wave_item_chance = 0.15
+rarity_weights = PackedInt32Array(75, 22, 3)
+salvage_coins = PackedInt32Array(5, 15, 40)
+coin_pickup_value = 1

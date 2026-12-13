@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/equipment_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"head_01"
+name_key = "EQ_HEAD_01_NAME"
+slot = 1
+primary_stat = &"max_hp"
+primary_op = 0
+primary_values = PackedFloat32Array(10.0, 20.0, 35.0)
+secondary_stat = &"hp_regen"
+secondary_op = 0
+secondary_value = 0.2

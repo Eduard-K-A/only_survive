@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tank"
+name_key = "ENEMY_TANK_NAME"
+hp = 80.0
+speed = 70.0
+contact_damage = 15.0
+xp = 4
+coin_chance = 0.35
+diamond_chance = 0.01
+item_chance = 0.01
+radius_px = 44.0

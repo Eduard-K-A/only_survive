@@ -1,0 +1,56 @@
+class_name BalanceConfig
+extends Resource
+## Global tuning: wave timing, XP curve, score, elite rules and feature flags.
+
+@export_group("Waves")
+@export var wave_duration_s: float = 45.0
+@export var wave_transition_s: float = 1.5
+@export var waves_per_biome: int = 3
+
+@export_group("XP")
+@export var xp_base: float = 5.0
+@export var xp_growth: float = 1.25
+
+@export_group("Score")
+@export var score_per_kill: int = 10
+@export var score_per_wave: int = 100
+@export var score_per_second: int = 2
+@export var score_per_coin: int = 5
+
+@export_group("Elite")
+@export var elite_hp_multiplier: float = 6.0
+@export var elite_damage_multiplier: float = 1.3
+@export var elite_radius_multiplier: float = 1.3
+@export var elite_xp: int = 15
+@export var elite_coins_min: int = 3
+@export var elite_coins_max: int = 5
+@export_range(0.0, 1.0) var elite_diamond_chance: float = 0.10
+@export_range(0.0, 1.0) var elite_item_chance: float = 0.08
+
+@export_group("Feature flags")
+@export var healing_pickup_enabled: bool = false
+@export var upgrade_rarity_enabled: bool = false
+
+
+func xp_required(level: int) -> int:
+	return int(round(xp_base * pow(xp_growth, level - 1)))
+
+
+func score(kills: int, waves_completed: int, survival_s: int, coins: int) -> int:
+	return (
+		kills * score_per_kill
+		+ waves_completed * score_per_wave
+		+ survival_s * score_per_second
+		+ coins * score_per_coin
+	)
+
+
+func validate() -> PackedStringArray:
+	var errors: PackedStringArray = []
+	if wave_duration_s <= 0.0 or wave_transition_s < 0.0 or waves_per_biome < 1:
+		errors.append("wave timing is invalid")
+	if xp_base <= 0.0 or xp_growth < 1.0:
+		errors.append("xp_base must be > 0 and xp_growth >= 1")
+	if elite_hp_multiplier < 1.0 or elite_coins_max < elite_coins_min:
+		errors.append("elite parameters are invalid")
+	return errors

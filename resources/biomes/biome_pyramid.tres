@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/biome_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"pyramid"
+name_key = "BIOME_PYRAMID_NAME"
+variant_count = 3
+ground_tint = Color(0.86, 0.74, 0.5, 1)

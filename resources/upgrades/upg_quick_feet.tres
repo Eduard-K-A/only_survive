@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"quick_feet"
+name_key = "UPG_QUICK_FEET_NAME"
+desc_key = "UPG_QUICK_FEET_DESC"
+stat = &"move_speed"
+op = 1
+value = 0.05
+max_stacks = 5
+heal_on_pick = 0.0
