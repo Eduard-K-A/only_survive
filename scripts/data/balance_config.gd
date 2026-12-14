@@ -39,6 +39,14 @@ extends Resource
 ## Pause after the hero dies before leaving the run.
 @export var death_exit_delay_s: float = 1.0
 
+@export_group("Pickups")
+## Speed a pickup starts flying to the hero at, and how fast it speeds up.
+@export var magnet_speed: float = 900.0
+@export var magnet_accel: float = 1800.0
+@export var pickup_radius_px: float = 12.0
+## Pickups alive at once (architecture.md "Pooling"); when full, new XP merges into the oldest gem.
+@export var max_live_pickups: int = 300
+
 @export_group("Feature flags")
 @export var healing_pickup_enabled: bool = false
 @export var upgrade_rarity_enabled: bool = false
@@ -67,6 +75,8 @@ func validate() -> PackedStringArray:
 		errors.append("elite parameters are invalid")
 	if hit_flash_s < 0.0 or elite_telegraph_s < 0.0 or death_exit_delay_s < 0.0:
 		errors.append("feedback timings must be >= 0")
+	if magnet_speed <= 0.0 or magnet_accel < 0.0 or pickup_radius_px <= 0.0 or max_live_pickups < 1:
+		errors.append("pickup values must be positive")
 	if arena_size.x <= 0.0 or arena_size.y <= 0.0:
 		errors.append("arena_size must be > 0")
 	return errors

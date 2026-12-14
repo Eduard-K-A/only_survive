@@ -86,6 +86,15 @@ All enemy values **[C]**. GDD gives only relative roles. Elite = any base type w
 | Elite aura | Pulsing ring at the elite radius (1.3× base) | [C], approved 2026-12-14 |
 | Death → leave run | 1.0 s | [C], approved 2026-12-14 |
 
+## Pickups (`BalanceConfig`), roadmap 3.6
+
+| Value | Value | Source |
+|---|---|---|
+| Magnet fly speed | 900 px/s, +1800 px/s² while flying | [C], approved 2026-12-14 |
+| Pickup size | 12 px (XP gem blue diamond, coin gold circle) | [C], approved 2026-12-14 |
+| Pickup lifetime | None, until collected or run end | [C], approved 2026-12-14 |
+| Pickups alive at once | 300; when full, new XP merges into the oldest gem | architecture.md, approved 2026-12-14 |
+
 ## XP curve
 
 `xp_required(level) = round(5 × 1.25^(level − 1))`, from GDD §6.2 and workflow §4.
