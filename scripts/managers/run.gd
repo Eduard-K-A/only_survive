@@ -93,6 +93,9 @@ func _ready() -> void:
 	joystick = TouchJoystick.new()
 	joystick.setup(CONTROLS, Profile.data.get("settings", {}))
 	ui.add_child(joystick)
+	var banner_view: WaveBanner = WaveBanner.new()
+	banner_view.setup(banner)
+	ui.add_child(banner_view)
 
 	var run_id: String = "run-%d" % rng.seed
 	Economy.start_run(run_id)

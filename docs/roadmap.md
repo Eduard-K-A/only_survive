@@ -275,7 +275,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 3.4 ✅ (emulator; phone ⚑ pending, D-063) | **EnemyController ×4** ⚑ | Steering to player, contact damage + player i-frames, hit flash, death → `enemy_killed`; Elite aura + telegraph | HP/damage, i-frames, elite multipliers | 3.1 |
 | 3.5 ✅ (spawner node added with 3.4) | **EnemySpawner + WaveConfig** | Off-screen ring ≥ 600 px, interval clamp, mix weights, live cap, pooling, HP/damage scaling | Spawn distance, cap never exceeded, mix distribution (seeded) | 3.4 |
 | 3.6 ✅ (emulator; phone pending, D-063) | **PickupSystem** | XP, coin, diamond, item pickups; magnet radius; pooled; seeded drop tables | Drop rates within ±1% over 100k rolls | 3.5 |
-| 3.7 ◐ logic | **RunManager state machine** ⚑ | D-022 states; exactly 45.0 active s; frozen on pause and level-up; transition non-blocking | Timer exactness, transitions, freeze | 3.5 |
+| 3.7 ✅ (emulator; phone ⚑ pending, D-063) | **RunManager state machine** ⚑ | D-022 states; exactly 45.0 active s; frozen on pause and level-up; transition non-blocking | Timer exactness, transitions, freeze | 3.5 |
 | 3.8 ◐ logic | **XP + UpgradeManager + Level-Up (graybox UI)** ⚑ | XP curve; 3 distinct eligible cards; stack caps; fallback card; queued multi-level-ups; same choices after pause | Candidate generation, caps, fallback, queue | 3.1, 3.7 |
 | 3.9 | **Graybox HUD** | HP, timer, wave, coins, diamonds, pause button (functional) | — (visual) | 3.7 |
 | 3.10 | **Integration test: seeded 3-wave run** | Headless, fixed seed: 3 waves advance, no errors, deterministic kill count | Integration | 3.1–3.9 |
