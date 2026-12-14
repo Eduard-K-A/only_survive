@@ -90,3 +90,26 @@ func test_full_pool_merges_xp_into_oldest_gem() -> void:
 
 func _pool_size() -> int:
 	return Run.BALANCE.max_live_pickups
+
+
+func test_item_drops_as_pickup_and_goes_to_wallet_when_collected() -> void:
+	var run: Run = _run()
+	var id: StringName = run.catalog.equipment.keys()[0]
+	var items_before: int = Economy.wallet.items.size()
+	run.pickups.drop_item(id, 1, run.player.global_position + Vector2(300, 0))
+	assert_int(run.pickups.kinds.count(PickupSystem.ITEM)).is_equal(1)
+	assert_int(Economy.wallet.items.size()).is_equal(items_before)
+	run.player.global_position += Vector2(300, 0)
+	_step_pickups(run, 1)
+	assert_int(Economy.wallet.items.size()).is_equal(items_before + 1)
+	assert_int(int(Economy.wallet.items[-1]["rarity"])).is_equal(1)
+
+
+func test_item_on_full_ground_is_collected_at_once() -> void:
+	var run: Run = _run()
+	for i: int in _pool_size():
+		run.pickups.drop(PickupSystem.XP, 1, Vector2(10, 10))
+	var before: int = Economy.wallet.items.size()
+	run.pickups.drop_item(run.catalog.equipment.keys()[0], 0, Vector2(10, 10))
+	assert_int(run.pickups.count()).is_equal(_pool_size())
+	assert_int(Economy.wallet.items.size()).is_equal(before + 1)

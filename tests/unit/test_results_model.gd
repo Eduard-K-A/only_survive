@@ -38,3 +38,10 @@ func test_best_flags_follow_the_settlement() -> void:
 func test_rewards() -> void:
 	var m: ResultsModel = ResultsModel.new(_summary(), null, BALANCE)
 	assert_array(m.reward_rows()).is_equal([["UI_COINS", 30], ["UI_DIAMONDS", 1], ["UI_ITEMS", 1]])
+
+
+func test_salvage_coins_from_settlement() -> void:
+	var r: Settlement.Result = Settlement.Result.new()
+	r.salvage_coins = 15
+	assert_int(ResultsModel.new(_summary(), r, BALANCE).salvage_coins()).is_equal(15)
+	assert_int(ResultsModel.new(_summary(), null, BALANCE).salvage_coins()).is_equal(0)

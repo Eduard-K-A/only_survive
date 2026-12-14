@@ -75,6 +75,8 @@ func _build() -> void:
 	box.add_child(_label(tr("UI_BANKED"), FONT_SIZE))
 	for row: Array in model.reward_rows():
 		box.add_child(_label("%s  %d" % [tr(str(row[0])), int(row[1])], FONT_SIZE))
+	if model.salvage_coins() > 0:
+		box.add_child(_label(tr("UI_SALVAGED") % model.salvage_coins(), FONT_SIZE))
 	var spacer: Control = Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(spacer)

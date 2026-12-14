@@ -78,6 +78,7 @@ func _ready() -> void:
 	pickups = PickupSystem.new()
 	pickups.setup(BALANCE)
 	pickups.collected.connect(_on_pickup_collected)
+	pickups.item_collected.connect(Economy.add_item)
 	add_child(pickups)
 
 	spawner = EnemySpawner.new()
@@ -305,10 +306,10 @@ func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
 	var drop: DropRoller.Drop = drops.roll_enemy(enemy)
 	pickups.drop(PickupSystem.XP, drop.xp, at)
 	pickups.drop(PickupSystem.COIN, drop.coins, at)
-	# Diamonds and items have no pickup yet (4.x); they go straight to the run wallet.
+	# Diamonds have no pickup in the MVP; they go straight to the run wallet.
 	Economy.add_diamonds(drop.diamonds)
 	if drop.item_id != &"":
-		Economy.add_item(drop.item_id, drop.item_rarity)
+		pickups.drop_item(drop.item_id, drop.item_rarity, at)
 
 
 ## Debug cheat: fills the current level as if XP were collected.

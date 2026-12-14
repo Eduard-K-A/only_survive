@@ -58,3 +58,8 @@ func reward_rows() -> Array[Array]:
 		["UI_DIAMONDS", summary.diamonds],
 		["UI_ITEMS", summary.item_ids.size()],
 	]
+
+
+## Coins from items already owned at equal or higher rarity (spec: never silently discarded).
+func salvage_coins() -> int:
+	return result.salvage_coins if result != null else 0
