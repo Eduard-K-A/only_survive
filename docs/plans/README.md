@@ -11,23 +11,23 @@ under ~300 lines, emulator check before marking done (phone checks pending, D-06
 | 2 | [3.3/3.4 Weapon and enemies](3.3-3.4-weapon-enemies.md) | Done |
 | 3 | [3.6 Pickups](3.6-pickups.md) | Done |
 | 4 | [3.7 Waves](3.7-waves.md) | Done |
-| 5 | [3.8 Level-up cards](3.8-level-up.md) | Proposed |
-| 6 | [3.9 Graybox HUD](3.9-hud.md) | Proposed |
-| 7 | [3.10 Seeded 3-wave test](3.10-seeded-run-test.md) | Proposed |
+| 5 | [3.8 Level-up cards](3.8-level-up.md) | Approved |
+| 6 | [3.9 Graybox HUD](3.9-hud.md) | Approved |
+| 7 | [3.10 Seeded 3-wave test](3.10-seeded-run-test.md) | Approved |
 | — | **P3 gate: developer playtest on a phone** | Dev |
-| 8 | [4.3 Wave reward toasts](4.3-wave-reward-toasts.md) | Proposed |
-| 9 | [4.4 Biomes](4.4-biomes.md) | Proposed |
-| 10 | [4.5 Results, score, records](4.5-results.md) | Proposed |
-| 11 | [4.6 Lifecycle and recovery](4.6-lifecycle.md) | Proposed |
-| 12 | [4.7 Permanent shop](4.7-permanent-shop.md) | Proposed |
-| 13 | [4.8 Equipment and inventory](4.8-equipment.md) | Proposed |
-| 14 | [4.10 Finish pause menu](4.10-pause-finish.md) | Proposed |
-| 15 | [6.3 Settings](6.3-settings.md) | Proposed |
-| 16 | [6.4 Safe areas](6.4-safe-areas.md) | Proposed |
-| 17 | [6.5 First-run tutorial](6.5-tutorial.md) | Proposed |
-| 18 | [7.3 Feel polish](7.3-feel.md) | Proposed |
-| 19 | [7.4 Accessibility](7.4-accessibility.md) | Proposed |
-| 20 | [7.5 Interruptions](7.5-interruptions.md) | Proposed |
+| 8 | [4.3 Wave reward toasts](4.3-wave-reward-toasts.md) | Approved |
+| 9 | [4.4 Biomes](4.4-biomes.md) | Approved |
+| 10 | [4.5 Results, score, records](4.5-results.md) | Approved |
+| 11 | [4.6 Lifecycle and recovery](4.6-lifecycle.md) | Approved |
+| 12 | [4.7 Permanent shop](4.7-permanent-shop.md) | Approved |
+| 13 | [4.8 Equipment and inventory](4.8-equipment.md) | Approved |
+| 14 | [4.10 Finish pause menu](4.10-pause-finish.md) | Approved |
+| 15 | [6.3 Settings](6.3-settings.md) | Approved |
+| 16 | [6.4 Safe areas](6.4-safe-areas.md) | Approved |
+| 17 | [6.5 First-run tutorial](6.5-tutorial.md) | Approved |
+| 18 | [7.3 Feel polish](7.3-feel.md) | Approved |
+| 19 | [7.4 Accessibility](7.4-accessibility.md) | Approved |
+| 20 | [7.5 Interruptions](7.5-interruptions.md) | Approved |
 
 Waiting on the developer (no plan until inputs exist): 6.1/6.2/6.6 theme, screens and real art
 (Figma + Krita), 7.1/7.2 balance and performance (playtests, real phone), store and iOS work.
