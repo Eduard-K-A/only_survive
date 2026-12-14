@@ -7,6 +7,10 @@ extends Resource
 @export var wave_transition_s: float = 1.5
 @export var waves_per_biome: int = 3
 
+@export_group("Arena")
+## Playable area in px, top-left at the origin; edges cannot be crossed.
+@export var arena_size: Vector2 = Vector2(3000.0, 3000.0)
+
 @export_group("XP")
 @export var xp_base: float = 5.0
 @export var xp_growth: float = 1.25
@@ -53,4 +57,6 @@ func validate() -> PackedStringArray:
 		errors.append("xp_base must be > 0 and xp_growth >= 1")
 	if elite_hp_multiplier < 1.0 or elite_coins_max < elite_coins_min:
 		errors.append("elite parameters are invalid")
+	if arena_size.x <= 0.0 or arena_size.y <= 0.0:
+		errors.append("arena_size must be > 0")
 	return errors

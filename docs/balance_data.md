@@ -62,6 +62,17 @@ All enemy values **[C]**. GDD gives only relative roles. Elite = any base type w
 
 **Mix weights (Chaser / Runner / Tank):** waves 1–2: 100/0/0 · wave 3: 80/20/0 · waves 4–6: 60/25/15 · waves 7+: 50/30/20. **[C]**
 
+## Controls (`ControlsConfig`) and arena, roadmap 3.2
+
+| Value | Value | Source |
+|---|---|---|
+| Joystick radius | 160 px at 1080 wide | [C], approved 2026-12-14 |
+| Dead zone | 15% of radius | [C], approved 2026-12-14 |
+| Joystick touch zone | Bottom 40% of the safe area (floating, D-020) | [C], approved 2026-12-14 |
+| `joystick_size` setting range | 0.75–1.5 × radius | [C], approved 2026-12-14 |
+| Arena | 3000 × 3000 px, solid edges | [C], approved 2026-12-14 |
+| Camera | Instant follow, clamped to arena edges | [C], approved 2026-12-14 |
+
 ## XP curve
 
 `xp_required(level) = round(5 × 1.25^(level − 1))`, from GDD §6.2 and workflow §4.

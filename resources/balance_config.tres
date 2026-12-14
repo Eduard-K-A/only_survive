@@ -7,6 +7,7 @@ script = ExtResource("1_script")
 wave_duration_s = 45.0
 wave_transition_s = 1.5
 waves_per_biome = 3
+arena_size = Vector2(3000, 3000)
 xp_base = 5.0
 xp_growth = 1.25
 score_per_kill = 10

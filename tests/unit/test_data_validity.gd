@@ -51,6 +51,7 @@ func test_mvp_content_counts() -> void:
 	assert_int(counts.get("WaveTable", 0)).is_equal(1)
 	assert_int(counts.get("RewardTable", 0)).is_equal(1)
 	assert_int(counts.get("BalanceConfig", 0)).is_equal(1)
+	assert_int(counts.get("ControlsConfig", 0)).is_equal(1)
 
 
 func test_equipment_has_three_items_per_exposed_slot() -> void:
