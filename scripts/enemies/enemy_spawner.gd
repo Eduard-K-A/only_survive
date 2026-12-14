@@ -11,6 +11,8 @@ const TELEGRAPH_WIDTH_PX: float = 6.0
 
 var live: Array[EnemyController] = []
 var kills: int = 0
+## Below 1 slows spawning (first-run tutorial, 6.5); 0.5 doubles the spawn interval.
+var spawn_time_scale: float = 1.0
 
 var _rules: SpawnRules
 var _config: BalanceConfig
@@ -49,7 +51,9 @@ func step(
 ) -> void:
 	_tick_telegraphs(delta)
 	if can_spawn:
-		var due: int = _rules.spawns_due(delta, wave, live.size() + _telegraphs.size())
+		var due: int = _rules.spawns_due(
+			delta * spawn_time_scale, wave, live.size() + _telegraphs.size()
+		)
 		for i: int in due:
 			_queue_spawn(wave, target, view_half, arena)
 	for enemy: EnemyController in live:

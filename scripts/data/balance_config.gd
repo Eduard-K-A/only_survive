@@ -51,6 +51,12 @@ extends Resource
 @export var prop_safe_radius_px: float = 200.0
 @export var biome_fade_s: float = 0.5
 
+@export_group("Tutorial")
+## First-run tutorial (roadmap 6.5): seconds of joystick movement that complete the MOVE step.
+@export var tutorial_move_s: float = 1.0
+## Spawn interval multiplier on the first run until the first XP is collected.
+@export var tutorial_spawn_interval_mult: float = 2.0
+
 @export_group("Toasts")
 ## Pop-up messages (roadmap 4.3).
 @export var toast_s: float = 2.0

@@ -14,6 +14,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - A permanent purchase no longer leaves the Hub on a stale copy of the profile (stale coins, unsaved equipment changes)
 
 ### Added
+- First-run tutorial: hints to move, collect XP and pick an upgrade, advanced by doing each; spawns are slower until the first gem; Skip button, and Settings can replay it
 - Debug overlay shows frame-time percentiles, physics time, draw calls and live counts, and a Stress button measures a full-density minute
 - Every screen (Hub, HUD, pause, level-up, results, toasts, wave banner, joystick zone) now keeps clear of notches, punch holes and system bars, using the device safe area scaled to the game's 1080-wide layout
 - Settings tab: music and sound volume, vibration, damage numbers, screen shake, joystick size with a live preview and side; every change saves, and deleting all progress asks twice

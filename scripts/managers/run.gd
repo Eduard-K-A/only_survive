@@ -34,6 +34,8 @@ var hud: HudModel = HudModel.new()
 var input_source: Callable
 var pause: PauseModel
 var pause_view: PauseOverlay
+var tutorial: TutorialModel
+var tutorial_view: TutorialOverlay
 
 var _stress: PerfStress
 var _exit_left_s: float = -1.0
@@ -62,6 +64,8 @@ func _ready() -> void:
 	upgrades = RunUpgrades.new(stats)
 	level_up = LevelUpModel.new(progress, upgrades, catalog.upgrades, rng, machine)
 	level_up.picked.connect(_on_upgrade_picked)
+	tutorial = TutorialModel.new(BALANCE, bool(Profile.data.get("tutorial_done", true)))
+	tutorial.finished.connect(_on_tutorial_finished)
 	toasts = ToastQueue.new(BALANCE.toast_max_queued, BALANCE.toast_fade_s)
 	EventBus.item_dropped.connect(_on_item_dropped)
 	banner = WaveBannerModel.new(BALANCE.wave_banner_s, BALANCE.wave_banner_fade_s)
@@ -125,6 +129,9 @@ func _ready() -> void:
 	var cards: LevelUpOverlay = LevelUpOverlay.new()
 	cards.setup(level_up)
 	ui.add_child(cards)
+	tutorial_view = TutorialOverlay.new()
+	tutorial_view.setup(tutorial, nearest_gem_on_screen, level_up.is_open)
+	ui.add_child(tutorial_view)
 	pause = PauseModel.new(machine, Economy.settle_run)
 	pause.run_exit_confirmed.connect(_on_run_exit_confirmed)
 	pause_view = PAUSE_SCENE.instantiate() as PauseOverlay
@@ -149,9 +156,12 @@ func _physics_process(delta: float) -> void:
 	machine.tick(delta)
 	_fill_hud()
 	var frozen: bool = machine.is_simulation_frozen()
-	player.move(move_input(), stats.get_stat(Stats.MOVE_SPEED), delta, arena.rect, frozen)
+	var input: Vector2 = move_input()
+	player.move(input, stats.get_stat(Stats.MOVE_SPEED), delta, arena.rect, frozen)
 	if frozen:
 		return
+	tutorial.tick_move(delta, input != Vector2.ZERO)
+	spawner.spawn_time_scale = tutorial.spawn_time_scale()
 	banner.tick(delta)
 	biome_view.tick(delta)
 	toasts.tick(delta)
@@ -343,6 +353,7 @@ func _on_upgrade_picked(_upgrade: UpgradeData, heal: float) -> void:
 	health.set_def(int(stats.get_stat(Stats.DEF)))
 	if heal > 0.0:
 		health.heal(heal)
+	tutorial.on_upgrade_picked()
 
 
 func _on_pickup_collected(kind: StringName, amount: int) -> void:
@@ -350,6 +361,7 @@ func _on_pickup_collected(kind: StringName, amount: int) -> void:
 		var xp: int = PickupRules.scaled(amount, stats.get_stat(Stats.XP_GAIN))
 		progress.add_xp(xp)
 		EventBus.xp_gained.emit(xp, progress.xp, progress.xp_required())
+		tutorial.on_xp_collected()
 		level_up.check()
 	else:
 		var coins: int = PickupRules.scaled(amount, stats.get_stat(Stats.COIN_GAIN))
@@ -371,3 +383,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Esc opens the pause menu, like Android Back (desktop and emulator testing).
 	if event.is_action_pressed(&"ui_cancel"):
 		open_pause()
+
+
+## Screen position of the XP gem nearest the hero, or Vector2.INF if there is none (6.5 hint).
+func nearest_gem_on_screen() -> Vector2:
+	var best: float = INF
+	var at: Vector2 = Vector2.INF
+	var hero: Vector2 = player.global_position
+	for i: int in pickups.positions.size():
+		if pickups.kinds[i] != PickupSystem.XP:
+			continue
+		var d: float = hero.distance_squared_to(pickups.positions[i])
+		if d < best:
+			best = d
+			at = pickups.positions[i]
+	if not at.is_finite():
+		return at
+	return get_viewport().get_canvas_transform() * at
+
+
+func _on_tutorial_finished() -> void:
+	Profile.data["tutorial_done"] = true
+	Profile.save()

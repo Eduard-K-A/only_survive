@@ -327,6 +327,13 @@ func _fill_settings() -> void:
 	)
 	side.name = "SideButton"
 	_content.add_child(side)
+	var queued: bool = not bool(Profile.data.get("tutorial_done", true))
+	var replay: Button = _button(
+		tr("UI_TUT_REPLAY_SET") if queued else tr("UI_SET_REPLAY_TUTORIAL"), press_replay_tutorial
+	)
+	replay.name = "ReplayTutorial"
+	replay.disabled = queued
+	_content.add_child(replay)
 	var reset: Button = _button(tr("UI_RESET_SAVE"), press_reset)
 	reset.name = "ResetButton"
 	_content.add_child(reset)
@@ -353,6 +360,13 @@ func press_toggle(key: String) -> void:
 
 func press_side() -> void:
 	_settings.next_side()
+	Profile.save()
+	refresh()
+
+
+## The tutorial plays again at the start of the next run (6.5).
+func press_replay_tutorial() -> void:
+	Profile.data["tutorial_done"] = false
 	Profile.save()
 	refresh()
 

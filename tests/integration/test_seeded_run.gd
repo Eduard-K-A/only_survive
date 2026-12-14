@@ -13,10 +13,14 @@ const WAVES: int = 3
 
 var _saved_ticks: int
 var _saved_steps: int
+var _saved_tutorial: Variant
 
 
 func before() -> void:
 	GameFlow.switch_scenes = false
+	# The expected numbers are for a normal run; the first-run tutorial slows spawning (6.5).
+	_saved_tutorial = Profile.data.get("tutorial_done")
+	Profile.data["tutorial_done"] = true
 	_saved_ticks = Engine.physics_ticks_per_second
 	_saved_steps = Engine.max_physics_steps_per_frame
 	Engine.physics_ticks_per_second = BASE_TICKS * SPEED
@@ -31,6 +35,7 @@ func after() -> void:
 	GameFlow.switch_scenes = true
 	Debug.forced_seed = -1
 	Debug.god_mode = false
+	Profile.data["tutorial_done"] = _saved_tutorial
 
 
 ## Plays until `waves` are completed; returns [kills, coins, level, waves_completed].

@@ -128,3 +128,16 @@ func test_missing_migration_step_is_not_trusted() -> void:
 	var store: ProfileStore = ProfileStore.new(PATH, 2, {})
 	store.load_profile()
 	assert_int(store.last_source).is_equal(ProfileStore.Source.DEFAULTS)
+
+
+func test_old_save_without_tutorial_flag() -> void:
+	var store: ProfileStore = _store()
+	var veteran: Dictionary = ProfileStore.default_profile()
+	veteran.erase("tutorial_done")
+	veteran["records"]["total_runs"] = 3
+	assert_int(store.save_profile(veteran)).is_equal(OK)
+	assert_bool(bool(store.load_profile()["tutorial_done"])).is_true()
+	var fresh: Dictionary = ProfileStore.default_profile()
+	fresh.erase("tutorial_done")
+	assert_int(store.save_profile(fresh)).is_equal(OK)
+	assert_bool(bool(store.load_profile()["tutorial_done"])).is_false()
