@@ -24,10 +24,11 @@ under ~300 lines, emulator check before marking done (phone checks pending, D-06
 | 14 | [4.10 Finish pause menu](4.10-pause-finish.md) | Done |
 | 15 | [6.3 Settings](6.3-settings.md) | Done |
 | 16 | [6.4 Safe areas](6.4-safe-areas.md) | Done |
-| 17 | [6.5 First-run tutorial](6.5-tutorial.md) | Approved |
-| 18 | [7.3 Feel polish](7.3-feel.md) | Approved |
-| 19 | [7.4 Accessibility](7.4-accessibility.md) | Approved |
-| 20 | [7.5 Interruptions](7.5-interruptions.md) | Approved |
+| 17 | [7.2 Performance at density](7.2-performance.md) | Draft |
+| 18 | [6.5 First-run tutorial](6.5-tutorial.md) | Approved |
+| 19 | [7.3 Feel polish](7.3-feel.md) | Approved |
+| 20 | [7.4 Accessibility](7.4-accessibility.md) | Approved |
+| 21 | [7.5 Interruptions](7.5-interruptions.md) | Approved |
 
 Waiting on the developer (no plan until inputs exist): 6.1/6.2/6.6 theme, screens and real art
-(Figma + Krita), 7.1/7.2 balance and performance (playtests, real phone), store and iOS work.
+(Figma + Krita), 7.1 balance (playtests), the 7.2 phone budget sign-off and fallback mode (real phones), store and iOS work.
