@@ -1,0 +1,120 @@
+class_name EnemySpawner
+extends Node2D
+## Spawns, moves and recycles enemies (roadmap 3.4 and the 3.5 node). Every decision comes from
+## SpawnRules (seeded, tested); elites first show a warning circle for elite_telegraph_s.
+
+const TELEGRAPH_COLOR: Color = Color(1.0, 0.8, 0.2, 0.6)
+const TELEGRAPH_WIDTH_PX: float = 6.0
+
+var live: Array[EnemyController] = []
+var kills: int = 0
+
+var _rules: SpawnRules
+var _config: BalanceConfig
+var _enemies: Dictionary[StringName, EnemyData]
+var _pool: Pool
+## Pending elites: [{"at": Vector2, "left": float, "stats": EnemyStats}, ...]
+var _telegraphs: Array[Dictionary] = []
+
+
+func setup(
+	table: WaveTable,
+	config: BalanceConfig,
+	rng: RandomNumberGenerator,
+	enemies: Dictionary[StringName, EnemyData]
+) -> void:
+	_rules = SpawnRules.new(table, config, rng)
+	_config = config
+	_enemies = enemies
+	_pool = Pool.new()
+	add_child(_pool)
+	_pool.setup(_make_enemy, table.live_cap_max)
+
+
+func on_wave_started() -> void:
+	_rules.reset_timer()
+
+
+## One physics step. Does nothing while the run is frozen (pause, level-up).
+func step(
+	delta: float, wave: int, can_spawn: bool, target: Vector2, view_half: Vector2, arena: Rect2
+) -> void:
+	_tick_telegraphs(delta)
+	if can_spawn:
+		var due: int = _rules.spawns_due(delta, wave, live.size() + _telegraphs.size())
+		for i: int in due:
+			_queue_spawn(wave, target, view_half, arena)
+	for enemy: EnemyController in live:
+		enemy.step(delta, target)
+	queue_redraw()
+
+
+## Positions of live enemies, in the same order as `live` (for weapon targeting).
+func live_positions() -> PackedVector2Array:
+	var out: PackedVector2Array = []
+	for enemy: EnemyController in live:
+		out.append(enemy.global_position)
+	return out
+
+
+## Spawns one enemy now (tests and debug); returns null if the pool is empty.
+func spawn_now(id: StringName, wave: int, is_elite: bool, at: Vector2) -> EnemyController:
+	return _spawn(_rules.enemy_stats(_enemies[id], wave, is_elite), at)
+
+
+func _queue_spawn(wave: int, target: Vector2, view_half: Vector2, arena: Rect2) -> void:
+	var id: StringName = _rules.choose_enemy(wave, _enemies)
+	if id == &"":
+		return
+	var elite: bool = _rules.roll_elite(wave)
+	var s: EnemyStats = _rules.enemy_stats(_enemies[id], wave, elite)
+	var at: Vector2 = _rules.spawn_position(target, view_half).clamp(arena.position, arena.end)
+	if elite:
+		_telegraphs.append({"at": at, "left": _config.elite_telegraph_s, "stats": s})
+	else:
+		_spawn(s, at)
+
+
+func _tick_telegraphs(delta: float) -> void:
+	for i: int in range(_telegraphs.size() - 1, -1, -1):
+		var t: Dictionary = _telegraphs[i]
+		t["left"] = float(t["left"]) - delta
+		if float(t["left"]) <= 0.0:
+			_telegraphs.remove_at(i)
+			_spawn(t["stats"] as EnemyStats, t["at"] as Vector2)
+
+
+func _spawn(s: EnemyStats, at: Vector2) -> EnemyController:
+	var enemy: EnemyController = _pool.acquire() as EnemyController
+	if enemy == null:
+		return null
+	enemy.spawn(s, at, _config.hit_flash_s)
+	live.append(enemy)
+	return enemy
+
+
+func _on_enemy_died(enemy: EnemyController) -> void:
+	kills += 1
+	EventBus.enemy_killed.emit(enemy.stats.id, enemy.global_position, enemy.stats.is_elite)
+	live.erase(enemy)
+	_pool.release.call_deferred(enemy)
+
+
+func _make_enemy() -> Node:
+	var enemy: EnemyController = EnemyController.new()
+	enemy.died.connect(_on_enemy_died)
+	return enemy
+
+
+func _draw() -> void:
+	for t: Dictionary in _telegraphs:
+		var s: EnemyStats = t["stats"] as EnemyStats
+		draw_arc(
+			to_local(t["at"] as Vector2),
+			s.radius_px,
+			0.0,
+			TAU,
+			32,
+			TELEGRAPH_COLOR,
+			TELEGRAPH_WIDTH_PX
+		)

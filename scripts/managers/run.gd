@@ -1,17 +1,23 @@
 class_name Run
 extends Node2D
-## Run scene root (roadmap 3.2). Owns the run's state and nodes, and is the only place that
+## Run scene root (roadmap 3.2-3.4). Owns the run's state and nodes, and is the only place that
 ## connects UI (joystick) to gameplay (player), so gameplay never references UI (S7).
-## Enemies, weapons, pickups and HUD join in 3.3-3.9.
+## Weapon (3.3), pickups and HUD join in 3.3-3.9.
 
 const BALANCE: BalanceConfig = preload("res://resources/balance_config.tres")
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
+const WAVES: WaveTable = preload("res://resources/waves/wave_table.tres")
 
 var machine: RunStateMachine
 var stats: StatAggregator
+var health: PlayerHealth
+var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var arena: Arena
 var player: PlayerController
+var spawner: EnemySpawner
 var joystick: TouchJoystick
+
+var _exit_left_s: float = -1.0
 
 
 func _ready() -> void:
@@ -19,11 +25,21 @@ func _ready() -> void:
 	stats = HubStats.build(
 		catalog.hero, catalog.weapon, Profile.data, catalog.permanent, catalog.equipment
 	)
+	health = PlayerHealth.new(
+		int(stats.get_stat(Stats.MAX_HP)), int(stats.get_stat(Stats.DEF)), catalog.hero.iframes_s
+	)
+	health.died.connect(_on_player_died)
 	machine = RunStateMachine.new(BALANCE)
+	rng.seed = Debug.forced_seed if Debug.forced_seed >= 0 else randi()
 
 	arena = Arena.new()
 	arena.setup(BALANCE.arena_size)
 	add_child(arena)
+
+	spawner = EnemySpawner.new()
+	spawner.setup(WAVES, BALANCE, rng, catalog.enemies)
+	add_child(spawner)
+	machine.wave_started.connect(func(_wave: int) -> void: spawner.on_wave_started())
 
 	player = PlayerController.new()
 	player.name = "Player"
@@ -45,18 +61,37 @@ func _ready() -> void:
 	joystick.setup(CONTROLS, Profile.data.get("settings", {}))
 	ui.add_child(joystick)
 
+	EventBus.run_started.emit("run-%d" % rng.seed, rng.seed)
 	machine.start()
 
 
 func _physics_process(delta: float) -> void:
+	if _exit_left_s >= 0.0:
+		_exit_left_s -= delta
+		if _exit_left_s < 0.0:
+			GameFlow.return_to_hub()
+		return
 	machine.tick(delta)
-	player.move(
-		move_input(),
-		stats.get_stat(Stats.MOVE_SPEED),
+	var frozen: bool = machine.is_simulation_frozen()
+	player.move(move_input(), stats.get_stat(Stats.MOVE_SPEED), delta, arena.rect, frozen)
+	if frozen:
+		return
+	spawner.step(
 		delta,
-		arena.rect,
-		machine.is_simulation_frozen()
+		machine.wave,
+		machine.can_spawn(),
+		player.global_position,
+		get_viewport_rect().size / 2.0,
+		arena.rect
 	)
+	health.tick(delta)
+	var contact: float = player.contact_damage()
+	if contact > 0.0 and not Debug.god_mode:
+		health.take_hit(contact)
+	player.hurt = not health.can_be_hit() and not health.dead
+	Debug.enemy_count = spawner.live.size()
+	Debug.player_hp = health.hp
+	Debug.player_max_hp = health.max_hp
 
 
 ## Joystick output; in debug builds the arrow keys also work (emulator and desktop testing).
@@ -64,6 +99,12 @@ func move_input() -> Vector2:
 	if joystick.logic.active or not OS.is_debug_build():
 		return joystick.logic.output
 	return Input.get_vector(&"ui_left", &"ui_right", &"ui_up", &"ui_down")
+
+
+func _on_player_died() -> void:
+	machine.player_died()
+	EventBus.player_died.emit()
+	_exit_left_s = BALANCE.death_exit_delay_s
 
 
 func _unhandled_input(event: InputEvent) -> void:

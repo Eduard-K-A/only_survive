@@ -8,12 +8,14 @@ const HERO_PATH: String = "res://resources/heroes/hero_default.tres"
 const WEAPON_PATH: String = "res://resources/weapons/weapon_default.tres"
 const UPGRADES_DIR: String = "res://resources/upgrades/"
 const EQUIPMENT_DIR: String = "res://resources/equipment/"
+const ENEMIES_DIR: String = "res://resources/enemies/"
 const PERMANENT_PREFIX: String = "perm_"
 
 var hero: HeroData
 var weapon: WeaponData
 var permanent: Array[PermanentUpgradeData] = []
 var equipment: Dictionary[StringName, EquipmentData] = {}
+var enemies: Dictionary[StringName, EnemyData] = {}
 
 
 static func load_default() -> GameCatalog:
@@ -26,6 +28,9 @@ static func load_default() -> GameCatalog:
 	for file: String in _resource_files(EQUIPMENT_DIR):
 		var item: EquipmentData = load(EQUIPMENT_DIR + file) as EquipmentData
 		catalog.equipment[item.id] = item
+	for file: String in _resource_files(ENEMIES_DIR):
+		var enemy: EnemyData = load(ENEMIES_DIR + file) as EnemyData
+		catalog.enemies[enemy.id] = enemy
 	return catalog
 
 

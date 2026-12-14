@@ -1,0 +1,80 @@
+class_name EnemyController
+extends Area2D
+## One pooled enemy (roadmap 3.4). Steers straight at its target, flashes when hit and, as an
+## elite, draws a pulsing aura. Damage rules live in EnemyStats / PlayerHealth; this node only
+## moves, draws and reports death to its spawner.
+
+signal died(enemy: EnemyController)
+
+const COLLISION_LAYER_ENEMY: int = 3
+const COLORS: Dictionary[StringName, Color] = {
+	&"chaser": Color(0.85, 0.3, 0.3),
+	&"runner": Color(0.35, 0.8, 0.45),
+	&"tank": Color(0.55, 0.4, 0.85),
+}
+const DEFAULT_COLOR: Color = Color(0.7, 0.7, 0.7)
+const FLASH_COLOR: Color = Color(1.0, 1.0, 1.0)
+const AURA_COLOR: Color = Color(1.0, 0.8, 0.2)
+const AURA_WIDTH_PX: float = 6.0
+const AURA_PULSE_HZ: float = 2.0
+const AURA_PULSE_PX: float = 8.0
+
+var stats: EnemyStats
+var hp: float = 0.0
+
+var _shape: CircleShape2D = CircleShape2D.new()
+var _flash_s: float = 0.0
+var _flash_left_s: float = 0.0
+var _aura_phase: float = 0.0
+
+
+func _init() -> void:
+	collision_layer = 1 << (COLLISION_LAYER_ENEMY - 1)
+	collision_mask = 0
+	monitoring = false
+	var collider: CollisionShape2D = CollisionShape2D.new()
+	collider.shape = _shape
+	add_child(collider)
+
+
+func spawn(enemy_stats: EnemyStats, at: Vector2, hit_flash_s: float) -> void:
+	stats = enemy_stats
+	hp = enemy_stats.hp
+	_flash_s = hit_flash_s
+	_flash_left_s = 0.0
+	_aura_phase = 0.0
+	_shape.radius = enemy_stats.radius_px
+	global_position = at
+	queue_redraw()
+
+
+func step(delta: float, target: Vector2) -> void:
+	global_position = global_position.move_toward(target, stats.speed * delta)
+	_flash_left_s = maxf(0.0, _flash_left_s - delta)
+	if stats.is_elite:
+		_aura_phase = fmod(_aura_phase + delta * AURA_PULSE_HZ, 1.0)
+	queue_redraw()
+
+
+## Returns true if this hit killed the enemy.
+func take_damage(amount: float) -> bool:
+	if hp <= 0.0:
+		return false
+	hp -= amount
+	_flash_left_s = _flash_s
+	if hp <= 0.0:
+		died.emit(self)
+		return true
+	return false
+
+
+func _draw() -> void:
+	if stats == null:
+		return
+	var color: Color = COLORS.get(stats.id, DEFAULT_COLOR)
+	if _flash_left_s > 0.0:
+		color = FLASH_COLOR
+	draw_circle(Vector2.ZERO, stats.radius_px, color)
+	if stats.is_elite:
+		var pulse: float = AURA_PULSE_PX * (0.5 + 0.5 * sin(_aura_phase * TAU))
+		draw_arc(Vector2.ZERO, stats.radius_px + pulse, 0.0, TAU, 32, AURA_COLOR, AURA_WIDTH_PX)
