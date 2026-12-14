@@ -74,6 +74,16 @@ All enemy values **[C]**. GDD gives only relative roles. Elite = any base type w
 | Arena | 3000 × 3000 px, solid edges | [C], approved 2026-12-14 |
 | Camera | Instant follow, clamped to arena edges | [C], approved 2026-12-14 |
 
+## Combat feedback (`BalanceConfig`), roadmap 3.3/3.4
+
+| Value | Value | Source |
+|---|---|---|
+| Enemy hit flash | 0.08 s, white | [C], approved 2026-12-14 |
+| Hero hurt flash | Red tint for the i-frame time (0.5 s) | [C], approved 2026-12-14 |
+| Elite telegraph | Warning circle at the spawn point for 0.8 s | [C], approved 2026-12-14 |
+| Elite aura | Pulsing ring at the elite radius (1.3× base) | [C], approved 2026-12-14 |
+| Death → leave run | 1.0 s | [C], approved 2026-12-14 |
+
 ## XP curve
 
 `xp_required(level) = round(5 × 1.25^(level − 1))`, from GDD §6.2 and workflow §4.

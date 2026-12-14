@@ -31,6 +31,14 @@ extends Resource
 @export_range(0.0, 1.0) var elite_diamond_chance: float = 0.10
 @export_range(0.0, 1.0) var elite_item_chance: float = 0.08
 
+@export_group("Feedback")
+## White flash on an enemy that is hit.
+@export var hit_flash_s: float = 0.08
+## Warning circle shown at an elite's spawn point before it appears.
+@export var elite_telegraph_s: float = 0.8
+## Pause after the hero dies before leaving the run.
+@export var death_exit_delay_s: float = 1.0
+
 @export_group("Feature flags")
 @export var healing_pickup_enabled: bool = false
 @export var upgrade_rarity_enabled: bool = false
@@ -57,6 +65,8 @@ func validate() -> PackedStringArray:
 		errors.append("xp_base must be > 0 and xp_growth >= 1")
 	if elite_hp_multiplier < 1.0 or elite_coins_max < elite_coins_min:
 		errors.append("elite parameters are invalid")
+	if hit_flash_s < 0.0 or elite_telegraph_s < 0.0 or death_exit_delay_s < 0.0:
+		errors.append("feedback timings must be >= 0")
 	if arena_size.x <= 0.0 or arena_size.y <= 0.0:
 		errors.append("arena_size must be > 0")
 	return errors
