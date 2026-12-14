@@ -98,6 +98,14 @@ func _build_frame() -> void:
 	_header = _label("")
 	_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(_header)
+	if GameFlow.recovered_on_launch:
+		# Shown once: the last run was banked after the app closed mid-run (D-041).
+		GameFlow.recovered_on_launch = false
+		var note: Label = _label(tr("UI_RECOVERED_RUN"))
+		note.name = "RecoveredNote"
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		root.add_child(note)
 	_stats_grid = GridContainer.new()
 	_stats_grid.columns = 2
 	root.add_child(_stats_grid)

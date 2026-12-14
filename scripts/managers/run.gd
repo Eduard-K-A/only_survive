@@ -128,6 +128,8 @@ func _ready() -> void:
 	pause_view.setup(pause)
 	ui.add_child(pause_view)
 	GameFlow.back_requested_in_run.connect(open_pause)
+	# Leaving the app pauses the run; coming back stays paused until Resume (4.6).
+	EventBus.app_backgrounded.connect(open_pause)
 
 	var run_id: String = "run-%d" % rng.seed
 	Economy.start_run(run_id)
@@ -196,6 +198,7 @@ func _exit_tree() -> void:
 	EventBus.debug_skip_wave.disconnect(machine.skip_wave)
 	EventBus.debug_level_up.disconnect(_debug_level_up)
 	GameFlow.back_requested_in_run.disconnect(open_pause)
+	EventBus.app_backgrounded.disconnect(open_pause)
 	EventBus.item_dropped.disconnect(_on_item_dropped)
 	# The debug overlay outlives the run; clear what only a run can show.
 	Debug.enemy_count = 0

@@ -313,7 +313,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 4.3 ✅ (emulator; phone pending, D-063) | **Wave-clear reward + toasts** | Once per wave; non-blocking; separate rare-drop toast | No duplicate on pause/resume or restart | 4.2, 3.7 |
 | 4.4 ✅ (graybox; art in P5) | **BiomeManager** | A/B/C variant per wave; biome every 3 waves; rotation after 9; deterministic | Schedule table test | 3.7 |
 | 4.5 ✅ (emulator; phone pending, D-063) | **Results screen + score + records** ★ | Score formula; best and lifetime stats updated; Bank/Return and Run Again both settle first | Records update, score maths | 4.2 |
-| 4.6 | **Lifecycle & recovery** ★ | Auto-pause on focus loss; snapshot `pending_run` at wave clear and on background; recover on launch (D-041) | Kill-before/after-settle fixtures | 4.2 |
+| 4.6 ✅ (emulator; phone pending, D-063) | **Lifecycle & recovery** ★ | Auto-pause on focus loss; snapshot `pending_run` at wave clear and on background; recover on launch (D-041) | Kill-before/after-settle fixtures | 4.2 |
 | 4.7 ◐ | **Permanent upgrade shop** ★ | Validate wallet and cap; atomic deduct + level + save; max-level state | No mutation on failure, cost curve, persistence | 4.1, 3.1 |
 | 4.8 ◐ | **Equipment & inventory** ★ | `equipment_spec.md` in full | All spec tests | 4.2, 3.1 |
 | 4.9 ✅ | **Hub (graybox)** | Stats strip shows aggregated values; Play; tabs navigate; slots open equip list | Navigation smoke | 4.7, 4.8 |

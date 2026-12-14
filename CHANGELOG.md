@@ -9,6 +9,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - project.godot stored in the format Godot writes, so opening the editor leaves no diff
 
 ### Added
+- App lifecycle: leaving the app during a run opens the pause menu, saves the run wallet and mutes audio; coming back stays on the pause menu; a run killed before banking is banked once on the next launch and the Hub says so once
 - Results screen: on death the run is banked once at once, then Results shows the wave reached, the score breakdown, new bests and what was banked, with Run Again and Home (Back goes Home)
 - Biomes in the run: the floor takes the biome colour (cross-fade on a change every 3 waves, rotation after 9) and each wave places 40 graybox props from a per-wave seed; biome order now lives in BalanceConfig
 - Reward toasts: each cleared wave shows its coins (and diamonds) once, rare and epic item drops get their own highlighted toast with rarity symbol and name; toasts never block play

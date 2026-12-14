@@ -16,6 +16,8 @@ var switch_scenes: bool = true
 ## The finished run shown by Results (already settled).
 var last_summary: RunSummary
 var last_result: Settlement.Result
+## True once after launch banked a run the app was killed during (D-041); the Hub shows a note.
+var recovered_on_launch: bool = false
 var _booted: bool = false
 
 
@@ -30,7 +32,7 @@ func boot() -> void:
 		return
 	_booted = true
 	Profile.load_from_disk()
-	Economy.recover_on_launch()
+	recovered_on_launch = Economy.recover_on_launch().settled
 	current_screen = Screen.HUB
 
 
