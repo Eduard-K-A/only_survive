@@ -229,7 +229,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 2.5 ✅ | Data classes and wave-1 `.tres` files from `balance_data.md` | 2.4 |
 | 2.6 ✅ | `Pool` utility plus tests | 2.4 |
 | 2.7 ✅ | **Debug overlay early**: FPS, frame time, enemy count, node count, seed, and buttons for god mode, skip wave and add currency (dev builds only) | 2.4 |
-| 2.8 | Android export preset (debug keystore only, outside Git) → APK on phone via adb | 2.3 |
+| 2.8 ◐ | Android export preset (debug keystore only, outside Git) → APK on phone via adb | 2.3 |
 | 2.9 | iOS export → Xcode → run on iPhone (dev signing) | 2.3 |
 | 2.11 ✅ | Localization scaffolding: `localization/strings.csv`, `tr()` helper, lint check for hard-coded UI strings | 2.4 |
 | 2.12 ✅ (build-number stamping moves to 2.8, with the export presets) | CI: build number stamping; `_ph` placeholder check on release export; asset-name lint | 2.3 |
