@@ -43,6 +43,12 @@ extends Resource
 @export var wave_banner_s: float = 1.5
 @export var wave_banner_fade_s: float = 0.4
 
+## Pop-up messages (roadmap 4.3).
+@export var toast_s: float = 2.0
+@export var rare_toast_s: float = 3.0
+@export var toast_fade_s: float = 0.3
+@export var toast_max_queued: int = 3
+
 @export_group("Pickups")
 ## Speed a pickup starts flying to the hero at, and how fast it speeds up.
 @export var magnet_speed: float = 900.0

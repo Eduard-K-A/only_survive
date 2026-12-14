@@ -19,8 +19,8 @@ func on_wave_started(wave: int) -> void:
 	_show(tr("UI_WAVE_START") % wave)
 
 
-func on_wave_cleared(wave: int, coins: int) -> void:
-	_show(tr("UI_WAVE_COMPLETE") % [wave, coins])
+func on_wave_cleared(wave: int) -> void:
+	_show(tr("UI_WAVE_COMPLETE") % wave)
 
 
 func tick(delta: float) -> void:

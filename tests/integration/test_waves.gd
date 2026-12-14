@@ -43,7 +43,7 @@ func test_wave_one_ends_at_45_seconds_with_one_reward() -> void:
 	assert_int(int(cleared[0]["coins"])).is_between(8, 15)
 	assert_int(Economy.wallet.coins).is_greater_equal(int(cleared[0]["coins"]))
 	assert_int(run.machine.state).is_equal(RunStateMachine.State.WAVE_TRANSITION)
-	assert_str(run.banner.text).contains("+")
+	assert_str(" ".join(run.toasts.texts())).contains("+%d" % int(cleared[0]["coins"]))
 
 
 func test_cleared_wave_is_snapshotted() -> void:
@@ -90,3 +90,22 @@ func test_skip_wave_cheat_uses_event_bus() -> void:
 	var run: Run = _run()
 	EventBus.debug_skip_wave.emit()
 	assert_int(run.machine.waves_completed).is_equal(1)
+
+
+func test_wave_toast_not_repeated_after_pause() -> void:
+	var run: Run = _run()
+	run.machine.skip_wave()
+	var count: int = run.toasts.size()
+	run.machine.set_paused(true)
+	run.machine.set_paused(false)
+	run._on_wave_completed(1)
+	assert_int(run.toasts.size()).is_less_equal(count)
+
+
+func test_rare_item_gets_its_own_toast() -> void:
+	var run: Run = _run()
+	var id: StringName = run.catalog.equipment.keys()[0]
+	Economy.add_item(id, 2)
+	assert_bool(run.toasts.current().rare).is_true()
+	Economy.add_item(id, 0)
+	assert_int(run.toasts.size()).is_equal(1)

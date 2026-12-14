@@ -22,6 +22,8 @@ var progress: LevelProgress
 var drops: DropRoller
 var biomes: BiomeSchedule
 var banner: WaveBannerModel
+var toasts: ToastQueue
+var catalog: GameCatalog
 var upgrades: RunUpgrades
 var level_up: LevelUpModel
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -41,7 +43,7 @@ var _exit_left_s: float = -1.0
 
 
 func _ready() -> void:
-	var catalog: GameCatalog = GameCatalog.load_default()
+	catalog = GameCatalog.load_default()
 	stats = HubStats.build(
 		catalog.hero, catalog.weapon, Profile.data, catalog.permanent, catalog.equipment
 	)
@@ -64,6 +66,8 @@ func _ready() -> void:
 	upgrades = RunUpgrades.new(stats)
 	level_up = LevelUpModel.new(progress, upgrades, catalog.upgrades, rng, machine)
 	level_up.picked.connect(_on_upgrade_picked)
+	toasts = ToastQueue.new(BALANCE.toast_max_queued, BALANCE.toast_fade_s)
+	EventBus.item_dropped.connect(_on_item_dropped)
 	banner = WaveBannerModel.new(BALANCE.wave_banner_s, BALANCE.wave_banner_fade_s)
 	machine.wave_completed.connect(_on_wave_completed)
 	EventBus.debug_skip_wave.connect(machine.skip_wave)
@@ -110,6 +114,9 @@ func _ready() -> void:
 	var banner_view: WaveBanner = WaveBanner.new()
 	banner_view.setup(banner)
 	ui.add_child(banner_view)
+	var toast_view: ToastView = ToastView.new()
+	toast_view.setup(toasts)
+	ui.add_child(toast_view)
 	var hud_view: Hud = Hud.new()
 	hud_view.setup(hud)
 	hud_view.pause_pressed.connect(open_pause)
@@ -143,6 +150,7 @@ func _physics_process(delta: float) -> void:
 	if frozen:
 		return
 	banner.tick(delta)
+	toasts.tick(delta)
 	spawner.step(
 		delta,
 		machine.wave,
@@ -189,6 +197,7 @@ func _exit_tree() -> void:
 	EventBus.debug_skip_wave.disconnect(machine.skip_wave)
 	EventBus.debug_level_up.disconnect(_debug_level_up)
 	GameFlow.back_requested_in_run.disconnect(open_pause)
+	EventBus.item_dropped.disconnect(_on_item_dropped)
 	# The debug overlay outlives the run; clear what only a run can show.
 	Debug.enemy_count = 0
 	Debug.player_hp = 0
@@ -252,7 +261,11 @@ func _on_wave_completed(wave: int) -> void:
 	Economy.add_diamonds(reward.diamonds)
 	if reward.item_id != &"":
 		Economy.add_item(reward.item_id, reward.item_rarity)
-	banner.on_wave_cleared(wave, reward.coins)
+	banner.on_wave_cleared(wave)
+	var text: String = tr("UI_TOAST_WAVE_COINS") % reward.coins
+	if reward.diamonds > 0:
+		text = tr("UI_TOAST_WAVE_DIAMONDS") % [reward.coins, reward.diamonds]
+	toasts.push("wave:%d" % wave, text, BALANCE.toast_s)
 	(
 		EventBus
 		. wave_cleared
@@ -267,6 +280,22 @@ func _on_wave_completed(wave: int) -> void:
 		)
 	)
 	Economy.snapshot_pending()
+
+
+## Rare and epic items get their own toast (common ones are only counted).
+func _on_item_dropped(item_id: StringName, rarity: int) -> void:
+	if rarity < 1 or not catalog.equipment.has(item_id):
+		return
+	var text: String = (
+		tr("UI_TOAST_RARE_DROP")
+		% [
+			tr("UI_RARITY_ICON_%d" % rarity),
+			tr("UI_RARITY_%d" % rarity),
+			tr(catalog.equipment[item_id].name_key),
+		]
+	)
+	var key: String = "item:%d:%s" % [Economy.wallet.items.size(), item_id]
+	toasts.push(key, text, BALANCE.rare_toast_s, true)
 
 
 func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:

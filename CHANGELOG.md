@@ -9,6 +9,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - project.godot stored in the format Godot writes, so opening the editor leaves no diff
 
 ### Added
+- Reward toasts: each cleared wave shows its coins (and diamonds) once, rare and epic item drops get their own highlighted toast with rarity symbol and name; toasts never block play
 - Seeded 3-wave integration test: a bot plays three full waves headless with real physics at 16x speed and must reach the same kills, coins and level for the same seed
 - Graybox HUD: HP bar with low-HP warning, wave and time left, coins and diamonds, XP bar and level, and a pause button that opens the pause menu (Restart / Return to Camp settle once)
 - Level-up cards: a filled level freezes the run and offers three upgrade cards (graybox overlay, 0.3 s tap delay); picks apply at once, including Vitality, Armor, Patch Up and Regeneration

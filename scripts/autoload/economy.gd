@@ -35,6 +35,7 @@ func add_diamonds(amount: int) -> void:
 
 func add_item(item_id: StringName, rarity: int) -> void:
 	wallet.add_item(item_id, rarity)
+	EventBus.item_dropped.emit(item_id, rarity)
 
 
 ## Writes the unbanked wallet to disk so an app kill can't lose it.

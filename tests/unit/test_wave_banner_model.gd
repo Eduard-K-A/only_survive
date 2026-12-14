@@ -6,8 +6,8 @@ func test_start_and_clear_text() -> void:
 	var m: WaveBannerModel = WaveBannerModel.new(1.5, 0.4)
 	m.on_wave_started(3)
 	assert_str(m.text).contains("3")
-	m.on_wave_cleared(3, 12)
-	assert_str(m.text).contains("3").contains("12")
+	m.on_wave_cleared(3)
+	assert_str(m.text).contains("3")
 
 
 func test_visible_then_fades_then_hidden() -> void:
