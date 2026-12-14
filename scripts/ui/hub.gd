@@ -12,6 +12,9 @@ const SPACING: int = 24
 const BUTTON_HEIGHT: int = 120
 const PLAY_HEIGHT: int = 200
 const FONT_SIZE: int = 40
+const SHOP_ROW_HEIGHT: int = 150
+## Tint of the row just bought, for one redraw.
+const BOUGHT_FLASH: Color = Color(0.7, 1.0, 0.7)
 
 var model: HubModel
 var catalog: GameCatalog
@@ -19,6 +22,8 @@ var catalog: GameCatalog
 var _header: Label
 var _stats_grid: GridContainer
 var _content: VBoxContainer
+var _buying: bool = false
+var _just_bought: StringName = &""
 
 
 func _ready() -> void:
@@ -77,7 +82,13 @@ func press_clear_slot(slot: EquipmentData.Slot) -> void:
 
 func press_buy(upgrade: PermanentUpgradeData) -> void:
 	# Economy owns the purchase (wallet check, atomic save); the Hub only redraws after.
-	Economy.purchase_permanent(upgrade)
+	# The lock stops a double tap from buying twice while the save is in progress.
+	if _buying:
+		return
+	_buying = true
+	if Economy.purchase_permanent(upgrade) == PermanentShop.Outcome.OK:
+		_just_bought = upgrade.id
+	_buying = false
 	refresh()
 
 
@@ -163,20 +174,27 @@ func _fill_equip_list(slot: EquipmentData.Slot) -> void:
 
 
 func _fill_upgrades() -> void:
-	for upgrade: PermanentUpgradeData in catalog.permanent:
-		var level: int = PermanentShop.level_of(Profile.data, upgrade)
+	for row: ShopModel.Row in ShopModel.rows(Profile.data, catalog.permanent):
+		var effect: String = row.effect_now
+		if row.state != ShopModel.State.MAXED:
+			effect = tr("UI_SHOP_EFFECT") % [row.effect_now, row.effect_next]
 		var text: String = (
-			"%s  %s %d/%d" % [tr(upgrade.name_key), tr("UI_LEVEL"), level, upgrade.max_level]
+			"%s  %s %d/%d\n%s"
+			% [tr(row.upgrade.name_key), tr("UI_LEVEL"), row.level, row.upgrade.max_level, effect]
 		)
 		var b: Button
-		if level >= upgrade.max_level:
-			b = _button("%s  %s" % [text, tr("UI_MAX")], press_buy.bind(upgrade))
+		if row.state == ShopModel.State.MAXED:
+			b = _button("%s  %s" % [text, tr("UI_MAX")], press_buy.bind(row.upgrade))
 			b.disabled = true
 		else:
-			var cost: int = upgrade.cost(level)
-			b = _button("%s  %d %s" % [text, cost, tr("UI_COINS")], press_buy.bind(upgrade))
-			b.disabled = model.coins() < cost
+			b = _button(tr("UI_SHOP_BUY") % [text, row.cost], press_buy.bind(row.upgrade))
+			b.disabled = row.state == ShopModel.State.TOO_EXPENSIVE or _buying
+		b.name = "Buy_%s" % row.upgrade.id
+		b.custom_minimum_size.y = SHOP_ROW_HEIGHT
+		if row.upgrade.id == _just_bought:
+			b.modulate = BOUGHT_FLASH
 		_content.add_child(b)
+	_just_bought = &""
 
 
 func _fill_records() -> void:

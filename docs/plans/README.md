@@ -19,7 +19,7 @@ under ~300 lines, emulator check before marking done (phone checks pending, D-06
 | 9 | [4.4 Biomes](4.4-biomes.md) | Done |
 | 10 | [4.5 Results, score, records](4.5-results.md) | Done |
 | 11 | [4.6 Lifecycle and recovery](4.6-lifecycle.md) | Done |
-| 12 | [4.7 Permanent shop](4.7-permanent-shop.md) | Approved |
+| 12 | [4.7 Permanent shop](4.7-permanent-shop.md) | Done |
 | 13 | [4.8 Equipment and inventory](4.8-equipment.md) | Approved |
 | 14 | [4.10 Finish pause menu](4.10-pause-finish.md) | Done |
 | 15 | [6.3 Settings](6.3-settings.md) | Approved |
