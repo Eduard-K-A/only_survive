@@ -20,10 +20,19 @@ var last_result: Settlement.Result
 ## True once after launch banked a run the app was killed during (D-041); the Hub shows a note.
 var recovered_on_launch: bool = false
 var _booted: bool = false
+var _focus_watch: WindowFocusWatch
 
 
 func _ready() -> void:
 	EventBus.play_requested.connect(start_run)
+	# Calls and the notification shade on Android (7.5): see WindowFocusWatch.
+	_focus_watch = WindowFocusWatch.new(WindowFocusWatch.android_probe())
+	_focus_watch.focus_lost.connect(EventBus.app_backgrounded.emit)
+	_focus_watch.focus_regained.connect(EventBus.app_resumed.emit)
+
+
+func _process(delta: float) -> void:
+	_focus_watch.tick(delta)
 
 
 ## Loads the profile and finishes any run that crashed before settling. Safe to call twice:

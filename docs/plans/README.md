@@ -28,7 +28,7 @@ under ~300 lines, emulator check before marking done (phone checks pending, D-06
 | 18 | [6.5 First-run tutorial](6.5-tutorial.md) | Done |
 | 19 | [7.3 Feel polish](7.3-feel.md) | Done |
 | 20 | [7.4 Accessibility](7.4-accessibility.md) | Done |
-| 21 | [7.5 Interruptions](7.5-interruptions.md) | In progress |
+| 21 | [7.5 Interruptions](7.5-interruptions.md) | Done |
 
 Waiting on the developer (no plan until inputs exist): 6.1/6.2/6.6 theme, screens and real art
 (Figma + Krita), 7.1 balance (playtests), the 7.2 phone budget sign-off and fallback mode (real phones), store and iOS work.

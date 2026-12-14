@@ -50,14 +50,16 @@ Resume, sound was muted while away, and leaving the run banks once.
 |---|---|---|---|
 | 1 | Home, then back | `adb shell input keyevent 3`, reopen | Pauses ✅ |
 | 2 | Screen off / lock | `adb shell input keyevent 26`, unlock | Pauses ✅ |
-| 3 | Incoming call, ringing | `adb emu gsm call 5551234` | **Keeps running** ❌ |
-| 4 | Call answered | `adb emu gsm accept 5551234` | **Keeps running** ❌ (emulator shows no call screen) |
-| 5 | Notification shade | `adb shell cmd statusbar expand-notifications` | **Keeps running** ❌ |
-| 6 | Alarm / timer | Clock app timer of 10 s | Not run |
+| 3 | Notification shade | `adb shell cmd statusbar expand-notifications` | Pauses ✅ (focus watch) |
+| 4 | Incoming call, ringing banner | `adb emu gsm call 5551234` | Keeps running (see below) |
+| 5 | Call answered | Tap Answer on a phone | Phone only: the call screen should pause |
+| 6 | Alarm / timer | Clock app timer of 10 s | Phone only |
 
-Why 3–5 fail: Godot only reports Android pause/resume, not window focus. A ringing call banner
-and the shade take focus without pausing the app, so the game is never told. Fix needs a small
-Android plugin forwarding `onWindowFocusChanged` (plugins need the developer's approval).
+Row 3: Godot reports only Android pause/resume, so `WindowFocusWatch` asks the activity for
+window focus 4× a second. Row 4: Android leaves focus on the game while a call banner rings
+(`dumpsys window` shows the game focused), so nothing can detect it without phone-state access;
+the player can still tap Answer or Pause. On the emulator, `gsm accept` opens no call screen, so
+row 5 must be checked on a phone.
 
 
 
