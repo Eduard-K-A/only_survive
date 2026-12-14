@@ -97,11 +97,11 @@ func test_nothing_moves_or_spawns_while_paused() -> void:
 	assert_int(run.spawner.live.size()).is_equal(1)
 
 
-func test_hero_death_returns_to_hub() -> void:
+func test_hero_death_shows_results() -> void:
 	var run: Run = _run()
 	GameFlow.start_run()
 	run.health.take_hit(1000.0)
 	assert_int(run.machine.state).is_equal(RunStateMachine.State.PLAYER_DEAD)
 	for i: int in 61:  # 1.0 s exit delay
 		run._physics_process(STEP)
-	assert_int(GameFlow.current_screen).is_equal(GameFlow.Screen.HUB)
+	assert_int(GameFlow.current_screen).is_equal(GameFlow.Screen.RESULTS)

@@ -1,6 +1,5 @@
 extends Node
 ## Screen transitions (Boot -> Hub <-> Run -> Results) and app lifecycle.
-## Results arrive in P4 (4.5); for now a run returns to the Hub.
 
 ## Android Back pressed during a run; the Run opens its pause menu.
 signal back_requested_in_run
@@ -9,10 +8,14 @@ enum Screen { BOOT, HUB, RUN, RESULTS }
 
 const HUB_SCENE: String = "res://scenes/main.tscn"
 const RUN_SCENE: String = "res://scenes/run/run.tscn"
+const RESULTS_SCENE: String = "res://scenes/results.tscn"
 
 var current_screen: Screen = Screen.BOOT
 ## Tests turn this off so a transition never replaces the test runner's scene.
 var switch_scenes: bool = true
+## The finished run shown by Results (already settled).
+var last_summary: RunSummary
+var last_result: Settlement.Result
 var _booted: bool = false
 
 
@@ -35,6 +38,12 @@ func start_run() -> void:
 	_go(Screen.RUN, RUN_SCENE)
 
 
+func show_results(summary: RunSummary, result: Settlement.Result) -> void:
+	last_summary = summary
+	last_result = result
+	_go(Screen.RESULTS, RESULTS_SCENE)
+
+
 func return_to_hub() -> void:
 	_go(Screen.HUB, HUB_SCENE)
 
@@ -53,8 +62,10 @@ func _notification(what: int) -> void:
 			EventBus.app_resumed.emit()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
 			# Android Back (quit_on_go_back is off): in a run it opens the pause menu; anywhere
-			# else Back closes the app, as Android users expect.
+			# else Back closes the app (Results goes Home), as Android users expect.
 			if current_screen == Screen.RUN:
 				back_requested_in_run.emit()
+			elif current_screen == Screen.RESULTS:
+				return_to_hub()
 			elif switch_scenes:
 				get_tree().quit()

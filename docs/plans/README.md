@@ -17,7 +17,7 @@ under ~300 lines, emulator check before marking done (phone checks pending, D-06
 | — | **P3 gate: developer playtest on a phone** | Dev |
 | 8 | [4.3 Wave reward toasts](4.3-wave-reward-toasts.md) | Done |
 | 9 | [4.4 Biomes](4.4-biomes.md) | Done |
-| 10 | [4.5 Results, score, records](4.5-results.md) | Approved |
+| 10 | [4.5 Results, score, records](4.5-results.md) | Done |
 | 11 | [4.6 Lifecycle and recovery](4.6-lifecycle.md) | Approved |
 | 12 | [4.7 Permanent shop](4.7-permanent-shop.md) | Approved |
 | 13 | [4.8 Equipment and inventory](4.8-equipment.md) | Approved |

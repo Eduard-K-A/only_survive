@@ -36,6 +36,8 @@ var pause: PauseModel
 var pause_view: PauseOverlay
 
 var _exit_left_s: float = -1.0
+var _final_summary: RunSummary
+var _final_result: Settlement.Result
 
 
 func _ready() -> void:
@@ -137,7 +139,7 @@ func _physics_process(delta: float) -> void:
 	if _exit_left_s >= 0.0:
 		_exit_left_s -= delta
 		if _exit_left_s < 0.0:
-			GameFlow.return_to_hub()
+			GameFlow.show_results(_final_summary, _final_result)
 		return
 	machine.tick(delta)
 	_fill_hud()
@@ -337,6 +339,10 @@ func _on_pickup_collected(kind: StringName, amount: int) -> void:
 func _on_player_died() -> void:
 	machine.player_died()
 	EventBus.player_died.emit()
+	# Bank at once (D-026), so an app kill during the delay or on Results loses nothing.
+	_final_summary = build_summary()
+	_final_result = Economy.settle_run(_final_summary)
+	EventBus.run_ended.emit(_final_summary)
 	_exit_left_s = BALANCE.death_exit_delay_s
 
 
