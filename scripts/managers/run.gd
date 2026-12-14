@@ -103,6 +103,9 @@ func _ready() -> void:
 	var banner_view: WaveBanner = WaveBanner.new()
 	banner_view.setup(banner)
 	ui.add_child(banner_view)
+	var cards: LevelUpOverlay = LevelUpOverlay.new()
+	cards.setup(level_up)
+	ui.add_child(cards)
 
 	var run_id: String = "run-%d" % rng.seed
 	Economy.start_run(run_id)
