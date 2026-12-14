@@ -22,3 +22,9 @@ func save() -> Error:
 	if err != OK:
 		push_error("Profile: save failed with error %d" % err)
 	return err
+
+
+## Replaces the profile with a fresh one and saves; the old file stays as the .bak once.
+func reset() -> Error:
+	data = ProfileStore.default_profile()
+	return save()

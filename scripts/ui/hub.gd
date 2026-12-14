@@ -14,6 +14,10 @@ const PLAY_HEIGHT: int = 200
 const FONT_SIZE: int = 40
 const SHOP_ROW_HEIGHT: int = 150
 ## Tint of the row just bought, for one redraw.
+const SAVE_DEBOUNCE_S: float = 0.5
+const SLIDER_STEP: float = 0.05
+const PREVIEW_COLOR: Color = Color(1.0, 1.0, 1.0, 0.3)
+const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 const BOUGHT_FLASH: Color = Color(0.7, 1.0, 0.7)
 
 var model: HubModel
@@ -26,6 +30,10 @@ var _buying: bool = false
 var _just_bought: StringName = &""
 ## Item whose detail is open in the equip list, or &"".
 var _open_item: StringName = &""
+var _settings: SettingsModel
+var _save_timer: Timer
+## 0 = no reset asked, 1 = first confirm shown, 2 = second confirm shown.
+var _reset_step: int = 0
 
 
 func _ready() -> void:
@@ -52,7 +60,7 @@ func refresh() -> void:
 		HubModel.Tab.STATS:
 			_fill_records()
 		HubModel.Tab.SETTINGS:
-			_content.add_child(_label(tr("UI_COMING_SOON")))
+			_fill_settings()
 	refreshed.emit()
 
 
@@ -285,3 +293,121 @@ static func _clear(node: Node) -> void:
 	for child: Node in node.get_children():
 		node.remove_child(child)
 		child.queue_free()
+
+
+## Settings tab (roadmap 6.3): every change applies at once; sliders save after a short pause.
+func _fill_settings() -> void:
+	_settings = SettingsModel.new(Profile.data, CONTROLS)
+	if _reset_step > 0:
+		_fill_reset_confirm()
+		return
+	for key: String in SettingsModel.VOLUME_KEYS:
+		_content.add_child(_label(tr("UI_SET_%s" % key.to_upper())))
+		var slider: HSlider = _slider(0.0, 1.0, _settings.volume(key))
+		slider.name = "Slider_%s" % key
+		slider.value_changed.connect(_on_volume.bind(key))
+		_content.add_child(slider)
+	for key: String in SettingsModel.FLAG_KEYS:
+		var state: String = tr("UI_ON") if _settings.flag(key) else tr("UI_OFF")
+		var b: Button = _button(
+			"%s: %s" % [tr("UI_SET_%s" % key.to_upper()), state], press_toggle.bind(key)
+		)
+		b.name = "Toggle_%s" % key
+		_content.add_child(b)
+	_content.add_child(_label(tr("UI_SET_JOYSTICK_SIZE")))
+	var size: HSlider = _slider(CONTROLS.size_min, CONTROLS.size_max, _settings.joystick_size())
+	size.name = "Slider_joystick_size"
+	_content.add_child(size)
+	var preview: JoystickPreview = JoystickPreview.new()
+	preview.radius = CONTROLS.joystick_radius_px * _settings.joystick_size()
+	preview.color = PREVIEW_COLOR
+	_content.add_child(preview)
+	size.value_changed.connect(_on_joystick_size.bind(preview))
+	var side: Button = _button(
+		"%s: %s" % [tr("UI_SET_SIDE"), tr("UI_SIDE_%s" % _settings.side().to_upper())], press_side
+	)
+	side.name = "SideButton"
+	_content.add_child(side)
+	var reset: Button = _button(tr("UI_RESET_SAVE"), press_reset)
+	reset.name = "ResetButton"
+	_content.add_child(reset)
+
+
+func _fill_reset_confirm() -> void:
+	var key: String = "UI_RESET_CONFIRM_1" if _reset_step == 1 else "UI_RESET_CONFIRM_2"
+	var l: Label = _label(tr(key))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_content.add_child(l)
+	var yes: Button = _button(tr("UI_RESET_YES"), press_reset)
+	yes.name = "ResetYes"
+	_content.add_child(yes)
+	var no: Button = _button(tr("UI_RESET_NO"), press_reset_cancel)
+	no.name = "ResetNo"
+	_content.add_child(no)
+
+
+func press_toggle(key: String) -> void:
+	_settings.toggle(key)
+	Profile.save()
+	refresh()
+
+
+func press_side() -> void:
+	_settings.next_side()
+	Profile.save()
+	refresh()
+
+
+## Two confirmations before anything is deleted; the third press resets.
+func press_reset() -> void:
+	_reset_step += 1
+	if _reset_step > 2:
+		_reset_step = 0
+		Profile.reset()
+		SettingsModel.new(Profile.data, CONTROLS).apply_audio()
+		model = HubModel.new(catalog, Profile.data)
+	refresh()
+
+
+func press_reset_cancel() -> void:
+	_reset_step = 0
+	refresh()
+
+
+func _on_volume(value: float, key: String) -> void:
+	_settings.set_volume(key, value)
+	_settings.apply_audio()
+	_queue_save()
+
+
+func _on_joystick_size(value: float, preview: JoystickPreview) -> void:
+	_settings.set_joystick_size(value)
+	preview.radius = CONTROLS.joystick_radius_px * _settings.joystick_size()
+	preview.queue_redraw()
+	_queue_save()
+
+
+func _queue_save() -> void:
+	if _save_timer == null:
+		_save_timer = Timer.new()
+		_save_timer.one_shot = true
+		_save_timer.wait_time = SAVE_DEBOUNCE_S
+		_save_timer.timeout.connect(Profile.save)
+		add_child(_save_timer)
+	_save_timer.start()
+
+
+func _exit_tree() -> void:
+	# A slider change still waiting to save is not lost when the screen closes.
+	if _save_timer != null and not _save_timer.is_stopped():
+		Profile.save()
+
+
+func _slider(lo: float, hi: float, value: float) -> HSlider:
+	var s: HSlider = HSlider.new()
+	s.min_value = lo
+	s.max_value = hi
+	s.step = SLIDER_STEP
+	s.value = value
+	s.custom_minimum_size.y = BUTTON_HEIGHT
+	return s

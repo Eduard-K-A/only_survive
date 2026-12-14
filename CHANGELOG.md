@@ -12,6 +12,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - A permanent purchase no longer leaves the Hub on a stale copy of the profile (stale coins, unsaved equipment changes)
 
 ### Added
+- Settings tab: music and sound volume, vibration, damage numbers, screen shake, joystick size with a live preview and side; every change saves, and deleting all progress asks twice
 - Equipment: the Hub lists owned gear by rarity with bonuses and the change against the equipped item, and opens an item detail to equip or unequip; items dropped by enemies now lie on the ground as glowing pickups until collected; Results shows coins from salvaged duplicates
 - Permanent shop rows show the bonus now and after the next level, the cost, and why a level can't be bought; a double tap can't buy twice and the bought row flashes
 - App lifecycle: leaving the app during a run opens the pause menu, saves the run wallet and mutes audio; coming back stays on the pause menu; a run killed before banking is banked once on the next launch and the Hub says so once

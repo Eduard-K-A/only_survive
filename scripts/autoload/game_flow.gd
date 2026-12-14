@@ -9,6 +9,7 @@ enum Screen { BOOT, HUB, RUN, RESULTS }
 const HUB_SCENE: String = "res://scenes/main.tscn"
 const RUN_SCENE: String = "res://scenes/run/run.tscn"
 const RESULTS_SCENE: String = "res://scenes/results.tscn"
+const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 
 var current_screen: Screen = Screen.BOOT
 ## Tests turn this off so a transition never replaces the test runner's scene.
@@ -32,6 +33,7 @@ func boot() -> void:
 		return
 	_booted = true
 	Profile.load_from_disk()
+	SettingsModel.new(Profile.data, CONTROLS).apply_audio()
 	recovered_on_launch = Economy.recover_on_launch().settled
 	current_screen = Screen.HUB
 

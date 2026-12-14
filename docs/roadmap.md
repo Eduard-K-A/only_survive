@@ -374,7 +374,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 |---|---|
 | 6.1 | Shared Godot `Theme` from the Figma styles; reusable `Panel`, `PrimaryButton`, `UpgradeCard`, `StatRow`, `Toast`, `CurrencyChip`, `EquipSlot`, `ConfirmDialog`, `TabBar` |
 | 6.2 | Implement the screens from Figma (Claude reads them via the Figma tools): Hub, Inventory, Item detail, HUD, Level-Up, Pause, Toasts, Results, Permanent Upgrades, Stats, Settings |
-| 6.3 | Settings: volumes, vibration, damage numbers, shake, joystick size and side, reset save (with confirmation); all persist |
+| 6.3 ✅ (emulator; phone pending, D-063) | Settings: volumes, vibration, damage numbers, shake, joystick size and side, reset save (with confirmation); all persist |
 | 6.4 | Safe areas via `DisplayServer.get_display_safe_area()`; 16:9, 19.5:9, 20:9, Dynamic Island |
 | 6.5 | First-run tutorial overlay: move, collect XP, pick an upgrade |
 | 6.6 | Swap the graybox shapes for real art |
