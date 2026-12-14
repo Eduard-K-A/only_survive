@@ -5,6 +5,8 @@ extends Node2D
 
 ## For drops: the dead enemy's stats and where it died.
 signal killed(stats: EnemyStats, at: Vector2)
+## A hit landed: enemy instance id, where, how much (damage numbers, 7.3).
+signal hit(key: int, at: Vector2, amount: float)
 
 const TELEGRAPH_COLOR: Color = Color(1.0, 0.8, 0.2, 0.6)
 const TELEGRAPH_WIDTH_PX: float = 6.0
@@ -13,6 +15,8 @@ var live: Array[EnemyController] = []
 var kills: int = 0
 ## Below 1 slows spawning (first-run tutorial, 6.5); 0.5 doubles the spawn interval.
 var spawn_time_scale: float = 1.0
+## How much a hit enemy swells for a moment (squash on hit, 7.3); 0 = off.
+var hit_squash: float = 0.0
 
 var _rules: SpawnRules
 var _config: BalanceConfig
@@ -79,7 +83,7 @@ func redraw_enemies() -> void:
 	for enemy: EnemyController in live:
 		_batch.add(
 			to_local(enemy.global_position),
-			enemy.stats.radius_px,
+			enemy.stats.radius_px * (1.0 + hit_squash * enemy.hit_pulse()),
 			enemy.draw_color(),
 			ShapeBatch.Shape.CIRCLE
 		)
@@ -141,6 +145,7 @@ func _on_enemy_died(enemy: EnemyController) -> void:
 func _make_enemy() -> Node:
 	var enemy: EnemyController = EnemyController.new()
 	enemy.died.connect(_on_enemy_died)
+	enemy.damaged.connect(_on_enemy_damaged)
 	return enemy
 
 
@@ -156,3 +161,7 @@ func _draw() -> void:
 			TELEGRAPH_COLOR,
 			TELEGRAPH_WIDTH_PX
 		)
+
+
+func _on_enemy_damaged(enemy: EnemyController, amount: float) -> void:
+	hit.emit(enemy.get_instance_id(), enemy.global_position, amount)

@@ -16,6 +16,13 @@ var hurt: bool = false:
 			hurt = value
 			queue_redraw()
 
+## Squash/stretch of the drawn body (7.3); the collider never changes.
+var squash: Vector2 = Vector2.ONE:
+	set(value):
+		if value != squash:
+			squash = value
+			queue_redraw()
+
 var _hurtbox: Area2D
 
 
@@ -56,4 +63,5 @@ func contact_damage() -> float:
 
 
 func _draw() -> void:
+	draw_set_transform(Vector2.ZERO, 0.0, squash)
 	draw_circle(Vector2.ZERO, body_radius, HURT_COLOR if hurt else COLOR)

@@ -14,6 +14,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - A permanent purchase no longer leaves the Hub on a stale copy of the profile (stale coins, unsaved equipment changes)
 
 ### Added
+- Game feel: hit-stop and camera shake on elite kills, shake and a short vibration when the hero is hit, a vibration on level-up, squash/stretch on the hero and on hit enemies, and pooled damage numbers that merge on the same enemy; shake, damage numbers and vibration follow their settings
 - First-run tutorial: hints to move, collect XP and pick an upgrade, advanced by doing each; spawns are slower until the first gem; Skip button, and Settings can replay it
 - Debug overlay shows frame-time percentiles, physics time, draw calls and live counts, and a Stress button measures a full-density minute
 - Every screen (Hub, HUD, pause, level-up, results, toasts, wave banner, joystick zone) now keeps clear of notches, punch holes and system bars, using the device safe area scaled to the game's 1080-wide layout

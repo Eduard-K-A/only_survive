@@ -406,7 +406,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 |---|---|
 | 7.1 | Balance passes with the simulator and playtests, **one variable family at a time**, each logged in `balance_log.md` |
 | 7.2 | Profile on the low-end phone: pooling audit, atlases, off-screen processing disabled, damage-number cap; 30 FPS fallback mode |
-| 7.3 | Feel polish: hit-stop on elite kills, toggleable shake, squash/stretch, damage flash, haptics |
+| 7.3 ✅ (emulator; phone pending, D-063) | Feel polish: hit-stop on elite kills, toggleable shake, squash/stretch, damage flash, haptics |
 | 7.4 | Accessibility: reduced shake/flash, shape + label rarity, left-handed joystick |
 | 7.5 | Interruption handling: calls and notifications pause the game and resume cleanly |
 | 7.6 | Decide healing pickup (D-024) from playtest data |

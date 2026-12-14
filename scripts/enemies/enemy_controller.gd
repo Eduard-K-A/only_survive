@@ -5,6 +5,8 @@ extends Area2D
 ## moves and reports death to its spawner; EnemySpawner draws all enemies in one batch (7.2).
 
 signal died(enemy: EnemyController)
+## Every hit that lands, before the death check (damage numbers, 7.3).
+signal damaged(enemy: EnemyController, amount: float)
 
 const COLLISION_LAYER_ENEMY: int = 3
 const COLORS: Dictionary[StringName, Color] = {
@@ -60,6 +62,7 @@ func take_damage(amount: float) -> bool:
 		return false
 	hp -= amount
 	_flash_left_s = _flash_s
+	damaged.emit(self, amount)
 	if hp <= 0.0:
 		died.emit(self)
 		return true
@@ -71,6 +74,13 @@ func draw_color() -> Color:
 	if _flash_left_s > 0.0:
 		return FLASH_COLOR
 	return COLORS.get(stats.id, DEFAULT_COLOR)
+
+
+## 1 right after a hit, easing to 0 as the flash ends (squash on hit, 7.3).
+func hit_pulse() -> float:
+	if _flash_s <= 0.0:
+		return 0.0
+	return _flash_left_s / _flash_s
 
 
 ## Outer radius of the pulsing elite aura, or 0 for normal enemies.

@@ -8,6 +8,7 @@ const BALANCE: BalanceConfig = preload("res://resources/balance_config.tres")
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 const WAVES: WaveTable = preload("res://resources/waves/wave_table.tres")
 const PAUSE_SCENE: PackedScene = preload("res://scenes/pause_overlay.tscn")
+const FEEL: FeelConfig = preload("res://resources/feel_config.tres")
 const REWARDS: RewardTable = preload("res://resources/rewards/reward_table.tres")
 
 var machine: RunStateMachine
@@ -35,9 +36,16 @@ var input_source: Callable
 var pause: PauseModel
 var pause_view: PauseOverlay
 var tutorial: TutorialModel
+var hit_stop: HitStop = HitStop.new()
+var shake: ScreenShake
+var hero_squash: Squash
+var damage_numbers: DamageNumbers
+var haptics: Haptics
+var camera: Camera2D
 var tutorial_view: TutorialOverlay
 
 var _stress: PerfStress
+var _was_moving: bool = false
 var _exit_left_s: float = -1.0
 var _final_summary: RunSummary
 var _final_result: Settlement.Result
@@ -52,6 +60,12 @@ func _ready() -> void:
 		int(stats.get_stat(Stats.MAX_HP)), int(stats.get_stat(Stats.DEF)), catalog.hero.iframes_s
 	)
 	health.died.connect(_on_player_died)
+	var settings: Dictionary = Profile.data.get("settings", {})
+	shake = ScreenShake.new(FEEL, bool(settings.get("screen_shake", true)))
+	hero_squash = Squash.new(FEEL)
+	damage_numbers = DamageNumbers.new(FEEL, bool(settings.get("damage_numbers", true)))
+	haptics = Haptics.new(FEEL, bool(settings.get("vibration", true)))
+	health.damaged.connect(_on_hero_hit.unbind(3))
 	health.damaged.connect(EventBus.player_damaged.emit)
 	health.healed.connect(EventBus.player_healed.emit)
 	machine = RunStateMachine.new(BALANCE)
@@ -64,6 +78,7 @@ func _ready() -> void:
 	upgrades = RunUpgrades.new(stats)
 	level_up = LevelUpModel.new(progress, upgrades, catalog.upgrades, rng, machine)
 	level_up.picked.connect(_on_upgrade_picked)
+	level_up.opened.connect(_on_level_up_opened)
 	tutorial = TutorialModel.new(BALANCE, bool(Profile.data.get("tutorial_done", true)))
 	tutorial.finished.connect(_on_tutorial_finished)
 	toasts = ToastQueue.new(BALANCE.toast_max_queued, BALANCE.toast_fade_s)
@@ -91,6 +106,11 @@ func _ready() -> void:
 	spawner.setup(WAVES, BALANCE, rng, catalog.enemies)
 	add_child(spawner)
 	spawner.killed.connect(_on_enemy_killed)
+	spawner.hit.connect(damage_numbers.add)
+	spawner.hit_squash = FEEL.squash_amount
+	var numbers_view: DamageNumberView = DamageNumberView.new()
+	numbers_view.setup(damage_numbers, FEEL)
+	add_child(numbers_view)
 	machine.wave_started.connect(_on_wave_started)
 
 	weapon = WeaponSystem.new()
@@ -102,7 +122,7 @@ func _ready() -> void:
 	player.setup(catalog.hero)
 	player.position = BALANCE.arena_size / 2.0
 	add_child(player)
-	var camera: Camera2D = Camera2D.new()
+	camera = Camera2D.new()
 	# Physics interpolation is on, so the camera follows in physics frames.
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	camera.limit_left = 0
@@ -153,6 +173,9 @@ func _physics_process(delta: float) -> void:
 		if _exit_left_s < 0.0:
 			GameFlow.show_results(_final_summary, _final_result)
 		return
+	camera.offset = shake.tick(delta)
+	if hit_stop.tick(delta):
+		return
 	machine.tick(delta)
 	_fill_hud()
 	var frozen: bool = machine.is_simulation_frozen()
@@ -161,6 +184,13 @@ func _physics_process(delta: float) -> void:
 	if frozen:
 		return
 	tutorial.tick_move(delta, input != Vector2.ZERO)
+	var moving: bool = input != Vector2.ZERO
+	if moving != _was_moving:
+		hero_squash.kick()
+		_was_moving = moving
+	hero_squash.tick(delta)
+	player.squash = hero_squash.scale()
+	damage_numbers.tick(delta)
 	spawner.spawn_time_scale = tutorial.spawn_time_scale()
 	banner.tick(delta)
 	biome_view.tick(delta)
@@ -321,6 +351,9 @@ func _on_item_dropped(item_id: StringName, rarity: int) -> void:
 
 
 func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
+	if enemy.is_elite:
+		hit_stop.request(FEEL.hitstop_s)
+		shake.add(FEEL.shake_elite_kill)
 	var drop: DropRoller.Drop = drops.roll_enemy(enemy)
 	pickups.drop(PickupSystem.XP, drop.xp, at)
 	pickups.drop(PickupSystem.COIN, drop.coins, at)
@@ -405,3 +438,12 @@ func nearest_gem_on_screen() -> Vector2:
 func _on_tutorial_finished() -> void:
 	Profile.data["tutorial_done"] = true
 	Profile.save()
+
+
+func _on_hero_hit() -> void:
+	shake.add(FEEL.shake_hero_hit)
+	haptics.buzz()
+
+
+func _on_level_up_opened(_offer: Array[UpgradeData]) -> void:
+	haptics.buzz()
