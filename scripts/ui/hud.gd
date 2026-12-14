@@ -35,8 +35,10 @@ func setup(hud_model: HudModel) -> void:
 	model = hud_model
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if OS.has_feature("mobile"):
-		_top = float(DisplayServer.get_display_safe_area().position.y)
+	var inset: Vector4 = SafeArea.insets(self)
+	_top = inset.y
+	offset_left = inset.x
+	offset_right = -inset.z
 	_hp_label = _label(Vector2(SIDE_MARGIN_PX, _top + 64.0), HORIZONTAL_ALIGNMENT_LEFT)
 	_wave_label = _label(Vector2(0.0, _top + 8.0), HORIZONTAL_ALIGNMENT_CENTER)
 	_time_label = _label(Vector2(0.0, _top + 56.0), HORIZONTAL_ALIGNMENT_CENTER)

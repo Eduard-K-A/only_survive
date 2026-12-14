@@ -108,9 +108,8 @@ func _build_frame() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for side: String in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, MARGIN)
 	add_child(margin)
+	SafeArea.apply_margins(margin, MARGIN)
 	var root: VBoxContainer = VBoxContainer.new()
 	root.add_theme_constant_override("separation", SPACING)
 	margin.add_child(root)

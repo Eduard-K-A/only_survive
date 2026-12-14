@@ -40,13 +40,7 @@ func _input(event: InputEvent) -> void:
 
 ## The display's safe area in viewport coordinates (whole viewport off mobile).
 func safe_area() -> Rect2:
-	var viewport: Rect2 = get_viewport_rect()
-	var window: Vector2 = Vector2(DisplayServer.window_get_size())
-	if not OS.has_feature("mobile") or window.x <= 0.0 or window.y <= 0.0:
-		return viewport
-	var ratio: Vector2 = viewport.size / window
-	var safe: Rect2 = Rect2(DisplayServer.get_display_safe_area())
-	return Rect2(safe.position * ratio, safe.size * ratio).intersection(viewport)
+	return SafeArea.rect(self)
 
 
 func _draw() -> void:

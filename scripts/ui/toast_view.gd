@@ -16,9 +16,7 @@ func setup(toast_queue: ToastQueue) -> void:
 	add_theme_font_size_override(&"font_size", FONT_SIZE)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_TOP_WIDE)
-	var safe_top: float = 0.0
-	if OS.has_feature("mobile"):
-		safe_top = float(DisplayServer.get_display_safe_area().position.y)
+	var safe_top: float = SafeArea.insets(self).y
 	offset_top = safe_top + TOP_PX
 
 

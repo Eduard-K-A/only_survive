@@ -12,6 +12,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - A permanent purchase no longer leaves the Hub on a stale copy of the profile (stale coins, unsaved equipment changes)
 
 ### Added
+- Every screen (Hub, HUD, pause, level-up, results, toasts, wave banner, joystick zone) now keeps clear of notches, punch holes and system bars, using the device safe area scaled to the game's 1080-wide layout
 - Settings tab: music and sound volume, vibration, damage numbers, screen shake, joystick size with a live preview and side; every change saves, and deleting all progress asks twice
 - Equipment: the Hub lists owned gear by rarity with bonuses and the change against the equipped item, and opens an item detail to equip or unequip; items dropped by enemies now lie on the ground as glowing pickups until collected; Results shows coins from salvaged duplicates
 - Permanent shop rows show the bonus now and after the next level, the cost, and why a level can't be bought; a double tap can't buy twice and the bought row flashes

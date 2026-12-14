@@ -45,10 +45,11 @@ func _build() -> void:
 	add_child(bg)
 	var box: VBoxContainer = VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
-	box.offset_left = MARGIN
-	box.offset_right = -MARGIN
-	box.offset_top = MARGIN * 2
-	box.offset_bottom = -MARGIN
+	var inset: Vector4 = SafeArea.insets(self)
+	box.offset_left = MARGIN + inset.x
+	box.offset_right = -(MARGIN + inset.z)
+	box.offset_top = MARGIN * 2 + inset.y
+	box.offset_bottom = -(MARGIN + inset.w)
 	box.add_theme_constant_override(&"separation", SPACING)
 	add_child(box)
 	box.add_child(_label(tr("UI_RESULTS_TITLE"), TITLE_SIZE))

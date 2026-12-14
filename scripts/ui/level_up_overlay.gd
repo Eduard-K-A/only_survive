@@ -32,9 +32,10 @@ func setup(level_up: LevelUpModel) -> void:
 	_box = VBoxContainer.new()
 	_box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_box.alignment = BoxContainer.ALIGNMENT_END
-	_box.offset_left = SIDE_MARGIN_PX
-	_box.offset_right = -SIDE_MARGIN_PX
-	_box.offset_bottom = -SIDE_MARGIN_PX * 3.0
+	var inset: Vector4 = SafeArea.insets(self)
+	_box.offset_left = SIDE_MARGIN_PX + inset.x
+	_box.offset_right = -(SIDE_MARGIN_PX + inset.z)
+	_box.offset_bottom = -(SIDE_MARGIN_PX * 3.0 + inset.w)
 	_box.add_theme_constant_override(&"separation", CARD_GAP_PX)
 	add_child(_box)
 	model.opened.connect(func(_offer: Array[UpgradeData]) -> void: _show())
