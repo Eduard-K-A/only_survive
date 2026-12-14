@@ -488,6 +488,7 @@ Follow workflow §13: watch vitals daily; halt the rollout on spikes; hotfix fro
 
 | Date | Phase | Result | Evidence | Follow-ups |
 |---|---|---|---|---|
+| 2026-12-14 | P2 | Android-first (D-063): Gradle debug APK (min 26, target 36) runs on the Pixel_10a emulator with zero errors; iOS 2.9 deferred | `make apk`, commit ad686dd | Real Android phone for the 2.8 gate |
 | 2026-12-13 | P2 → P3 | **Deviation (approved by dev):** P3/P4 logic started while the P2 exit gate (device builds 2.8/2.9) is pending; no Mac access this week. All logic is unit-tested in CI | 108 tests green | Device builds before any P3 ⚑ checkpoint |
 | 2026-12-13 | P0 | Best-practice process adopted (best_practices.md, D-050–D-059) | this commit | Dev approval |
 | 2026-12-13 | P2 (partial) | Skeleton imported headless with zero errors (Godot 4.8) | commit "Add Godot 4.8 project skeleton…" | GdUnit4, CI, autoloads |

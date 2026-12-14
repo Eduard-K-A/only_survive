@@ -78,6 +78,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-060 | Google Play: **personal account**, so production access needs a closed test with **≥ 12 testers opted in for 14 consecutive days**. Recruit 20–25 testers during P6 | Developer choice (closes O-001) | 2026-12-13 | Locked |
 | D-061 | Apple Developer and Play Console accounts are created **when publishing gets close**: Play Console by the start of P7 (identity verification can take days, and the 14-day test runs in P8); Apple Developer by the start of P8 (TestFlight). Until then, iPhone builds use free Apple ID signing (7-day profiles) | Defer cost until needed | 2026-12-13 | Locked |
 | D-062 | `balance_data.md` starting values approved | Developer approval | 2026-12-13 | Locked |
+| D-063 | **Android first.** Development and ⚑ checkpoints run on Android (emulator until a phone is available). iOS (task 2.9) is deferred, not dropped: the iOS preset stays, the code stays cross-platform, and the iPhone build must pass before the P8 TestFlight start (D-061). Narrows the P2 exit gate and stop rule to Android for now | Developer choice | 2026-12-14 | Locked |
 
 ## Open (must be decided by the phase shown)
 
