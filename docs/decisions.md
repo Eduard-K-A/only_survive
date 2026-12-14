@@ -80,6 +80,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-062 | `balance_data.md` starting values approved | Developer approval | 2026-12-13 | Locked |
 | D-063 | **Android first.** Development and ⚑ checkpoints run on Android (emulator until a phone is available). iOS (task 2.9) is deferred, not dropped: the iOS preset stays, the code stays cross-platform, and the iPhone build must pass before the P8 TestFlight start (D-061). Narrows the P2 exit gate and stop rule to Android for now | Developer choice | 2026-12-14 | Locked |
 | D-064 | Shipped art may be **scripted vector art authored by the coding agent** (`tools/art/`), no image-generation model, nothing traced or taken from other games; ledger AI use `agent-scripted`; developer reviews each set and may repaint in Krita. Amends the art rules of D-003 and workflow §5.5 | Developer asked the agent to build the assets (plans/P1-art-and-animation.md) | 2026-12-14 | Proposed |
+| D-065 | **Art first, code later.** Art and animation are made and reviewed on their own (`tools/art/`, `art_src/`, `assets/`, Figma, previews). Nothing is wired into the game (`scripts/`, `scenes/`, `resources/`, `tests/`) until the developer approves that art set in chat. Every set passes the `art-reviewer` agent first | Developer rule | 2026-12-14 | Locked |
 
 ## Open (must be decided by the phase shown)
 

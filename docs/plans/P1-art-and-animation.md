@@ -1,6 +1,20 @@
 # Plan P1/P5/6.6: Art style, asset pipeline and animation
 
-Status: **Proposed** (2026-12-14). Needs developer approval, and D-064 below, before any asset work.
+Status: **Proposed** (2026-12-14, revised same day). Needs developer approval, and D-064/D-065
+below, before any asset work.
+
+## 0. Rule: art first, code later (D-065)
+
+This plan has two separate stages, and stage B never starts on its own:
+
+- **Stage A, art and animation only.** Make, review and fix the art. Allowed: `tools/art/`
+  (drawing code), `art_src/`, `assets/`, `docs/`, Figma, and preview sheets / preview videos
+  rendered outside the game. **Not allowed:** any change to `scripts/`, `scenes/`, `resources/`,
+  `tests/`, `project.godot` or the game's look in the running build.
+- **Stage B, put the art into the game.** Starts only when the developer approves a finished art
+  set in writing in chat ("approved: <set>"). Each set is approved separately.
+
+Every asset passes the art review (§10) before it is shown to the developer for approval.
 
 Covers roadmap 1.1–1.7 (style lock, vertical slice), the P5 asset list (workflow §5.3) and 6.6
 (swap graybox for art). Audio is in §8 as a later step.
@@ -94,7 +108,10 @@ anticipation must not delay the action the player is waiting for, and follow-thr
 input. So every item below is **visual only**: no damage, timing, speed or hitbox changes (balance
 stays frozen until the playtest).
 
-How it runs: characters are **frame-by-frame sprite sheets in atlases**, drawn through the existing
+Stage A makes these animations as frames and preview videos. Making them run in the game (frame
+index in the batches, the per-enemy freeze, trails in code, new FeelConfig values) is Stage B.
+
+How it runs (Stage B): characters are **frame-by-frame sprite sheets in atlases**, drawn through the existing
 MultiMesh batches (frame index per instance). Skeletal 2D rigs were ruled out: reported to drop to
 20–40 FPS with a few hundred rigs, and we need 150 enemies at 60 FPS. Small motions (lean, squash,
 settle, arcs) stay procedural on top of the frames, as 7.3 already does.
@@ -132,28 +149,39 @@ anticipation glow. All new numbers go in `FeelConfig` .tres and need approval li
 | Pickups | idle pulse 6, land squash 3, magnet stretch 2 |
 | VFX | hit spark 4, death poof 6, level-up 8, rare sparkle 6, biome wipe 8 |
 
-## 6. Checks (tests, so the style cannot drift)
+## 6. Checks (run in `tools/art/`, so the style cannot drift)
 
 - **Silhouette test:** every enemy and pickup rendered black at 64 px; overlap between any two types
   < 70 % (IoU). Fails the build otherwise.
 - **Value test:** median luminance of every actor ≥ 20 points above its biome ground.
 - **Palette test:** every opaque pixel's colour family is in the palette.
 - **Name and size lint** (roadmap 1.6): names, 2× sizes, atlases ≤ 2048, no `_ph` in release.
-- **Density scene** (roadmap 1.7): 150 animated enemies on each biome; FPS on the emulator now,
-  phone later.
+- **Crowd preview** (Stage A): a rendered still and a 10 s video of 150 animated enemies on each
+  biome, to judge readability in the busiest moment. The in-game density scene and FPS check
+  (roadmap 1.7) are Stage B.
 - Screenshot review of each set before it goes in.
 
-## 7. Order and commits
+## 7. Order
 
-1. Decision D-064 + docs (CLAUDE.md, workflow §5.5, ledger columns). 
-2. Pipeline core: palette, outline/rim/shading passes, atlas packer, `make art`, checks of §6. (1.6)
-3. Style sheet: hero + 3 enemies + pickups, still frames, side by side on the Jungle ground, for
-   approval of the look **before** animating. (1.1, 1.3, 1.4) ← developer review stop
-4. Figma: style page, colour/text styles, base UI kit. (1.2)
-5. Vertical slice animation (§5 list) + density scene + frame index in the batches. (1.5, 1.7)
-6. Animation principles in code: anticipation, trails, per-enemy freeze, arc numbers/drops. (FeelConfig values for approval)
-7. Swap graybox for art in the run (6.6), emulator check at 150 enemies.
-8. P5 remainder: Tank, Elite, biome tints and props, icons, VFX, then store art from gameplay.
+**Stage A (art only; each step ends with art review §10, then developer approval)**
+
+1. Decisions D-064, D-065 + docs (CLAUDE.md, workflow §5.5, ledger columns).
+2. Art tools: palette, outline/rim/shading passes, atlas packer, `make art`, the §6 checks,
+   preview-sheet and preview-video renderers. (1.6)
+3. **Style sheet:** hero + Chaser + Runner + pickups as stills on the Jungle ground, 64 px
+   silhouettes beside them. Locks the look. (1.1, 1.3, 1.4)
+4. Figma: style page, colour/text styles, base UI kit (designs only). (1.2)
+5. **Vertical-slice animation:** the §5 list for hero, Chaser, Runner, projectile, pickups,
+   hit/death VFX, as frame sheets + preview videos showing all five principles. (1.5)
+6. Crowd preview at 150 enemies per biome.
+7. P5 art: Tank, Elite, biome tints and props, icons, UI kit art, VFX, hub character, store art.
+
+**Stage B (only after "approved: <set>" for that set)**
+
+8. Frame index in the batches, density scene and FPS check. (1.7)
+9. Animation principles in code: anticipation, trails, per-enemy freeze, arc numbers/drops
+   (FeelConfig values proposed for approval, as in 7.3).
+10. Swap graybox for art (6.6), Figma theme into Godot (6.1/6.2), emulator check at 150 enemies.
 
 ## 8. Audio (later, separate approval)
 
@@ -167,3 +195,24 @@ commissioned.
 - "Our own style" is judged by people: the step-3 sheet is where the developer accepts or changes
   the rules in §3.
 - Frame atlases raise memory; budget one 2048² atlas per area, checked by the lint.
+
+## 10. Art review (industry-standard gate)
+
+A separate reviewer agent, `art-reviewer` (`.claude/agents/art-reviewer.md`), plays a senior game
+developer, 2D game designer and 2D animator. It reviews every set before the developer sees it and
+has not made the art, so it judges only what it is shown.
+
+- **Input:** the preview sheet (and preview video frames for animation), the style rules in §3,
+  the §6 check results, and the asset brief (role, states, size).
+- **It scores** (pass / fix / fail with a reason for each):
+  1. Readability at game size and in the crowd preview (silhouette, value, colour role).
+  2. Style match to §3 (outline, rim, shading, palette, proportions).
+  3. Design: does the look say what the thing does (threat level, speed, friend vs foe)?
+  4. Animation: the five principles, plus arcs, spacing/easing, loop seams, frame counts and
+     timing at the target fps, no popping or jitter.
+  5. Technical: names, 2× size, pivots, atlas fit, transparent edges with no halos.
+  6. Originality: nothing that reads as a copy of a known game's character or asset.
+- **Verdict:** PASS (goes to the developer), FIX (listed changes, back to the maker, then
+  re-review), or FAIL (redesign). At most 3 fix rounds, then it goes to the developer with the open
+  notes.
+- Review reports are kept in `docs/art_reviews/<set>-<date>.md`.

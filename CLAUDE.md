@@ -23,6 +23,7 @@ docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 - Made in Krita (sources in art_src/, .kra via LFS) and Figma (UI). Linear filtering; never mix with pixel art.
 - Names: chr_hero_run_03.png, enm_tank_death_05.png, ico_upg_magnet.png, ui_btn_primary_pressed.png
 - AI art only for moodboards/placeholders; log any AI use per asset.
+- Art first, code later (D-065): art and animation work touches only tools/art/, art_src/, assets/, docs/ and Figma. Wire a set into the game only after the developer approves it in chat. Every set passes the art-reviewer agent before the developer sees it.
 
 ## Folder layout
 scenes/ scripts/{managers,player,enemies,combat,pickups,upgrades,ui}/
