@@ -24,6 +24,8 @@ var _stats_grid: GridContainer
 var _content: VBoxContainer
 var _buying: bool = false
 var _just_bought: StringName = &""
+## Item whose detail is open in the equip list, or &"".
+var _open_item: StringName = &""
 
 
 func _ready() -> void:
@@ -71,12 +73,14 @@ func press_slot(slot: EquipmentData.Slot) -> void:
 func press_item(item: EquipmentData) -> void:
 	if model.choose_item(item):
 		Profile.save()
+	_open_item = &""
 	refresh()
 
 
 func press_clear_slot(slot: EquipmentData.Slot) -> void:
 	model.clear_slot(slot)
 	Profile.save()
+	_open_item = &""
 	refresh()
 
 
@@ -164,13 +168,61 @@ func _fill_equipment() -> void:
 
 func _fill_equip_list(slot: EquipmentData.Slot) -> void:
 	_content.add_child(_label(tr(HubModel.slot_key(slot))))
-	var items: Array[EquipmentData] = model.owned_for_slot(slot)
-	if items.is_empty():
+	var rows: Array[InventoryModel.Entry] = InventoryModel.entries(
+		Profile.data, catalog.equipment, slot
+	)
+	if _open_item != &"":
+		for e: InventoryModel.Entry in rows:
+			if e.item.id == _open_item:
+				_fill_item_detail(e)
+				return
+		_open_item = &""
+	if rows.is_empty():
 		_content.add_child(_label(tr("UI_NO_ITEMS")))
-	for item: EquipmentData in items:
-		_content.add_child(_button(tr(item.name_key), press_item.bind(item)))
+	for e: InventoryModel.Entry in rows:
+		var note: String = tr("UI_EQUIPPED")
+		if not e.equipped:
+			note = tr("UI_VS_EQUIPPED") % InventoryModel.amount_text(e.item.primary_op, e.delta)
+		var text: String = (
+			"%s  %s\n%s   %s" % [_rarity_text(e.rarity), tr(e.item.name_key), e.primary_text, note]
+		)
+		var b: Button = _button(text, press_open_item.bind(e.item.id))
+		b.name = "Item_%s" % e.item.id
+		b.custom_minimum_size.y = SHOP_ROW_HEIGHT
+		_content.add_child(b)
 	_content.add_child(_button(tr("UI_UNEQUIP"), press_clear_slot.bind(slot)))
 	_content.add_child(_button(tr("UI_BACK"), _close_list))
+
+
+## Item detail: rarity (symbol and label, not colour alone), both bonuses, Equip or Unequip.
+func _fill_item_detail(e: InventoryModel.Entry) -> void:
+	_content.add_child(_label(tr(e.item.name_key)))
+	_content.add_child(_label(_rarity_text(e.rarity)))
+	_content.add_child(_label(e.primary_text))
+	if e.secondary_text != "":
+		_content.add_child(_label(e.secondary_text))
+	if e.equipped:
+		var off: Button = _button(tr("UI_UNEQUIP"), press_clear_slot.bind(e.item.slot))
+		off.name = "UnequipButton"
+		_content.add_child(off)
+	else:
+		var on: Button = _button(tr("UI_EQUIP"), press_item.bind(e.item))
+		on.name = "EquipButton"
+		_content.add_child(on)
+	_content.add_child(_button(tr("UI_BACK"), press_open_item.bind(&"")))
+
+
+func press_open_item(id: StringName) -> void:
+	_open_item = id
+	refresh()
+
+
+static func _rarity_text(rarity: int) -> String:
+	return "%s %s" % [tr_static("UI_RARITY_ICON_%d" % rarity), tr_static("UI_RARITY_%d" % rarity)]
+
+
+static func tr_static(key: String) -> String:
+	return TranslationServer.translate(key)
 
 
 func _fill_upgrades() -> void:
@@ -204,6 +256,7 @@ func _fill_records() -> void:
 
 
 func _close_list() -> void:
+	_open_item = &""
 	model.close_equip_list()
 	refresh()
 
