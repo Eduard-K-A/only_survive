@@ -30,7 +30,7 @@ resources/{heroes,weapons,enemies,waves,biomes,upgrades,equipment,rewards}/
 assets/ art_src/ (not exported) tests/ tools/ docs/ addons/
 
 ## Never without asking
-- Edit project.godot or export presets
+- Edit project.godot or export presets. project.godot is kept in the format Godot writes itself (its own header comment, default values omitted), so opening the editor produces no diff. Don't add comments to it; this note lives here instead
 - Add plugins/addons, SDKs, network, ads, IAP, analytics
 - Touch keystores, signing, provisioning, store credentials (never commit secrets)
 - Change save schema without a migration + test
