@@ -8,6 +8,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - project.godot stored in the format Godot writes, so opening the editor leaves no diff
 
 ### Added
+- XP gems and coins drop from kills (seeded DropRoller), fly to the hero inside the pickup radius and fill the run level and run wallet with XP and coin gain applied; up to 300 on the ground, extra XP merges into the oldest gem; debug overlay shows level, XP and coins
 - First fight in the Run scene: seeded enemy spawning (EnemySpawner, pooled EnemyController) with elite warning and aura, contact damage with i-frames (PlayerHealth), and an auto-weapon (WeaponSystem, pooled Projectile) that fires at the nearest enemy with pierce and spread; hero death returns to the Hub; debug overlay shows HP
 - Graybox Run scene (scenes/run/run.tscn): floating touch joystick (JoystickLogic, TouchJoystick), hero moving at the move_speed stat inside a 3000 px arena with a following camera; Play opens it, Android Back or Esc (debug) returns to the Hub; arrow keys move in debug builds
 - `make apk`: debug APK through a Gradle build (min SDK 26, target 36); the build template in android/ is generated, not committed

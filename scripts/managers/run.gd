@@ -2,20 +2,24 @@ class_name Run
 extends Node2D
 ## Run scene root (roadmap 3.2-3.4). Owns the run's state and nodes, and is the only place that
 ## connects UI (joystick) to gameplay (player), so gameplay never references UI (S7).
-## Pickups, level-ups and HUD join in 3.6-3.9.
+## Level-up cards and HUD join in 3.8-3.9.
 
 const BALANCE: BalanceConfig = preload("res://resources/balance_config.tres")
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 const WAVES: WaveTable = preload("res://resources/waves/wave_table.tres")
+const REWARDS: RewardTable = preload("res://resources/rewards/reward_table.tres")
 
 var machine: RunStateMachine
 var stats: StatAggregator
 var health: PlayerHealth
+var progress: LevelProgress
+var drops: DropRoller
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var arena: Arena
 var player: PlayerController
 var spawner: EnemySpawner
 var weapon: WeaponSystem
+var pickups: PickupSystem
 var joystick: TouchJoystick
 
 var _exit_left_s: float = -1.0
@@ -32,14 +36,24 @@ func _ready() -> void:
 	health.died.connect(_on_player_died)
 	machine = RunStateMachine.new(BALANCE)
 	rng.seed = Debug.forced_seed if Debug.forced_seed >= 0 else randi()
+	progress = LevelProgress.new(BALANCE)
+	var items: Array[EquipmentData] = []
+	items.assign(catalog.equipment.values())
+	drops = DropRoller.new(REWARDS, items, rng)
 
 	arena = Arena.new()
 	arena.setup(BALANCE.arena_size)
 	add_child(arena)
 
+	pickups = PickupSystem.new()
+	pickups.setup(BALANCE)
+	pickups.collected.connect(_on_pickup_collected)
+	add_child(pickups)
+
 	spawner = EnemySpawner.new()
 	spawner.setup(WAVES, BALANCE, rng, catalog.enemies)
 	add_child(spawner)
+	spawner.killed.connect(_on_enemy_killed)
 	machine.wave_started.connect(func(_wave: int) -> void: spawner.on_wave_started())
 
 	weapon = WeaponSystem.new()
@@ -66,7 +80,9 @@ func _ready() -> void:
 	joystick.setup(CONTROLS, Profile.data.get("settings", {}))
 	ui.add_child(joystick)
 
-	EventBus.run_started.emit("run-%d" % rng.seed, rng.seed)
+	var run_id: String = "run-%d" % rng.seed
+	Economy.start_run(run_id)
+	EventBus.run_started.emit(run_id, rng.seed)
 	machine.start()
 
 
@@ -90,6 +106,9 @@ func _physics_process(delta: float) -> void:
 		arena.rect
 	)
 	weapon.step(delta, player.global_position, spawner.live_positions(), stats)
+	pickups.step(
+		delta, player.global_position, stats.get_stat(Stats.PICKUP_RADIUS), player.body_radius
+	)
 	health.tick(delta)
 	var contact: float = player.contact_damage()
 	if contact > 0.0 and not Debug.god_mode:
@@ -98,6 +117,10 @@ func _physics_process(delta: float) -> void:
 	Debug.enemy_count = spawner.live.size()
 	Debug.player_hp = health.hp
 	Debug.player_max_hp = health.max_hp
+	Debug.run_line = (
+		"Lv %d  XP %d/%d  Coins %d"
+		% [progress.level, progress.xp, progress.xp_required(), Economy.wallet.coins]
+	)
 
 
 ## Joystick output; in debug builds the arrow keys also work (emulator and desktop testing).
@@ -112,6 +135,28 @@ func _exit_tree() -> void:
 	Debug.enemy_count = 0
 	Debug.player_hp = 0
 	Debug.player_max_hp = 0
+	Debug.run_line = ""
+
+
+func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
+	var drop: DropRoller.Drop = drops.roll_enemy(enemy)
+	pickups.drop(PickupSystem.XP, drop.xp, at)
+	pickups.drop(PickupSystem.COIN, drop.coins, at)
+	# Diamonds and items have no pickup yet (4.x); they go straight to the run wallet.
+	Economy.add_diamonds(drop.diamonds)
+	if drop.item_id != &"":
+		Economy.add_item(drop.item_id, drop.item_rarity)
+
+
+func _on_pickup_collected(kind: StringName, amount: int) -> void:
+	if kind == PickupSystem.XP:
+		var xp: int = PickupRules.scaled(amount, stats.get_stat(Stats.XP_GAIN))
+		progress.add_xp(xp)
+		EventBus.xp_gained.emit(xp, progress.xp, progress.xp_required())
+	else:
+		var coins: int = PickupRules.scaled(amount, stats.get_stat(Stats.COIN_GAIN))
+		Economy.add_coins(coins)
+	EventBus.pickup_collected.emit(kind, amount)
 
 
 func _on_player_died() -> void:

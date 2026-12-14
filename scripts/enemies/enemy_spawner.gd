@@ -3,6 +3,9 @@ extends Node2D
 ## Spawns, moves and recycles enemies (roadmap 3.4 and the 3.5 node). Every decision comes from
 ## SpawnRules (seeded, tested); elites first show a warning circle for elite_telegraph_s.
 
+## For drops: the dead enemy's stats and where it died.
+signal killed(stats: EnemyStats, at: Vector2)
+
 const TELEGRAPH_COLOR: Color = Color(1.0, 0.8, 0.2, 0.6)
 const TELEGRAPH_WIDTH_PX: float = 6.0
 
@@ -96,6 +99,7 @@ func _spawn(s: EnemyStats, at: Vector2) -> EnemyController:
 func _on_enemy_died(enemy: EnemyController) -> void:
 	kills += 1
 	EventBus.enemy_killed.emit(enemy.stats.id, enemy.global_position, enemy.stats.is_elite)
+	killed.emit(enemy.stats, enemy.global_position)
 	live.erase(enemy)
 	_pool.release.call_deferred(enemy)
 

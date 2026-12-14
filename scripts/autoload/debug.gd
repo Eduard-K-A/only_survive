@@ -15,6 +15,8 @@ var enemy_count: int = 0
 ## Hero HP, set by the Run scene (shown until the HUD exists, 3.9).
 var player_hp: int = 0
 var player_max_hp: int = 0
+## Level, XP and run coins, set by the Run scene (until the HUD, 3.9).
+var run_line: String = ""
 ## Seed of the current run, set on EventBus.run_started.
 var run_seed: int = 0
 ## When >= 0, the next run uses this seed instead of a random one.
@@ -56,17 +58,20 @@ func _process(delta: float) -> void:
 	var frame_ms: float = Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 	var nodes: int = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
 	_stats_label.text = (
-		"FPS %d  |  %.1f ms\nNodes %d  |  Enemies %d\nHP %d/%d\nSeed %d  |  God %s"
-		% [
-			fps,
-			frame_ms,
-			nodes,
-			enemy_count,
-			player_hp,
-			player_max_hp,
-			run_seed,
-			"ON" if god_mode else "off",
-		]
+		(
+			"FPS %d  |  %.1f ms\nNodes %d  |  Enemies %d\nHP %d/%d\nSeed %d  |  God %s"
+			% [
+				fps,
+				frame_ms,
+				nodes,
+				enemy_count,
+				player_hp,
+				player_max_hp,
+				run_seed,
+				"ON" if god_mode else "off",
+			]
+		)
+		+ ("\n" + run_line if run_line != "" else "")
 	)
 
 
