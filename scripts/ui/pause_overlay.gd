@@ -118,7 +118,7 @@ func _on_run_exit_confirmed(_choice: PauseModel.View) -> void:
 
 func _title(key: String) -> Label:
 	var l: Label = _label(tr(key))
-	l.add_theme_font_size_override("font_size", TITLE_FONT_SIZE)
+	l.add_theme_font_size_override("font_size", UiText.px(TITLE_FONT_SIZE))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return l
 
@@ -126,7 +126,7 @@ func _title(key: String) -> Label:
 func _label(text: String) -> Label:
 	var l: Label = Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", FONT_SIZE)
+	l.add_theme_font_size_override("font_size", UiText.px(FONT_SIZE))
 	return l
 
 
@@ -135,6 +135,6 @@ func _button(key: String, on_press: Callable, node_name: String) -> Button:
 	b.name = node_name
 	b.text = tr(key)
 	b.custom_minimum_size.y = BUTTON_HEIGHT
-	b.add_theme_font_size_override("font_size", FONT_SIZE)
+	b.add_theme_font_size_override("font_size", UiText.px(FONT_SIZE))
 	b.pressed.connect(on_press)
 	return b

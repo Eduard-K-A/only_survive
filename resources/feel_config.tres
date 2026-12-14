@@ -16,4 +16,5 @@ damage_number_rise_s = 0.6
 damage_number_rise_px = 60.0
 damage_number_merge_s = 0.15
 damage_number_font_size = 32
+reduced_flash_strength = 0.35
 haptic_ms = 30

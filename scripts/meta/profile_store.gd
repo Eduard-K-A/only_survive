@@ -56,6 +56,8 @@ static func default_profile() -> Dictionary:
 			"screen_shake": true,
 			"joystick_side": "center",
 			"joystick_size": 1.0,
+			"reduced_motion": false,
+			"text_scale": 1.0,
 		},
 		"tutorial_done": false,
 		"last_settled_run_id": "",

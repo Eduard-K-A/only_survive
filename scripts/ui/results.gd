@@ -91,7 +91,7 @@ func _label(
 	var label: Label = Label.new()
 	label.text = text
 	label.horizontal_alignment = align
-	label.add_theme_font_size_override(&"font_size", size)
+	label.add_theme_font_size_override(&"font_size", UiText.px(size))
 	return label
 
 
@@ -100,6 +100,6 @@ func _button(node_name: String, key: String, on_press: Callable) -> Button:
 	b.name = node_name
 	b.text = tr(key)
 	b.custom_minimum_size = Vector2(0.0, BUTTON_HEIGHT)
-	b.add_theme_font_size_override(&"font_size", FONT_SIZE)
+	b.add_theme_font_size_override(&"font_size", UiText.px(FONT_SIZE))
 	b.pressed.connect(on_press)
 	return b

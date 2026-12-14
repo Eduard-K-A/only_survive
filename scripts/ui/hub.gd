@@ -275,7 +275,7 @@ func _on_currency_changed(_currency: StringName, _run: int, _banked: int) -> voi
 func _label(text: String) -> Label:
 	var l: Label = Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", FONT_SIZE)
+	l.add_theme_font_size_override("font_size", UiText.px(FONT_SIZE))
 	return l
 
 
@@ -283,7 +283,7 @@ func _button(text: String, on_press: Callable) -> Button:
 	var b: Button = Button.new()
 	b.text = text
 	b.custom_minimum_size.y = BUTTON_HEIGHT
-	b.add_theme_font_size_override("font_size", FONT_SIZE)
+	b.add_theme_font_size_override("font_size", UiText.px(FONT_SIZE))
 	b.pressed.connect(on_press)
 	return b
 
@@ -327,6 +327,12 @@ func _fill_settings() -> void:
 	)
 	side.name = "SideButton"
 	_content.add_child(side)
+	var text: Button = _button(
+		"%s: %d%%" % [tr("UI_SET_TEXT_SCALE"), roundi(_settings.text_scale() * 100.0)],
+		press_text_scale
+	)
+	text.name = "TextScaleButton"
+	_content.add_child(text)
 	var queued: bool = not bool(Profile.data.get("tutorial_done", true))
 	var replay: Button = _button(
 		tr("UI_TUT_REPLAY_SET") if queued else tr("UI_SET_REPLAY_TUTORIAL"), press_replay_tutorial
@@ -358,6 +364,12 @@ func press_toggle(key: String) -> void:
 	refresh()
 
 
+func press_text_scale() -> void:
+	_settings.next_text_scale()
+	Profile.save()
+	refresh()
+
+
 func press_side() -> void:
 	_settings.next_side()
 	Profile.save()
@@ -377,7 +389,7 @@ func press_reset() -> void:
 	if _reset_step > 2:
 		_reset_step = 0
 		Profile.reset()
-		SettingsModel.new(Profile.data, CONTROLS).apply_audio()
+		SettingsModel.new(Profile.data, CONTROLS).apply_all()
 		model = HubModel.new(catalog, Profile.data)
 	refresh()
 

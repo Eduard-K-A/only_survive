@@ -33,7 +33,7 @@ func boot() -> void:
 		return
 	_booted = true
 	Profile.load_from_disk()
-	SettingsModel.new(Profile.data, CONTROLS).apply_audio()
+	SettingsModel.new(Profile.data, CONTROLS).apply_all()
 	recovered_on_launch = Economy.recover_on_launch().settled
 	current_screen = Screen.HUB
 

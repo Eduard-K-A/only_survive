@@ -10,6 +10,8 @@ const XP_BAR_HEIGHT_PX: float = 16.0
 const SIDE_MARGIN_PX: float = 24.0
 const FONT_SIZE: int = 40
 const PAUSE_SIZE_PX: float = 96.0
+## Second-line offset as a multiple of the (scaled) font size.
+const LINE_SPACING: float = 1.2
 const BAR_WIDTH_PX: float = 260.0
 const BAR_HEIGHT_PX: float = 28.0
 const BG_COLOR: Color = Color(0.0, 0.0, 0.0, 0.35)
@@ -29,21 +31,29 @@ var _money_label: Label
 var _level_label: Label
 var _pause: Button
 var _pulse: float = 0.0
+## Left edge of the HP block; moves right of the pause button when the HUD is mirrored.
+var _left_px: float = SIDE_MARGIN_PX
 
 
-func setup(hud_model: HudModel) -> void:
+## `pause_left`: left-handed layout (joystick on the left, 7.4) puts the pause button top-left.
+func setup(hud_model: HudModel, pause_left: bool = false) -> void:
 	model = hud_model
+	if pause_left:
+		_left_px = SIDE_MARGIN_PX + PAUSE_SIZE_PX + SIDE_MARGIN_PX
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var inset: Vector4 = SafeArea.insets(self)
 	_top = inset.y
 	offset_left = inset.x
 	offset_right = -inset.z
-	_hp_label = _label(Vector2(SIDE_MARGIN_PX, _top + 64.0), HORIZONTAL_ALIGNMENT_LEFT)
+	_hp_label = _label(Vector2(_left_px, _top + 64.0), HORIZONTAL_ALIGNMENT_LEFT)
 	_wave_label = _label(Vector2(0.0, _top + 8.0), HORIZONTAL_ALIGNMENT_CENTER)
-	_time_label = _label(Vector2(0.0, _top + 56.0), HORIZONTAL_ALIGNMENT_CENTER)
+	_time_label = _label(
+		Vector2(0.0, _top + 8.0 + UiText.px(FONT_SIZE) * LINE_SPACING), HORIZONTAL_ALIGNMENT_CENTER
+	)
 	_money_label = _label(Vector2(0.0, _top + 8.0), HORIZONTAL_ALIGNMENT_RIGHT)
-	_money_label.offset_right = -(SIDE_MARGIN_PX + PAUSE_SIZE_PX + SIDE_MARGIN_PX)
+	if not pause_left:
+		_money_label.offset_right = -(SIDE_MARGIN_PX + PAUSE_SIZE_PX + SIDE_MARGIN_PX)
 	_level_label = _label(
 		Vector2(SIDE_MARGIN_PX, _top + STRIP_HEIGHT_PX + XP_BAR_HEIGHT_PX),
 		HORIZONTAL_ALIGNMENT_LEFT
@@ -51,10 +61,15 @@ func setup(hud_model: HudModel) -> void:
 	_pause = Button.new()
 	_pause.name = "PauseButton"
 	_pause.text = tr("UI_HUD_PAUSE")
-	_pause.add_theme_font_size_override(&"font_size", FONT_SIZE)
-	_pause.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_pause.offset_left = -(SIDE_MARGIN_PX + PAUSE_SIZE_PX)
-	_pause.offset_right = -SIDE_MARGIN_PX
+	_pause.add_theme_font_size_override(&"font_size", UiText.px(FONT_SIZE))
+	if pause_left:
+		_pause.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		_pause.offset_left = SIDE_MARGIN_PX
+		_pause.offset_right = SIDE_MARGIN_PX + PAUSE_SIZE_PX
+	else:
+		_pause.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		_pause.offset_left = -(SIDE_MARGIN_PX + PAUSE_SIZE_PX)
+		_pause.offset_right = -SIDE_MARGIN_PX
 	_pause.offset_top = _top + (STRIP_HEIGHT_PX - PAUSE_SIZE_PX) / 2.0
 	_pause.offset_bottom = _pause.offset_top + PAUSE_SIZE_PX
 	_pause.pressed.connect(pause_pressed.emit)
@@ -72,7 +87,7 @@ func _label(at: Vector2, align: HorizontalAlignment) -> Label:
 	label.offset_right = -SIDE_MARGIN_PX
 	label.offset_top = at.y
 	label.horizontal_alignment = align
-	label.add_theme_font_size_override(&"font_size", FONT_SIZE)
+	label.add_theme_font_size_override(&"font_size", UiText.px(FONT_SIZE))
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(label)
 	return label
@@ -99,7 +114,7 @@ func _draw() -> void:
 		return
 	var w: float = size.x
 	draw_rect(Rect2(0.0, 0.0, w, _top + STRIP_HEIGHT_PX), BG_COLOR)
-	var bar: Rect2 = Rect2(SIDE_MARGIN_PX, _top + 20.0, BAR_WIDTH_PX, BAR_HEIGHT_PX)
+	var bar: Rect2 = Rect2(_left_px, _top + 20.0, BAR_WIDTH_PX, BAR_HEIGHT_PX)
 	draw_rect(bar, BAR_BACK)
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * model.hp_ratio(), bar.size.y)), HP_COLOR)
 	var xp_bar: Rect2 = Rect2(0.0, _top + STRIP_HEIGHT_PX, w, XP_BAR_HEIGHT_PX)

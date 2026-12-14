@@ -14,6 +14,11 @@ const COLORS: Dictionary[StringName, Color] = {
 	&"runner": Color(0.35, 0.8, 0.45),
 	&"tank": Color(0.55, 0.4, 0.85),
 }
+const SHAPES: Dictionary[StringName, ShapeBatch.Shape] = {
+	&"chaser": ShapeBatch.Shape.CIRCLE,
+	&"runner": ShapeBatch.Shape.DIAMOND,
+	&"tank": ShapeBatch.Shape.SQUARE,
+}
 const DEFAULT_COLOR: Color = Color(0.7, 0.7, 0.7)
 const FLASH_COLOR: Color = Color(1.0, 1.0, 1.0)
 const AURA_COLOR: Color = Color(1.0, 0.8, 0.2)
@@ -69,11 +74,18 @@ func take_damage(amount: float) -> bool:
 	return false
 
 
-## Body colour this frame: white while the hit flash runs (roadmap 3.4).
-func draw_color() -> Color:
+## Body colour this frame: towards white while the hit flash runs (roadmap 3.4); `flash` < 1
+## softens it (Reduced motion, 7.4).
+func draw_color(flash: float = 1.0) -> Color:
+	var base: Color = COLORS.get(stats.id, DEFAULT_COLOR)
 	if _flash_left_s > 0.0:
-		return FLASH_COLOR
-	return COLORS.get(stats.id, DEFAULT_COLOR)
+		return base.lerp(FLASH_COLOR, flash)
+	return base
+
+
+## Shape per enemy type, so types differ by more than colour (colour-blind safety, 7.4).
+func draw_shape() -> ShapeBatch.Shape:
+	return SHAPES.get(stats.id, ShapeBatch.Shape.CIRCLE)
 
 
 ## 1 right after a hit, easing to 0 as the flash ends (squash on hit, 7.3).

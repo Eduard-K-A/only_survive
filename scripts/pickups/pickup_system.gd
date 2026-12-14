@@ -13,6 +13,12 @@ const ITEM: StringName = &"item"
 const RARITY_COLORS: Array[Color] = [
 	Color(0.85, 0.85, 0.85), Color(0.3, 0.6, 1.0), Color(0.8, 0.4, 1.0)
 ]
+## Item shape per rarity, so rarity is not shown by colour alone (7.4): common square,
+## rare diamond, epic star; rare and epic are drawn larger.
+const RARITY_SHAPES: Array[ShapeBatch.Shape] = [
+	ShapeBatch.Shape.SQUARE, ShapeBatch.Shape.DIAMOND, ShapeBatch.Shape.STAR
+]
+const RARITY_SIZES: Array[float] = [1.0, 1.3, 1.6]
 const GLOW_HZ: float = 1.5
 const GLOW_PX: float = 10.0
 const HALO_ALPHA: float = 0.35
@@ -116,8 +122,10 @@ func redraw() -> void:
 			_batch.add(positions[i], glow, halo, ShapeBatch.Shape.CIRCLE)
 	for i: int in count():
 		if kinds[i] == ITEM:
-			var c: Color = RARITY_COLORS[clampi(amounts[i], 0, RARITY_COLORS.size() - 1)]
-			_batch.add(positions[i], r, c, ShapeBatch.Shape.SQUARE)
+			var rarity: int = clampi(amounts[i], 0, RARITY_COLORS.size() - 1)
+			_batch.add(
+				positions[i], r * RARITY_SIZES[rarity], RARITY_COLORS[rarity], RARITY_SHAPES[rarity]
+			)
 		elif kinds[i] == XP:
 			_batch.add(positions[i], r, XP_COLOR, ShapeBatch.Shape.DIAMOND)
 		else:

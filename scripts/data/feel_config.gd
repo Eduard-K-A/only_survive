@@ -28,6 +28,10 @@ extends Resource
 @export var damage_number_merge_s: float = 0.15
 @export var damage_number_font_size: int = 32
 
+@export_group("Reduced motion")
+## How far the hit flash goes towards white with Reduced motion on (1 = full white).
+@export var reduced_flash_strength: float = 0.35
+
 @export_group("Haptics")
 @export var haptic_ms: int = 30
 
@@ -40,6 +44,8 @@ func validate() -> PackedStringArray:
 		errors.append("shake_max_px must be >= 0 and squash_amount in [0, 1)")
 	if damage_number_pool < 1 or damage_number_rise_s <= 0.0 or damage_number_merge_s < 0.0:
 		errors.append("damage numbers need pool >= 1, rise_s > 0, merge_s >= 0")
+	if reduced_flash_strength < 0.0 or reduced_flash_strength > 1.0:
+		errors.append("reduced_flash_strength must be in [0, 1]")
 	if haptic_ms < 0:
 		errors.append("haptic_ms must be >= 0")
 	return errors

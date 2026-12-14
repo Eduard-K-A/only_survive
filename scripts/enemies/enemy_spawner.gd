@@ -17,6 +17,8 @@ var kills: int = 0
 var spawn_time_scale: float = 1.0
 ## How much a hit enemy swells for a moment (squash on hit, 7.3); 0 = off.
 var hit_squash: float = 0.0
+## How far the hit flash goes towards white (Reduced motion lowers it, 7.4).
+var flash_strength: float = 1.0
 
 var _rules: SpawnRules
 var _config: BalanceConfig
@@ -84,8 +86,8 @@ func redraw_enemies() -> void:
 		_batch.add(
 			to_local(enemy.global_position),
 			enemy.stats.radius_px * (1.0 + hit_squash * enemy.hit_pulse()),
-			enemy.draw_color(),
-			ShapeBatch.Shape.CIRCLE
+			enemy.draw_color(flash_strength),
+			enemy.draw_shape()
 		)
 	_batch.end()
 

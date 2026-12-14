@@ -42,6 +42,8 @@ var hero_squash: Squash
 var damage_numbers: DamageNumbers
 var haptics: Haptics
 var camera: Camera2D
+## Reduced motion (7.4): no shake, hit-stop or squash, and a softer hit flash.
+var reduced_motion: bool = false
 var tutorial_view: TutorialOverlay
 
 var _stress: PerfStress
@@ -61,7 +63,8 @@ func _ready() -> void:
 	)
 	health.died.connect(_on_player_died)
 	var settings: Dictionary = Profile.data.get("settings", {})
-	shake = ScreenShake.new(FEEL, bool(settings.get("screen_shake", true)))
+	reduced_motion = bool(settings.get("reduced_motion", false))
+	shake = ScreenShake.new(FEEL, bool(settings.get("screen_shake", true)) and not reduced_motion)
 	hero_squash = Squash.new(FEEL)
 	damage_numbers = DamageNumbers.new(FEEL, bool(settings.get("damage_numbers", true)))
 	haptics = Haptics.new(FEEL, bool(settings.get("vibration", true)))
@@ -107,7 +110,8 @@ func _ready() -> void:
 	add_child(spawner)
 	spawner.killed.connect(_on_enemy_killed)
 	spawner.hit.connect(damage_numbers.add)
-	spawner.hit_squash = FEEL.squash_amount
+	spawner.hit_squash = 0.0 if reduced_motion else FEEL.squash_amount
+	spawner.flash_strength = FEEL.reduced_flash_strength if reduced_motion else 1.0
 	var numbers_view: DamageNumberView = DamageNumberView.new()
 	numbers_view.setup(damage_numbers, FEEL)
 	add_child(numbers_view)
@@ -143,7 +147,7 @@ func _ready() -> void:
 	toast_view.setup(toasts)
 	ui.add_child(toast_view)
 	var hud_view: Hud = Hud.new()
-	hud_view.setup(hud)
+	hud_view.setup(hud, str(settings.get("joystick_side", "center")) == "left")
 	hud_view.pause_pressed.connect(open_pause)
 	ui.add_child(hud_view)
 	var cards: LevelUpOverlay = LevelUpOverlay.new()
@@ -185,7 +189,7 @@ func _physics_process(delta: float) -> void:
 		return
 	tutorial.tick_move(delta, input != Vector2.ZERO)
 	var moving: bool = input != Vector2.ZERO
-	if moving != _was_moving:
+	if moving != _was_moving and not reduced_motion:
 		hero_squash.kick()
 		_was_moving = moving
 	hero_squash.tick(delta)
@@ -351,7 +355,7 @@ func _on_item_dropped(item_id: StringName, rarity: int) -> void:
 
 
 func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
-	if enemy.is_elite:
+	if enemy.is_elite and not reduced_motion:
 		hit_stop.request(FEEL.hitstop_s)
 		shake.add(FEEL.shake_elite_kill)
 	var drop: DropRoller.Drop = drops.roll_enemy(enemy)

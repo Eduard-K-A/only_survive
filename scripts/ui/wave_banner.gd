@@ -11,7 +11,7 @@ var model: WaveBannerModel
 func setup(banner: WaveBannerModel) -> void:
 	model = banner
 	horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_theme_font_size_override(&"font_size", FONT_SIZE)
+	add_theme_font_size_override(&"font_size", UiText.px(FONT_SIZE))
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_TOP_WIDE)
 	var safe_top: float = SafeArea.insets(self).y

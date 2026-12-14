@@ -15,6 +15,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - A permanent purchase no longer leaves the Hub on a stale copy of the profile (stale coins, unsaved equipment changes)
 
 ### Added
+- Accessibility: "Reduce flashing and shake" setting (no shake, hit-stop or squash, softer hit flash), text size 100/115/130%, enemy types and dropped-item rarities differ by shape (runner diamond, tank square; rare diamond, epic star), and a left-side joystick moves the pause button to the left
 - Game feel: hit-stop and camera shake on elite kills, shake and a short vibration when the hero is hit, a vibration on level-up, squash/stretch on the hero and on hit enemies, and pooled damage numbers that merge on the same enemy; shake, damage numbers and vibration follow their settings
 - First-run tutorial: hints to move, collect XP and pick an upgrade, advanced by doing each; spawns are slower until the first gem; Skip button, and Settings can replay it
 - Debug overlay shows frame-time percentiles, physics time, draw calls and live counts, and a Stress button measures a full-density minute

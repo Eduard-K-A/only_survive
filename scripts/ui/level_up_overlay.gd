@@ -56,7 +56,7 @@ func _show() -> void:
 	var title: Label = Label.new()
 	title.text = tr("UI_LEVEL_UP")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override(&"font_size", TITLE_FONT_SIZE)
+	title.add_theme_font_size_override(&"font_size", UiText.px(TITLE_FONT_SIZE))
 	_box.add_child(title)
 	var rows: Array[Dictionary] = model.rows()
 	for i: int in rows.size():
@@ -89,7 +89,7 @@ func _make_card(row: Dictionary) -> Button:
 		var label: Label = Label.new()
 		label.text = part[0]
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.add_theme_font_size_override(&"font_size", part[1])
+		label.add_theme_font_size_override(&"font_size", UiText.px(part[1]))
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		text.add_child(label)
 	card.add_child(text)

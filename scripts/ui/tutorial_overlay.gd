@@ -41,7 +41,7 @@ func setup(tutorial: TutorialModel, locate_gem: Callable, cards_shown: Callable)
 	_hint.name = "Hint"
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hint.add_theme_font_size_override(&"font_size", FONT_SIZE)
+	_hint.add_theme_font_size_override(&"font_size", UiText.px(FONT_SIZE))
 	_hint.add_theme_color_override(&"font_color", TEXT_COLOR)
 	_hint.add_theme_constant_override(&"outline_size", OUTLINE_PX)
 	_hint.add_theme_color_override(&"font_outline_color", Color.BLACK)
@@ -50,7 +50,7 @@ func setup(tutorial: TutorialModel, locate_gem: Callable, cards_shown: Callable)
 	skip_button = Button.new()
 	skip_button.name = "SkipTutorial"
 	skip_button.text = tr("UI_TUT_SKIP")
-	skip_button.add_theme_font_size_override(&"font_size", SKIP_FONT_SIZE)
+	skip_button.add_theme_font_size_override(&"font_size", UiText.px(SKIP_FONT_SIZE))
 	skip_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	var insets: Vector4 = SafeArea.insets(self)
 	skip_button.offset_top = insets.y + SKIP_TOP_PX

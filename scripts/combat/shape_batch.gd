@@ -4,7 +4,7 @@ extends MultiMeshInstance2D
 ## Each frame: begin(), add() per shape, end(). Capacity is fixed at setup; extra shapes are
 ## skipped rather than growing the buffer mid-run.
 
-enum Shape { CIRCLE, SQUARE, DIAMOND }
+enum Shape { CIRCLE, SQUARE, DIAMOND, STAR }
 
 const SHADER: Shader = preload("res://scripts/combat/shape_batch.gdshader")
 
