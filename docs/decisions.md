@@ -11,7 +11,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 |---|---|---|---|---|
 | D-001 | Title: **ONLY SURVIVE** (display uppercase; "Only Survive" in store metadata/bundle name) | Developer choice | 2026-12-13 | Locked |
 | D-002 | Single-player, offline, portrait 9:16, Android + iOS. No backend, ads, IAP, analytics or accounts in MVP | Scope; store privacy simplicity | 2026-12-07 | Locked |
-| D-003 | Original art only, chunky thick-outline cartoon style. Nothing copied from Brotato, Survivor.io or any other game | Legal; store review | 2026-12-07 | Locked |
+| D-003 | Original art only, chunky thick-outline cartoon style. Nothing copied from Brotato, Survivor.io or any other game | Legal; store review | 2026-12-07 | Superseded by D-066 (originality rule kept) |
 
 ## Engine & tooling
 
@@ -19,7 +19,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 |---|---|---|---|---|
 | D-010 | **Godot 4.8.stable.official.6b1d9928d**, Mobile renderer, Compatibility build as fallback test. Supersedes 4.7.x | Installed on dev Mac; no code existed yet | 2026-12-13 | Locked |
 | D-011 | GDScript, fully statically typed; no C#. GDExtension only if profiling proves a need | iOS export maturity; agent readability | 2026-12-07 | Locked |
-| D-012 | Art: **Krita** (all sprites, animation, environments, VFX, store art). UI: **Figma** (UI kit, icons, wireframes, styles) | Developer choice | 2026-12-13 | Locked |
+| D-012 | Art: **Krita** (all sprites, animation, environments, VFX, store art). UI: **Figma** (UI kit, icons, wireframes, styles) | Developer choice | 2026-12-13 | Amended by D-064 (AI agents produce, Krita for cleanup and touch-ups) |
 | D-013 | Test framework: **GdUnit4** (pinned version, headless in CI). GUT not used | Closes "GdUnit4 or GUT"; GdUnit4 has headless CLI + rich assertions | 2026-12-13 | Locked |
 | D-014 | Lint/format: gdtoolkit 4.x (`gdlint`, `gdformat`) in pre-commit and CI | Consistency for agent-written code | 2026-12-13 | Locked |
 | D-015 | Balance numbers live in `docs/balance_data.md` (human source) → `.tres` Resources (runtime source). Once .tres exist, they are canonical and the doc is regenerated from them | Single source of truth; no magic numbers | 2026-12-13 | Locked |
@@ -32,7 +32,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-021 | Wave transition: **automatic and non-blocking** (GDD §21.6). 1.5 s toast; next wave after 1.5 s while combat continues. The §3.4 wave banner/summary is removed | Survival rhythm | 2026-12-07 | Locked |
 | D-022 | Run state machine: `RUN_START → WAVE_ACTIVE ⇄ WAVE_TRANSITION`, overlays `LEVEL_UP` and `PAUSED` freeze sim + timer; `PLAYER_DEAD → RESULTS`. WAVE_TRANSITION does **not** freeze sim; it only holds spawning/timer | Merges GDD §3.2 and §22.3 | 2026-12-13 | Locked |
 | D-023 | Wave timer counts **active time only**; level-up, pause and app background never consume it | GDD §3.3 | 2026-12-07 | Locked |
-| D-024 | Healing pickup: **off by default** (data flag); decide in P7 playtests | Avoid luck-dependent survival | 2026-12-07 | Locked |
+| D-024 | Healing pickup: **off by default** (data flag); decide in P7 playtests | Avoid luck-dependent survival | 2026-12-07 | Superseded by D-067 |
 | D-025 | Upgrade rarity: **off in MVP** (all cards Common). Data field exists | GDD §6.5 says optional; reduces scope | 2026-12-13 | Locked |
 | D-026 | Pause → "Return to Camp" **ends the run and settles it** exactly like death (coins/diamonds/items banked). "Restart Run" also settles first | No silent reward loss; one settlement path | 2026-12-13 | Locked |
 | D-027 | Score = kills×10 + waves_completed×100 + survival_seconds×2 + coins_collected×5 (data-driven) | GDD §3.5 | 2026-12-07 | Locked |
@@ -79,8 +79,10 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-061 | Apple Developer and Play Console accounts are created **when publishing gets close**: Play Console by the start of P7 (identity verification can take days, and the 14-day test runs in P8); Apple Developer by the start of P8 (TestFlight). Until then, iPhone builds use free Apple ID signing (7-day profiles) | Defer cost until needed | 2026-12-13 | Locked |
 | D-062 | `balance_data.md` starting values approved | Developer approval | 2026-12-13 | Locked |
 | D-063 | **Android first.** Development and ⚑ checkpoints run on Android (emulator until a phone is available). iOS (task 2.9) is deferred, not dropped: the iOS preset stays, the code stays cross-platform, and the iPhone build must pass before the P8 TestFlight start (D-061). Narrows the P2 exit gate and stop rule to Android for now | Developer choice | 2026-12-14 | Locked |
-| D-064 | Shipped art may be **scripted vector art authored by the coding agent** (`tools/art/`), no image-generation model, nothing traced or taken from other games; ledger AI use `agent-scripted`; developer reviews each set and may repaint in Krita. Amends the art rules of D-003 and workflow §5.5 | Developer asked the agent to build the assets (plans/P1-art-and-animation.md) | 2026-12-14 | Proposed |
+| D-064 | **Shipped art is made by AI image agents, orchestrated by Claude.** Claude writes briefs from the art bible, runs the image agents, post-processes the results (background removal, palette lock, outline and size normalisation, frames, atlases), and logs every asset in the ledger with the tool and model used. Nothing traced or prompted with other games' assets or names. Every set passes `art-reviewer`, then the developer approves. Krita is used for cleanup and touch-ups. Replaces the "AI only for moodboards/placeholders" rule (workflow §5.5, CLAUDE.md) | Developer decision: Claude cannot hand-draw this style; developer assigns Claude as orchestrator | 2026-12-15 | Locked |
 | D-065 | **Art first, code later.** Art and animation are made and reviewed on their own (`tools/art/`, `art_src/`, `assets/`, Figma, previews). Nothing is wired into the game (`scripts/`, `scenes/`, `resources/`, `tests/`) until the developer approves that art set in chat. Every set passes the `art-reviewer` agent first | Developer rule | 2026-12-14 | Locked |
+| D-066 | **Art style = `docs/art_bible.md`**: hand-inked chibi dark fantasy, grayscale base with selective accent colors carrying gameplay meaning; six enemy archetypes (Speedster, Chaser, Runner, Tank, Elite, Boss); six biomes. Replaces the D-003 cartoon style and the workflow §5.1 palette. Original art only; the reference boards' made-up title is not a real game (confirmed by developer) | Developer decision | 2026-12-15 | Locked |
+| D-067 | **Healing pickup is in the game** (art bible §5 look). Drop rate and heal amount go in `balance_data.md` for approval at Stage B; until then balance stays frozen | Developer decision; replaces D-024 | 2026-12-15 | Locked |
 
 ## Open (must be decided by the phase shown)
 

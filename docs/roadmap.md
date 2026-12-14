@@ -409,7 +409,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 7.3 ✅ (emulator; phone pending, D-063) | Feel polish: hit-stop on elite kills, toggleable shake, squash/stretch, damage flash, haptics |
 | 7.4 ✅ (emulator; phone pending, D-063) | Accessibility: reduced shake/flash, shape + label rarity, left-handed joystick |
 | 7.5 ✅ (emulator; phone pending, D-063) | Interruption handling: calls and notifications pause the game and resume cleanly |
-| 7.6 | Decide healing pickup (D-024) from playtest data |
+| 7.6 | Tune the healing pickup (D-067) from playtest data |
 | 7.7 | 20-minute thermal soak on each phone |
 
 **Tests:** performance regression test: a seeded 150-enemy scene must stay under a frame-time threshold in CI (headless timing, used only as a trend). All earlier suites still green.

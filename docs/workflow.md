@@ -135,15 +135,9 @@
 
 ## 5. Phase P1 — Game asset creation & style lock
 
-### 5.1 Style bible (one page, first)
+### 5.1 Style bible
 
-- **Palette:** charcoal #2B2A2E outline/UI, cream #F3E6C8 text, danger red, XP green, coin gold, diamond cyan, rare purple, enemy plum; biome sets Jungle (olive/brown), Pyramid (sandstone/gold), Graveyard (charcoal/slate/fog teal).
-- **Outline:** charcoal, 6 px at 256 px source; UI panels 4 px at 1080-wide.
-- **Shading:** flat + one shadow + one highlight; light from top-left.
-- **Proportions:** chunky, big head (~40% of height), short limbs, big eyes.
-- **Readability:** player warm with rim light; enemies cool/plum; pickups saturated + glow; ground low-contrast.
-- **Silhouette test:** recognisable as a black shape at 64 px.
-- **Fonts:** condensed display + legible sans, both SIL OFL.
+Replaced by `docs/art_bible.md` (D-066). The old cartoon palette and rules are retired.
 
 ### 5.2 Technical specs
 
@@ -189,10 +183,7 @@
 
 ### 5.5 AI for art — rules
 
-- Fine for moodboards, color tests, silhouette ideas and graybox placeholders.
-- Shipped art: hand-made or substantially reworked by the developer.
-- Never prompt with or trace Brotato, Survivor.io or other games' assets or names.
-- Log AI use per asset in the ledger.
+Replaced by D-064: AI image agents make the art, Claude orchestrates and post-processes, every asset is logged with tool and model, nothing is prompted with or traced from other games. See `docs/plans/P1-art-and-animation.md`.
 
 **Gate:** vertical slice (hero, Chaser, Runner, XP gem, coin, Jungle A, HP/XP bars, joystick, one card) readable on the low-end phone in the density scene.
 
