@@ -35,6 +35,7 @@ var input_source: Callable
 var pause: PauseModel
 var pause_view: PauseOverlay
 
+var _stress: PerfStress
 var _exit_left_s: float = -1.0
 var _final_summary: RunSummary
 var _final_result: Settlement.Result
@@ -67,6 +68,7 @@ func _ready() -> void:
 	machine.wave_completed.connect(_on_wave_completed)
 	EventBus.debug_skip_wave.connect(machine.skip_wave)
 	EventBus.debug_level_up.connect(_debug_level_up)
+	EventBus.debug_stress.connect(_debug_stress)
 
 	arena = Arena.new()
 	arena.setup(BALANCE.arena_size)
@@ -170,7 +172,11 @@ func _physics_process(delta: float) -> void:
 	if contact > 0.0 and not Debug.god_mode:
 		health.take_hit(contact)
 	player.hurt = not health.can_be_hit() and not health.dead
+	if _stress != null and Debug.stress_left_s >= 0.0:
+		_stress.fill(spawner, pickups, machine.wave, player.global_position)
 	Debug.enemy_count = spawner.live.size()
+	Debug.projectile_count = weapon.live.size()
+	Debug.pickup_count = pickups.count()
 	Debug.player_hp = health.hp
 	Debug.player_max_hp = health.max_hp
 	Debug.run_line = (
@@ -198,6 +204,8 @@ func move_input() -> Vector2:
 func _exit_tree() -> void:
 	EventBus.debug_skip_wave.disconnect(machine.skip_wave)
 	EventBus.debug_level_up.disconnect(_debug_level_up)
+	EventBus.debug_stress.disconnect(_debug_stress)
+	Debug.stress_left_s = -1.0
 	GameFlow.back_requested_in_run.disconnect(open_pause)
 	EventBus.app_backgrounded.disconnect(open_pause)
 	EventBus.item_dropped.disconnect(_on_item_dropped)
@@ -313,6 +321,15 @@ func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
 
 
 ## Debug cheat: fills the current level as if XP were collected.
+## Debug stress capture (roadmap 7.2): god mode on, pools kept full for Debug.STRESS_S.
+func _debug_stress() -> void:
+	Debug.god_mode = true
+	var ids: Array[StringName] = []
+	ids.assign(catalog.enemies.keys())
+	_stress = PerfStress.new(rng, ids)
+	Debug.begin_stress()
+
+
 func _debug_level_up() -> void:
 	if machine.is_simulation_frozen():
 		return

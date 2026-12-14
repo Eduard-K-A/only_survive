@@ -37,6 +37,10 @@ func setup(config: BalanceConfig) -> void:
 	_rules = PickupRules.new(config.magnet_speed, config.magnet_accel)
 
 
+func capacity() -> int:
+	return _config.max_live_pickups
+
+
 func count() -> int:
 	return positions.size()
 

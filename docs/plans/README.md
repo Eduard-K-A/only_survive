@@ -24,7 +24,7 @@ under ~300 lines, emulator check before marking done (phone checks pending, D-06
 | 14 | [4.10 Finish pause menu](4.10-pause-finish.md) | Done |
 | 15 | [6.3 Settings](6.3-settings.md) | Done |
 | 16 | [6.4 Safe areas](6.4-safe-areas.md) | Done |
-| 17 | [7.2 Performance at density](7.2-performance.md) | Draft |
+| 17 | [7.2 Performance at density](7.2-performance.md) | Approved |
 | 18 | [6.5 First-run tutorial](6.5-tutorial.md) | Approved |
 | 19 | [7.3 Feel polish](7.3-feel.md) | Approved |
 | 20 | [7.4 Accessibility](7.4-accessibility.md) | Approved |
