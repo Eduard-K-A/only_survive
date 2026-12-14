@@ -32,6 +32,8 @@ var weapon: WeaponSystem
 var pickups: PickupSystem
 var joystick: TouchJoystick
 var hud: HudModel = HudModel.new()
+## Test hook (3.10): when set, replaces the joystick as the move input. func() -> Vector2.
+var input_source: Callable
 var pause: PauseModel
 var pause_view: PauseOverlay
 
@@ -176,6 +178,8 @@ func _physics_process(delta: float) -> void:
 
 ## Joystick output; in debug builds the arrow keys also work (emulator and desktop testing).
 func move_input() -> Vector2:
+	if input_source.is_valid():
+		return input_source.call()
 	if joystick.logic.active or not OS.is_debug_build():
 		return joystick.logic.output
 	return Input.get_vector(&"ui_left", &"ui_right", &"ui_up", &"ui_down")

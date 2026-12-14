@@ -278,7 +278,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 3.7 ✅ (emulator; phone ⚑ pending, D-063) | **RunManager state machine** ⚑ | D-022 states; exactly 45.0 active s; frozen on pause and level-up; transition non-blocking | Timer exactness, transitions, freeze | 3.5 |
 | 3.8 ✅ (emulator; phone ⚑ pending, D-063) | **XP + UpgradeManager + Level-Up (graybox UI)** ⚑ | XP curve; 3 distinct eligible cards; stack caps; fallback card; queued multi-level-ups; same choices after pause | Candidate generation, caps, fallback, queue | 3.1, 3.7 |
 | 3.9 ✅ (emulator; phone pending, D-063) | **Graybox HUD** | HP, timer, wave, coins, diamonds, pause button (functional) | — (visual) | 3.7 |
-| 3.10 | **Integration test: seeded 3-wave run** | Headless, fixed seed: 3 waves advance, no errors, deterministic kill count | Integration | 3.1–3.9 |
+| 3.10 ✅ | **Integration test: seeded 3-wave run** | Headless, fixed seed: 3 waves advance, no errors, deterministic kill count | Integration | 3.1–3.9 |
 
 **Sanity checks:** S1–S9; FPS on the debug overlay ≥ 55 on the mid-range phone with the wave cap reached (shapes only).
 
@@ -317,7 +317,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 4.7 ◐ | **Permanent upgrade shop** ★ | Validate wallet and cap; atomic deduct + level + save; max-level state | No mutation on failure, cost curve, persistence | 4.1, 3.1 |
 | 4.8 ◐ | **Equipment & inventory** ★ | `equipment_spec.md` in full | All spec tests | 4.2, 3.1 |
 | 4.9 ✅ | **Hub (graybox)** | Stats strip shows aggregated values; Play; tabs navigate; slots open equip list | Navigation smoke | 4.7, 4.8 |
-| 4.10 ◐ | **Pause overlay + run summary** | Freezes sim; restores level-up choices; Restart and Return confirm and settle (D-026) | Pause during level-up | 4.2 |
+| 4.10 ✅ (emulator; phone pending, D-063) | **Pause overlay + run summary** | Freezes sim; restores level-up choices; Restart and Return confirm and settle (D-026) | Pause during level-up | 4.2 |
 | 4.11 ✅ | **Simulator `tools/sim_run.gd`** | N seeded bot runs → CSV: death wave, level times, coins per run, upgrade picks | Runs headless in CI (small N) | 4.5 |
 
 **Sanity checks:** S1–S9. For every ★ task, the developer reads the diff line by line.

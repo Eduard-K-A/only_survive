@@ -11,9 +11,9 @@ under ~300 lines, emulator check before marking done (phone checks pending, D-06
 | 2 | [3.3/3.4 Weapon and enemies](3.3-3.4-weapon-enemies.md) | Done |
 | 3 | [3.6 Pickups](3.6-pickups.md) | Done |
 | 4 | [3.7 Waves](3.7-waves.md) | Done |
-| 5 | [3.8 Level-up cards](3.8-level-up.md) | Approved |
-| 6 | [3.9 Graybox HUD](3.9-hud.md) | Approved |
-| 7 | [3.10 Seeded 3-wave test](3.10-seeded-run-test.md) | Approved |
+| 5 | [3.8 Level-up cards](3.8-level-up.md) | Done |
+| 6 | [3.9 Graybox HUD](3.9-hud.md) | Done |
+| 7 | [3.10 Seeded 3-wave test](3.10-seeded-run-test.md) | Done |
 | — | **P3 gate: developer playtest on a phone** | Dev |
 | 8 | [4.3 Wave reward toasts](4.3-wave-reward-toasts.md) | Approved |
 | 9 | [4.4 Biomes](4.4-biomes.md) | Approved |
@@ -21,7 +21,7 @@ under ~300 lines, emulator check before marking done (phone checks pending, D-06
 | 11 | [4.6 Lifecycle and recovery](4.6-lifecycle.md) | Approved |
 | 12 | [4.7 Permanent shop](4.7-permanent-shop.md) | Approved |
 | 13 | [4.8 Equipment and inventory](4.8-equipment.md) | Approved |
-| 14 | [4.10 Finish pause menu](4.10-pause-finish.md) | Approved |
+| 14 | [4.10 Finish pause menu](4.10-pause-finish.md) | Done |
 | 15 | [6.3 Settings](6.3-settings.md) | Approved |
 | 16 | [6.4 Safe areas](6.4-safe-areas.md) | Approved |
 | 17 | [6.5 First-run tutorial](6.5-tutorial.md) | Approved |
