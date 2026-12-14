@@ -107,6 +107,13 @@ func move_input() -> Vector2:
 	return Input.get_vector(&"ui_left", &"ui_right", &"ui_up", &"ui_down")
 
 
+func _exit_tree() -> void:
+	# The debug overlay outlives the run; clear what only a run can show.
+	Debug.enemy_count = 0
+	Debug.player_hp = 0
+	Debug.player_max_hp = 0
+
+
 func _on_player_died() -> void:
 	machine.player_died()
 	EventBus.player_died.emit()
