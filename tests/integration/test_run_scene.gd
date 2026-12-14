@@ -1,5 +1,5 @@
 # Run scene smoke (roadmap 3.2): it builds, a joystick drag moves the player at stat speed,
-# edges hold, pause freezes, and Back/Esc return to the Hub.
+# edges hold, pause freezes, and Back/Esc open the pause menu (3.9).
 extends GdUnitTestSuite
 
 const RUN_SCENE: PackedScene = preload("res://scenes/run/run.tscn")
@@ -63,11 +63,14 @@ func test_paused_run_does_not_move() -> void:
 	assert_vector(run.player.global_position).is_equal(start)
 
 
-func test_back_returns_to_hub() -> void:
+func test_back_opens_pause_menu() -> void:
+	var run: Run = _run()
 	GameFlow.start_run()
-	assert_int(GameFlow.current_screen).is_equal(GameFlow.Screen.RUN)
 	GameFlow._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
-	assert_int(GameFlow.current_screen).is_equal(GameFlow.Screen.HUB)
+	assert_int(GameFlow.current_screen).is_equal(GameFlow.Screen.RUN)
+	assert_int(run.pause.view).is_equal(PauseModel.View.MENU)
+	assert_bool(run.machine.is_simulation_frozen()).is_true()
+	GameFlow.return_to_hub()
 
 
 func test_play_requested_starts_run() -> void:

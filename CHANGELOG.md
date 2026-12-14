@@ -5,9 +5,11 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
+- Android Back and Esc in a run now open the pause menu instead of returning to the Hub
 - project.godot stored in the format Godot writes, so opening the editor leaves no diff
 
 ### Added
+- Graybox HUD: HP bar with low-HP warning, wave and time left, coins and diamonds, XP bar and level, and a pause button that opens the pause menu (Restart / Return to Camp settle once)
 - Level-up cards: a filled level freezes the run and offers three upgrade cards (graybox overlay, 0.3 s tap delay); picks apply at once, including Vitality, Armor, Patch Up and Regeneration
 - Waves in the run: each cleared wave pays its seeded reward (coins, diamonds, items) into the run wallet and snapshots it; a "Wave N" / "Wave N complete" banner fades over the transition; debug overlay shows wave and time left; Skip wave cheat works
 - XP gems and coins drop from kills (seeded DropRoller), fly to the hero inside the pickup radius and fill the run level and run wallet with XP and coin gain applied; up to 300 on the ground, extra XP merges into the oldest gem; debug overlay shows level, XP and coins

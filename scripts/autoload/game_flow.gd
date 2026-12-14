@@ -2,6 +2,9 @@ extends Node
 ## Screen transitions (Boot -> Hub <-> Run -> Results) and app lifecycle.
 ## Results arrive in P4 (4.5); for now a run returns to the Hub.
 
+## Android Back pressed during a run; the Run opens its pause menu.
+signal back_requested_in_run
+
 enum Screen { BOOT, HUB, RUN, RESULTS }
 
 const HUB_SCENE: String = "res://scenes/main.tscn"
@@ -49,9 +52,9 @@ func _notification(what: int) -> void:
 		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED:
 			EventBus.app_resumed.emit()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
-			# Android Back (quit_on_go_back is off): a run returns to the Hub until the pause
-			# menu exists (3.9); anywhere else Back closes the app, as Android users expect.
+			# Android Back (quit_on_go_back is off): in a run it opens the pause menu; anywhere
+			# else Back closes the app, as Android users expect.
 			if current_screen == Screen.RUN:
-				return_to_hub()
+				back_requested_in_run.emit()
 			elif switch_scenes:
 				get_tree().quit()

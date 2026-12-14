@@ -12,6 +12,7 @@ const BIOME_PATHS: Array[String] = [
 	"res://resources/biomes/biome_pyramid.tres",
 	"res://resources/biomes/biome_graveyard.tres",
 ]
+const PAUSE_SCENE: PackedScene = preload("res://scenes/pause_overlay.tscn")
 const REWARDS: RewardTable = preload("res://resources/rewards/reward_table.tres")
 
 var machine: RunStateMachine
@@ -30,6 +31,9 @@ var spawner: EnemySpawner
 var weapon: WeaponSystem
 var pickups: PickupSystem
 var joystick: TouchJoystick
+var hud: HudModel = HudModel.new()
+var pause: PauseModel
+var pause_view: PauseOverlay
 
 var _exit_left_s: float = -1.0
 
@@ -104,9 +108,19 @@ func _ready() -> void:
 	var banner_view: WaveBanner = WaveBanner.new()
 	banner_view.setup(banner)
 	ui.add_child(banner_view)
+	var hud_view: Hud = Hud.new()
+	hud_view.setup(hud)
+	hud_view.pause_pressed.connect(open_pause)
+	ui.add_child(hud_view)
 	var cards: LevelUpOverlay = LevelUpOverlay.new()
 	cards.setup(level_up)
 	ui.add_child(cards)
+	pause = PauseModel.new(machine, Economy.settle_run)
+	pause.run_exit_confirmed.connect(_on_run_exit_confirmed)
+	pause_view = PAUSE_SCENE.instantiate() as PauseOverlay
+	pause_view.setup(pause)
+	ui.add_child(pause_view)
+	GameFlow.back_requested_in_run.connect(open_pause)
 
 	var run_id: String = "run-%d" % rng.seed
 	Economy.start_run(run_id)
@@ -121,6 +135,7 @@ func _physics_process(delta: float) -> void:
 			GameFlow.return_to_hub()
 		return
 	machine.tick(delta)
+	_fill_hud()
 	var frozen: bool = machine.is_simulation_frozen()
 	player.move(move_input(), stats.get_stat(Stats.MOVE_SPEED), delta, arena.rect, frozen)
 	if frozen:
@@ -169,11 +184,56 @@ func move_input() -> Vector2:
 func _exit_tree() -> void:
 	EventBus.debug_skip_wave.disconnect(machine.skip_wave)
 	EventBus.debug_level_up.disconnect(_debug_level_up)
+	GameFlow.back_requested_in_run.disconnect(open_pause)
 	# The debug overlay outlives the run; clear what only a run can show.
 	Debug.enemy_count = 0
 	Debug.player_hp = 0
 	Debug.player_max_hp = 0
 	Debug.run_line = ""
+
+
+func _fill_hud() -> void:
+	hud.hp = health.hp
+	hud.max_hp = health.max_hp
+	hud.wave = machine.wave
+	hud.time_left_s = machine.wave_time_left_s()
+	hud.level = progress.level
+	hud.xp = progress.xp
+	hud.xp_required = progress.xp_required()
+	hud.coins = Economy.wallet.coins
+	hud.diamonds = Economy.wallet.diamonds
+
+
+## Final or current numbers of this run (pause menu now, Results in 4.5).
+func build_summary() -> RunSummary:
+	var s: RunSummary = RunSummary.new()
+	s.run_id = Economy.wallet.run_id
+	s.run_seed = rng.seed
+	s.wave_reached = machine.wave
+	s.waves_completed = machine.waves_completed
+	s.survival_s = int(machine.survival_time_s)
+	s.kills = spawner.kills
+	s.coins = Economy.wallet.coins
+	s.diamonds = Economy.wallet.diamonds
+	for item: Dictionary in Economy.wallet.items:
+		s.item_ids.append(StringName(str(item.get("id", ""))))
+	s.upgrade_ids = upgrades.chosen_ids()
+	s.compute_score(BALANCE)
+	return s
+
+
+func open_pause() -> void:
+	if machine.state == RunStateMachine.State.PLAYER_DEAD:
+		return
+	if pause.view == PauseModel.View.CLOSED:
+		pause_view.show_pause(build_summary())
+
+
+func _on_run_exit_confirmed(choice: PauseModel.View) -> void:
+	if choice == PauseModel.View.CONFIRM_RESTART:
+		GameFlow.start_run()
+	else:
+		GameFlow.return_to_hub()
 
 
 func _on_wave_started(wave: int) -> void:
@@ -250,6 +310,6 @@ func _on_player_died() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Debug builds: Esc goes back to the Hub, like Android Back (until the pause menu, 3.9).
-	if OS.is_debug_build() and event.is_action_pressed(&"ui_cancel"):
-		GameFlow.return_to_hub()
+	# Esc opens the pause menu, like Android Back (desktop and emulator testing).
+	if event.is_action_pressed(&"ui_cancel"):
+		open_pause()
