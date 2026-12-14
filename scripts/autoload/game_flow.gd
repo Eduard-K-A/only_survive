@@ -1,11 +1,20 @@
 extends Node
 ## Screen transitions (Boot -> Hub <-> Run -> Results) and app lifecycle.
-## Stub for P2; screens are wired up in P4 (roadmap 4.9).
+## Results arrive in P4 (4.5); for now a run returns to the Hub.
 
 enum Screen { BOOT, HUB, RUN, RESULTS }
 
+const HUB_SCENE: String = "res://scenes/main.tscn"
+const RUN_SCENE: String = "res://scenes/run/run.tscn"
+
 var current_screen: Screen = Screen.BOOT
+## Tests turn this off so a transition never replaces the test runner's scene.
+var switch_scenes: bool = true
 var _booted: bool = false
+
+
+func _ready() -> void:
+	EventBus.play_requested.connect(start_run)
 
 
 ## Loads the profile and finishes any run that crashed before settling. Safe to call twice:
@@ -19,9 +28,27 @@ func boot() -> void:
 	current_screen = Screen.HUB
 
 
+func start_run() -> void:
+	_go(Screen.RUN, RUN_SCENE)
+
+
+func return_to_hub() -> void:
+	_go(Screen.HUB, HUB_SCENE)
+
+
+func _go(screen: Screen, path: String) -> void:
+	current_screen = screen
+	if switch_scenes:
+		get_tree().change_scene_to_file.call_deferred(path)
+
+
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
 			EventBus.app_backgrounded.emit()
 		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED:
 			EventBus.app_resumed.emit()
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			# Android Back: leave a run for the Hub (until the pause menu, 3.9).
+			if current_screen == Screen.RUN:
+				return_to_hub()

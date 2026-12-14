@@ -13,6 +13,8 @@ extends Resource
 @export var pickup_radius_max: float = 240.0
 @export var iframes_s: float = 0.5
 @export var hp_regen: float = 0.0
+## Collision and arena-edge radius of the hero body.
+@export var body_radius_px: float = 32.0
 
 
 func validate() -> PackedStringArray:
@@ -29,6 +31,8 @@ func validate() -> PackedStringArray:
 		errors.append("move_speed must be in (0, move_speed_max]")
 	if pickup_radius <= 0.0 or pickup_radius > pickup_radius_max:
 		errors.append("pickup_radius must be in (0, pickup_radius_max]")
+	if body_radius_px <= 0.0:
+		errors.append("body_radius_px must be > 0")
 	if iframes_s < 0.0:
 		errors.append("iframes_s must be >= 0")
 	return errors

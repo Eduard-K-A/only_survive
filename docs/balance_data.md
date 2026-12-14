@@ -17,6 +17,7 @@
 | HP regen | 0 HP/s | [C] |
 | Move speed clamp (max) | 400 px/s | [C] |
 | Pickup radius clamp (max) | 240 px | [C] |
+| Body radius (collision, arena edge) | 32 px | [C], added in 3.2 |
 
 ## Weapon (`WeaponData`) — one MVP weapon, original name TBD (O-002)
 

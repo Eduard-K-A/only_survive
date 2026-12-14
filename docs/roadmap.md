@@ -270,7 +270,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | ID | System | Acceptance criteria | Tests | Depends on |
 |---|---|---|---|---|
 | 3.1 ✅ | **StatAggregator** | base + permanent + equipment + run layers; add within a layer, multiply between layers; clamps | Table-driven stat tests | 2.5 |
-| 3.2 | **Joystick + PlayerController** ⚑ | Bottom-center floating zone, safe-area aware, analog, dead zone and radius from data, left-handed hook; camera follow; arena bounds | Vector maths, dead zone, clamp | 3.1 |
+| 3.2 ◐ | **Joystick + PlayerController** ⚑ | Bottom-center floating zone, safe-area aware, analog, dead zone and radius from data, left-handed hook; camera follow; arena bounds | Vector maths, dead zone, clamp | 3.1 |
 | 3.3 ◐ logic | **WeaponSystem** | Nearest target in range (squared distance), cooldown, pooled projectiles, pierce, spread for count > 1 | Targeting, cooldown timing | 3.1, 2.6 |
 | 3.4 | **EnemyController ×4** ⚑ | Steering to player, contact damage + player i-frames, hit flash, death → `enemy_killed`; Elite aura + telegraph | HP/damage, i-frames, elite multipliers | 3.1 |
 | 3.5 ◐ logic | **EnemySpawner + WaveConfig** | Off-screen ring ≥ 600 px, interval clamp, mix weights, live cap, pooling, HP/damage scaling | Spawn distance, cap never exceeded, mix distribution (seeded) | 3.4 |
