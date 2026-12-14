@@ -29,6 +29,8 @@
 | Projectile speed | 900 px/s | [C] |
 | Pierce | 0 | [C] |
 | Projectile count | 1 (spread 10° per extra projectile) | [C] |
+| Projectile radius (hit size) | 10 px | [C], added in 3.3 |
+| Projectiles alive at once (pool) | 200 | architecture.md |
 | Projectile lifetime | 0.8 s | [C] |
 | Extra Projectile damage penalty | −15% per extra projectile | [C] |
 

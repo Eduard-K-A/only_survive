@@ -2,7 +2,7 @@ class_name Run
 extends Node2D
 ## Run scene root (roadmap 3.2-3.4). Owns the run's state and nodes, and is the only place that
 ## connects UI (joystick) to gameplay (player), so gameplay never references UI (S7).
-## Weapon (3.3), pickups and HUD join in 3.3-3.9.
+## Pickups, level-ups and HUD join in 3.6-3.9.
 
 const BALANCE: BalanceConfig = preload("res://resources/balance_config.tres")
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
@@ -15,6 +15,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var arena: Arena
 var player: PlayerController
 var spawner: EnemySpawner
+var weapon: WeaponSystem
 var joystick: TouchJoystick
 
 var _exit_left_s: float = -1.0
@@ -40,6 +41,10 @@ func _ready() -> void:
 	spawner.setup(WAVES, BALANCE, rng, catalog.enemies)
 	add_child(spawner)
 	machine.wave_started.connect(func(_wave: int) -> void: spawner.on_wave_started())
+
+	weapon = WeaponSystem.new()
+	weapon.setup(catalog.weapon)
+	add_child(weapon)
 
 	player = PlayerController.new()
 	player.name = "Player"
@@ -84,6 +89,7 @@ func _physics_process(delta: float) -> void:
 		get_viewport_rect().size / 2.0,
 		arena.rect
 	)
+	weapon.step(delta, player.global_position, spawner.live_positions(), stats)
 	health.tick(delta)
 	var contact: float = player.contact_damage()
 	if contact > 0.0 and not Debug.god_mode:

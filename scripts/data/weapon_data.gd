@@ -14,6 +14,9 @@ extends Resource
 @export var projectile_count: int = 1
 @export var spread_deg: float = 10.0
 @export var extra_projectile_damage_penalty: float = 0.15
+@export var projectile_radius_px: float = 10.0
+## Pool size: projectiles alive at once (architecture.md "Pooling").
+@export var max_live_projectiles: int = 200
 
 
 func validate() -> PackedStringArray:
@@ -30,4 +33,6 @@ func validate() -> PackedStringArray:
 		errors.append("pierce must be >= 0 and projectile_count >= 1")
 	if extra_projectile_damage_penalty < 0.0 or extra_projectile_damage_penalty >= 1.0:
 		errors.append("extra_projectile_damage_penalty must be in [0, 1)")
+	if projectile_radius_px <= 0.0 or max_live_projectiles < 1:
+		errors.append("projectile_radius_px must be > 0 and max_live_projectiles >= 1")
 	return errors

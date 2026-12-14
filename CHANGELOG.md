@@ -8,6 +8,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - project.godot stored in the format Godot writes, so opening the editor leaves no diff
 
 ### Added
+- First fight in the Run scene: seeded enemy spawning (EnemySpawner, pooled EnemyController) with elite warning and aura, contact damage with i-frames (PlayerHealth), and an auto-weapon (WeaponSystem, pooled Projectile) that fires at the nearest enemy with pierce and spread; hero death returns to the Hub; debug overlay shows HP
 - Graybox Run scene (scenes/run/run.tscn): floating touch joystick (JoystickLogic, TouchJoystick), hero moving at the move_speed stat inside a 3000 px arena with a following camera; Play opens it, Android Back or Esc (debug) returns to the Hub; arrow keys move in debug builds
 - `make apk`: debug APK through a Gradle build (min SDK 26, target 36); the build template in android/ is generated, not committed
 - Android and iOS debug export presets (app ID com.eduardking.onlysurvive, arm64, no permissions); signing comes from editor settings, never the repo
