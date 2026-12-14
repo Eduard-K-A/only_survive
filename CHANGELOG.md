@@ -8,6 +8,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - project.godot stored in the format Godot writes, so opening the editor leaves no diff
 
 ### Added
+- `make apk`: debug APK through a Gradle build (min SDK 26, target 36); the build template in android/ is generated, not committed
 - Android and iOS debug export presets (app ID com.eduardking.onlysurvive, arm64, no permissions); signing comes from editor settings, never the repo
 - Graybox pause overlay (scenes/pause_overlay.tscn, PauseModel): freezes the run, run summary (wave, time, kills, currencies, items, upgrades), Restart and Return to Camp ask first and settle the run before leaving (D-026); keeps level-up choices across pause
 - Graybox Hub (scenes/hub.tscn, HubModel, GameCatalog, GameFlow.boot): stats strip, Play, Gear/Upgrades/Records/Settings tabs, slot equip lists; main scene now shows the Hub.
