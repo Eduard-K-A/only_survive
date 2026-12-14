@@ -22,4 +22,6 @@ stress costs ~0.15 ms per physics step and ~0.8 ms physics frame time, before an
   plan's grid / enemies-as-data steps are not needed for the current caps. They come back
   if the phone profile shows CPU-bound frames or the caps are raised (plan 7.2, stop rule).
 - Remaining 65 draws: arena floor, 40 biome props (one draw each), HUD and debug overlay.
+- Props batched too (one `ShapeBatch`, filled once per wave): a normal wave with the overlay
+  open now takes 30 draw calls, and 42 under stress with the level-up cards on screen.
 - p99 33 ms in "after" includes the level-up overlay that was open for part of the capture.

@@ -26,6 +26,7 @@ func test_first_wave_uses_jungle() -> void:
 	var run: Run = _run()
 	assert_str(String(run.biome_view.current.id)).is_equal("jungle")
 	assert_int(run.biome_view.props.size()).is_greater(0)
+	assert_int(run.biome_view.drawn_count()).is_equal(run.biome_view.props.size())
 
 
 func test_biome_changes_at_4_and_7_and_rotates_at_10() -> void:

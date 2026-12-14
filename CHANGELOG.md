@@ -5,6 +5,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
+- Biome props are drawn in one batched draw call instead of one per prop
 - Enemies, projectiles and pickups are each drawn in one batched draw call; at 150 enemies and 300 pickups the emulator went from about 2 FPS to 60 FPS
 - Android Back and Esc in a run now open the pause menu instead of returning to the Hub
 - project.godot stored in the format Godot writes, so opening the editor leaves no diff

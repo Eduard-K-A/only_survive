@@ -2,7 +2,8 @@ class_name BiomeManager
 extends Node2D
 ## Shows which biome the run is in (roadmap 4.4): the floor takes the biome colour (cross-faded
 ## on a change) and each wave places graybox props from a per-wave seed, so the same run seed
-## always gives the same layout. Props are drawn, not nodes, and never collide (MVP).
+## always gives the same layout. Props are drawn in one batch (7.2), not nodes, and never
+## collide (MVP).
 
 ## How dark the floor is compared with the biome's ground tint.
 const FLOOR_DARKEN: float = 0.72
@@ -20,6 +21,7 @@ var _arena: Arena
 var _from: Color
 var _to: Color
 var _fade_left_s: float = 0.0
+var _batch: ShapeBatch
 
 
 func setup(config: BalanceConfig, schedule: BiomeSchedule, arena: Arena) -> void:
@@ -28,6 +30,9 @@ func setup(config: BalanceConfig, schedule: BiomeSchedule, arena: Arena) -> void
 	_arena = arena
 	z_index = 1
 	_arena.z_index = 0
+	_batch = ShapeBatch.new()
+	_batch.setup(_config.props_per_wave)
+	add_child(_batch)
 
 
 func on_wave_started(wave: int, run_seed: int, hero: Vector2) -> void:
@@ -69,16 +74,19 @@ func _place_props(prop_seed: int, hero: Vector2) -> void:
 		if at.distance_squared_to(hero) < safe_sq:
 			continue
 		props.append([at, r, shape])
-	queue_redraw()
+	_redraw()
 
 
-func _draw() -> void:
-	if current == null:
-		return
+func _redraw() -> void:
+	_batch.begin()
 	for p: Array in props:
-		var at: Vector2 = p[0]
-		var r: float = p[1]
-		if int(p[2]) == 0:
-			draw_circle(at, r, current.prop_color)
-		else:
-			draw_rect(Rect2(at - Vector2(r, r), Vector2(r, r) * 2.0), current.prop_color)
+		var shape: ShapeBatch.Shape = (
+			ShapeBatch.Shape.CIRCLE if int(p[2]) == 0 else ShapeBatch.Shape.SQUARE
+		)
+		_batch.add(p[0], p[1], current.prop_color, shape)
+	_batch.end()
+
+
+## Number of props in the batch (for tests and the debug overlay).
+func drawn_count() -> int:
+	return _batch.count()

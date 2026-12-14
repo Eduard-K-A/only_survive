@@ -8,6 +8,9 @@ enum Shape { CIRCLE, SQUARE, DIAMOND }
 
 const SHADER: Shader = preload("res://scripts/combat/shape_batch.gdshader")
 
+## Half-size of the batch's bounds; far larger than any arena.
+const CULL_EXTENT_PX: float = 100000.0
+
 var _count: int = 0
 
 
@@ -21,6 +24,11 @@ func setup(capacity: int) -> void:
 	mm.mesh = quad
 	mm.instance_count = maxi(capacity, 1)
 	mm.visible_instance_count = 0
+	# Never cull the batch: its shapes span the whole arena and change every frame.
+	mm.custom_aabb = AABB(
+		Vector3(-CULL_EXTENT_PX, -CULL_EXTENT_PX, -1.0),
+		Vector3(CULL_EXTENT_PX * 2.0, CULL_EXTENT_PX * 2.0, 2.0)
+	)
 	multimesh = mm
 	var mat: ShaderMaterial = ShaderMaterial.new()
 	mat.shader = SHADER
