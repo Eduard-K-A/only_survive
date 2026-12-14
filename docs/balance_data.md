@@ -86,6 +86,7 @@ All enemy values **[C]**. GDD gives only relative roles. Elite = any base type w
 | Elite aura | Pulsing ring at the elite radius (1.3× base) | [C], approved 2026-12-14 |
 | Death → leave run | 1.0 s | [C], approved 2026-12-14 |
 | Toasts | 2.0 s (rare drop 3.0 s), 0.3 s fade, max 3 queued, rare never dropped | [C], approved 2026-12-14 |
+| Biomes (graybox) | 40 props per wave, kept 200 px from the hero; 0.5 s floor cross-fade; order Jungle → Pyramid → Graveyard | [C], approved 2026-12-14 |
 | Wave banner | 1.5 s on screen, last 0.4 s fading; top centre, 64 px | [C], approved 2026-12-14 |
 
 ## Pickups (`BalanceConfig`), roadmap 3.6

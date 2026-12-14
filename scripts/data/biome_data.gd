@@ -6,6 +6,8 @@ extends Resource
 @export var name_key: String = ""
 @export var variant_count: int = 3
 @export var ground_tint: Color = Color.WHITE
+## Graybox prop colour until biome art exists (P5).
+@export var prop_color: Color = Color.GRAY
 
 
 func validate() -> PackedStringArray:

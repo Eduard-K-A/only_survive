@@ -7,11 +7,6 @@ extends Node2D
 const BALANCE: BalanceConfig = preload("res://resources/balance_config.tres")
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 const WAVES: WaveTable = preload("res://resources/waves/wave_table.tres")
-const BIOME_PATHS: Array[String] = [
-	"res://resources/biomes/biome_jungle.tres",
-	"res://resources/biomes/biome_pyramid.tres",
-	"res://resources/biomes/biome_graveyard.tres",
-]
 const PAUSE_SCENE: PackedScene = preload("res://scenes/pause_overlay.tscn")
 const REWARDS: RewardTable = preload("res://resources/rewards/reward_table.tres")
 
@@ -28,6 +23,7 @@ var upgrades: RunUpgrades
 var level_up: LevelUpModel
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var arena: Arena
+var biome_view: BiomeManager
 var player: PlayerController
 var spawner: EnemySpawner
 var weapon: WeaponSystem
@@ -59,10 +55,7 @@ func _ready() -> void:
 	var items: Array[EquipmentData] = []
 	items.assign(catalog.equipment.values())
 	drops = DropRoller.new(REWARDS, items, rng)
-	var biome_list: Array[BiomeData] = []
-	for path: String in BIOME_PATHS:
-		biome_list.append(load(path) as BiomeData)
-	biomes = BiomeSchedule.new(biome_list, BALANCE.waves_per_biome)
+	biomes = BiomeSchedule.new(BALANCE.biome_order, BALANCE.waves_per_biome)
 	upgrades = RunUpgrades.new(stats)
 	level_up = LevelUpModel.new(progress, upgrades, catalog.upgrades, rng, machine)
 	level_up.picked.connect(_on_upgrade_picked)
@@ -76,6 +69,9 @@ func _ready() -> void:
 	arena = Arena.new()
 	arena.setup(BALANCE.arena_size)
 	add_child(arena)
+	biome_view = BiomeManager.new()
+	biome_view.setup(BALANCE, biomes, arena)
+	add_child(biome_view)
 
 	pickups = PickupSystem.new()
 	pickups.setup(BALANCE)
@@ -150,6 +146,7 @@ func _physics_process(delta: float) -> void:
 	if frozen:
 		return
 	banner.tick(delta)
+	biome_view.tick(delta)
 	toasts.tick(delta)
 	spawner.step(
 		delta,
@@ -252,6 +249,7 @@ func _on_run_exit_confirmed(choice: PauseModel.View) -> void:
 func _on_wave_started(wave: int) -> void:
 	spawner.on_wave_started()
 	banner.on_wave_started(wave)
+	biome_view.on_wave_started(wave, rng.seed, player.global_position)
 	EventBus.wave_started.emit(wave, biomes.biome_for_wave(wave).id, biomes.variant_for_wave(wave))
 
 

@@ -8,3 +8,4 @@ id = &"jungle"
 name_key = "BIOME_JUNGLE_NAME"
 variant_count = 3
 ground_tint = Color(0.62, 0.66, 0.42, 1)
+prop_color = Color(0.3, 0.45, 0.22, 1)

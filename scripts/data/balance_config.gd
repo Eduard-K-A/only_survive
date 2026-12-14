@@ -43,6 +43,15 @@ extends Resource
 @export var wave_banner_s: float = 1.5
 @export var wave_banner_fade_s: float = 0.4
 
+@export_group("Biomes")
+## Biome rotation, every `waves_per_biome` waves (GDD §21.7).
+@export var biome_order: Array[BiomeData] = []
+## Graybox props placed per wave (decorative, no collision in MVP).
+@export var props_per_wave: int = 40
+@export var prop_safe_radius_px: float = 200.0
+@export var biome_fade_s: float = 0.5
+
+@export_group("Toasts")
 ## Pop-up messages (roadmap 4.3).
 @export var toast_s: float = 2.0
 @export var rare_toast_s: float = 3.0
@@ -87,6 +96,8 @@ func validate() -> PackedStringArray:
 		errors.append("feedback timings must be >= 0")
 	if wave_banner_s < 0.0 or wave_banner_fade_s < 0.0:
 		errors.append("wave banner timings must be >= 0")
+	if biome_order.is_empty() or props_per_wave < 0 or biome_fade_s < 0.0:
+		errors.append("biome_order needs at least one biome; prop and fade values >= 0")
 	if magnet_speed <= 0.0 or magnet_accel < 0.0 or pickup_radius_px <= 0.0 or max_live_pickups < 1:
 		errors.append("pickup values must be positive")
 	if arena_size.x <= 0.0 or arena_size.y <= 0.0:
