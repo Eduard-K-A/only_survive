@@ -40,6 +40,25 @@ Title (what + where) · Build number · Device + OS · Seed · Steps (numbered) 
 10. Background the app mid-wave for 30 s → return → paused, no time lost.
 11. No placeholder (`_ph`) assets visible; no debug overlay in release builds.
 
-## Placeholder discipline (BP-53)
+## Interruption test script (roadmap 7.5; run on a phone before each release)
+
+Start a run, play 10 s, then for each row interrupt, wait 10 s and come back. Expected for every
+row: the pause menu is open, wave time did not move, any level-up cards are still there after
+Resume, sound was muted while away, and leaving the run banks once.
+
+| # | Interruption | How (emulator) | Emulator 2026-12-14 |
+|---|---|---|---|
+| 1 | Home, then back | `adb shell input keyevent 3`, reopen | Pauses ✅ |
+| 2 | Screen off / lock | `adb shell input keyevent 26`, unlock | Pauses ✅ |
+| 3 | Incoming call, ringing | `adb emu gsm call 5551234` | **Keeps running** ❌ |
+| 4 | Call answered | `adb emu gsm accept 5551234` | **Keeps running** ❌ (emulator shows no call screen) |
+| 5 | Notification shade | `adb shell cmd statusbar expand-notifications` | **Keeps running** ❌ |
+| 6 | Alarm / timer | Clock app timer of 10 s | Not run |
+
+Why 3–5 fail: Godot only reports Android pause/resume, not window focus. A ringing call banner
+and the shade take focus without pausing the app, so the game is never told. Fix needs a small
+Android plugin forwarding `onWindowFocusChanged` (plugins need the developer's approval).
+
+
 
 Placeholder files use the suffix `_ph` (`enm_chaser_ph.png`). A CI script fails release exports if any `_ph` asset is referenced.
