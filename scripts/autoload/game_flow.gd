@@ -49,6 +49,9 @@ func _notification(what: int) -> void:
 		NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_APPLICATION_RESUMED:
 			EventBus.app_resumed.emit()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
-			# Android Back: leave a run for the Hub (until the pause menu, 3.9).
+			# Android Back (quit_on_go_back is off): a run returns to the Hub until the pause
+			# menu exists (3.9); anywhere else Back closes the app, as Android users expect.
 			if current_screen == Screen.RUN:
 				return_to_hub()
+			elif switch_scenes:
+				get_tree().quit()
