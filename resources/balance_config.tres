@@ -1,12 +1,16 @@
-[gd_resource type="Resource" script_class="BalanceConfig" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="BalanceConfig" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/balance_config.gd" id="1_script"]
+[ext_resource type="Resource" path="res://resources/biomes/biome_jungle.tres" id="2_jungle"]
+[ext_resource type="Resource" path="res://resources/biomes/biome_pyramid.tres" id="3_pyramid"]
+[ext_resource type="Resource" path="res://resources/biomes/biome_graveyard.tres" id="4_graveyard"]
 
 [resource]
 script = ExtResource("1_script")
 wave_duration_s = 45.0
 wave_transition_s = 1.5
 waves_per_biome = 3
+arena_size = Vector2(3000, 3000)
 xp_base = 5.0
 xp_growth = 1.25
 score_per_kill = 10
@@ -21,5 +25,24 @@ elite_coins_min = 3
 elite_coins_max = 5
 elite_diamond_chance = 0.1
 elite_item_chance = 0.08
+hit_flash_s = 0.08
+elite_telegraph_s = 0.8
+death_exit_delay_s = 1.0
+wave_banner_s = 1.5
+wave_banner_fade_s = 0.4
+biome_order = Array[Resource]([ExtResource("2_jungle"), ExtResource("3_pyramid"), ExtResource("4_graveyard")])
+props_per_wave = 40
+prop_safe_radius_px = 200.0
+biome_fade_s = 0.5
+tutorial_move_s = 1.0
+tutorial_spawn_interval_mult = 2.0
+toast_s = 2.0
+rare_toast_s = 3.0
+toast_fade_s = 0.3
+toast_max_queued = 3
+magnet_speed = 900.0
+magnet_accel = 1800.0
+pickup_radius_px = 12.0
+max_live_pickups = 300
 healing_pickup_enabled = false
 upgrade_rarity_enabled = false

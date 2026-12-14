@@ -12,6 +12,13 @@ const SPACING: int = 24
 const BUTTON_HEIGHT: int = 120
 const PLAY_HEIGHT: int = 200
 const FONT_SIZE: int = 40
+const SHOP_ROW_HEIGHT: int = 150
+## Tint of the row just bought, for one redraw.
+const SAVE_DEBOUNCE_S: float = 0.5
+const SLIDER_STEP: float = 0.05
+const PREVIEW_COLOR: Color = Color(1.0, 1.0, 1.0, 0.3)
+const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
+const BOUGHT_FLASH: Color = Color(0.7, 1.0, 0.7)
 
 var model: HubModel
 var catalog: GameCatalog
@@ -19,6 +26,14 @@ var catalog: GameCatalog
 var _header: Label
 var _stats_grid: GridContainer
 var _content: VBoxContainer
+var _buying: bool = false
+var _just_bought: StringName = &""
+## Item whose detail is open in the equip list, or &"".
+var _open_item: StringName = &""
+var _settings: SettingsModel
+var _save_timer: Timer
+## 0 = no reset asked, 1 = first confirm shown, 2 = second confirm shown.
+var _reset_step: int = 0
 
 
 func _ready() -> void:
@@ -45,7 +60,7 @@ func refresh() -> void:
 		HubModel.Tab.STATS:
 			_fill_records()
 		HubModel.Tab.SETTINGS:
-			_content.add_child(_label(tr("UI_COMING_SOON")))
+			_fill_settings()
 	refreshed.emit()
 
 
@@ -66,18 +81,26 @@ func press_slot(slot: EquipmentData.Slot) -> void:
 func press_item(item: EquipmentData) -> void:
 	if model.choose_item(item):
 		Profile.save()
+	_open_item = &""
 	refresh()
 
 
 func press_clear_slot(slot: EquipmentData.Slot) -> void:
 	model.clear_slot(slot)
 	Profile.save()
+	_open_item = &""
 	refresh()
 
 
 func press_buy(upgrade: PermanentUpgradeData) -> void:
 	# Economy owns the purchase (wallet check, atomic save); the Hub only redraws after.
-	Economy.purchase_permanent(upgrade)
+	# The lock stops a double tap from buying twice while the save is in progress.
+	if _buying:
+		return
+	_buying = true
+	if Economy.purchase_permanent(upgrade) == PermanentShop.Outcome.OK:
+		_just_bought = upgrade.id
+	_buying = false
 	refresh()
 
 
@@ -85,9 +108,8 @@ func _build_frame() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for side: String in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, MARGIN)
 	add_child(margin)
+	SafeArea.apply_margins(margin, MARGIN)
 	var root: VBoxContainer = VBoxContainer.new()
 	root.add_theme_constant_override("separation", SPACING)
 	margin.add_child(root)
@@ -98,6 +120,14 @@ func _build_frame() -> void:
 	_header = _label("")
 	_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(_header)
+	if GameFlow.recovered_on_launch:
+		# Shown once: the last run was banked after the app closed mid-run (D-041).
+		GameFlow.recovered_on_launch = false
+		var note: Label = _label(tr("UI_RECOVERED_RUN"))
+		note.name = "RecoveredNote"
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		root.add_child(note)
 	_stats_grid = GridContainer.new()
 	_stats_grid.columns = 2
 	root.add_child(_stats_grid)
@@ -145,30 +175,85 @@ func _fill_equipment() -> void:
 
 func _fill_equip_list(slot: EquipmentData.Slot) -> void:
 	_content.add_child(_label(tr(HubModel.slot_key(slot))))
-	var items: Array[EquipmentData] = model.owned_for_slot(slot)
-	if items.is_empty():
+	var rows: Array[InventoryModel.Entry] = InventoryModel.entries(
+		Profile.data, catalog.equipment, slot
+	)
+	if _open_item != &"":
+		for e: InventoryModel.Entry in rows:
+			if e.item.id == _open_item:
+				_fill_item_detail(e)
+				return
+		_open_item = &""
+	if rows.is_empty():
 		_content.add_child(_label(tr("UI_NO_ITEMS")))
-	for item: EquipmentData in items:
-		_content.add_child(_button(tr(item.name_key), press_item.bind(item)))
+	for e: InventoryModel.Entry in rows:
+		var note: String = tr("UI_EQUIPPED")
+		if not e.equipped:
+			note = tr("UI_VS_EQUIPPED") % InventoryModel.amount_text(e.item.primary_op, e.delta)
+		var text: String = (
+			"%s  %s\n%s   %s" % [_rarity_text(e.rarity), tr(e.item.name_key), e.primary_text, note]
+		)
+		var b: Button = _button(text, press_open_item.bind(e.item.id))
+		b.name = "Item_%s" % e.item.id
+		b.custom_minimum_size.y = SHOP_ROW_HEIGHT
+		_content.add_child(b)
 	_content.add_child(_button(tr("UI_UNEQUIP"), press_clear_slot.bind(slot)))
 	_content.add_child(_button(tr("UI_BACK"), _close_list))
 
 
+## Item detail: rarity (symbol and label, not colour alone), both bonuses, Equip or Unequip.
+func _fill_item_detail(e: InventoryModel.Entry) -> void:
+	_content.add_child(_label(tr(e.item.name_key)))
+	_content.add_child(_label(_rarity_text(e.rarity)))
+	_content.add_child(_label(e.primary_text))
+	if e.secondary_text != "":
+		_content.add_child(_label(e.secondary_text))
+	if e.equipped:
+		var off: Button = _button(tr("UI_UNEQUIP"), press_clear_slot.bind(e.item.slot))
+		off.name = "UnequipButton"
+		_content.add_child(off)
+	else:
+		var on: Button = _button(tr("UI_EQUIP"), press_item.bind(e.item))
+		on.name = "EquipButton"
+		_content.add_child(on)
+	_content.add_child(_button(tr("UI_BACK"), press_open_item.bind(&"")))
+
+
+func press_open_item(id: StringName) -> void:
+	_open_item = id
+	refresh()
+
+
+static func _rarity_text(rarity: int) -> String:
+	return "%s %s" % [tr_static("UI_RARITY_ICON_%d" % rarity), tr_static("UI_RARITY_%d" % rarity)]
+
+
+static func tr_static(key: String) -> String:
+	return TranslationServer.translate(key)
+
+
 func _fill_upgrades() -> void:
-	for upgrade: PermanentUpgradeData in catalog.permanent:
-		var level: int = PermanentShop.level_of(Profile.data, upgrade)
+	for row: ShopModel.Row in ShopModel.rows(Profile.data, catalog.permanent):
+		var effect: String = row.effect_now
+		if row.state != ShopModel.State.MAXED:
+			effect = tr("UI_SHOP_EFFECT") % [row.effect_now, row.effect_next]
 		var text: String = (
-			"%s  %s %d/%d" % [tr(upgrade.name_key), tr("UI_LEVEL"), level, upgrade.max_level]
+			"%s  %s %d/%d\n%s"
+			% [tr(row.upgrade.name_key), tr("UI_LEVEL"), row.level, row.upgrade.max_level, effect]
 		)
 		var b: Button
-		if level >= upgrade.max_level:
-			b = _button("%s  %s" % [text, tr("UI_MAX")], press_buy.bind(upgrade))
+		if row.state == ShopModel.State.MAXED:
+			b = _button("%s  %s" % [text, tr("UI_MAX")], press_buy.bind(row.upgrade))
 			b.disabled = true
 		else:
-			var cost: int = upgrade.cost(level)
-			b = _button("%s  %d %s" % [text, cost, tr("UI_COINS")], press_buy.bind(upgrade))
-			b.disabled = model.coins() < cost
+			b = _button(tr("UI_SHOP_BUY") % [text, row.cost], press_buy.bind(row.upgrade))
+			b.disabled = row.state == ShopModel.State.TOO_EXPENSIVE or _buying
+		b.name = "Buy_%s" % row.upgrade.id
+		b.custom_minimum_size.y = SHOP_ROW_HEIGHT
+		if row.upgrade.id == _just_bought:
+			b.modulate = BOUGHT_FLASH
 		_content.add_child(b)
+	_just_bought = &""
 
 
 func _fill_records() -> void:
@@ -178,6 +263,7 @@ func _fill_records() -> void:
 
 
 func _close_list() -> void:
+	_open_item = &""
 	model.close_equip_list()
 	refresh()
 
@@ -189,7 +275,7 @@ func _on_currency_changed(_currency: StringName, _run: int, _banked: int) -> voi
 func _label(text: String) -> Label:
 	var l: Label = Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", FONT_SIZE)
+	l.add_theme_font_size_override("font_size", UiText.px(FONT_SIZE))
 	return l
 
 
@@ -197,7 +283,7 @@ func _button(text: String, on_press: Callable) -> Button:
 	var b: Button = Button.new()
 	b.text = text
 	b.custom_minimum_size.y = BUTTON_HEIGHT
-	b.add_theme_font_size_override("font_size", FONT_SIZE)
+	b.add_theme_font_size_override("font_size", UiText.px(FONT_SIZE))
 	b.pressed.connect(on_press)
 	return b
 
@@ -206,3 +292,147 @@ static func _clear(node: Node) -> void:
 	for child: Node in node.get_children():
 		node.remove_child(child)
 		child.queue_free()
+
+
+## Settings tab (roadmap 6.3): every change applies at once; sliders save after a short pause.
+func _fill_settings() -> void:
+	_settings = SettingsModel.new(Profile.data, CONTROLS)
+	if _reset_step > 0:
+		_fill_reset_confirm()
+		return
+	for key: String in SettingsModel.VOLUME_KEYS:
+		_content.add_child(_label(tr("UI_SET_%s" % key.to_upper())))
+		var slider: HSlider = _slider(0.0, 1.0, _settings.volume(key))
+		slider.name = "Slider_%s" % key
+		slider.value_changed.connect(_on_volume.bind(key))
+		_content.add_child(slider)
+	for key: String in SettingsModel.FLAG_KEYS:
+		var state: String = tr("UI_ON") if _settings.flag(key) else tr("UI_OFF")
+		var b: Button = _button(
+			"%s: %s" % [tr("UI_SET_%s" % key.to_upper()), state], press_toggle.bind(key)
+		)
+		b.name = "Toggle_%s" % key
+		_content.add_child(b)
+	_content.add_child(_label(tr("UI_SET_JOYSTICK_SIZE")))
+	var size: HSlider = _slider(CONTROLS.size_min, CONTROLS.size_max, _settings.joystick_size())
+	size.name = "Slider_joystick_size"
+	_content.add_child(size)
+	var preview: JoystickPreview = JoystickPreview.new()
+	preview.radius = CONTROLS.joystick_radius_px * _settings.joystick_size()
+	preview.color = PREVIEW_COLOR
+	_content.add_child(preview)
+	size.value_changed.connect(_on_joystick_size.bind(preview))
+	var side: Button = _button(
+		"%s: %s" % [tr("UI_SET_SIDE"), tr("UI_SIDE_%s" % _settings.side().to_upper())], press_side
+	)
+	side.name = "SideButton"
+	_content.add_child(side)
+	var text: Button = _button(
+		"%s: %d%%" % [tr("UI_SET_TEXT_SCALE"), roundi(_settings.text_scale() * 100.0)],
+		press_text_scale
+	)
+	text.name = "TextScaleButton"
+	_content.add_child(text)
+	var queued: bool = not bool(Profile.data.get("tutorial_done", true))
+	var replay: Button = _button(
+		tr("UI_TUT_REPLAY_SET") if queued else tr("UI_SET_REPLAY_TUTORIAL"), press_replay_tutorial
+	)
+	replay.name = "ReplayTutorial"
+	replay.disabled = queued
+	_content.add_child(replay)
+	var reset: Button = _button(tr("UI_RESET_SAVE"), press_reset)
+	reset.name = "ResetButton"
+	_content.add_child(reset)
+
+
+func _fill_reset_confirm() -> void:
+	var key: String = "UI_RESET_CONFIRM_1" if _reset_step == 1 else "UI_RESET_CONFIRM_2"
+	var l: Label = _label(tr(key))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_content.add_child(l)
+	var yes: Button = _button(tr("UI_RESET_YES"), press_reset)
+	yes.name = "ResetYes"
+	_content.add_child(yes)
+	var no: Button = _button(tr("UI_RESET_NO"), press_reset_cancel)
+	no.name = "ResetNo"
+	_content.add_child(no)
+
+
+func press_toggle(key: String) -> void:
+	_settings.toggle(key)
+	Profile.save()
+	refresh()
+
+
+func press_text_scale() -> void:
+	_settings.next_text_scale()
+	Profile.save()
+	refresh()
+
+
+func press_side() -> void:
+	_settings.next_side()
+	Profile.save()
+	refresh()
+
+
+## The tutorial plays again at the start of the next run (6.5).
+func press_replay_tutorial() -> void:
+	Profile.data["tutorial_done"] = false
+	Profile.save()
+	refresh()
+
+
+## Two confirmations before anything is deleted; the third press resets.
+func press_reset() -> void:
+	_reset_step += 1
+	if _reset_step > 2:
+		_reset_step = 0
+		Profile.reset()
+		SettingsModel.new(Profile.data, CONTROLS).apply_all()
+		model = HubModel.new(catalog, Profile.data)
+	refresh()
+
+
+func press_reset_cancel() -> void:
+	_reset_step = 0
+	refresh()
+
+
+func _on_volume(value: float, key: String) -> void:
+	_settings.set_volume(key, value)
+	_settings.apply_audio()
+	_queue_save()
+
+
+func _on_joystick_size(value: float, preview: JoystickPreview) -> void:
+	_settings.set_joystick_size(value)
+	preview.radius = CONTROLS.joystick_radius_px * _settings.joystick_size()
+	preview.queue_redraw()
+	_queue_save()
+
+
+func _queue_save() -> void:
+	if _save_timer == null:
+		_save_timer = Timer.new()
+		_save_timer.one_shot = true
+		_save_timer.wait_time = SAVE_DEBOUNCE_S
+		_save_timer.timeout.connect(Profile.save)
+		add_child(_save_timer)
+	_save_timer.start()
+
+
+func _exit_tree() -> void:
+	# A slider change still waiting to save is not lost when the screen closes.
+	if _save_timer != null and not _save_timer.is_stopped():
+		Profile.save()
+
+
+func _slider(lo: float, hi: float, value: float) -> HSlider:
+	var s: HSlider = HSlider.new()
+	s.min_value = lo
+	s.max_value = hi
+	s.step = SLIDER_STEP
+	s.value = value
+	s.custom_minimum_size.y = BUTTON_HEIGHT
+	return s

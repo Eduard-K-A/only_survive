@@ -229,7 +229,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 2.5 ✅ | Data classes and wave-1 `.tres` files from `balance_data.md` | 2.4 |
 | 2.6 ✅ | `Pool` utility plus tests | 2.4 |
 | 2.7 ✅ | **Debug overlay early**: FPS, frame time, enemy count, node count, seed, and buttons for god mode, skip wave and add currency (dev builds only) | 2.4 |
-| 2.8 | Android export preset (debug keystore only, outside Git) → APK on phone via adb | 2.3 |
+| 2.8 ◐ | Android export preset (debug keystore only, outside Git) → APK on phone via adb | 2.3 |
 | 2.9 | iOS export → Xcode → run on iPhone (dev signing) | 2.3 |
 | 2.11 ✅ | Localization scaffolding: `localization/strings.csv`, `tr()` helper, lint check for hard-coded UI strings | 2.4 |
 | 2.12 ✅ (build-number stamping moves to 2.8, with the export presets) | CI: build number stamping; `_ph` placeholder check on release export; asset-name lint | 2.3 |
@@ -270,15 +270,15 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | ID | System | Acceptance criteria | Tests | Depends on |
 |---|---|---|---|---|
 | 3.1 ✅ | **StatAggregator** | base + permanent + equipment + run layers; add within a layer, multiply between layers; clamps | Table-driven stat tests | 2.5 |
-| 3.2 | **Joystick + PlayerController** ⚑ | Bottom-center floating zone, safe-area aware, analog, dead zone and radius from data, left-handed hook; camera follow; arena bounds | Vector maths, dead zone, clamp | 3.1 |
-| 3.3 ◐ logic | **WeaponSystem** | Nearest target in range (squared distance), cooldown, pooled projectiles, pierce, spread for count > 1 | Targeting, cooldown timing | 3.1, 2.6 |
-| 3.4 | **EnemyController ×4** ⚑ | Steering to player, contact damage + player i-frames, hit flash, death → `enemy_killed`; Elite aura + telegraph | HP/damage, i-frames, elite multipliers | 3.1 |
-| 3.5 ◐ logic | **EnemySpawner + WaveConfig** | Off-screen ring ≥ 600 px, interval clamp, mix weights, live cap, pooling, HP/damage scaling | Spawn distance, cap never exceeded, mix distribution (seeded) | 3.4 |
-| 3.6 ◐ logic | **PickupSystem** | XP, coin, diamond, item pickups; magnet radius; pooled; seeded drop tables | Drop rates within ±1% over 100k rolls | 3.5 |
-| 3.7 ◐ logic | **RunManager state machine** ⚑ | D-022 states; exactly 45.0 active s; frozen on pause and level-up; transition non-blocking | Timer exactness, transitions, freeze | 3.5 |
-| 3.8 ◐ logic | **XP + UpgradeManager + Level-Up (graybox UI)** ⚑ | XP curve; 3 distinct eligible cards; stack caps; fallback card; queued multi-level-ups; same choices after pause | Candidate generation, caps, fallback, queue | 3.1, 3.7 |
-| 3.9 | **Graybox HUD** | HP, timer, wave, coins, diamonds, pause button (functional) | — (visual) | 3.7 |
-| 3.10 | **Integration test: seeded 3-wave run** | Headless, fixed seed: 3 waves advance, no errors, deterministic kill count | Integration | 3.1–3.9 |
+| 3.2 ✅ (emulator; phone ⚑ pending, D-063) | **Joystick + PlayerController** ⚑ | Bottom-center floating zone, safe-area aware, analog, dead zone and radius from data, left-handed hook; camera follow; arena bounds | Vector maths, dead zone, clamp | 3.1 |
+| 3.3 ✅ (emulator; phone pending, D-063) | **WeaponSystem** | Nearest target in range (squared distance), cooldown, pooled projectiles, pierce, spread for count > 1 | Targeting, cooldown timing | 3.1, 2.6 |
+| 3.4 ✅ (emulator; phone ⚑ pending, D-063) | **EnemyController ×4** ⚑ | Steering to player, contact damage + player i-frames, hit flash, death → `enemy_killed`; Elite aura + telegraph | HP/damage, i-frames, elite multipliers | 3.1 |
+| 3.5 ✅ (spawner node added with 3.4) | **EnemySpawner + WaveConfig** | Off-screen ring ≥ 600 px, interval clamp, mix weights, live cap, pooling, HP/damage scaling | Spawn distance, cap never exceeded, mix distribution (seeded) | 3.4 |
+| 3.6 ✅ (emulator; phone pending, D-063) | **PickupSystem** | XP, coin, diamond, item pickups; magnet radius; pooled; seeded drop tables | Drop rates within ±1% over 100k rolls | 3.5 |
+| 3.7 ✅ (emulator; phone ⚑ pending, D-063) | **RunManager state machine** ⚑ | D-022 states; exactly 45.0 active s; frozen on pause and level-up; transition non-blocking | Timer exactness, transitions, freeze | 3.5 |
+| 3.8 ✅ (emulator; phone ⚑ pending, D-063) | **XP + UpgradeManager + Level-Up (graybox UI)** ⚑ | XP curve; 3 distinct eligible cards; stack caps; fallback card; queued multi-level-ups; same choices after pause | Candidate generation, caps, fallback, queue | 3.1, 3.7 |
+| 3.9 ✅ (emulator; phone pending, D-063) | **Graybox HUD** | HP, timer, wave, coins, diamonds, pause button (functional) | — (visual) | 3.7 |
+| 3.10 ✅ | **Integration test: seeded 3-wave run** | Headless, fixed seed: 3 waves advance, no errors, deterministic kill count | Integration | 3.1–3.9 |
 
 **Sanity checks:** S1–S9; FPS on the debug overlay ≥ 55 on the mid-range phone with the wave cap reached (shapes only).
 
@@ -310,14 +310,14 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 |---|---|---|---|---|
 | 4.1 ✅ (pending dev review) | **Profile save** ★ | Schema v1 (architecture.md); atomic tmp → rename + `.bak`; corrupt → `.bak` → defaults; migration framework; integer currencies validated | Save/load round-trip, corrupt file, missing file, migration fixture, negative values rejected | P3 |
 | 4.2 ✅ (pending dev review) | **Economy: run wallet + settlement** ★ | Run wallet (coins, diamonds, pending items); `settle(run_id)` banks everything and sets `last_settled_run_id` in the same write; repeat call is a no-op | Double settlement, settle-after-crash, every exit path (death, camp, restart, run-again) | 4.1 |
-| 4.3 | **Wave-clear reward + toasts** | Once per wave; non-blocking; separate rare-drop toast | No duplicate on pause/resume or restart | 4.2, 3.7 |
-| 4.4 ◐ | **BiomeManager** | A/B/C variant per wave; biome every 3 waves; rotation after 9; deterministic | Schedule table test | 3.7 |
-| 4.5 ◐ | **Results screen + score + records** ★ | Score formula; best and lifetime stats updated; Bank/Return and Run Again both settle first | Records update, score maths | 4.2 |
-| 4.6 | **Lifecycle & recovery** ★ | Auto-pause on focus loss; snapshot `pending_run` at wave clear and on background; recover on launch (D-041) | Kill-before/after-settle fixtures | 4.2 |
-| 4.7 ◐ | **Permanent upgrade shop** ★ | Validate wallet and cap; atomic deduct + level + save; max-level state | No mutation on failure, cost curve, persistence | 4.1, 3.1 |
-| 4.8 ◐ | **Equipment & inventory** ★ | `equipment_spec.md` in full | All spec tests | 4.2, 3.1 |
+| 4.3 ✅ (emulator; phone pending, D-063) | **Wave-clear reward + toasts** | Once per wave; non-blocking; separate rare-drop toast | No duplicate on pause/resume or restart | 4.2, 3.7 |
+| 4.4 ✅ (graybox; art in P5) | **BiomeManager** | A/B/C variant per wave; biome every 3 waves; rotation after 9; deterministic | Schedule table test | 3.7 |
+| 4.5 ✅ (emulator; phone pending, D-063) | **Results screen + score + records** ★ | Score formula; best and lifetime stats updated; Bank/Return and Run Again both settle first | Records update, score maths | 4.2 |
+| 4.6 ✅ (emulator; phone pending, D-063) | **Lifecycle & recovery** ★ | Auto-pause on focus loss; snapshot `pending_run` at wave clear and on background; recover on launch (D-041) | Kill-before/after-settle fixtures | 4.2 |
+| 4.7 ✅ (emulator; phone pending, D-063) | **Permanent upgrade shop** ★ | Validate wallet and cap; atomic deduct + level + save; max-level state | No mutation on failure, cost curve, persistence | 4.1, 3.1 |
+| 4.8 ✅ (emulator; phone pending, D-063) | **Equipment & inventory** ★ | `equipment_spec.md` in full | All spec tests | 4.2, 3.1 |
 | 4.9 ✅ | **Hub (graybox)** | Stats strip shows aggregated values; Play; tabs navigate; slots open equip list | Navigation smoke | 4.7, 4.8 |
-| 4.10 | **Pause overlay + run summary** | Freezes sim; restores level-up choices; Restart and Return confirm and settle (D-026) | Pause during level-up | 4.2 |
+| 4.10 ✅ (emulator; phone pending, D-063) | **Pause overlay + run summary** | Freezes sim; restores level-up choices; Restart and Return confirm and settle (D-026) | Pause during level-up | 4.2 |
 | 4.11 ✅ | **Simulator `tools/sim_run.gd`** | N seeded bot runs → CSV: death wave, level times, coins per run, upgrade picks | Runs headless in CI (small N) | 4.5 |
 
 **Sanity checks:** S1–S9. For every ★ task, the developer reads the diff line by line.
@@ -374,9 +374,9 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 |---|---|
 | 6.1 | Shared Godot `Theme` from the Figma styles; reusable `Panel`, `PrimaryButton`, `UpgradeCard`, `StatRow`, `Toast`, `CurrencyChip`, `EquipSlot`, `ConfirmDialog`, `TabBar` |
 | 6.2 | Implement the screens from Figma (Claude reads them via the Figma tools): Hub, Inventory, Item detail, HUD, Level-Up, Pause, Toasts, Results, Permanent Upgrades, Stats, Settings |
-| 6.3 | Settings: volumes, vibration, damage numbers, shake, joystick size and side, reset save (with confirmation); all persist |
-| 6.4 | Safe areas via `DisplayServer.get_display_safe_area()`; 16:9, 19.5:9, 20:9, Dynamic Island |
-| 6.5 | First-run tutorial overlay: move, collect XP, pick an upgrade |
+| 6.3 ✅ (emulator; phone pending, D-063) | Settings: volumes, vibration, damage numbers, shake, joystick size and side, reset save (with confirmation); all persist |
+| 6.4 ✅ (emulator; phone pending, D-063) | Safe areas via `DisplayServer.get_display_safe_area()`; 16:9, 19.5:9, 20:9, Dynamic Island |
+| 6.5 ✅ (emulator; phone pending, D-063) | First-run tutorial overlay: move, collect XP, pick an upgrade |
 | 6.6 | Swap the graybox shapes for real art |
 
 **Tests:** navigation test (every button leads somewhere); settings persistence; visual screenshots at 3 aspect ratios.
@@ -406,9 +406,9 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 |---|---|
 | 7.1 | Balance passes with the simulator and playtests, **one variable family at a time**, each logged in `balance_log.md` |
 | 7.2 | Profile on the low-end phone: pooling audit, atlases, off-screen processing disabled, damage-number cap; 30 FPS fallback mode |
-| 7.3 | Feel polish: hit-stop on elite kills, toggleable shake, squash/stretch, damage flash, haptics |
-| 7.4 | Accessibility: reduced shake/flash, shape + label rarity, left-handed joystick |
-| 7.5 | Interruption handling: calls and notifications pause the game and resume cleanly |
+| 7.3 ✅ (emulator; phone pending, D-063) | Feel polish: hit-stop on elite kills, toggleable shake, squash/stretch, damage flash, haptics |
+| 7.4 ✅ (emulator; phone pending, D-063) | Accessibility: reduced shake/flash, shape + label rarity, left-handed joystick |
+| 7.5 ✅ (emulator; phone pending, D-063) | Interruption handling: calls and notifications pause the game and resume cleanly |
 | 7.6 | Decide healing pickup (D-024) from playtest data |
 | 7.7 | 20-minute thermal soak on each phone |
 
@@ -488,6 +488,7 @@ Follow workflow §13: watch vitals daily; halt the rollout on spikes; hotfix fro
 
 | Date | Phase | Result | Evidence | Follow-ups |
 |---|---|---|---|---|
+| 2026-12-14 | P2 | Android-first (D-063): Gradle debug APK (min 26, target 36) runs on the Pixel_10a emulator with zero errors; iOS 2.9 deferred | `make apk`, commit ad686dd | Real Android phone for the 2.8 gate |
 | 2026-12-13 | P2 → P3 | **Deviation (approved by dev):** P3/P4 logic started while the P2 exit gate (device builds 2.8/2.9) is pending; no Mac access this week. All logic is unit-tested in CI | 108 tests green | Device builds before any P3 ⚑ checkpoint |
 | 2026-12-13 | P0 | Best-practice process adopted (best_practices.md, D-050–D-059) | this commit | Dev approval |
 | 2026-12-13 | P2 (partial) | Skeleton imported headless with zero errors (Godot 4.8) | commit "Add Godot 4.8 project skeleton…" | GdUnit4, CI, autoloads |

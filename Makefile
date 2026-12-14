@@ -16,6 +16,7 @@ help:
 	@echo "make check-release check + fail on placeholder (_ph) assets"
 	@echo "make hooks         Install the git pre-commit hook"
 	@echo "make sim RUNS=200  Balance simulator summary + reports/sim.csv"
+	@echo "make apk           Debug APK (Gradle build) at build/android/"
 
 import:
 	$(GODOT) --headless --path . --import
@@ -54,6 +55,9 @@ SEED ?= 1
 sim:
 	$(GODOT) --headless --path . -s res://tools/sim_run.gd -- --runs $(RUNS) --seed $(SEED)
 
+APK ?= build/android/only_survive_debug.apk
+
+# Debug APK via the Gradle build (min SDK 26, D-042). Installs the build template on first run.
 apk:
-	@echo "Not available yet: needs the Android export preset (roadmap task 2.8)."
-	@exit 1
+	mkdir -p $(dir $(APK))
+	$(GODOT) --headless --path . --install-android-build-template --export-debug Android $(APK)

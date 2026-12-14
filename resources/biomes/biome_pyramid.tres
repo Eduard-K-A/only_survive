@@ -8,3 +8,4 @@ id = &"pyramid"
 name_key = "BIOME_PYRAMID_NAME"
 variant_count = 3
 ground_tint = Color(0.86, 0.74, 0.5, 1)
+prop_color = Color(0.7, 0.55, 0.3, 1)

@@ -97,6 +97,13 @@ func wave_time_left_s() -> float:
 	return maxf(0.0, _config.wave_duration_s - wave_active_time_s)
 
 
+## Debug cheat: ends the active wave now, as if its timer ran out.
+func skip_wave() -> void:
+	if state == State.WAVE_ACTIVE and not is_simulation_frozen():
+		wave_active_time_s = _config.wave_duration_s
+		_complete_wave()
+
+
 func _begin_wave(number: int) -> void:
 	wave = number
 	wave_active_time_s = 0.0

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FeelConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/feel_config.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+hitstop_s = 0.06
+shake_max_px = 8.0
+shake_decay_s = 0.25
+shake_hero_hit = 0.6
+shake_elite_kill = 1.0
+squash_amount = 0.1
+squash_s = 0.12
+damage_number_pool = 40
+damage_number_rise_s = 0.6
+damage_number_rise_px = 60.0
+damage_number_merge_s = 0.15
+damage_number_font_size = 32
+reduced_flash_strength = 0.35
+haptic_ms = 30

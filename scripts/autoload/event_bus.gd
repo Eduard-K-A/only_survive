@@ -37,6 +37,8 @@ signal app_resumed
 
 # Debug (dev builds only; emitted by Debug)
 signal debug_skip_wave
+signal debug_level_up
+signal debug_stress
 signal debug_add_currency(currency: StringName, amount: int)
 
 @warning_ignore_restore("unused_signal")

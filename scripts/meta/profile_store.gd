@@ -56,7 +56,10 @@ static func default_profile() -> Dictionary:
 			"screen_shake": true,
 			"joystick_side": "center",
 			"joystick_size": 1.0,
+			"reduced_motion": false,
+			"text_scale": 1.0,
 		},
+		"tutorial_done": false,
 		"last_settled_run_id": "",
 		"pending_run": null,
 	}
@@ -128,6 +131,9 @@ func _sanitize(data: Dictionary) -> Variant:
 			merged.merge(data[key], true)
 		elif data.has(key):
 			result[key] = data[key]
+	# Saves from before the tutorial (6.5): players who already ran don't need it.
+	if not data.has("tutorial_done"):
+		result["tutorial_done"] = int(result["records"].get("total_runs", 0)) > 0
 	for currency: String in ["coins", "diamonds"]:
 		var value: Variant = result["wallet"].get(currency)
 		if not (value is float or value is int) or value < 0:

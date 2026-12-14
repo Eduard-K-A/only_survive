@@ -4,7 +4,40 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Android build asks for the vibration permission (normal permission, no prompt) so hits and level-ups can vibrate
+- Biome props are drawn in one batched draw call instead of one per prop
+- Enemies, projectiles and pickups are each drawn in one batched draw call; at 150 enemies and 300 pickups the emulator went from about 2 FPS to 60 FPS
+- Android Back and Esc in a run now open the pause menu instead of returning to the Hub
+- project.godot stored in the format Godot writes, so opening the editor leaves no diff
+
+### Fixed
+- A permanent purchase no longer leaves the Hub on a stale copy of the profile (stale coins, unsaved equipment changes)
+
 ### Added
+- Pulling down the notification shade on Android now pauses the run (the app polls window focus, since Godot reports only pause/resume); interruption tests and a phone test script
+- Accessibility: "Reduce flashing and shake" setting (no shake, hit-stop or squash, softer hit flash), text size 100/115/130%, enemy types and dropped-item rarities differ by shape (runner diamond, tank square; rare diamond, epic star), and a left-side joystick moves the pause button to the left
+- Game feel: hit-stop and camera shake on elite kills, shake and a short vibration when the hero is hit, a vibration on level-up, squash/stretch on the hero and on hit enemies, and pooled damage numbers that merge on the same enemy; shake, damage numbers and vibration follow their settings
+- First-run tutorial: hints to move, collect XP and pick an upgrade, advanced by doing each; spawns are slower until the first gem; Skip button, and Settings can replay it
+- Debug overlay shows frame-time percentiles, physics time, draw calls and live counts, and a Stress button measures a full-density minute
+- Every screen (Hub, HUD, pause, level-up, results, toasts, wave banner, joystick zone) now keeps clear of notches, punch holes and system bars, using the device safe area scaled to the game's 1080-wide layout
+- Settings tab: music and sound volume, vibration, damage numbers, screen shake, joystick size with a live preview and side; every change saves, and deleting all progress asks twice
+- Equipment: the Hub lists owned gear by rarity with bonuses and the change against the equipped item, and opens an item detail to equip or unequip; items dropped by enemies now lie on the ground as glowing pickups until collected; Results shows coins from salvaged duplicates
+- Permanent shop rows show the bonus now and after the next level, the cost, and why a level can't be bought; a double tap can't buy twice and the bought row flashes
+- App lifecycle: leaving the app during a run opens the pause menu, saves the run wallet and mutes audio; coming back stays on the pause menu; a run killed before banking is banked once on the next launch and the Hub says so once
+- Results screen: on death the run is banked once at once, then Results shows the wave reached, the score breakdown, new bests and what was banked, with Run Again and Home (Back goes Home)
+- Biomes in the run: the floor takes the biome colour (cross-fade on a change every 3 waves, rotation after 9) and each wave places 40 graybox props from a per-wave seed; biome order now lives in BalanceConfig
+- Reward toasts: each cleared wave shows its coins (and diamonds) once, rare and epic item drops get their own highlighted toast with rarity symbol and name; toasts never block play
+- Seeded 3-wave integration test: a bot plays three full waves headless with real physics at 16x speed and must reach the same kills, coins and level for the same seed
+- Graybox HUD: HP bar with low-HP warning, wave and time left, coins and diamonds, XP bar and level, and a pause button that opens the pause menu (Restart / Return to Camp settle once)
+- Level-up cards: a filled level freezes the run and offers three upgrade cards (graybox overlay, 0.3 s tap delay); picks apply at once, including Vitality, Armor, Patch Up and Regeneration
+- Waves in the run: each cleared wave pays its seeded reward (coins, diamonds, items) into the run wallet and snapshots it; a "Wave N" / "Wave N complete" banner fades over the transition; debug overlay shows wave and time left; Skip wave cheat works
+- XP gems and coins drop from kills (seeded DropRoller), fly to the hero inside the pickup radius and fill the run level and run wallet with XP and coin gain applied; up to 300 on the ground, extra XP merges into the oldest gem; debug overlay shows level, XP and coins
+- First fight in the Run scene: seeded enemy spawning (EnemySpawner, pooled EnemyController) with elite warning and aura, contact damage with i-frames (PlayerHealth), and an auto-weapon (WeaponSystem, pooled Projectile) that fires at the nearest enemy with pierce and spread; hero death returns to the Hub; debug overlay shows HP
+- Graybox Run scene (scenes/run/run.tscn): floating touch joystick (JoystickLogic, TouchJoystick), hero moving at the move_speed stat inside a 3000 px arena with a following camera; Play opens it, Android Back or Esc (debug) returns to the Hub; arrow keys move in debug builds
+- `make apk`: debug APK through a Gradle build (min SDK 26, target 36); the build template in android/ is generated, not committed
+- Android and iOS debug export presets (app ID com.eduardking.onlysurvive, arm64, no permissions); signing comes from editor settings, never the repo
+- Graybox pause overlay (scenes/pause_overlay.tscn, PauseModel): freezes the run, run summary (wave, time, kills, currencies, items, upgrades), Restart and Return to Camp ask first and settle the run before leaving (D-026); keeps level-up choices across pause
 - Graybox Hub (scenes/hub.tscn, HubModel, GameCatalog, GameFlow.boot): stats strip, Play, Gear/Upgrades/Records/Settings tabs, slot equip lists; main scene now shows the Hub.
 - Headless balance simulator (`make sim`, tools/run_simulator.gd, tools/sim_run.gd) with determinism tests; baseline in docs/balance_log.md.
 - Game rules as tested logic classes: StatAggregator (layered stats), RunStateMachine (exact 45 s waves, overlays, non-blocking transition), LevelProgress, UpgradePicker, RunUpgrades, SpawnRules + EnemyStats, DropRoller, WeaponLogic

@@ -40,8 +40,8 @@ Source: GDD §20 (MVP criteria) and §25 (revised gates), plus D-entries.
 - [ ] Pause never overlaps HP, notch, toast or damage effects
 - [ ] Joystick bottom-center on 16:9, 19.5:9, 20:9 and Dynamic Island; left-handed option works
 - [ ] Touch targets ≥ 44 pt / 48 dp; body text ≥ ~28 px at 1080 wide
-- [ ] Rarity and state are shown by shape + label, not colour alone
-- [ ] Reduced shake/flash, damage-number toggle and vibration toggle work
+- [x] Rarity and state are shown by shape + label, not colour alone (7.4, emulator)
+- [x] Reduced shake/flash, damage-number toggle and vibration toggle work (7.3/7.4, tests + emulator; vibration itself needs a phone)
 
 ## D. Economy & save
 

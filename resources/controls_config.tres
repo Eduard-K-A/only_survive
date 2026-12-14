@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ControlsConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/controls_config.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+joystick_radius_px = 160.0
+dead_zone = 0.15
+zone_height_fraction = 0.4
+size_min = 0.75
+size_max = 1.5

@@ -17,6 +17,7 @@
 | HP regen | 0 HP/s | [C] |
 | Move speed clamp (max) | 400 px/s | [C] |
 | Pickup radius clamp (max) | 240 px | [C] |
+| Body radius (collision, arena edge) | 32 px | [C], added in 3.2 |
 
 ## Weapon (`WeaponData`) — one MVP weapon, original name TBD (O-002)
 
@@ -28,6 +29,8 @@
 | Projectile speed | 900 px/s | [C] |
 | Pierce | 0 | [C] |
 | Projectile count | 1 (spread 10° per extra projectile) | [C] |
+| Projectile radius (hit size) | 10 px | [C], added in 3.3 |
+| Projectiles alive at once (pool) | 200 | architecture.md |
 | Projectile lifetime | 0.8 s | [C] |
 | Extra Projectile damage penalty | −15% per extra projectile | [C] |
 
@@ -61,6 +64,39 @@ All enemy values **[C]**. GDD gives only relative roles. Elite = any base type w
 | Elite chance per spawn | 0% waves 1–3; 2% wave 4; +1% per wave; clamp 10% | [C] |
 
 **Mix weights (Chaser / Runner / Tank):** waves 1–2: 100/0/0 · wave 3: 80/20/0 · waves 4–6: 60/25/15 · waves 7+: 50/30/20. **[C]**
+
+## Controls (`ControlsConfig`) and arena, roadmap 3.2
+
+| Value | Value | Source |
+|---|---|---|
+| Joystick radius | 160 px at 1080 wide | [C], approved 2026-12-14 |
+| Dead zone | 15% of radius | [C], approved 2026-12-14 |
+| Joystick touch zone | Bottom 40% of the safe area (floating, D-020) | [C], approved 2026-12-14 |
+| `joystick_size` setting range | 0.75–1.5 × radius | [C], approved 2026-12-14 |
+| Arena | 3000 × 3000 px, solid edges | [C], approved 2026-12-14 |
+| Camera | Instant follow, clamped to arena edges | [C], approved 2026-12-14 |
+
+## Combat feedback (`BalanceConfig`), roadmap 3.3/3.4
+
+| Value | Value | Source |
+|---|---|---|
+| Enemy hit flash | 0.08 s, white | [C], approved 2026-12-14 |
+| Hero hurt flash | Red tint for the i-frame time (0.5 s) | [C], approved 2026-12-14 |
+| Elite telegraph | Warning circle at the spawn point for 0.8 s | [C], approved 2026-12-14 |
+| Elite aura | Pulsing ring at the elite radius (1.3× base) | [C], approved 2026-12-14 |
+| Death → leave run | 1.0 s | [C], approved 2026-12-14 |
+| Toasts | 2.0 s (rare drop 3.0 s), 0.3 s fade, max 3 queued, rare never dropped | [C], approved 2026-12-14 |
+| Biomes (graybox) | 40 props per wave, kept 200 px from the hero; 0.5 s floor cross-fade; order Jungle → Pyramid → Graveyard | [C], approved 2026-12-14 |
+| Wave banner | 1.5 s on screen, last 0.4 s fading; top centre, 64 px | [C], approved 2026-12-14 |
+
+## Pickups (`BalanceConfig`), roadmap 3.6
+
+| Value | Value | Source |
+|---|---|---|
+| Magnet fly speed | 900 px/s, +1800 px/s² while flying | [C], approved 2026-12-14 |
+| Pickup size | 12 px (XP gem blue diamond, coin gold circle) | [C], approved 2026-12-14 |
+| Pickup lifetime | None, until collected or run end | [C], approved 2026-12-14 |
+| Pickups alive at once | 300; when full, new XP merges into the oldest gem | architecture.md, approved 2026-12-14 |
 
 ## XP curve
 

@@ -5,6 +5,14 @@ extends GdUnitTestSuite
 const HUB_SCENE: PackedScene = preload("res://scenes/hub.tscn")
 
 
+func before() -> void:
+	GameFlow.switch_scenes = false
+
+
+func after() -> void:
+	GameFlow.switch_scenes = true
+
+
 func test_hub_navigation() -> void:
 	var hub: Hub = auto_free(HUB_SCENE.instantiate()) as Hub
 	add_child(hub)
