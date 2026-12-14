@@ -50,3 +50,10 @@ func test_armor_reduces_next_hit() -> void:
 	run.level_up.offer = [_upgrade(&"armor")]
 	run.level_up.pick(0)
 	assert_int(run.health.take_hit(8.0)).is_equal(7)
+
+
+func test_debug_level_up_cheat_opens_cards() -> void:
+	var run: Run = _run()
+	EventBus.debug_level_up.emit()
+	assert_bool(run.level_up.is_open()).is_true()
+	assert_int(run.progress.level).is_equal(2)

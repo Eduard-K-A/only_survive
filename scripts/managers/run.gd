@@ -61,6 +61,7 @@ func _ready() -> void:
 	banner = WaveBannerModel.new(BALANCE.wave_banner_s, BALANCE.wave_banner_fade_s)
 	machine.wave_completed.connect(_on_wave_completed)
 	EventBus.debug_skip_wave.connect(machine.skip_wave)
+	EventBus.debug_level_up.connect(_debug_level_up)
 
 	arena = Arena.new()
 	arena.setup(BALANCE.arena_size)
@@ -167,6 +168,7 @@ func move_input() -> Vector2:
 
 func _exit_tree() -> void:
 	EventBus.debug_skip_wave.disconnect(machine.skip_wave)
+	EventBus.debug_level_up.disconnect(_debug_level_up)
 	# The debug overlay outlives the run; clear what only a run can show.
 	Debug.enemy_count = 0
 	Debug.player_hp = 0
@@ -211,6 +213,14 @@ func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
 	Economy.add_diamonds(drop.diamonds)
 	if drop.item_id != &"":
 		Economy.add_item(drop.item_id, drop.item_rarity)
+
+
+## Debug cheat: fills the current level as if XP were collected.
+func _debug_level_up() -> void:
+	if machine.is_simulation_frozen():
+		return
+	progress.add_xp(progress.xp_required())
+	level_up.check()
 
 
 func _on_upgrade_picked(_upgrade: UpgradeData, heal: float) -> void:

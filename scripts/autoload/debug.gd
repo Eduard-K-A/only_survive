@@ -107,6 +107,7 @@ func _build_overlay() -> void:
 	box.add_child(_stats_label)
 	box.add_child(_make_button("God mode", func() -> void: god_mode = not god_mode))
 	box.add_child(_make_button("Skip wave", EventBus.debug_skip_wave.emit))
+	box.add_child(_make_button("Level up", EventBus.debug_level_up.emit))
 	box.add_child(
 		_make_button(
 			"+%d coins" % ADD_COINS_AMOUNT,
