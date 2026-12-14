@@ -39,6 +39,10 @@ extends Resource
 ## Pause after the hero dies before leaving the run.
 @export var death_exit_delay_s: float = 1.0
 
+## Wave banner: seconds on screen, the last part fading out.
+@export var wave_banner_s: float = 1.5
+@export var wave_banner_fade_s: float = 0.4
+
 @export_group("Pickups")
 ## Speed a pickup starts flying to the hero at, and how fast it speeds up.
 @export var magnet_speed: float = 900.0
@@ -75,6 +79,8 @@ func validate() -> PackedStringArray:
 		errors.append("elite parameters are invalid")
 	if hit_flash_s < 0.0 or elite_telegraph_s < 0.0 or death_exit_delay_s < 0.0:
 		errors.append("feedback timings must be >= 0")
+	if wave_banner_s < 0.0 or wave_banner_fade_s < 0.0:
+		errors.append("wave banner timings must be >= 0")
 	if magnet_speed <= 0.0 or magnet_accel < 0.0 or pickup_radius_px <= 0.0 or max_live_pickups < 1:
 		errors.append("pickup values must be positive")
 	if arena_size.x <= 0.0 or arena_size.y <= 0.0:

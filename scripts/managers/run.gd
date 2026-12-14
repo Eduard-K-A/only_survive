@@ -7,6 +7,11 @@ extends Node2D
 const BALANCE: BalanceConfig = preload("res://resources/balance_config.tres")
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 const WAVES: WaveTable = preload("res://resources/waves/wave_table.tres")
+const BIOME_PATHS: Array[String] = [
+	"res://resources/biomes/biome_jungle.tres",
+	"res://resources/biomes/biome_pyramid.tres",
+	"res://resources/biomes/biome_graveyard.tres",
+]
 const REWARDS: RewardTable = preload("res://resources/rewards/reward_table.tres")
 
 var machine: RunStateMachine
@@ -14,6 +19,8 @@ var stats: StatAggregator
 var health: PlayerHealth
 var progress: LevelProgress
 var drops: DropRoller
+var biomes: BiomeSchedule
+var banner: WaveBannerModel
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var arena: Arena
 var player: PlayerController
@@ -40,6 +47,13 @@ func _ready() -> void:
 	var items: Array[EquipmentData] = []
 	items.assign(catalog.equipment.values())
 	drops = DropRoller.new(REWARDS, items, rng)
+	var biome_list: Array[BiomeData] = []
+	for path: String in BIOME_PATHS:
+		biome_list.append(load(path) as BiomeData)
+	biomes = BiomeSchedule.new(biome_list, BALANCE.waves_per_biome)
+	banner = WaveBannerModel.new(BALANCE.wave_banner_s, BALANCE.wave_banner_fade_s)
+	machine.wave_completed.connect(_on_wave_completed)
+	EventBus.debug_skip_wave.connect(machine.skip_wave)
 
 	arena = Arena.new()
 	arena.setup(BALANCE.arena_size)
@@ -54,7 +68,7 @@ func _ready() -> void:
 	spawner.setup(WAVES, BALANCE, rng, catalog.enemies)
 	add_child(spawner)
 	spawner.killed.connect(_on_enemy_killed)
-	machine.wave_started.connect(func(_wave: int) -> void: spawner.on_wave_started())
+	machine.wave_started.connect(_on_wave_started)
 
 	weapon = WeaponSystem.new()
 	weapon.setup(catalog.weapon)
@@ -97,6 +111,7 @@ func _physics_process(delta: float) -> void:
 	player.move(move_input(), stats.get_stat(Stats.MOVE_SPEED), delta, arena.rect, frozen)
 	if frozen:
 		return
+	banner.tick(delta)
 	spawner.step(
 		delta,
 		machine.wave,
@@ -118,8 +133,15 @@ func _physics_process(delta: float) -> void:
 	Debug.player_hp = health.hp
 	Debug.player_max_hp = health.max_hp
 	Debug.run_line = (
-		"Lv %d  XP %d/%d  Coins %d"
-		% [progress.level, progress.xp, progress.xp_required(), Economy.wallet.coins]
+		"Wave %d  %ds left\nLv %d  XP %d/%d  Coins %d"
+		% [
+			machine.wave,
+			ceili(machine.wave_time_left_s()),
+			progress.level,
+			progress.xp,
+			progress.xp_required(),
+			Economy.wallet.coins,
+		]
 	)
 
 
@@ -131,11 +153,41 @@ func move_input() -> Vector2:
 
 
 func _exit_tree() -> void:
+	EventBus.debug_skip_wave.disconnect(machine.skip_wave)
 	# The debug overlay outlives the run; clear what only a run can show.
 	Debug.enemy_count = 0
 	Debug.player_hp = 0
 	Debug.player_max_hp = 0
 	Debug.run_line = ""
+
+
+func _on_wave_started(wave: int) -> void:
+	spawner.on_wave_started()
+	banner.on_wave_started(wave)
+	EventBus.wave_started.emit(wave, biomes.biome_for_wave(wave).id, biomes.variant_for_wave(wave))
+
+
+func _on_wave_completed(wave: int) -> void:
+	var reward: DropRoller.Drop = drops.roll_wave(wave)
+	Economy.add_coins(reward.coins)
+	Economy.add_diamonds(reward.diamonds)
+	if reward.item_id != &"":
+		Economy.add_item(reward.item_id, reward.item_rarity)
+	banner.on_wave_cleared(wave, reward.coins)
+	(
+		EventBus
+		. wave_cleared
+		. emit(
+			wave,
+			{
+				"coins": reward.coins,
+				"diamonds": reward.diamonds,
+				"item_id": reward.item_id,
+				"item_rarity": reward.item_rarity,
+			}
+		)
+	)
+	Economy.snapshot_pending()
 
 
 func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
