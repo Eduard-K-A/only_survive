@@ -65,7 +65,8 @@ func test_enough_xp_queues_a_level_up() -> void:
 	run.pickups.drop(PickupSystem.XP, run.progress.xp_required(), run.player.global_position)
 	_step_pickups(run, 1)
 	assert_int(run.progress.level).is_equal(2)
-	assert_int(run.progress.pending_level_ups).is_equal(1)
+	# The queued level-up opens the cards at once (3.8).
+	assert_bool(run.level_up.is_open()).is_true()
 
 
 func test_paused_run_does_not_collect() -> void:

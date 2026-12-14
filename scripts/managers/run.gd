@@ -21,6 +21,8 @@ var progress: LevelProgress
 var drops: DropRoller
 var biomes: BiomeSchedule
 var banner: WaveBannerModel
+var upgrades: RunUpgrades
+var level_up: LevelUpModel
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var arena: Arena
 var player: PlayerController
@@ -41,6 +43,8 @@ func _ready() -> void:
 		int(stats.get_stat(Stats.MAX_HP)), int(stats.get_stat(Stats.DEF)), catalog.hero.iframes_s
 	)
 	health.died.connect(_on_player_died)
+	health.damaged.connect(EventBus.player_damaged.emit)
+	health.healed.connect(EventBus.player_healed.emit)
 	machine = RunStateMachine.new(BALANCE)
 	rng.seed = Debug.forced_seed if Debug.forced_seed >= 0 else randi()
 	progress = LevelProgress.new(BALANCE)
@@ -51,6 +55,9 @@ func _ready() -> void:
 	for path: String in BIOME_PATHS:
 		biome_list.append(load(path) as BiomeData)
 	biomes = BiomeSchedule.new(biome_list, BALANCE.waves_per_biome)
+	upgrades = RunUpgrades.new(stats)
+	level_up = LevelUpModel.new(progress, upgrades, catalog.upgrades, rng, machine)
+	level_up.picked.connect(_on_upgrade_picked)
 	banner = WaveBannerModel.new(BALANCE.wave_banner_s, BALANCE.wave_banner_fade_s)
 	machine.wave_completed.connect(_on_wave_completed)
 	EventBus.debug_skip_wave.connect(machine.skip_wave)
@@ -127,7 +134,7 @@ func _physics_process(delta: float) -> void:
 	pickups.step(
 		delta, player.global_position, stats.get_stat(Stats.PICKUP_RADIUS), player.body_radius
 	)
-	health.tick(delta)
+	health.tick(delta, stats.get_stat(Stats.HP_REGEN))
 	var contact: float = player.contact_damage()
 	if contact > 0.0 and not Debug.god_mode:
 		health.take_hit(contact)
@@ -203,11 +210,20 @@ func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
 		Economy.add_item(drop.item_id, drop.item_rarity)
 
 
+func _on_upgrade_picked(_upgrade: UpgradeData, heal: float) -> void:
+	# Health-related stats can change with any pick (Vitality, Armor); sync, then heal.
+	health.set_max_hp(int(stats.get_stat(Stats.MAX_HP)))
+	health.set_def(int(stats.get_stat(Stats.DEF)))
+	if heal > 0.0:
+		health.heal(heal)
+
+
 func _on_pickup_collected(kind: StringName, amount: int) -> void:
 	if kind == PickupSystem.XP:
 		var xp: int = PickupRules.scaled(amount, stats.get_stat(Stats.XP_GAIN))
 		progress.add_xp(xp)
 		EventBus.xp_gained.emit(xp, progress.xp, progress.xp_required())
+		level_up.check()
 	else:
 		var coins: int = PickupRules.scaled(amount, stats.get_stat(Stats.COIN_GAIN))
 		Economy.add_coins(coins)

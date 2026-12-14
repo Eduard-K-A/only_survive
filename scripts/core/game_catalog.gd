@@ -10,10 +10,13 @@ const UPGRADES_DIR: String = "res://resources/upgrades/"
 const EQUIPMENT_DIR: String = "res://resources/equipment/"
 const ENEMIES_DIR: String = "res://resources/enemies/"
 const PERMANENT_PREFIX: String = "perm_"
+const RUN_UPGRADE_PREFIX: String = "upg_"
 
 var hero: HeroData
 var weapon: WeaponData
 var permanent: Array[PermanentUpgradeData] = []
+## Level-up cards, sorted by file name so offers are stable for a seed.
+var upgrades: Array[UpgradeData] = []
 var equipment: Dictionary[StringName, EquipmentData] = {}
 var enemies: Dictionary[StringName, EnemyData] = {}
 
@@ -25,6 +28,8 @@ static func load_default() -> GameCatalog:
 	for file: String in _resource_files(UPGRADES_DIR):
 		if file.begins_with(PERMANENT_PREFIX):
 			catalog.permanent.append(load(UPGRADES_DIR + file) as PermanentUpgradeData)
+		elif file.begins_with(RUN_UPGRADE_PREFIX):
+			catalog.upgrades.append(load(UPGRADES_DIR + file) as UpgradeData)
 	for file: String in _resource_files(EQUIPMENT_DIR):
 		var item: EquipmentData = load(EQUIPMENT_DIR + file) as EquipmentData
 		catalog.equipment[item.id] = item
