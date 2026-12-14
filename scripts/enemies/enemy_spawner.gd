@@ -18,6 +18,8 @@ var _enemies: Dictionary[StringName, EnemyData]
 var _pool: Pool
 ## Pending elites: [{"at": Vector2, "left": float, "stats": EnemyStats}, ...]
 var _telegraphs: Array[Dictionary] = []
+## All enemies and elite auras in one draw call (roadmap 7.2).
+var _batch: ShapeBatch
 
 
 func setup(
@@ -32,6 +34,9 @@ func setup(
 	_pool = Pool.new()
 	add_child(_pool)
 	_pool.setup(_make_enemy, table.live_cap_max)
+	_batch = ShapeBatch.new()
+	_batch.setup(table.live_cap_max * 2)
+	add_child(_batch)
 
 
 func on_wave_started() -> void:
@@ -49,7 +54,32 @@ func step(
 			_queue_spawn(wave, target, view_half, arena)
 	for enemy: EnemyController in live:
 		enemy.step(delta, target)
+	redraw_enemies()
 	queue_redraw()
+
+
+## Refills the enemy batch from the live enemies (auras first, so bodies draw on top).
+func redraw_enemies() -> void:
+	_batch.begin()
+	for enemy: EnemyController in live:
+		var aura: float = enemy.aura_radius()
+		if aura > 0.0:
+			var width: float = EnemyController.AURA_WIDTH_PX / aura
+			_batch.add(
+				to_local(enemy.global_position),
+				aura,
+				EnemyController.AURA_COLOR,
+				ShapeBatch.Shape.CIRCLE,
+				width
+			)
+	for enemy: EnemyController in live:
+		_batch.add(
+			to_local(enemy.global_position),
+			enemy.stats.radius_px,
+			enemy.draw_color(),
+			ShapeBatch.Shape.CIRCLE
+		)
+	_batch.end()
 
 
 ## Positions of live enemies, in the same order as `live` (for weapon targeting).

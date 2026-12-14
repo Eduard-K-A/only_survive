@@ -5,6 +5,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
+- Enemies, projectiles and pickups are each drawn in one batched draw call; at 150 enemies and 300 pickups the emulator went from about 2 FPS to 60 FPS
 - Android Back and Esc in a run now open the pause menu instead of returning to the Hub
 - project.godot stored in the format Godot writes, so opening the editor leaves no diff
 
@@ -12,6 +13,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - A permanent purchase no longer leaves the Hub on a stale copy of the profile (stale coins, unsaved equipment changes)
 
 ### Added
+- Debug overlay shows frame-time percentiles, physics time, draw calls and live counts, and a Stress button measures a full-density minute
 - Every screen (Hub, HUD, pause, level-up, results, toasts, wave banner, joystick zone) now keeps clear of notches, punch holes and system bars, using the device safe area scaled to the game's 1080-wide layout
 - Settings tab: music and sound volume, vibration, damage numbers, screen shake, joystick size with a live preview and side; every change saves, and deleting all progress asks twice
 - Equipment: the Hub lists owned gear by rarity with bonuses and the change against the equipped item, and opens an item detail to equip or unequip; items dropped by enemies now lie on the ground as glowing pickups until collected; Results shows coins from salvaged duplicates

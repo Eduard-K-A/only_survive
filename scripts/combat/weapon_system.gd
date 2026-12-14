@@ -9,6 +9,8 @@ var live: Array[Projectile] = []
 var _weapon: WeaponData
 var _logic: WeaponLogic
 var _pool: Pool
+## All projectiles in one draw call (roadmap 7.2).
+var _batch: ShapeBatch
 
 
 func setup(weapon: WeaponData) -> void:
@@ -17,6 +19,9 @@ func setup(weapon: WeaponData) -> void:
 	_pool = Pool.new()
 	add_child(_pool)
 	_pool.setup(Projectile.new, weapon.max_live_projectiles)
+	_batch = ShapeBatch.new()
+	_batch.setup(weapon.max_live_projectiles)
+	add_child(_batch)
 
 
 ## One physics step. The Run scene skips it while frozen (pause, level-up).
@@ -27,12 +32,20 @@ func step(
 		if not live[i].step(delta):
 			_pool.release(live[i])
 			live.remove_at(i)
-	if not _logic.tick(delta):
-		return
-	var index: int = WeaponLogic.nearest_target(origin, targets, _weapon.range_px)
-	if index < 0:
-		return
-	_fire(origin, targets[index], stats)
+	if _logic.tick(delta):
+		var index: int = WeaponLogic.nearest_target(origin, targets, _weapon.range_px)
+		if index >= 0:
+			_fire(origin, targets[index], stats)
+	_redraw()
+
+
+func _redraw() -> void:
+	_batch.begin()
+	for p: Projectile in live:
+		_batch.add(
+			to_local(p.global_position), p.radius(), Projectile.COLOR, ShapeBatch.Shape.CIRCLE
+		)
+	_batch.end()
 
 
 func _fire(origin: Vector2, target: Vector2, stats: StatAggregator) -> void:

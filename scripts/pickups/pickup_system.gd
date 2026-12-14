@@ -15,6 +15,8 @@ const RARITY_COLORS: Array[Color] = [
 ]
 const GLOW_HZ: float = 1.5
 const GLOW_PX: float = 10.0
+const HALO_ALPHA: float = 0.35
+const HALO_SCALE: float = 1.6
 const XP_COLOR: Color = Color(0.35, 0.65, 1.0)
 const COIN_COLOR: Color = Color(1.0, 0.82, 0.2)
 
@@ -27,6 +29,8 @@ var flying: PackedFloat32Array = []
 var item_ids: Array[StringName] = []
 
 var _glow: float = 0.0
+## Every pickup in one draw call (roadmap 7.2); items also add a halo.
+var _batch: ShapeBatch
 
 var _rules: PickupRules
 var _config: BalanceConfig
@@ -35,6 +39,9 @@ var _config: BalanceConfig
 func setup(config: BalanceConfig) -> void:
 	_config = config
 	_rules = PickupRules.new(config.magnet_speed, config.magnet_accel)
+	_batch = ShapeBatch.new()
+	_batch.setup(config.max_live_pickups * 2)
+	add_child(_batch)
 
 
 func capacity() -> int:
@@ -94,25 +101,25 @@ func step(delta: float, hero: Vector2, pickup_radius: float, body_radius: float)
 			amounts.remove_at(i)
 			flying.remove_at(i)
 			item_ids.remove_at(i)
-	queue_redraw()
+	redraw()
 
 
-func _draw() -> void:
+## Refills the pickup batch: item halos, then items, gems and coins (roadmap 7.2).
+func redraw() -> void:
 	var r: float = _config.pickup_radius_px
+	_batch.begin()
 	for i: int in count():
-		var p: Vector2 = positions[i]
+		if kinds[i] == ITEM:
+			var halo: Color = RARITY_COLORS[clampi(amounts[i], 0, RARITY_COLORS.size() - 1)]
+			halo.a = HALO_ALPHA
+			var glow: float = r * HALO_SCALE + GLOW_PX * (0.5 + 0.5 * sin(_glow * TAU))
+			_batch.add(positions[i], glow, halo, ShapeBatch.Shape.CIRCLE)
+	for i: int in count():
 		if kinds[i] == ITEM:
 			var c: Color = RARITY_COLORS[clampi(amounts[i], 0, RARITY_COLORS.size() - 1)]
-			var halo: Color = c
-			halo.a = 0.35
-			draw_circle(p, r * 1.6 + GLOW_PX * (0.5 + 0.5 * sin(_glow * TAU)), halo)
-			draw_rect(Rect2(p - Vector2(r, r), Vector2(r, r) * 2.0), c)
+			_batch.add(positions[i], r, c, ShapeBatch.Shape.SQUARE)
 		elif kinds[i] == XP:
-			draw_colored_polygon(
-				PackedVector2Array(
-					[p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)]
-				),
-				XP_COLOR
-			)
+			_batch.add(positions[i], r, XP_COLOR, ShapeBatch.Shape.DIAMOND)
 		else:
-			draw_circle(p, r, COIN_COLOR)
+			_batch.add(positions[i], r, COIN_COLOR, ShapeBatch.Shape.CIRCLE)
+	_batch.end()

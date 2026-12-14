@@ -2,7 +2,7 @@ class_name EnemyController
 extends Area2D
 ## One pooled enemy (roadmap 3.4). Steers straight at its target, flashes when hit and, as an
 ## elite, draws a pulsing aura. Damage rules live in EnemyStats / PlayerHealth; this node only
-## moves, draws and reports death to its spawner.
+## moves and reports death to its spawner; EnemySpawner draws all enemies in one batch (7.2).
 
 signal died(enemy: EnemyController)
 
@@ -45,7 +45,6 @@ func spawn(enemy_stats: EnemyStats, at: Vector2, hit_flash_s: float) -> void:
 	_aura_phase = 0.0
 	_shape.radius = enemy_stats.radius_px
 	global_position = at
-	queue_redraw()
 
 
 func step(delta: float, target: Vector2) -> void:
@@ -53,7 +52,6 @@ func step(delta: float, target: Vector2) -> void:
 	_flash_left_s = maxf(0.0, _flash_left_s - delta)
 	if stats.is_elite:
 		_aura_phase = fmod(_aura_phase + delta * AURA_PULSE_HZ, 1.0)
-	queue_redraw()
 
 
 ## Returns true if this hit killed the enemy.
@@ -68,13 +66,15 @@ func take_damage(amount: float) -> bool:
 	return false
 
 
-func _draw() -> void:
-	if stats == null:
-		return
-	var color: Color = COLORS.get(stats.id, DEFAULT_COLOR)
+## Body colour this frame: white while the hit flash runs (roadmap 3.4).
+func draw_color() -> Color:
 	if _flash_left_s > 0.0:
-		color = FLASH_COLOR
-	draw_circle(Vector2.ZERO, stats.radius_px, color)
-	if stats.is_elite:
-		var pulse: float = AURA_PULSE_PX * (0.5 + 0.5 * sin(_aura_phase * TAU))
-		draw_arc(Vector2.ZERO, stats.radius_px + pulse, 0.0, TAU, 32, AURA_COLOR, AURA_WIDTH_PX)
+		return FLASH_COLOR
+	return COLORS.get(stats.id, DEFAULT_COLOR)
+
+
+## Outer radius of the pulsing elite aura, or 0 for normal enemies.
+func aura_radius() -> float:
+	if not stats.is_elite:
+		return 0.0
+	return stats.radius_px + AURA_WIDTH_PX + AURA_PULSE_PX * (0.5 + 0.5 * sin(_aura_phase * TAU))

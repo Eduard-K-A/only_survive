@@ -33,7 +33,6 @@ func launch(
 	damage = hit_damage
 	_hits.reset(pierce)
 	_shape.radius = radius
-	queue_redraw()
 
 
 ## Moves and applies hits. Returns false when the projectile is done and should be released.
@@ -51,5 +50,5 @@ func step(delta: float) -> bool:
 	return _life_s > 0.0
 
 
-func _draw() -> void:
-	draw_circle(Vector2.ZERO, _shape.radius, COLOR)
+func radius() -> float:
+	return _shape.radius
