@@ -70,6 +70,10 @@ func purchase_permanent(upgrade: PermanentUpgradeData) -> PermanentShop.Outcome:
 	if Profile.save() != OK:
 		Profile.data = previous
 		return PermanentShop.Outcome.SAVE_FAILED
+	# Saved: copy the result into the same dictionary, because screens (HubModel) hold it.
+	previous.clear()
+	previous.merge(draft)
+	Profile.data = previous
 	EventBus.purchase_completed.emit(upgrade.id, PermanentShop.level_of(draft, upgrade))
 	_emit_currency()
 	return outcome
