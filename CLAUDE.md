@@ -23,6 +23,7 @@ docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 - Saves: user://profile.json, schema_version, atomic write (tmp -> rename) + .bak. Settlement idempotent via run_id.
 
 ## Art
+- All art and agent rules in one place: docs/art_rules.md.
 - Style: docs/art_bible.md (D-066), hand-inked chibi dark fantasy, grayscale + meaningful accents. Plan: docs/plans/P1-art-and-animation.md.
 - Made by AI image agents with Claude orchestrating (D-064); Krita for cleanup (sources in art_src/, .kra via LFS); Figma for UI. Linear filtering; never mix with pixel art.
 - Names: chr_hero_run_03.png, enm_tank_death_05.png, ico_upg_magnet.png, ui_btn_primary_pressed.png

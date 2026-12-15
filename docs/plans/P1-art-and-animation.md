@@ -141,7 +141,7 @@ Rule (D-072): after every image generation and after every assembly (cutouts, ri
 UI composition) the `asset-inspector` agent (UI/UX + 2D design) checks the result: right
 character, part placement, design details, readability, cutout quality, AI faults. Its FIX items
 are fixed before the next step.
-Rule (D-074), stickman first: every character starts as a plain stickman built by Claude in
+Rule (D-074), stickman first: every humanoid character starts as a plain stickman built by Claude in
 `tools/art/rigs/<name>.json` (joints, bone lengths, pivot of each part, draw order, base pose
 measured from the approved reference) and rendered as `<name>_stickman.png`, with an overlay on
 the reference. The asset-inspector checks proportions and joint placement against the
