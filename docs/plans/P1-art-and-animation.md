@@ -40,6 +40,11 @@ does badly. So (D-064) image agents draw, and Claude runs the pipeline around th
 - **Props, tiles, icons, backgrounds, one-off concepts: Figma `generate_image`**
   (`gemini-3.1-flash-image`, only-you-survive file). Uses Figma AI credits; downloaded right
   away (links expire after 7 days).
+- **Storage:** Codex saves straight to its final path in `art_src/` (git + LFS is the archive).
+  Figma gets only review sheets (lineups, comparisons, animation frame strips) and UI-bound
+  images (icons, buttons, portraits); raw images, parts and frames stay in the repo.
+- **Krita:** fixes for AI faults, part separation and hidden-area fill, value grading across a
+  set; layered `.kra` sources in `art_src/` (LFS). Prefer a Codex redraw; Krita for small fixes.
 - Every output lands in `art_src/`, is cut out, checked (§6), reviewed (§7) and logged in the
   ledger with tool and model.
 - Fallbacks, only with the developer's OK: Scenario, Gemini / GPT Image API. Canva: not used.
