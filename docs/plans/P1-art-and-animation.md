@@ -41,6 +41,19 @@ does badly. So (D-064) image agents draw, and Claude runs the pipeline around th
 - Canva's image tool is out of credits; not used.
 - Generated images are downloaded right away (Figma links expire after 7 days) into `art_src/`.
 
+### Prompt rule: descriptive, detailed, accurate (D-070)
+Every image request is written in full; never a short or vague prompt. Each one states:
+1. **Purpose and use:** asset type, where it appears, in-game size (e.g. "Chaser enemy sprite, ~110 px tall on a 1080x1920 portrait screen").
+2. **References:** which attached image is which, and what must match exactly ("Image 1 is the locked Chaser: keep its head shape, teeth, eyes, spikes, loincloth").
+3. **Subject in detail:** body shape and proportions (chibi, head ~40 %), every feature, clothing, weapon and which hand holds it, counts ("ONE spear", "three knuckle spikes").
+4. **Pose and view:** action, facing direction, three-quarter top-down view, full body, centred.
+5. **Style:** the prompt block below, unchanged.
+6. **Colour:** exact bible HEX names for value and accent ("Slate Gray #55565B body, Crimson #872D35 eyes only").
+7. **Constraints:** plain pure white #FFFFFF background, one subject, no text, letters, letter-like runes, logos, outer glow, scenery or cropping.
+8. **Output:** exact file path and name under art_src/.
+Facts in a prompt come from the art bible, the plan or approved references only; never guessed.
+Repeat the unchanged details on every fix round so nothing drifts.
+
 ### Prompt block (prefix of every request)
 Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Chibi proportions (head
 about 40 % of height, short limbs). Bold thick hand-inked near-black outer outline, thinner interior

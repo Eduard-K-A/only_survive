@@ -97,3 +97,6 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 
 ## D-069 Agent and model usage (Locked, 2026-12-15)
 Main session Opus 5.5 at low effort. Other agents only when scope needs them, with the model and effort in docs/agent_usage.md. Codex exec has no image tool on this plan yet; image work stays on Figma (D-068).
+
+## D-070 Image prompts are descriptive, detailed and accurate (Locked, 2026-12-15)
+Every image request follows the 8-part prompt rule in docs/plans/P1-art-and-animation.md §3 (purpose, references, subject, pose, style, colour, constraints, output), using only facts from the bible, plan or approved references.
