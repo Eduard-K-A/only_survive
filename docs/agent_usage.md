@@ -34,11 +34,13 @@ Use `opus` or effort above medium in a subagent only with the developer's OK.
 - Installed: codex-cli 0.177.4, signed in with ChatGPT. Models on this plan: gpt-6-luna,
   gpt-5.6-luna (listed), gpt-5.6-terra (current default).
 - Use Codex only for what Claude cannot do (image generation with reference images).
-- Verified 2026-12-15: in `codex exec` (non-interactive) the built-in image tool is
-  **not available** on gpt-5.6-terra or gpt-6-luna. Until that changes, image work stays on
-  Figma generate_image (D-068); do not burn Codex quota on retries.
-- Default Codex settings when used: `-m gpt-5.6-luna -c model_reasoning_effort=low -s workspace-write`,
-  prompt on stdin, reference images with `-i`, output only under art_src/.
+- Verified 2026-12-15: image generation works in `codex exec` when the prompt starts with
+  `$imagegen` and `--enable image_generation` is passed. Reference images go in with `-i`
+  ("Image 1 is the character reference..."). Test: the Chaser in a new pose kept its head, face,
+  bone spikes, loincloth and ink style (art_src/codex_test/compare_chaser.png).
+- Command: `echo '$imagegen <prompt, save to art_src/...>' | codex exec --skip-git-repo-check
+  -s workspace-write --enable image_generation -i <ref.png> -`
+- Output only under art_src/. Log the model as "Codex built-in image_gen" in the ledger.
 
 ## 5. Image generation cost
 - Figma generate_image uses Figma AI credits: batch a full set per call round, max 3 fix rounds
