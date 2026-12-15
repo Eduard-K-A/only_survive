@@ -36,8 +36,8 @@
    385
   ],
   "lantern_ring": [
-   560,
-   432
+   562,
+   415
   ],
   "lantern_base": [
    555,
@@ -52,8 +52,8 @@
    700
   ],
   "foot_l": [
-   215,
-   795
+   210,
+   805
   ],
   "hip_r": [
    360,
@@ -64,8 +64,8 @@
    690
   ],
   "foot_r": [
-   382,
-   770
+   385,
+   780
   ]
  },
  "bones": [
@@ -140,42 +140,6 @@
     470
    ]
   },
-  "leg_l": {
-   "pivot": "hip_l",
-   "bone": [
-    "hip_l",
-    "foot_l"
-   ],
-   "order": 1,
-   "anchors": [
-    [
-     0.5,
-     0.04
-    ],
-    [
-     0.45,
-     0.95
-    ]
-   ]
-  },
-  "leg_r": {
-   "pivot": "hip_r",
-   "bone": [
-    "hip_r",
-    "foot_r"
-   ],
-   "order": 2,
-   "anchors": [
-    [
-     0.5,
-     0.04
-    ],
-    [
-     0.55,
-     0.95
-    ]
-   ]
-  },
   "torso": {
    "pivot": "neck",
    "bone": [
@@ -200,7 +164,7 @@
     "lantern_ring",
     "lantern_base"
    ],
-   "order": 4,
+   "order": 5,
    "anchors": [
     [
      0.5,
@@ -214,11 +178,11 @@
   },
   "cloak_front": {
    "pivot": "neck",
-   "order": 7,
+   "order": 4,
    "box": [
-    95,
-    330,
-    410
+    105,
+    345,
+    390
    ]
   },
   "head": {
@@ -247,15 +211,15 @@
    ],
    "anchors": [
     [
-     0.1,
+     0.08,
      0.5
     ],
     [
-     0.9,
+     0.92,
      0.5
     ]
    ],
-   "order": 5
+   "order": 6
   },
   "arm_r_lower": {
    "pivot": "elbow_r",
@@ -265,15 +229,87 @@
    ],
    "anchors": [
     [
-     0.07,
-     0.42
+     0.06,
+     0.45
     ],
     [
-     0.86,
+     0.72,
      0.38
     ]
    ],
-   "order": 6
+   "order": 7
+  },
+  "thigh_l": {
+   "pivot": "hip_l",
+   "bone": [
+    "hip_l",
+    "knee_l"
+   ],
+   "anchors": [
+    [
+     0.5,
+     0.06
+    ],
+    [
+     0.5,
+     0.94
+    ]
+   ],
+   "order": 1
+  },
+  "thigh_r": {
+   "pivot": "hip_r",
+   "bone": [
+    "hip_r",
+    "knee_r"
+   ],
+   "anchors": [
+    [
+     0.5,
+     0.06
+    ],
+    [
+     0.5,
+     0.94
+    ]
+   ],
+   "order": 1
+  },
+  "shin_l": {
+   "pivot": "knee_l",
+   "bone": [
+    "knee_l",
+    "foot_l"
+   ],
+   "anchors": [
+    [
+     0.55,
+     0.04
+    ],
+    [
+     0.55,
+     0.95
+    ]
+   ],
+   "order": 2
+  },
+  "shin_r": {
+   "pivot": "knee_r",
+   "bone": [
+    "knee_r",
+    "foot_r"
+   ],
+   "anchors": [
+    [
+     0.45,
+     0.04
+    ],
+    [
+     0.45,
+     0.95
+    ]
+   ],
+   "order": 2
   }
  },
  "note": "anchors: [pivot, bone end] as fractions of the part image; box: [left, top, width] in reference px for parts without a bone"
