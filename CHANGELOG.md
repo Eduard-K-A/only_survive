@@ -10,6 +10,8 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Hero art in game: the approved animations (idle, run, attack, hit, death) replace the graybox circle, facing the move direction; hub idle in the Hub; a short lantern flare on each shot as stand-in VFX
 
 ### Changed
+- Cloud sessions can install Godot 4.8 and gdtoolkit with tools/ci/cloud_setup.sh, so they run lint and tests
+- The hub recovery-note test no longer depends on which test file runs first
 - Android build asks for the vibration permission (normal permission, no prompt) so hits and level-ups can vibrate
 - Biome props are drawn in one batched draw call instead of one per prop
 - Enemies, projectiles and pickups are each drawn in one batched draw call; at 150 enemies and 300 pickups the emulator went from about 2 FPS to 60 FPS
