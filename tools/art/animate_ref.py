@@ -20,7 +20,8 @@ INPAINT_X_MAX = 518  # reference px: cloak edge behind the lantern; right of it 
 HEM_Y = {"leg_l": 712, "leg_r": 690}  # reference px: below this the leg is bare; above it the body draws over the leg
 CLEAR = ("leg_l", "leg_r")  # back layers: their area is cut out of the body, not inpainted
 CLEAR_ABOVE = {"head": 315}  # reference px: the hood has nothing behind it above the scarf
-PAD = 180  # transparent margin around the reference so motion does not clip
+DRAPE_OUTER_X = 130  # reference px: left of this the drape is the silhouette edge
+PAD = 230  # transparent margin around the reference so motion does not clip
 
 
 def poly_mask(size: tuple[int, int], pts: list) -> Image.Image:
@@ -68,6 +69,8 @@ def split(ref: Image.Image, layers: dict) -> tuple[Image.Image, dict]:
         if name in layers:
             band = np.asarray(poly_mask(ref.size, layers[name])) > 0
             cl |= band & (rows < y_max + PAD)
+    if "drape" in layers:  # outer cloak edge has nothing behind it: cut, so a swung drape leaves no strip
+        cl |= (np.asarray(poly_mask(ref.size, layers["drape"])) > 0) & (cols < DRAPE_OUTER_X + PAD)
     h = hole_a & (rgba[:, :, 3] > 0.5) & ~cl
     ys, xs = np.nonzero(h)
     y0, y1, x0, x1 = ys.min() - 8, ys.max() + 9, xs.min() - 8, xs.max() + 9
@@ -199,7 +202,7 @@ def poses(anim: str, n: int) -> list[dict]:
                     "drape": (2, 0, 0), "squash": 0.02, "bright": 0.3},
                    {"body": (-9, 3, 5), "arm": (26, 0, 0), "lantern": (-22, 0, 0), "head": (3, -2, 0),
                     "drape": (4, 0, 0), "squash": 0.03, "bright": 0.6},
-                   {"body": (16, -3, -5), "arm": (-12, 0, 0), "lantern": (10, 0, 0), "head": (-3, 3, 0),
+                   {"body": (16, -3, -5), "arm": (-8, 0, 0), "lantern": (4, 0, 0), "head": (-3, 3, 0),
                     "drape": (-2, 0, 0), "squash": -0.03, "bright": 1.0},
                    {"body": (8, -1, -2), "arm": (-6, 3, 0), "lantern": (10, 0, 0), "head": (-1, 1, 0),
                     "drape": (-5, 0, 0), "bright": 0.5},
@@ -223,16 +226,16 @@ def poses(anim: str, n: int) -> list[dict]:
                    {"body": (-4, 55, 8), "squash": 0.14, "head": (-3, 0, 0), "arm": (-30, 0, 0),
                     "lantern": (15, 20, 60), "lantern_free": True, "drape": (6, 0, 0), "leg_l": (22, 0, 0),
                     "leg_r": (-22, 0, 0), "bright": -0.2},
-                   {"body": (35, 30, 35), "carry": True, "head": (8, 0, 0), "arm": (-40, 0, 0),
-                    "lantern": (40, 25, 150), "lantern_free": True, "drape": (10, 0, 0), "bright": -0.3},
-                   {"body": (70, 30, 70), "carry": True, "head": (6, 0, 0), "arm": (-30, 0, 0),
-                    "lantern": (80, 30, 170), "lantern_free": True, "drape": (6, 0, 0), "bright": -0.4},
-                   {"body": (80, 22, 80), "carry": True, "squash": 0.06, "spread": 0.03,
-                    "head": (-4, 0, 0), "arm": (-20, 0, 0), "lantern": (88, 32, 170), "lantern_free": True, "bright": -0.5},
-                   {"body": (80, 18, 78), "carry": True, "spread": 0.02, "head": (-2, 0, 0),
-                    "arm": (-22, 0, 0), "lantern": (90, 32, 170), "lantern_free": True, "bright": -0.6},
-                   {"body": (80, 18, 78), "carry": True, "arm": (-22, 0, 0),
-                    "lantern": (90, 32, 170), "lantern_free": True, "bright": -0.7}]
+                   {"body": (50, 30, 35), "carry": True, "head": (8, 0, 0), "arm": (-40, 0, 0),
+                    "lantern": (30, 25, 150), "lantern_free": True, "drape": (10, 0, 0), "bright": -0.3},
+                   {"body": (95, 30, 70), "carry": True, "head": (6, 0, 0), "arm": (-30, 0, 0),
+                    "lantern": (55, 30, 170), "lantern_free": True, "drape": (6, 0, 0), "bright": -0.4},
+                   {"body": (100, 22, 80), "carry": True, "squash": 0.06, "spread": 0.03,
+                    "head": (-4, 0, 0), "arm": (-20, 0, 0), "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.5},
+                   {"body": (100, 18, 78), "carry": True, "spread": 0.02, "head": (-2, 0, 0),
+                    "arm": (-22, 0, 0), "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.6},
+                   {"body": (100, 18, 78), "carry": True, "arm": (-22, 0, 0),
+                    "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.7}]
             out.append(seq[i])
         else:
             # run: contact (dip) / passing (high); legs stride; drape, head and lantern overlap late
