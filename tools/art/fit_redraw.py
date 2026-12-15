@@ -16,6 +16,11 @@ def key(img: Image.Image) -> Image.Image:
     g = a[:, :, 1]
     a[:, :, 0] = np.where(soft, np.minimum(a[:, :, 0], g + 10), a[:, :, 0])
     a[:, :, 2] = np.where(soft, np.minimum(a[:, :, 2], g + 10), a[:, :, 2])
+    from scipy.ndimage import binary_erosion
+    rim = ~binary_erosion(alpha > 0.5, iterations=8)  # band along the outline (eyes are far inside)
+    spill = rim & (a[:, :, 0] > g + 15) & (a[:, :, 2] > g + 15)
+    a[:, :, 0] = np.where(spill, g, a[:, :, 0])
+    a[:, :, 2] = np.where(spill, g, a[:, :, 2])
     out = np.dstack([a, alpha * 255]).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
 
@@ -27,7 +32,8 @@ def fit(raw: str, ref: Image.Image, scale: float, floor: int, squash: float = 0.
     fig = fig.resize((w, h), Image.LANCZOS)
     x0, _, x1, _ = ref.getbbox()
     canvas = Image.new("RGBA", ref.size, (0, 0, 0, 0))
-    canvas.alpha_composite(fig, (round((x0 + x1) / 2 - w / 2), floor - h))
+    x = min(max(round((x0 + x1) / 2 - w / 2), 12), ref.width - w - 12)  # keep a 12 px margin
+    canvas.alpha_composite(fig, (x, floor - h))
     return canvas
 
 

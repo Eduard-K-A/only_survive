@@ -221,7 +221,7 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
         from scipy.ndimage import minimum_filter
         inner = minimum_filter(arr[:, :, 3], size=5) > 250
         red = (arr[:, :, 0] > arr[:, :, 1] + 60)  # the eyes keep their red
-        k = (flash * inner * ~red)[:, :, None]
+        k = (flash * inner * ~red * np.clip((lum - 40) / 40, 0, 1))[:, :, None]  # ink stays black
         arr[:, :, :3] = arr[:, :, :3] * (1 - k) + np.array([250, 247, 239]) * k
         canvas = Image.fromarray(arr.astype(np.uint8), "RGBA")
     fade = pose.get("alpha", 1.0)
