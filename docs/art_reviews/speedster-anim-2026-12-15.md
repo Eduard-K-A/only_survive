@@ -18,3 +18,6 @@ tools/art/rigs/speedster.json, rendered by tools/art/animate_ref.py.
 - Separate far and near legs in run frames 1-2.
 - Repaint 1:1-only residues: hock smear, tail-root ink streak, withers wisp (death_04/05), jaw sliver (hit_00).
 - Speed-streak smear on run frames 0/3; hard-edged hit flash (or runtime flash); runtime ground shadow.
+
+## Developer
+- Approved 2026-12-15 ("approved: speedster"). Not wired: the Speedster enemy needs GDD and balance first.
