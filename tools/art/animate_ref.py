@@ -403,7 +403,42 @@ def chaser_poses(anim: str, n: int) -> list[dict]:
     return out
 
 
-POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses}
+def runner_poses(anim: str, n: int) -> list[dict]:
+    """Sprinting skeleton: big stride, arms pump opposite the legs, scarf trails 2 frames behind."""
+    out = []
+    lag = 2 * 2 * math.pi / 8  # scarf follows the body two run frames late
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        s1, c1 = math.sin(t), math.cos(t)
+        if anim == "run":
+            # legs swap: at t=0 near leg forward, at t=pi far leg forward; arms pump opposite
+            ca = math.cos(t - 0.4)
+            out.append({"body": (0, -12 * abs(s1), -4 + 2 * abs(c1)), "carry": True,
+                        "squash": 0.04 * (1 - abs(s1)) - 0.02 * abs(s1),
+                        "leg_f": (-48 + 33 * c1, 0, 0), "leg_b": (55 - 40 * c1, 0, 0),
+                        "arm_f": (-45 * (1 - ca), 0, 0), "arm_b": (30 * (1 - ca), 0, 0),
+                        "head": (2 * math.sin(2 * t - 1.0), 0, 2 * math.sin(2 * t - 1.0)),
+                        "scarf": (-6 * math.sin(2 * (t - lag)), 0, 0)})
+        elif anim == "hit":
+            out.append([{"body": (-18, 0, 18), "head": (15, 0, 0), "arm_f": (20, 0, 0), "arm_b": (-12, 0, 0),
+                         "scarf": (-14, 0, 0), "flash": 0.5, "squash": 0.1, "spread": 0.1, "carry": True},
+                        {"body": (-8, 0, 8), "head": (6, 0, 0), "arm_f": (8, 0, 0), "scarf": (-6, 0, 0),
+                         "squash": 0.04, "spread": 0.04, "carry": True}][i])
+        else:  # death: jolt, then bones fly apart on arcs and land scattered on the floor
+            k = [0.0, 0.3, 0.6, 0.85, 1.0, 1.0][i]
+
+            def fly(deg: float, dx: float, dy: float, lift: float) -> tuple:
+                return (deg * k, dx * k, dy * k - lift * math.sin(math.pi * k))
+            p = {"body": (10 * k, 225 * k - 30 * math.sin(math.pi * k), -50 * k + 8 * (i == 0)),
+                 "flash": 0.5 * (i == 0), "squash": 0.08 * (i == 4) + 0.04 * (i == 5),
+                 "head": fly(30, 200, -53 - 25 * (i == 4), 140), "arm_f": fly(-80, 180, -419, 100),
+                 "arm_b": fly(70, -230, 310, 90), "leg_f": fly(45, 120, 260, 40),
+                 "leg_b": fly(25, -110, 75, 40), "scarf": fly(25 + 22 * (i >= 4), -140, 260 - 105 * (i >= 4), 70)}
+            out.append(p)
+    return out
+
+
+POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses, "runner": runner_poses}
 
 
 def main(rig_path: str, out_dir: str) -> None:
