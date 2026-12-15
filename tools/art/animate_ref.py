@@ -349,7 +349,42 @@ def speedster_poses(anim: str, n: int) -> list[dict]:
     return out
 
 
-POSES = {"hero": hero_poses, "speedster": speedster_poses}
+def chaser_poses(anim: str, n: int) -> list[dict]:
+    """Hunched lurch: heavy forward lean, bob on each step, claws swing on arcs opposite the legs."""
+    out = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        s1, c1 = math.sin(t), math.cos(t)
+        if anim == "move":
+            out.append({"body": (0, -10 * abs(c1), -3 + 2 * s1), "carry": True,
+                        "squash": 0.04 * (1 - abs(c1)) - 0.02 * abs(c1),
+                        "leg_r": (18 * s1, 0, 0), "leg_l": (-18 * s1, 0, 0),
+                        "arm_r": (-14 * math.sin(t - 0.5), 0, 0), "arm_l": (12 * math.sin(t - 0.5), 0, 0),
+                        "head": (3 * math.sin(2 * t - 1.0), 0, 2 * math.sin(2 * t - 1.0))})
+        elif anim == "hit":
+            out.append([{"body": (-16, 0, 6), "head": (8, 0, 0), "arm_r": (10, 0, 0), "arm_l": (-8, 0, 0),
+                         "flash": 0.4, "squash": 0.06, "carry": True},
+                        {"body": (-7, 0, 2), "head": (3, 0, 0), "arm_r": (4, 0, 0), "carry": True}][i])
+        else:  # death: jolt back, knees give, pitches forward, hits the ground, settles (game fades)
+            seq = [{"body": (-12, 0, 8), "head": (10, 0, 0), "arm_r": (18, 0, 0), "arm_l": (-14, 0, 0),
+                    "flash": 0.5},
+                   {"body": (-6, 25, 2), "squash": 0.06, "head": (2, 0, 0), "arm_r": (-10, 0, 0),
+                    "arm_l": (10, 0, 0), "leg_r": (25, 0, 0), "leg_l": (-15, 0, 0)},
+                   {"body": (10, -10, -18), "squash": 0.08, "head": (-8, 0, 0), "arm_r": (-35, 0, 0),
+                    "arm_l": (25, 0, 0), "leg_r": (55, 0, 0), "leg_l": (-35, 0, 0)},
+                   {"body": (30, -50, -40), "squash": 0.14, "spread": 0.06, "head": (-14, 0, 0),
+                    "arm_r": (-55, 0, 0), "arm_l": (40, 0, 0), "leg_r": (70, 0, 0), "leg_l": (-50, 0, 0)},
+                   {"body": (34, -44, -46), "squash": 0.12, "spread": 0.05, "head": (-18, 0, 0),
+                    "arm_r": (-62, 0, 0), "arm_l": (46, 0, 0), "leg_r": (72, 0, 0), "leg_l": (-54, 0, 0)},
+                   {"body": (36, -30, -50), "squash": 0.13, "spread": 0.05, "head": (-24, 0, 0),
+                    "arm_r": (-68, 0, 0), "arm_l": (50, 0, 0), "leg_r": (74, 0, 0), "leg_l": (-58, 0, 0)}]
+            p = seq[i]
+            p["carry"] = True
+            out.append(p)
+    return out
+
+
+POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses}
 
 
 def main(rig_path: str, out_dir: str) -> None:
