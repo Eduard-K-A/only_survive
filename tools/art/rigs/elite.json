@@ -429,7 +429,24 @@
    },
    "attack": {
     "frames": 4,
-    "fps": 12
+    "fps": 12,
+    "redraw": {
+     "0": [
+      "art_src/elite/redraw/v2/attack_00_tone.png",
+      1.4,
+      0
+     ],
+     "1": [
+      "art_src/elite/redraw/v2/attack_01_tone.png",
+      1.4,
+      0
+     ],
+     "2": [
+      "art_src/elite/redraw/v2/attack_02b_tone.png",
+      1.4,
+      0
+     ]
+    }
    },
    "hit": {
     "frames": 2,
@@ -437,7 +454,34 @@
    },
    "death": {
     "frames": 8,
-    "fps": 10
+    "fps": 10,
+    "redraw": {
+     "3": [
+      "art_src/elite/redraw/v2/death_03_tone.png",
+      1.4,
+      0
+     ],
+     "4": [
+      "art_src/elite/redraw/death_04_tone.png",
+      1.4,
+      0
+     ],
+     "5": [
+      "art_src/elite/redraw/death_05_tone.png",
+      1.4,
+      0
+     ],
+     "6": [
+      "art_src/elite/redraw/v2/death_06_tone.png",
+      1.4,
+      0
+     ],
+     "7": [
+      "art_src/elite/redraw/v2/death_07_tone.png",
+      1.4,
+      0
+     ]
+    }
    }
   },
   "ground": 897,
@@ -449,6 +493,13 @@
   "export_names": {
    "walk": "move"
   },
-  "keep_purple": true
+  "keep_purple": true,
+  "faces": {
+   "walk": "right",
+   "hit": "right",
+   "death": "right",
+   "telegraph": "left",
+   "attack": "left"
+  }
  }
 }

@@ -26,4 +26,22 @@ shared blue-speck filter would otherwise drop. Other rigs are unchanged.
    (target ≤1.3x or fade out). Death is a squash-slump, a redraw should make it a real collapse.
 5. Optional: lift telegraph 03 tip 10-15° more for extra coil.
 
+## Redraw (attack 00-02, death 03-07)
+
+Redrawn with Codex (gpt-6-sol image generation, ref_elite + previous frame, magenta key),
+fitted by tools/art/fit_redraw.py via the elite rig `redraw` entries, tone-matched to the rig
+frames' median grey. Attack 00-02 lunge to the LEFT like telegraph_03 (rig `faces`: telegraph
+and attack left, walk/hit/death right); 00 stretch, 01 contact, 02 half-crouched recovery.
+Violet eye and gem restored on the strike; tools/art/elite_rim_pass.py adds the inner violet
+rim and matches the value of 00-03 (run it after any re-render). Death 03 knees buckle with
+dimmed purple, 04 kneel, 05 topple, 06-07 face down under the cape, head left, purple gone,
+spear about body width.
+
+- Inspector: FIX round 1 (purple lost, death 06/07 head flip, fringe), all fixed.
+- Reviewer: round 1 FIX (facing flip, purple), round 2 FIX (attack_02 style/scale, rim),
+  round 3 PASS with notes.
+- Notes for wiring: hold attack_01 for 2 ticks; check the lunge hitbox against the spear tip;
+  start the corpse fade quickly. Optional: trim the frame-01 cloak 15-20 %.
+- Open: telegraph_03 cut-out seam on the cape (rig frame), paint out in Krita.
+
 Status: pending developer approval. Not wired into the game.
