@@ -10,6 +10,9 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Hero art in game: the approved animations (idle, run, attack, hit, death) replace the graybox circle, facing the move direction; hub idle in the Hub; a short lantern flare on each shot as stand-in VFX
 
 ### Changed
+- Sprite offsets mirror with facing, so the Chaser and hero stay centred on their bodies when facing left
+- Enemy and corpse animations freeze with pause and level-up; more corpse slots so fast kills keep their death clip
+- The hero's attack flare only shows when the attack animation actually plays
 - Cloud sessions can install Godot 4.8 and gdtoolkit with tools/ci/cloud_setup.sh, so they run lint and tests
 - The hub recovery-note test no longer depends on which test file runs first
 - Android build asks for the vibration permission (normal permission, no prompt) so hits and level-ups can vibrate

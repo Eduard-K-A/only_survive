@@ -56,3 +56,19 @@ func test_corpse_plays_death_where_the_enemy_fell() -> void:
 	assert_str(corpse.animation).is_equal(EnemyController.ANIM_DEATH)
 	assert_bool(corpse.flip_h).is_true()
 	assert_vector(corpse.global_position).is_equal(Vector2(40, 50))
+
+
+func test_offset_mirrors_with_facing() -> void:
+	var enemy: EnemyController = auto_free(EnemyController.new())
+	add_child(enemy)
+	var s: EnemyStats = _stats(true)
+	enemy.spawn(s, Vector2.ZERO, 0.08)
+	var is_sprite: Callable = func(n: Node) -> bool: return n is AnimatedSprite2D
+	var sprite: AnimatedSprite2D = enemy.get_children().filter(is_sprite)[0]
+	assert_float(sprite.offset.x).is_equal(s.sprite_offset_px.x)
+	enemy.step(0.016, Vector2(-100, 0))
+	assert_float(sprite.offset.x).is_equal(-s.sprite_offset_px.x)
+	var corpse: EnemyCorpse = auto_free(EnemyCorpse.new())
+	add_child(corpse)
+	corpse.start(s, Vector2.ZERO, true)
+	assert_float(corpse.offset.x).is_equal(-s.sprite_offset_px.x)

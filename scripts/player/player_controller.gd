@@ -80,9 +80,6 @@ func play(anim: StringName) -> void:
 		_sprite.play(HeroAnim.DEATH)
 	elif HeroAnim.priority(anim) >= HeroAnim.priority(_request):
 		_request = anim
-	if anim == HeroAnim.ATTACK and _hero != null:
-		_flare_left_s = _hero.flare_s
-		queue_redraw()
 
 
 ## Current animation name, or &"" without sprite frames.
@@ -105,11 +102,15 @@ func _animate(input: Vector2, delta: float, frozen: bool) -> void:
 	var moving: bool = input != Vector2.ZERO and not frozen
 	if absf(input.x) > FACING_DEADZONE and not frozen:
 		_sprite.flip_h = input.x < 0.0
+		_sprite.offset = EnemyController.mirrored(_hero.sprite_offset_px, _sprite.flip_h)
 	var anim: StringName = HeroAnim.next(_sprite.animation, _anim_finished, _request, moving)
 	_request = &""
 	if anim != _sprite.animation:
 		_anim_finished = false
 		_sprite.play(anim)
+		if anim == HeroAnim.ATTACK:  # flare only when the attack clip actually plays
+			_flare_left_s = _hero.flare_s
+			queue_redraw()
 
 
 ## Highest contact damage among enemies touching the hero, or 0.

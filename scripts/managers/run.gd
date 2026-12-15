@@ -186,6 +186,7 @@ func _physics_process(delta: float) -> void:
 	var frozen: bool = machine.is_simulation_frozen()
 	var input: Vector2 = move_input()
 	player.move(input, stats.get_stat(Stats.MOVE_SPEED), delta, arena.rect, frozen)
+	spawner.set_frozen(frozen)
 	if frozen:
 		return
 	tutorial.tick_move(delta, input != Vector2.ZERO)
