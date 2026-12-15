@@ -417,6 +417,22 @@
    "run": {
     "frames": 8,
     "fps": 12
+   },
+   "attack": {
+    "frames": 5,
+    "fps": 15
+   },
+   "hit": {
+    "frames": 3,
+    "fps": 15
+   },
+   "death": {
+    "frames": 8,
+    "fps": 10
+   },
+   "hub_idle": {
+    "frames": 8,
+    "fps": 6
    }
   }
  }

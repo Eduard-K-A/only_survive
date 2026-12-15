@@ -19,7 +19,7 @@ GROUND = (44, 51, 43, 255)
 INPAINT_X_MAX = 518  # reference px: cloak edge behind the lantern; right of it is cleared
 HEM_Y = {"leg_l": 712, "leg_r": 690}  # reference px: below this the leg is bare; above it the body draws over the leg
 CLEAR = ("leg_l", "leg_r")  # back layers: their area is cut out of the body, not inpainted
-PAD = 40  # transparent margin around the reference so motion does not clip
+PAD = 120  # transparent margin around the reference so motion does not clip
 
 
 def poly_mask(size: tuple[int, int], pts: list) -> Image.Image:
@@ -95,9 +95,16 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     j = rig["joints"]
     bx, by, lean = pose.get("body", (0, 0, 0))
     canvas = Image.new("RGBA", body.size, (0, 0, 0, 0))
+    carry = pose.get("carry", False)  # back layers follow the body (fall, knockback)
     for name in rig["anim"]["back"]:
         deg, dx, dy = pose.get(name, (0, 0, 0))
-        canvas.alpha_composite(moved(layers[name], j[rig["anim"]["pivots"][name]], deg, dx, dy))
+        if carry:
+            deg, dx, dy = deg + lean, dx + bx, dy + by
+            piv = j["pelvis"]
+            canvas.alpha_composite(moved(moved(layers[name], j[rig["anim"]["pivots"][name]], 0, 0, 0),
+                                         piv, deg, dx, dy))
+        else:
+            canvas.alpha_composite(moved(layers[name], j[rig["anim"]["pivots"][name]], deg, dx, dy))
     sq = pose.get("squash", 0.0)
     b = body
     if sq:
@@ -109,6 +116,26 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
         deg, dx, dy = pose.get(name, (0, 0, 0))
         canvas.alpha_composite(moved(layers[name], j[rig["anim"]["pivots"][name]],
                                      deg + lean, dx + bx, dy + by))
+    glow = pose.get("glow", 0.0)  # lantern flare: warm radial light (bible Flame Orange)
+    if glow:
+        cx = j["lantern_ring"][0] + PAD + bx + pose.get("lantern", (0, 0, 0))[1]
+        cy = j["lantern_ring"][1] + PAD + by + 95
+        r = int(70 + 60 * glow)
+        g = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        gd = ImageDraw.Draw(g)
+        for k in range(r, 0, -4):
+            a = int(160 * glow * (1 - k / r) ** 1.5)
+            gd.ellipse([cx - k, cy - k, cx + k, cy + k], fill=(242, 139, 53, a))
+        canvas = Image.alpha_composite(canvas, g)
+    flash = pose.get("flash", 0.0)  # hit flash: tint the figure toward white
+    if flash:
+        a = canvas.getchannel("A")
+        white = Image.new("RGBA", canvas.size, (250, 247, 239, 0))
+        white.putalpha(a.point(lambda v: int(v * flash)))
+        canvas = Image.alpha_composite(canvas, white)
+    fade = pose.get("alpha", 1.0)
+    if fade < 1:
+        canvas.putalpha(canvas.getchannel("A").point(lambda v: int(v * fade)))
     return despeck(canvas)
 
 
@@ -120,6 +147,33 @@ def poses(anim: str, n: int) -> list[dict]:
             # breathing bob; lantern swings with a quarter-cycle lag (follow-through)
             out.append({"body": (0, 3 * math.sin(t), 0), "squash": 0.01 + 0.01 * math.sin(t),
                         "lantern": (4 * math.sin(t - math.pi / 2), 0, 3 * math.sin(t))})
+        elif anim == "hub_idle":
+            # calm hub idle: slow, small breath; lantern sways gently
+            out.append({"body": (0, 2 * math.sin(t), 0), "squash": 0.006 + 0.006 * math.sin(t),
+                        "lantern": (3 * math.sin(t - math.pi / 2), 0, 2 * math.sin(t)),
+                        "glow": 0.15 + 0.1 * math.sin(t)})
+        elif anim == "attack":
+            # 2 anticipation (lean back, lantern drawn back, flare builds), 1 release, 2 settle
+            seq = [{"body": (-4, 2, 4), "lantern": (-12, -6, -4), "glow": 0.4, "squash": 0.02},
+                   {"body": (-7, 3, 7), "lantern": (-22, -10, -8), "glow": 0.7, "squash": 0.03},
+                   {"body": (8, -3, -6), "lantern": (18, 10, -6), "glow": 1.0, "squash": -0.02},
+                   {"body": (4, -1, -3), "lantern": (8, 5, -2), "glow": 0.5},
+                   {"body": (1, 0, -1), "lantern": (2, 1, 0), "glow": 0.2}]
+            out.append(seq[i])
+        elif anim == "hit":
+            seq = [{"body": (-10, 0, 7), "lantern": (-10, 0, 0), "flash": 0.7, "squash": 0.03, "carry": True},
+                   {"body": (-6, 0, 4), "lantern": (6, 0, 0), "flash": 0.25, "carry": True},
+                   {"body": (-2, 0, 1), "lantern": (2, 0, 0), "carry": True}]
+            out.append(seq[i])
+        elif anim == "death":
+            # stagger back, knees give, topple, lantern drops and dims, fade
+            k = i / (n - 1)
+            fall = min(1.0, max(0.0, (k - 0.25) / 0.6))
+            lean = 72 * fall ** 1.4 + 5 * (k < 0.25)
+            out.append({"body": (60 * fall, 150 * fall ** 1.2, lean),
+                        "carry": True, "squash": 0.03 if 0.1 < k < 0.3 else 0.0,
+                        "lantern": (-lean + 10 * fall, 40 * fall, 80 * fall),
+                        "glow": max(0.0, 0.5 - k), "alpha": 1.0 if k < 0.7 else max(0.0, 1 - (k - 0.7) / 0.3)})
         else:
             # run: two bobs per cycle, forward lean, legs alternate, lantern swings late
             # contact frames dip 3 px (anticipation); forward leg lifts 4 px
