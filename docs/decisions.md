@@ -119,3 +119,10 @@ pass/fail list. Each issue states the problem, an exact fix, a workaround when t
 possible, and optional improvements toward shipped-game quality. Animations are checked frame by
 frame at full and in-game size for motion principles, seams revealed by motion, loops and
 registration. Developer request 2026-12-15.
+
+## D-077 Three model pools, routed by task (Locked, 2026-12-15)
+Work is routed across the Claude main session, Claude cloud sessions (bonus credits) and Codex per
+docs/model_budget.md. Codex is no longer limited to images: it also does cross-model review, tests,
+sweeps, translations and audits, but never commits. Cloud sessions take self-contained tasks that
+end in a branch or PR. Supersedes the "Codex only for images" line of D-069. Developer request
+2026-12-15.

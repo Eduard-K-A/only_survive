@@ -9,7 +9,7 @@ Equipment: docs/equipment_spec.md. Practices: docs/best_practices.md (BP-xx). QA
 docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 
 ## Agents and models
-- Main session is locked to Opus 5.5, effort low. Spawn other agents only per docs/agent_usage.md (D-069): scope decides, cheapest model that does the job.
+- Main session is locked to Opus 5.5, effort low. Spawn other agents only per docs/agent_usage.md (D-069): scope decides, cheapest model that does the job. Pool routing (Claude, cloud sessions, Codex): docs/model_budget.md (D-077).
 
 ## Tech rules
 - Godot 4.8 stable (exact version in docs/toolchain.md). Mobile renderer. 1080x1920 portrait.
