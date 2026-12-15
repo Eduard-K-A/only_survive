@@ -36,3 +36,6 @@ pinned to one floor line (y=1090 on the 1487x1404 canvas).
 
 ## Developer
 - Pending developer approval. Not wired into the game (D-065).
+
+## Developer
+- Approved 2026-12-15 ("approved: runner"). Ledger A-017.
