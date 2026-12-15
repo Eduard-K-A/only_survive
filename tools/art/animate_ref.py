@@ -220,7 +220,8 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
         lum = arr[:, :, :3].mean(axis=2)
         from scipy.ndimage import minimum_filter
         inner = minimum_filter(arr[:, :, 3], size=5) > 250
-        k = (flash * np.clip((lum - 70) / 60, 0, 1) * inner)[:, :, None]
+        red = (arr[:, :, 0] > arr[:, :, 1] + 60)  # the eyes keep their red
+        k = (flash * inner * ~red)[:, :, None]
         arr[:, :, :3] = arr[:, :, :3] * (1 - k) + np.array([250, 247, 239]) * k
         canvas = Image.fromarray(arr.astype(np.uint8), "RGBA")
     fade = pose.get("alpha", 1.0)
@@ -381,11 +382,11 @@ def chaser_poses(anim: str, n: int) -> list[dict]:
                         "head": (3 * math.sin(2 * t - 1.0), 0, 2 * math.sin(2 * t - 1.0))})
         elif anim == "hit":
             out.append([{"body": (-16, 0, 6), "head": (8, 0, 0), "arm_r": (10, 0, 0), "arm_l": (-8, 0, 0),
-                         "flash": 0.4, "squash": 0.06, "carry": True},
+                         "flash": 0.25, "squash": 0.06, "carry": True},
                         {"body": (-7, 0, 2), "head": (3, 0, 0), "arm_r": (4, 0, 0), "carry": True}][i])
         else:  # death: jolt back, knees give, pitches forward with the head lagging, lands flat, settles
             seq = [{"body": (-12, 0, 8), "head": (10, 0, 0), "arm_r": (18, 0, 0), "arm_l": (-14, 0, 0),
-                    "flash": 0.5},
+                    "flash": 0.25},
                    {"body": (-4, 0, 0), "squash": 0.1, "head": (4, 0, 0), "arm_r": (-6, 0, 0),
                     "arm_l": (8, 0, 0), "leg_r": (30, 0, 0), "leg_l": (-20, 0, 0)},
                    {"body": (20, 0, -35), "squash": 0.06, "head": (16, 0, 0), "arm_r": (25, 0, 0),
@@ -419,6 +420,9 @@ def main(rig_path: str, out_dir: str) -> None:
     for anim, spec in rig["anim"]["clips"].items():
         pose_fn = POSES[rig["anim"].get("poses", name)]
         frames = [frame(body, layers, rig, p) for p in pose_fn(anim, spec["frames"])]
+        for k, (raw, scale, squash) in spec.get("redraw", {}).items():  # D-073 key frames redrawn by Codex
+            from fit_redraw import fit
+            frames[int(k)] = fit(raw, frames[int(k)], scale, rig["anim"]["ground"] + PAD + 1, squash)
         for i, f in enumerate(frames):
             f.save(os.path.join(out_dir, f"{pre}_{name}_{anim}_{i:02d}.png"))
         sheet = Image.new("RGBA", (ref.width * len(frames), ref.height), (0, 0, 0, 0))
