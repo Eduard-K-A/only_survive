@@ -19,3 +19,6 @@ D-073) and fitted by tools/art/fit_redraw.py (key, despill, scale, floor pin).
 - Match redraw outline weight (~1.3x) to the rig frames.
 - Rig residue visible only on light ground: hip wedge, toe tail, back-arm fringe.
 - Pack frames by trimmed bounds with a feet pivot.
+
+## Developer
+- Approved 2026-12-15 ("approved: chaser").
