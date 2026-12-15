@@ -112,3 +112,10 @@ If a part cannot be placed correctly within its natural joint range, Codex regen
 
 ## D-074 Humanoid characters start as a stickman (Locked, 2026-12-15)
 Every humanoid character is first built as a plain stickman (joints, bone lengths, pivots, draw order, base pose from the reference) and inspected; body parts and assets are then generated and fitted to it in correct placement, angle, size and colour. The stickman is the animation rig.
+
+## D-075 Inspections are comprehensive critiques with fixes (Locked, 2026-12-15)
+The asset-inspector (and the art-reviewer) give a full, critical evaluation of every frame, not a
+pass/fail list. Each issue states the problem, an exact fix, a workaround when the fix is not
+possible, and optional improvements toward shipped-game quality. Animations are checked frame by
+frame at full and in-game size for motion principles, seams revealed by motion, loops and
+registration. Developer request 2026-12-15.

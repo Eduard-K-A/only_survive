@@ -55,7 +55,12 @@ not run tests, lint, builds or any other command."
 ## Checks (D-072, D-065)
 - **asset-inspector** (UI/UX + 2D design): after every generation and every assembly step. It
   checks the right character, part placement, design details, readability, cutout and AI faults.
-  FIX items are fixed before the next step.
+  FIX items are fixed before the next step. For animations it checks every frame at full and
+  in-game size: motion principles, timing, loops, registration, and seams revealed by motion.
+- **Comprehensive critique** (D-075): every inspection and review lists each issue with the
+  problem (where, why it matters), an exact fix with numbers, a workaround if the fix is not
+  possible, and optional improvements toward shipped-game quality. It also says what it could
+  not check.
 - **art-reviewer** (senior game dev / 2D designer / animator): reviews each finished set before the
   developer sees it, with at most 3 fix rounds. Reports go in docs/art_reviews/.
 - Automatic checks (plan §6): palette, 64 px silhouette, value, accent budget, technical, crowd

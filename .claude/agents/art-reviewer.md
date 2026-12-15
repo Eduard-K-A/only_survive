@@ -46,3 +46,7 @@ art".
 End with:
 - Verdict: PASS (ready for the developer), FIX (list of changes, re-review after), or FAIL (redesign).
 - The top 3 changes that would most improve the set, in order.
+
+Comprehensive critique (D-075): for every issue give the problem (where, why it matters), the
+exact fix with numbers, a workaround if the fix is not possible with the current tool or cut, and
+optional improvements or enhancements toward shipped-game quality. Say what you could not check.

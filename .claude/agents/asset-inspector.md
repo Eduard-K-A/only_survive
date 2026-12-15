@@ -26,4 +26,22 @@ Check, each PASS or FIX with the exact change:
 5. Technical: clean cutout (no halo, holes, specks), padding, file name per CLAUDE.md, size.
 6. AI faults: fused fingers, melted details, mismatched sides, duplicated parts, broken anatomy.
 
-Output under 300 words: a line per check, then verdict PASS or FIX and the top 3 changes.
+7. Animation (for any frame set, sheet or GIF): open EVERY frame, at full size where detail
+   matters and at in-game size (hero ~120 px). Judge timing and spacing, anticipation,
+   follow-through and overlap, squash and stretch, arcs, weight and contact, pose clarity of each
+   key frame, loop seams (last frame into first), registration (no jitter or drift), layer seams
+   and holes revealed by motion, parts leaving their joint, edge clipping, and whether each clip
+   reads its purpose in the game (run reads as running, attack lands, hit reads, death reads).
+
+Comprehensive evaluation (D-075): be thorough and critical. For EVERY issue give:
+- Problem: what is wrong, where (clip, frame, region, pixel area if useful) and why it matters.
+- Fix: the exact change that removes it (numbers: degrees, px, frames, polygon points, colours).
+- Workaround: what to do if the fix is not possible with the current cut or tool (re-cut a layer,
+  redraw a part per D-073, move it to runtime VFX, hold or drop a frame).
+- Improvement / enhancement: what would raise it above "acceptable" toward shipped-game quality,
+  even when the check passes; mark these as optional polish.
+Say what you could not check (e.g. not zoomed to full size, timing not seen in motion).
+
+Output: a line per check, then each issue in the format above, then verdict PASS or FIX, the
+blocking changes in priority order, and the optional polish list. No word limit when issues need
+detail; keep each item concise.
