@@ -12,6 +12,8 @@ extends Resource
 @export var live_cap_step: int = 10
 @export var live_cap_max: int = 150
 @export var min_spawn_distance_px: float = 600.0
+## Extra distance beyond the screen corner so enemies never pop in on screen.
+@export var offscreen_margin_px: float = 64.0
 @export var hp_scale_per_wave: float = 0.12
 @export var damage_scale_per_wave: float = 0.08
 @export var elite_from_wave: int = 4

@@ -4,8 +4,9 @@ extends RefCounted
 ## gameplay state; the HUD view only draws it. Gameplay never reads it (S7).
 
 const SECONDS_PER_MINUTE: int = 60
-## Below this share of max HP the HP number turns into a warning.
-const LOW_HP_RATIO: float = 0.25
+## Below this share of max HP the HP number turns into a warning; the Run sets it from
+## BalanceConfig.low_hp_warning_ratio.
+var low_hp_ratio: float = 0.0
 
 var hp: int = 0
 var max_hp: int = 1
@@ -27,7 +28,7 @@ func xp_ratio() -> float:
 
 
 func is_low_hp() -> bool:
-	return hp > 0 and hp_ratio() < LOW_HP_RATIO
+	return hp > 0 and hp_ratio() < low_hp_ratio
 
 
 func hp_text() -> String:

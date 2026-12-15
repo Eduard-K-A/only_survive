@@ -10,9 +10,6 @@ signal hit(key: int, at: Vector2, amount: float)
 
 const TELEGRAPH_COLOR: Color = Color(1.0, 0.8, 0.2, 0.6)
 const TELEGRAPH_WIDTH_PX: float = 6.0
-## Corpses outlive their enemy (death clip + fade), so rapid kills need more slots than live
-## enemies; when all are busy a death simply plays no clip.
-const CORPSES_PER_LIVE_SLOT: int = 2
 
 var live: Array[EnemyController] = []
 var kills: int = 0
@@ -49,7 +46,7 @@ func setup(
 	_pool.setup(_make_enemy, table.live_cap_max)
 	_corpses = Pool.new()
 	add_child(_corpses)
-	_corpses.setup(_make_corpse, table.live_cap_max * CORPSES_PER_LIVE_SLOT)
+	_corpses.setup(_make_corpse, table.live_cap_max * _config.corpses_per_live_slot)
 	move_child(_corpses, 0)  # corpses draw under live enemies
 	_batch = ShapeBatch.new()
 	_batch.setup(table.live_cap_max * 2)

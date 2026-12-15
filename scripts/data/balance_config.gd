@@ -31,7 +31,15 @@ extends Resource
 @export_range(0.0, 1.0) var elite_diamond_chance: float = 0.10
 @export_range(0.0, 1.0) var elite_item_chance: float = 0.08
 
+@export_group("Level up")
+## Cards offered per level-up (GDD §6.3).
+@export var level_up_offer_size: int = 3
+
 @export_group("Feedback")
+## Below this share of max HP the HUD HP number turns into a warning.
+@export_range(0.0, 1.0) var low_hp_warning_ratio: float = 0.25
+## Death-clip slots per live-enemy slot: corpses outlive their enemy, so fast kills need more.
+@export var corpses_per_live_slot: int = 2
 ## White flash on an enemy that is hit.
 @export var hit_flash_s: float = 0.08
 ## Warning circle shown at an elite's spawn point before it appears.

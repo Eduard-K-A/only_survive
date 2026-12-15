@@ -9,6 +9,8 @@ signal closed
 signal picked(upgrade: UpgradeData, heal: float)
 
 var offer: Array[UpgradeData] = []
+## Cards per offer; the Run sets it from BalanceConfig.level_up_offer_size.
+var offer_size: int = UpgradePicker.DEFAULT_OFFER_SIZE
 
 var _progress: LevelProgress
 var _upgrades: RunUpgrades
@@ -41,7 +43,7 @@ func check() -> void:
 		return
 	if not _progress.consume_level_up():
 		return
-	offer = UpgradePicker.pick(_pool, _upgrades.stacks(), _rng)
+	offer = UpgradePicker.pick(_pool, _upgrades.stacks(), _rng, offer_size)
 	if offer.is_empty():
 		return
 	_machine.set_level_up_open(true)

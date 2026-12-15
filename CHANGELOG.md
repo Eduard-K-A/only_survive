@@ -4,6 +4,10 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Level-up offer size, low-HP warning ratio, death-clip slots and the off-screen spawn margin are tunable data instead of script constants; the XP colour is defined once
+- Docs: design doc §3.4 matches the non-blocking wave transition (D-021); D-043 reads "live enemy cap up to 150"
+
 ### Tests
 - Edge-case tests for wave pacing and mix bands, spawn cap backlog, and run wallet snapshots
 
