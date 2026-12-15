@@ -19,7 +19,7 @@ GROUND = (44, 51, 43, 255)
 INPAINT_X_MAX = 518  # reference px: cloak edge behind the lantern; right of it is cleared
 HEM_Y = {"leg_l": 712, "leg_r": 690}  # reference px: below this the leg is bare; above it the body draws over the leg
 CLEAR = ("leg_l", "leg_r")  # back layers: their area is cut out of the body, not inpainted
-PAD = 120  # transparent margin around the reference so motion does not clip
+PAD = 180  # transparent margin around the reference so motion does not clip
 
 
 def poly_mask(size: tuple[int, int], pts: list) -> Image.Image:
@@ -131,7 +131,9 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     if flash:
         a = canvas.getchannel("A")
         white = Image.new("RGBA", canvas.size, (250, 247, 239, 0))
-        white.putalpha(a.point(lambda v: int(v * flash)))
+        lum = np.asarray(canvas.convert("L")).astype(np.float32)
+        wa = (np.asarray(a).astype(np.float32) * flash * (lum > 60)).astype(np.uint8)
+        white.putalpha(Image.fromarray(wa))
         canvas = Image.alpha_composite(canvas, white)
     fade = pose.get("alpha", 1.0)
     if fade < 1:
@@ -154,15 +156,15 @@ def poses(anim: str, n: int) -> list[dict]:
                         "glow": 0.15 + 0.1 * math.sin(t)})
         elif anim == "attack":
             # 2 anticipation (lean back, lantern drawn back, flare builds), 1 release, 2 settle
-            seq = [{"body": (-4, 2, 4), "lantern": (-12, -6, -4), "glow": 0.4, "squash": 0.02},
-                   {"body": (-7, 3, 7), "lantern": (-22, -10, -8), "glow": 0.7, "squash": 0.03},
-                   {"body": (8, -3, -6), "lantern": (18, 10, -6), "glow": 1.0, "squash": -0.02},
-                   {"body": (4, -1, -3), "lantern": (8, 5, -2), "glow": 0.5},
-                   {"body": (1, 0, -1), "lantern": (2, 1, 0), "glow": 0.2}]
+            seq = [{"body": (-6, 2, 4), "lantern": (-10, 0, 0), "glow": 0.5, "squash": 0.02},
+                   {"body": (-10, 3, 6), "lantern": (-18, 0, 0), "glow": 0.9, "squash": 0.03},
+                   {"body": (18, -4, -4), "lantern": (16, 0, 0), "glow": 2.0, "squash": -0.03},
+                   {"body": (8, -1, -2), "lantern": (7, 0, 0), "glow": 0.8},
+                   {"body": (2, 0, 0), "lantern": (2, 0, 0), "glow": 0.25}]
             out.append(seq[i])
         elif anim == "hit":
-            seq = [{"body": (-10, 0, 7), "lantern": (-10, 0, 0), "flash": 0.7, "squash": 0.03, "carry": True},
-                   {"body": (-6, 0, 4), "lantern": (6, 0, 0), "flash": 0.25, "carry": True},
+            seq = [{"body": (-14, 0, 6), "lantern": (-10, 0, 0), "flash": 0.7, "squash": 0.03, "carry": True},
+                   {"body": (-8, 0, 3), "lantern": (6, 0, 0), "flash": 0.2, "carry": True},
                    {"body": (-2, 0, 1), "lantern": (2, 0, 0), "carry": True}]
             out.append(seq[i])
         elif anim == "death":
@@ -170,8 +172,9 @@ def poses(anim: str, n: int) -> list[dict]:
             k = i / (n - 1)
             fall = min(1.0, max(0.0, (k - 0.25) / 0.6))
             lean = 72 * fall ** 1.4 + 5 * (k < 0.25)
-            out.append({"body": (60 * fall, 150 * fall ** 1.2, lean),
-                        "carry": True, "squash": 0.03 if 0.1 < k < 0.3 else 0.0,
+            land = 0.9 < fall and k < 0.8
+            out.append({"body": (85 * fall, 40 * fall ** 1.2, lean),
+                        "carry": True, "squash": 0.03 if 0.1 < k < 0.3 else (0.05 if land else 0.0),
                         "lantern": (-lean + 10 * fall, 40 * fall, 80 * fall),
                         "glow": max(0.0, 0.5 - k), "alpha": 1.0 if k < 0.7 else max(0.0, 1 - (k - 0.7) / 0.3)})
         else:
