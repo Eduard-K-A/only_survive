@@ -41,6 +41,7 @@ Use `opus` or effort above medium in a subagent only with the developer's OK.
   bone spikes, loincloth and ink style (art_src/codex_test/compare_chaser.png).
 - Command: `echo '$imagegen <prompt, save to art_src/...>' | codex exec --skip-git-repo-check
   -s workspace-write --enable image_generation -i <ref.png> -`
+- End every Codex image prompt with: "Only generate and save the image. Do not run tests, lint, builds or any other command." (Codex otherwise runs `make test` on its own and spends quota.)
 - Output only under art_src/. Log the model as "Codex built-in image_gen" in the ledger.
 
 ## 5. Image generation cost
