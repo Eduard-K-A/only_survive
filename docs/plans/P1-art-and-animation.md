@@ -159,9 +159,10 @@ and angle described; then reassemble and inspect again. Reports in `docs/art_rev
 1. ~~Style test~~ **Done, approved v2** (D-068; `docs/art_tests/`, Figma page "Art style test").
 2. ~~Style anchor set~~ **Done, review PASS** (`art_src/reference/`, sheet
    `docs/art_tests/reference_set_v2.png`, Figma page "Reference set"); **approved by developer 2026-12-15**.
-3. Hero (Codex, from `ref_hero.png`): layered parts sheet (hood/head, cloak front/back, torso,
-   arms, hands, legs, lantern, eyes glow), cutout rig in `tools/art/`, idle/run/attack/hit/death
-   and hub idle per §5, sprite sheets, preview video, art review, developer approval.
+3. ~~Hero~~ **Done, review PASS, approved by developer 2026-12-15** (`approved: hero`). Animated
+   from the approved `ref_hero.png` cut into layers (`tools/art/animate_ref.py`, rig
+   `tools/art/rigs/hero.json`): idle, run, attack, hit, death, hub idle in `art_src/hero/anim/`.
+   Review log `docs/art_reviews/hero-anim-2026-12-15.md`. Attack flare is runtime VFX.
 4. Common enemies (Speedster, Chaser, Runner, Tank), then Elite and Boss with telegraphs.
 5. Haunted Forest biome kit + crowd preview (first complete vertical slice, bible §14 gate).
 6. Pickups incl. healing, projectile and combat VFX.
