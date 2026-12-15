@@ -318,5 +318,106 @@
    "girth": 1.4
   }
  },
- "note": "anchors: [pivot, bone end] as fractions of the part image; box: [left, top, width] in reference px for parts without a bone"
+ "note": "anchors: [pivot, bone end] as fractions of the part image; box: [left, top, width] in reference px for parts without a bone",
+ "anim": {
+  "note": "animate_ref.py: layers cut from the reference by polygons (reference px); back layers draw under the body",
+  "layers": {
+   "lantern": [
+    [
+     536,
+     408
+    ],
+    [
+     589,
+     408
+    ],
+    [
+     612,
+     465
+    ],
+    [
+     624,
+     525
+    ],
+    [
+     616,
+     600
+    ],
+    [
+     562,
+     640
+    ],
+    [
+     505,
+     604
+    ],
+    [
+     494,
+     525
+    ],
+    [
+     508,
+     465
+    ]
+   ],
+   "leg_l": [
+    [
+     165,
+     650
+    ],
+    [
+     290,
+     650
+    ],
+    [
+     292,
+     812
+    ],
+    [
+     160,
+     818
+    ]
+   ],
+   "leg_r": [
+    [
+     330,
+     610
+    ],
+    [
+     425,
+     610
+    ],
+    [
+     432,
+     788
+    ],
+    [
+     325,
+     792
+    ]
+   ]
+  },
+  "pivots": {
+   "lantern": "lantern_ring",
+   "leg_l": "hip_l",
+   "leg_r": "hip_r"
+  },
+  "back": [
+   "leg_l",
+   "leg_r"
+  ],
+  "front": [
+   "lantern"
+  ],
+  "clips": {
+   "idle": {
+    "frames": 6,
+    "fps": 8
+   },
+   "run": {
+    "frames": 8,
+    "fps": 12
+   }
+  }
+ }
 }
