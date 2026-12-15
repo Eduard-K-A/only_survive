@@ -186,7 +186,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 
 | ID | Task | Owner |
 |---|---|---|
-| 1.1 | One-page style bible (workflow §5.1): palette, 6 px outline at 256 px, flat + 1 shadow + 1 highlight, top-left light, proportions | Dev |
+| 1.1 ✅ (art_bible.md, D-066/D-068) | One-page style bible (workflow §5.1): palette, 6 px outline at 256 px, flat + 1 shadow + 1 highlight, top-left light, proportions | Dev |
 | 1.2 | Figma: colour and text styles, the base UI-kit primitives (panel, button ×3 states, card, bar) | Dev (Claude can scaffold via Figma tools) |
 | 1.3 | Hero design: 4–6 thumbnails → silhouette test at 64 px → final (O-002) | Dev |
 | 1.4 | Chaser and Runner designs (silhouette-distinct) | Dev |

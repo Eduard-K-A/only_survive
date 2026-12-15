@@ -1,8 +1,8 @@
 # Plan P1/P5/6.6: Art, animation and asset production
 
-Status: **Proposed** (rewritten 2026-12-15). Rules locked: D-064 (AI agents make the art, Claude
+Status: **Approved by developer** (2026-12-15). Rules: D-064 (AI agents make the art, Claude
 orchestrates), D-065 (art first, code later), D-066 (style = `docs/art_bible.md`), D-067 (healing
-pickup in the game). Needs developer approval of this plan and of the image tool (§3).
+pickup in the game), D-068 (style test v2 approved, designs locked, production tool chosen).
 
 ## 0. Rule: art first, code later (D-065)
 - **Stage A, art only.** Briefs, generation, cleanup, review, previews. Touches only `art_src/`,
@@ -32,25 +32,27 @@ does badly. So (D-064) image agents draw, and Claude runs the pipeline around th
 - Krita 5.3.5: headless conversion works (PNG ↔ layered `.kra`); used for cleanup and touch-ups.
 - Python + Pillow + NumPy + SciPy: post-processing, rigging, sheets, checks.
 
-## 3. Which image agent (decision needed)
-Consistency across ~300 assets is the hard part. Options, best fit first:
+## 3. Image tool (decided, D-068)
+- **Production:** Figma `generate_image` with `gemini-3.1-flash-image`, into the project Figma file
+  (only-you-survive), every request carrying the approved reference images and the bible prompt
+  block. Uses Figma AI credits; each set reports how many generations it used.
+- **Fallbacks, only with the developer's OK** (new account or key): Scenario (trained style model)
+  if drift appears across sets; Gemini / GPT Image API for heavy pose editing.
+- Canva's image tool is out of credits; not used.
+- Generated images are downloaded right away (Figma links expire after 7 days) into `art_src/`.
 
-| Option | Why | Cost / catch |
-|---|---|---|
-| **A. Scenario** (style model trained on our approved images) | Built for game studios: train once on 15–30 approved images, then every prop, enemy and icon comes out on-style; has background removal and asset tools | Paid plan (about $15–20/month); needs the developer to create the account and give access |
-| **B. Gemini image (Nano Banana) or GPT Image via API** | Strongest at keeping a character the same across many reference images (up to 14–16 refs); good for edits like "same enemy, death pose" | API key and paid usage; style drifts more than a trained model over hundreds of assets |
-| **C. Leonardo.Ai** (personal trained model) | Free tier; can train a model; good for illustrated (non-pixel) art | Weaker on strict consistency than Scenario |
-| **D. Figma / Canva image tools already connected** | No new account; Claude can call them now | General-purpose; no style training; untested for this style; fine for concept and mood |
-
-**Recommendation:** start the style test with **D** (no setup) to confirm the look and
-the pipeline, then move production to **A** once 15–30 approved images exist to train on, with
-**B** as the tool for edits and poses. Any new account, key or paid plan is the developer's to
-create (CLAUDE.md "never without asking"); keys never go in the repo.
+### Prompt block (prefix of every request)
+Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Chibi proportions (head
+about 40 % of height, short limbs). Bold thick hand-inked near-black outer outline, thinner interior
+lines, slightly rough ink. Three-value grayscale cel shading, crosshatching only in deep shadows,
+chipped armour, torn cloth. Mostly monochrome; saturated colour only for the asset's accent
+(bible §3). Three-quarter top-down view, centred, full body, plain flat light background, no text,
+no letters or letter-like runes, no labels, no logos, one subject only.
 
 ## 4. Content in scope (from the bible + D-067)
 | Area | MVP (Stage A first) | Later |
 |---|---|---|
-| Hero | 1 hero (class picked at the style test), idle, move, attack, hit, death, hub idle | Other classes (Knight, Ranger, Mage, Assassin, Druid) |
+| Hero | The locked hooded lantern wanderer (bible §4b): idle, move, attack, hit, death, hub idle | Other classes (Knight, Ranger, Mage, Assassin, Druid) |
 | Enemies | Chaser, Runner, Tank, Elite (already in the game) + **Speedster, Boss** (new gameplay, Stage B needs GDD + balance values) | Biome variants of each |
 | Biomes | Game's 3 restyled: Jungle → **Haunted Forest**, Pyramid → **Desert Wasteland**, Graveyard → **Ruined Kingdom (royal graveyard)**; each with ground, 6–8 props, edge framing, ambient overlay, A/B/C layouts | Frozen Tundra, Volcanic Depths, Shadow Realm |
 | Pickups | XP crystal S/M/L, coin, diamond, item drop by rarity, **healing pickup**, chest | Upgrade tokens |
@@ -83,6 +85,20 @@ generated frame by frame:
 | Timing | Holds and easing in the frames; in-game freeze (per-enemy 2 frames, whole game on elite kills) is Stage B |
 | Arcs | Sparks, debris, coin/XP/heal drops and damage numbers on parabolas; projectiles stay straight for readability |
 
+### Animation sheet per asset (final)
+| Asset | States and frames | Principle notes |
+|---|---|---|
+| Hero | idle 6 @ 8 fps (breathing, lantern sway); run 8 @ 12; attack 5 (2 lean-back + lantern flare, 1 release, 2 settle) @ 15; hit 3 @ 12; death 8 @ 10; hub idle 8 @ 6 | Cloak hem and lantern lag one frame (overlap); squash on foot-down |
+| Speedster | run 6 @ 14; hit 2; death 6 | Low crouch-spring cycle on an arc; ears/horns lag |
+| Chaser | move 6 @ 10; hit 2; death 6 | Heavy lean, claws swing on arcs |
+| Runner | run 8 @ 12; hit 2; death 6 (bones scatter on arcs) | Scarf trails 2 frames behind |
+| Tank | walk 6 @ 8; hit 3 (squash); death 8 | Slow, weighty footfalls with a dust puff; cracks pulse brighter on hit |
+| Elite | walk 6 @ 10; telegraph 4 (spear raise, purple flare); attack 4; hit 2; death 8 | Long anticipation = readable danger |
+| Boss | idle 6; walk 6; 2 telegraphs 6 each; slam 6; phase change 8; death 10 | Designed after the slice |
+| Pickups | idle pulse 6 @ 8; land squash 3; magnet stretch 2 | Drop on a parabola, one bounce |
+| Projectile | loop 4 @ 15; muzzle 3; impact 5 | Stretch by speed, 3-4 ghost trail, impact burst continues forward |
+| VFX | hit spark 4; death breakup 6; level-up 8; rare sparkle 6; heal 6; biome wipe 8 | Charge → release → impact → fade |
+
 Frame budgets (bible + workflow §5.2): run 8 @ 12 fps, idle 6 @ 6–8 fps, attack 5–6, hit 2–3,
 death 6–8, special 6–10 (elite/boss only); common enemies at the low end.
 
@@ -103,11 +119,10 @@ rounds) → developer ("approved: <set>"). Reports in `docs/art_reviews/<set>-<d
 
 ## 8. Order
 **Stage A**
-1. Style test (bible §10.3 step 1): one hero, one Chaser, one ground tile, one background, using
-   tool D. Shown at real game size in a mock screen. ← developer review stop; pick the image tool
-   for production.
-2. Style anchor set: hero + Speedster, Chaser, Runner, Tank, Elite, Boss as concepts and
-   silhouettes; approved images become the training/reference set.
+1. ~~Style test~~ **Done, approved v2** (D-068; `docs/art_tests/`, Figma page "Art style test").
+2. Style anchor set: clean single-subject concepts of the six locked designs (fixes from §4b of
+   the bible applied) + Boss design + 64 px silhouette sheet; approved images become the reference
+   set fed to every later request.
 3. Hero: parts, rig, all states, sheets, previews.
 4. Common enemies (Speedster, Chaser, Runner, Tank), then Elite and Boss with telegraphs.
 5. Haunted Forest biome kit + crowd preview (first complete vertical slice, bible §14 gate).

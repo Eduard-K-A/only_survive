@@ -1,5 +1,8 @@
 # Art Bible — ONLY SURVIVE (D-066)
 
+Status: **Locked** with the approved style test v2 (D-068, 2026-12-15). Look references:
+`docs/art_tests/style_test_screen_v2.png`, `docs/art_tests/style_test_lineup_v2.png` (row A).
+
 Source: the developer's "Roguelite Survivor Game Art Bible" (2026-12-15), condensed. Reference
 boards in `docs/art_refs/` are inspiration; the written rules and HEX values here are authoritative.
 Project naming (workflow §5.2) still applies.
@@ -53,7 +56,9 @@ Accents: Arcane Purple `#8B50D8` · Dark Violet `#512B83` · Blood Red `#D94343`
 · Toxic Green `#8CCB55` · Emerald `#367D50` · Lightning Blue `#53BCEB` · Ice Cyan `#8AE5E8`
 · Flame Orange `#F28B35` · Golden Yellow `#F4C84A` · Earth Brown `#79543C` · Nature Green `#718D45`.
 
-Meanings (never reuse a color for an unrelated meaning): purple = arcane, shadow, elite, curse, epic;
+Meanings (never reuse a color for an unrelated meaning). **Warm orange light = the player** (hero lantern,
+eyes, rim, fire bolts); the Boss core uses harsher red-orange (`#872D35` → `#D94343` with a jagged shape),
+never the hero's soft round glow. purple = arcane, shadow, elite, curse, epic;
 red/crimson = damage, danger, rage, corruption, enemy eyes; green = nature, poison, regeneration;
 blue/cyan = ice, lightning, energy, XP; orange = fire, explosion, boss core; yellow/gold = reward,
 lightning, legendary, coins.
@@ -81,6 +86,24 @@ headgear, weapon, cape and accent (Knight, Ranger, Mage, Assassin, Druid as late
 Source canvas: common enemy 128–192 px; player/standard 256 px; elite 256 px; boss 512 px;
 projectile 64–256 px; props 64/128/256 px; UI icon 128 px.
 
+## 4b. Locked designs (style test v2)
+Value rule: the hero is the lightest figure (Ivory/Bone White + warm orange); every enemy is clearly
+darker (Slate/Charcoal) with near-black outlines; Tanks may sit one step lighter than the crowd.
+All share chibi proportions (head about 40 % of height, short limbs).
+
+| Who | Locked design | Accent |
+|---|---|---|
+| Hero | Small hooded wanderer, ivory/bone cloak, warm rim light, short staff with a lantern (row B's lantern-only pose for the silhouette), orange glowing eyes; fires warm orange fire bolts. No blue anywhere | Flame Orange `#F28B35` |
+| Speedster | Four-legged horned beast, low to the ground, bone skull mask, thin legs | Red eyes |
+| Chaser | Hunched big-headed ghoul, teeth, oversized claws, shoulder spikes | Crimson eyes |
+| Runner | Chibi skeleton mid-stride, big skull, long torn muted-yellow scarf | Yellow eyes + scarf |
+| Tank | Broad stone-and-iron golem, ONE shield (left arm), gauntlet (not a plate) on the right, glowing green cracks | Toxic Green cracks + eyes |
+| Elite | Horned knight, spiked armor, torn cape, ONE spear; **1.4× Chaser height**, purple rim/ground glow; abstract runes, never letter shapes | Arcane Purple |
+| Boss | Not yet designed (next design step), red-orange jagged core | Crimson → Blood Red |
+
+Fixes carried from the v2 review into production: same Speedster everywhere, no blank or fused
+figures, no letter-like marks, dim edge lanterns, short burn tints that do not read as hero orange.
+
 ## 5. Weapons, pickups, VFX
 Projectiles must never look like enemy shots or decoration: arcs = sharp crescent; bolts = narrow
 pointed shape; orbs = clear core + restrained glow; explosions = jagged ring that fades fast; beams
@@ -89,7 +112,7 @@ need a charge-up.
 Skill families: fire (orange, flame), ice (cyan, crystal), lightning (yellow/blue, bolt), poison
 (green, vial/cloud), arcane (purple, rune/circle), physical (gray/red, blade/impact).
 
-Pickups: XP = bright faceted crystal (Lightning Blue); coin = warm gold disc with bold mark and glint;
+Pickups: XP = bright faceted crystal (Lightning Blue, the only blue in combat besides the XP bar); coin = warm gold disc with bold mark and glint;
 **healing = round, distinct red-and-ivory heart/cross symbol that cannot be mistaken for a shot**;
 chest = compact, clear lid and lock, glow only for high value; upgrade token = framed emblem with
 rarity border.
