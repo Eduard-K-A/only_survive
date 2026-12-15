@@ -496,9 +496,10 @@ def main(rig_path: str, out_dir: str) -> None:
     for anim, spec in rig["anim"]["clips"].items():
         pose_fn = POSES[rig["anim"].get("poses", name)]
         frames = [frame(body, layers, rig, p) for p in pose_fn(anim, spec["frames"])]
-        for k, (raw, scale, squash) in spec.get("redraw", {}).items():  # D-073 key frames redrawn by Codex
+        for k, (raw, scale, squash, *anchor) in spec.get("redraw", {}).items():  # D-073 redraws by Codex
             from fit_redraw import fit
-            frames[int(k)] = fit(raw, frames[int(k)], scale, rig["anim"]["ground"] + PAD + 1, squash)
+            floor = rig["anim"]["ground"] + PAD + 1
+            frames[int(k)] = fit(raw, frames[int(k)], scale, floor, squash, *anchor)
         for i, f in enumerate(frames):
             f.save(os.path.join(out_dir, f"{pre}_{name}_{anim}_{i:02d}.png"))
         sheet = Image.new("RGBA", (ref.width * len(frames), ref.height), (0, 0, 0, 0))
