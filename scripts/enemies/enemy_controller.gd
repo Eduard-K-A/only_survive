@@ -65,13 +65,13 @@ func spawn(enemy_stats: EnemyStats, at: Vector2, hit_flash_s: float) -> void:
 		_sprite.sprite_frames = enemy_stats.sprite_frames
 		_sprite.offset = enemy_stats.sprite_offset_px
 		_sprite.scale = Vector2.ONE * enemy_stats.sprite_scale
-		_sprite.flip_h = false
+		_face(false)
 		_sprite.play(ANIM_MOVE)
 
 
 func step(delta: float, target: Vector2) -> void:
 	if has_sprite() and absf(target.x - global_position.x) > 1.0:
-		_sprite.flip_h = target.x < global_position.x  # the art faces right
+		_face(target.x < global_position.x)  # the art faces right
 	global_position = global_position.move_toward(target, stats.speed * delta)
 	_flash_left_s = maxf(0.0, _flash_left_s - delta)
 	if stats.is_elite:
@@ -101,6 +101,16 @@ func has_sprite() -> bool:
 ## Whether the sprite faces left (the corpse keeps the facing).
 func facing_left() -> bool:
 	return _sprite.flip_h
+
+
+## Godot's flip_h mirrors the texture but not the offset, so mirror the offset too.
+static func mirrored(offset_px: Vector2, left: bool) -> Vector2:
+	return Vector2(-offset_px.x if left else offset_px.x, offset_px.y)
+
+
+func _face(left: bool) -> void:
+	_sprite.flip_h = left
+	_sprite.offset = mirrored(stats.sprite_offset_px, left)
 
 
 func _on_sprite_finished() -> void:

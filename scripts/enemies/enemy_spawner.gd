@@ -10,6 +10,9 @@ signal hit(key: int, at: Vector2, amount: float)
 
 const TELEGRAPH_COLOR: Color = Color(1.0, 0.8, 0.2, 0.6)
 const TELEGRAPH_WIDTH_PX: float = 6.0
+## Corpses outlive their enemy (death clip + fade), so rapid kills need more slots than live
+## enemies; when all are busy a death simply plays no clip.
+const CORPSES_PER_LIVE_SLOT: int = 2
 
 var live: Array[EnemyController] = []
 var kills: int = 0
@@ -46,11 +49,18 @@ func setup(
 	_pool.setup(_make_enemy, table.live_cap_max)
 	_corpses = Pool.new()
 	add_child(_corpses)
-	_corpses.setup(_make_corpse, table.live_cap_max)
+	_corpses.setup(_make_corpse, table.live_cap_max * CORPSES_PER_LIVE_SLOT)
 	move_child(_corpses, 0)  # corpses draw under live enemies
 	_batch = ShapeBatch.new()
 	_batch.setup(table.live_cap_max * 2)
 	add_child(_batch)
+
+
+## Pause, level-up and hit-stop freeze the sprites too (animations and corpse fades).
+func set_frozen(frozen: bool) -> void:
+	var mode: Node.ProcessMode = Node.PROCESS_MODE_DISABLED if frozen else Node.PROCESS_MODE_INHERIT
+	_pool.process_mode = mode
+	_corpses.process_mode = mode
 
 
 func on_wave_started() -> void:

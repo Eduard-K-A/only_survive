@@ -15,7 +15,7 @@ func _init() -> void:
 
 func start(s: EnemyStats, at: Vector2, face_left: bool) -> void:
 	sprite_frames = s.sprite_frames
-	offset = s.sprite_offset_px
+	offset = EnemyController.mirrored(s.sprite_offset_px, face_left)
 	scale = Vector2.ONE * s.sprite_scale
 	flip_h = face_left
 	global_position = at
