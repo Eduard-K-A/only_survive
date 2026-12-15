@@ -17,6 +17,7 @@ from skimage.restoration import inpaint_biharmonic
 
 GROUND = (44, 51, 43, 255)
 INPAINT_X_MAX = 518  # reference px: cloak edge behind the lantern; right of it is cleared
+HEM_Y = {"leg_l": 712, "leg_r": 690}  # reference px: below this the leg is bare; above it the body draws over the leg
 CLEAR = ("leg_l", "leg_r")  # back layers: their area is cut out of the body, not inpainted
 PAD = 40  # transparent margin around the reference so motion does not clip
 
@@ -33,6 +34,9 @@ def split(ref: Image.Image, layers: dict) -> tuple[Image.Image, dict]:
     hole = Image.new("L", ref.size, 0)
     for name, pts in layers.items():
         m = poly_mask(ref.size, pts)
+        if name in CLEAR:  # soft edge so the cut never reads as a line
+            from PIL import ImageFilter
+            m = m.filter(ImageFilter.GaussianBlur(1.5))
         layer = ref.copy()
         a = np.minimum(np.asarray(ref.getchannel("A")), np.asarray(m))
         layer.putalpha(Image.fromarray(a))
@@ -49,6 +53,11 @@ def split(ref: Image.Image, layers: dict) -> tuple[Image.Image, dict]:
     cols = np.arange(ref.width)[None, :]
     hole_a = np.asarray(hole) > 0
     cl |= hole_a & (cols >= lim)  # behind the lantern, outside the cloak: transparent
+    rows = np.arange(ref.height)[:, None]
+    for name in CLEAR:  # above the hem the body keeps its cloth and covers the leg top
+        band = np.asarray(poly_mask(ref.size, layers[name])) > 0
+        cl &= ~(band & (rows < HEM_Y[name] + PAD))
+        hole_a &= ~(band & (rows < HEM_Y[name] + PAD))
     h = hole_a & (rgba[:, :, 3] > 0.5) & ~cl
     ys, xs = np.nonzero(h)
     y0, y1, x0, x1 = ys.min() - 8, ys.max() + 9, xs.min() - 8, xs.max() + 9
@@ -66,7 +75,7 @@ def moved(layer: Image.Image, pivot: tuple, deg: float, dx: float, dy: float) ->
                         translate=(dx, dy))
 
 
-def despeck(img: Image.Image, min_px: int = 30) -> Image.Image:
+def despeck(img: Image.Image, min_px: int = 60) -> Image.Image:
     from scipy.ndimage import label
     a = np.asarray(img).copy()
     lab, n = label(a[:, :, 3] > 0)
@@ -84,7 +93,13 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     for name in rig["anim"]["back"]:
         deg, dx, dy = pose.get(name, (0, 0, 0))
         canvas.alpha_composite(moved(layers[name], j[rig["anim"]["pivots"][name]], deg, dx, dy))
-    canvas.alpha_composite(moved(body, j["pelvis"], lean, bx, by))
+    sq = pose.get("squash", 0.0)
+    b = body
+    if sq:
+        h = round(body.height * (1 - sq))
+        b = Image.new("RGBA", body.size, (0, 0, 0, 0))
+        b.alpha_composite(body.resize((body.width, h), Image.LANCZOS), (0, body.height - h))
+    canvas.alpha_composite(moved(b, j["pelvis"], lean, bx, by))
     for name in rig["anim"]["front"]:
         deg, dx, dy = pose.get(name, (0, 0, 0))
         canvas.alpha_composite(moved(layers[name], j[rig["anim"]["pivots"][name]],
@@ -98,7 +113,7 @@ def poses(anim: str, n: int) -> list[dict]:
         t = 2 * math.pi * i / n
         if anim == "idle":
             # breathing bob; lantern swings with a quarter-cycle lag (follow-through)
-            out.append({"body": (0, 3 * math.sin(t), 0),
+            out.append({"body": (0, 3 * math.sin(t), 0), "squash": 0.01 + 0.01 * math.sin(t),
                         "lantern": (4 * math.sin(t - math.pi / 2), 0, 3 * math.sin(t))})
         else:
             # run: two bobs per cycle, forward lean, legs alternate, lantern swings late
