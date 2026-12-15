@@ -39,6 +39,11 @@ def split(ref: Image.Image, layers: dict) -> tuple[Image.Image, dict]:
             m = m.filter(ImageFilter.GaussianBlur(1.5))
         layer = ref.copy()
         a = np.minimum(np.asarray(ref.getchannel("A")), np.asarray(m))
+        if name not in CLEAR:  # front layers: erode 1 px and drop blue-tinted fringe pixels
+            from scipy.ndimage import minimum_filter
+            a = minimum_filter(a, size=3)
+            rgb = np.asarray(ref)[:, :, :3].astype(int)
+            a = np.where((rgb[:, :, 2] > rgb[:, :, 0] + 8) & (rgb[:, :, 2] >= rgb[:, :, 1]), 0, a).astype(np.uint8)
         layer.putalpha(Image.fromarray(a))
         out[name] = layer
         hole = Image.fromarray(np.maximum(np.asarray(hole), np.asarray(m)))
