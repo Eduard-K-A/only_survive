@@ -8,6 +8,9 @@ Numbers: docs/balance_data.md (then .tres). Checklists: docs/acceptance.md. Tool
 Equipment: docs/equipment_spec.md. Practices: docs/best_practices.md (BP-xx). QA: docs/qa_process.md. Git/release: docs/release_process.md. UI designs: Figma file linked in README. Art style: docs/art_bible.md.
 docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 
+## Agents and models
+- Main session is locked to Opus 5.5, effort low. Spawn other agents only per docs/agent_usage.md (D-069): scope decides, cheapest model that does the job.
+
 ## Tech rules
 - Godot 4.8 stable (exact version in docs/toolchain.md). Mobile renderer. 1080x1920 portrait.
 - GDScript only, fully statically typed (typed vars, params, returns). No C#.

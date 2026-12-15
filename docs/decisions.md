@@ -94,3 +94,6 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | O-003 | Store/domain availability check for "Only Survive" | End of P0 |
 | O-004 | Test devices actually owned (low-end Android, iPhone model) | P2 smoke test |
 | ~~O-005~~ | All Proposed rows approved by developer 2026-12-13 | Closed |
+
+## D-069 Agent and model usage (Locked, 2026-12-15)
+Main session Opus 5.5 at low effort. Other agents only when scope needs them, with the model and effort in docs/agent_usage.md. Codex exec has no image tool on this plan yet; image work stays on Figma (D-068).
