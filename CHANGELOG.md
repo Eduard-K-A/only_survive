@@ -4,6 +4,9 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Docs
+- Elite knight (D-078) and an end-of-biome Boss (D-079) added to the plan as proposals with starting values for approval
+
 ### Changed
 - Level-up offer size, low-HP warning ratio, death-clip slots and the off-screen spawn margin are tunable data instead of script constants; the XP colour is defined once
 - Docs: design doc §3.4 matches the non-blocking wave transition (D-021); D-043 reads "live enemy cap up to 150"

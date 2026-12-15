@@ -48,6 +48,39 @@
 | Collision radius (px) | 28 | 22 | 44 | 1.3× base type |
 
 All enemy values **[C]**. GDD gives only relative roles. Elite = any base type with aura + telegraph; GDD §5.2.
+Proposed by D-078: the Elite becomes its own character with the values below (replaces the column above once approved).
+
+### Elite knight (proposed, D-078; awaiting approval)
+
+| Value | Proposed | Note |
+|---|---|---|
+| HP | 120 | 6× Chaser |
+| Speed (px/s) | 95 | slower than Chaser, so the lunge is the threat |
+| Contact damage | 12 | |
+| Collision radius (px) | 36 | art is 1.4× Chaser height |
+| Lunge trigger range (px) | 260 | |
+| Lunge wind-up (spear raise) | 0.6 s | matches the 4-frame telegraph clip |
+| Lunge speed / duration | 420 px/s for 0.35 s (~150 px) | straight line, no steering |
+| Lunge damage | 1.5× contact (18) | |
+| Lunge cooldown | 3.0 s | |
+| XP / coins / diamond / item | 15 / 3–5 / 10 % / 8 % | unchanged rewards |
+| Spawn | elite roll as today (0 % waves 1–3, 2 % at wave 4, +1 %/wave, max 10 %) | spawn telegraph 0.8 s, purple aura |
+
+### Boss (proposed, D-079; awaiting approval)
+
+| Value | Proposed | Note |
+|---|---|---|
+| When | start of the last wave of each biome (waves 3, 6, 9, ...) | one at a time |
+| HP | 1500 at wave 3, then the normal wave HP scaling | about 60 s with a mid build |
+| Speed (px/s) | 60 | |
+| Contact damage | 25 | |
+| Collision radius (px) | 90 | 512 px art |
+| Chain slam | 1.0 s telegraph circle (radius 160) at the hero's position, 40 damage | every 4 s |
+| Charge | 0.8 s telegraph line, then 380 px/s for 0.6 s, 30 damage | every 7 s |
+| Phase 2 | below 50 % HP: attack cooldowns ×0.7, phase-change clip 0.8 s (invulnerable) | |
+| During the boss | common spawn rate ×0.5; wave timer holds at 0 until the boss dies | |
+| Rewards | 50 XP, 20 coins, 2 diamonds, 1 guaranteed item | |
+| HUD | boss HP bar at the top of the screen | |
 
 ## Waves (`WaveConfig`)
 
