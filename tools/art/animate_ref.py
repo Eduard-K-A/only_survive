@@ -60,6 +60,7 @@ def split(ref: Image.Image, anim: dict) -> tuple[Image.Image, dict]:
     out = {}
     hole = np.zeros((ref.height, ref.width), bool)
     cl = np.zeros_like(hole)
+    ring = np.zeros_like(hole)
     for name, pts in layers.items():
         m = layer_mask(ref.size, pts)
         band = np.asarray(m) > 0
@@ -84,6 +85,8 @@ def split(ref: Image.Image, anim: dict) -> tuple[Image.Image, dict]:
             cl |= below
         else:
             hole |= band
+            if name in anim.get("ceiling_layers", []):
+                ring |= band
         for x0, y0, x1, y1 in rects.get(name, []):
             cl |= band & (cols >= x0 + PAD) & (cols < x1 + PAD) & (rows >= y0 + PAD) & (rows < y1 + PAD)
     rgba = np.asarray(ref).astype(np.float64) / 255
@@ -98,6 +101,13 @@ def split(ref: Image.Image, anim: dict) -> tuple[Image.Image, dict]:
             f = body[:, :, :3]
             lum = f.mean(axis=2, keepdims=True)
             body[:, :, :3] = np.where(h[:, :, None] & (lum < floor / 255), f + (floor / 255 - lum), f)
+    ceil = anim.get("fill_ceiling")  # no pale outline fringe left on the body around these cuts
+    if ceil and ring.any():
+        from scipy.ndimage import binary_dilation
+        near = binary_dilation(ring, iterations=14)
+        f = body[:, :, :3]
+        lum = f.mean(axis=2, keepdims=True)
+        body[:, :, :3] = np.where(near[:, :, None] & (lum > ceil / 255), f * (ceil / 255) / np.maximum(lum, 1e-6), f)
     body[cl, 3] = 0  # layers drawn behind the body, or with nothing behind them, leave a clean hole
     img = Image.fromarray((body * 255).astype(np.uint8), "RGBA")
     if anim.get("despeck_body"):  # remove ink slivers the cuts left floating
@@ -219,7 +229,7 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     arr = np.asarray(canvas).copy()  # no blue on the hero (bible): drop blue-dominant specks
     c = arr[:, :, :3].astype(int)
     arr[(c[:, :, 2] > c[:, :, 0] + 20) & (c[:, :, 2] > c[:, :, 1] + 10), 3] = 0
-    out = despeck(Image.fromarray(arr, "RGBA"))
+    out = despeck(Image.fromarray(arr, "RGBA"), rig["anim"].get("despeck_frame", 400))
     ground = rig["anim"].get("ground")  # pin the lowest point to one floor line (reference px)
     if ground is not None:
         a = np.asarray(out)
@@ -381,11 +391,11 @@ def chaser_poses(anim: str, n: int) -> list[dict]:
                    {"body": (20, 0, -35), "squash": 0.06, "head": (16, 0, 0), "arm_r": (25, 0, 0),
                     "arm_l": (20, 0, 0), "leg_r": (35, 0, 0), "leg_l": (5, 0, 0)},
                    {"body": (50, 0, -70), "squash": 0.08, "spread": 0.05, "head": (30, 0, 0),
-                    "arm_r": (50, 0, 0), "arm_l": (40, 0, 0), "leg_r": (30, 0, 0), "leg_l": (10, 0, 0)},
+                    "arm_r": (50, 0, 0), "arm_l": (20, 0, 0), "leg_r": (30, 0, 0), "leg_l": (10, 0, 0)},
                    {"body": (60, 0, -82), "head": (36, 0, 0),
-                    "arm_r": (62, 0, 0), "arm_l": (48, 0, 0), "leg_r": (22, 0, 0), "leg_l": (12, 0, 0)},
-                   {"body": (62, 0, -86), "squash": 0.06, "spread": 0.03, "head": (30, 0, 0),
-                    "arm_r": (70, 0, 0), "arm_l": (52, 0, 0), "leg_r": (15, 0, 0), "leg_l": (8, 0, 0)}]
+                    "arm_r": (62, 0, 0), "arm_l": (22, 0, 0), "leg_r": (22, 0, 0), "leg_l": (12, 0, 0)},
+                   {"body": (62, 0, -86), "squash": 0.1, "spread": 0.05, "head": (26, 0, 0),
+                    "arm_r": (74, 0, 0), "arm_l": (24, 0, 0), "leg_r": (15, 0, 0), "leg_l": (8, 0, 0)}]
             p = seq[i]
             p["carry"] = True
             out.append(p)
