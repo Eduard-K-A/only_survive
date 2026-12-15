@@ -23,6 +23,7 @@ Never run two agents on the same files.
 | Find files / code locations | Explore | haiku | low |
 | Read a web page / summarise docs | web-fetch | default | - |
 | Multi-source research | general-purpose | sonnet | medium |
+| Check every generated / assembled image (D-072) | asset-inspector | sonnet | medium |
 | Art / animation set review (D-065) | art-reviewer | sonnet | medium |
 | Re-review after a fix round | same art-reviewer via SendMessage | - | - |
 | Code review of a PR | code-review skill | sonnet | medium |

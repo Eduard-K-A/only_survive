@@ -103,3 +103,6 @@ Every image request follows the 8-part prompt rule in docs/plans/P1-art-and-anim
 
 ## D-071 Codex image_gen for characters (Locked, 2026-12-15)
 Characters, enemies and animation parts are generated with Codex built-in image_gen from the approved references; Figma generate_image stays for props, tiles, icons and backgrounds. Amends D-068.
+
+## D-072 Asset inspector after every generation and assembly (Locked, 2026-12-15)
+After every image generation and every assembly step, the asset-inspector agent (UI/UX and 2D design) checks the right character, part placement, design details, readability, cutout and AI faults. FIX items are fixed before the next step; art-reviewer still reviews each finished set.

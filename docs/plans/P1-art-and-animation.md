@@ -135,8 +135,12 @@ Reduce motion (7.4) will turn off trails, debris arcs, freezes and shake in Stag
 - Crowd preview: still + 10 s video of 150 animated enemies on each biome with HUD mock.
 
 ## 7. Review loop
-Brief → generate → post-process → checks → **`art-reviewer`** (PASS / FIX / FAIL, max 3 fix
-rounds) → developer ("approved: <set>"). Reports in `docs/art_reviews/<set>-<date>.md`.
+Brief → generate → **`asset-inspector`** → post-process / assemble → **`asset-inspector`** again → checks → **`art-reviewer`** (PASS / FIX / FAIL, max 3 fix
+rounds) → developer ("approved: <set>").
+Rule (D-072): after every image generation and after every assembly (cutouts, rig pose, sheet,
+UI composition) the `asset-inspector` agent (UI/UX + 2D design) checks the result: right
+character, part placement, design details, readability, cutout quality, AI faults. Its FIX items
+are fixed before the next step. Reports in `docs/art_reviews/<set>-<date>.md`.
 
 ## 8. Order
 **Stage A**
