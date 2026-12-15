@@ -18,7 +18,8 @@ POCKET_MIN_PX = 150  # ...if at least this big (small white highlights stay)
 PAD = 8             # transparent border kept after trimming
 
 
-def cutout(src: Image.Image) -> Image.Image:
+def alpha_mask(src: Image.Image) -> np.ndarray:
+    """Full-size alpha (0-255): background 0, subject 255, soft rim."""
     rgb = np.asarray(src.convert("RGB")).astype(np.int16)
     h, w, _ = rgb.shape
     dist = np.abs(255 - rgb).max(axis=2)
@@ -49,7 +50,12 @@ def cutout(src: Image.Image) -> Image.Image:
     edge = ~bg & (np.roll(bg, 1, 0) | np.roll(bg, -1, 0) | np.roll(bg, 1, 1) | np.roll(bg, -1, 1))
     soft = np.clip((dist - WHITE_TOL) / (SOFT_TOL - WHITE_TOL), 0, 1) * 255
     alpha[edge] = np.minimum(alpha[edge], soft[edge])
-    out = np.dstack([rgb.astype(np.uint8), alpha.astype(np.uint8)])
+    return alpha.astype(np.uint8)
+
+
+def cutout(src: Image.Image) -> Image.Image:
+    rgb = np.asarray(src.convert("RGB"))
+    out = np.dstack([rgb, alpha_mask(src)])
     img = Image.fromarray(out, "RGBA")
     box = img.getbbox()
     img = img.crop(box)
