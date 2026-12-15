@@ -229,7 +229,10 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
         canvas.putalpha(canvas.getchannel("A").point(lambda v: int(v * fade)))
     arr = np.asarray(canvas).copy()  # no blue on the hero (bible): drop blue-dominant specks
     c = arr[:, :, :3].astype(int)
-    arr[(c[:, :, 2] > c[:, :, 0] + 20) & (c[:, :, 2] > c[:, :, 1] + 10), 3] = 0
+    blue = (c[:, :, 2] > c[:, :, 0] + 20) & (c[:, :, 2] > c[:, :, 1] + 10)
+    if rig["anim"].get("keep_purple"):  # opt-in: purple accents (red well above green) are kept
+        blue &= ~(c[:, :, 0] > c[:, :, 1] + 30)
+    arr[blue, 3] = 0
     out = despeck(Image.fromarray(arr, "RGBA"), rig["anim"].get("despeck_frame", 400))
     ground = rig["anim"].get("ground")  # pin the lowest point to one floor line (reference px)
     if ground is not None:
@@ -454,20 +457,22 @@ def elite_poses(anim: str, n: int) -> list[dict]:
                         "head": (1.5 * math.sin(t - 0.8), 0, 0),
                         "cape": (-4 * math.sin(t - lag), 0, 0)})
         elif anim == "telegraph":  # spear drawn back and raised, body coils back, hold on the last
-            k = [0.35, 0.75, 1.0, 1.0][i]
-            out.append({"body": (-14 * k, 4 * k, 7 * k), "carry": True, "squash": 0.05 * k,
-                        "spear": (-55 * k, -40 * k, -75 * k + 4 * (i == 3)), "head": (-4 * k, 0, 0),
+            k = [0.3, 0.65, 0.9, 1.0][i]
+            out.append({"body": (-14 * k - 6 * (i == 3), 4 * k, 7 * k + 3 * (i == 3)), "carry": True,
+                        "squash": 0.05 * k + 0.03 * (i == 3),
+                        "spear": (-45 * k, -55 * k, -60 * k), "head": (-4 * k, 0, 0),
                         "cape": (5 * k, 0, 0), "leg_f": (4 * k, 0, 0)})
         elif anim == "attack":  # lunge: spear level and driven forward, body leans in; recover
-            seq = [(1.0, 1.0), (1.0, 0.85), (0.55, 0.45), (0.2, 0.15)]
+            seq = [(0.9, 0.7), (1.0, 1.15), (0.55, 0.45), (0.2, 0.15)]
             k, r = seq[i]
-            out.append({"body": (40 * r, 0, -9 * r), "carry": True, "spread": 0.03 * r * (i < 2),
+            out.append({"body": (70 * r, 0, -11 * r), "carry": True, "spread": 0.03 * r * (i < 2),
                         "spear": (-88 * k, 120 * r + 10 * (i == 0), 40 * k), "head": (-3 * r, 0, 0),
                         "cape": (12 * r, 0, 0), "leg_f": (-10 * r, 0, 0), "leg_b": (8 * r, 0, 0)})
         elif anim == "hit":
-            out.append([{"body": (-12, 0, 6), "head": (7, 0, 0), "spear": (8, 0, 0), "cape": (6, 0, 0),
-                         "flash": 0.35, "squash": 0.05, "carry": True},
-                        {"body": (-5, 0, 2), "head": (3, 0, 0), "spear": (3, 0, 0), "carry": True}][i])
+            out.append([{"body": (-22, 0, 10), "head": (10, 0, 0), "spear": (12, 0, 0), "cape": (8, 0, 0),
+                         "flash": 0.45, "squash": 0.08, "spread": 0.06, "carry": True},
+                        {"body": (-9, 0, 4), "head": (4, 0, 0), "spear": (5, 0, 0), "squash": 0.03,
+                         "carry": True}][i])
         else:  # death: jolt, spear drops flat, knees buckle, armor slumps to the floor, settles
             k = [0.0, 0.15, 0.35, 0.6, 0.85, 1.0, 1.0, 1.0][i]
             out.append({"body": (-30 * k, 0, 4 * k), "carry": True,

@@ -77,7 +77,7 @@
  ],
  "anim": {
   "prefix": "enm",
-  "pad": 320,
+  "pad": 460,
   "root": "center",
   "feather": 5,
   "fill_floor": 60,
@@ -448,6 +448,7 @@
   ],
   "export_names": {
    "walk": "move"
-  }
+  },
+  "keep_purple": true
  }
 }
