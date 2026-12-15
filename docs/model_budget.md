@@ -10,7 +10,7 @@ they do well. Model and effort per Claude agent: docs/agent_usage.md. Art rules:
 |---|---|---|---|
 | Claude main session (local) | Opus 5.5, effort low, this checkout | Orchestration, decisions with the developer, approvals, emulator testing, merging, small fixes | Long independent builds, bulk generation |
 | Claude cloud sessions (bonus credits) | Claude Code sessions on GitHub branches, run while the Mac sleeps | Self-contained tasks ending in a branch or PR: art sets via the rig pipeline, design/balance proposals, feature branches, test suites, refactors | Work needing approval mid-way, the emulator, files another session is editing |
-| Codex (ChatGPT plan) | `codex exec`, local, models gpt-5.6-terra (default) / gpt-6-luna | Image generation with references, cross-model code review, test writing, typing/lint sweeps, translations, audits | Final decisions, commits, merging |
+| Codex (ChatGPT plan) | `codex exec`, local, default model gpt-6-sol at low effort | Image generation with references, cross-model code review, test writing, typing/lint sweeps, translations, audits | Final decisions, commits, merging |
 
 ## 2. Routing rules
 
@@ -31,8 +31,8 @@ they do well. Model and effort per Claude agent: docs/agent_usage.md. Art rules:
 - Reuses finished agents with SendMessage; never two agents on the same files.
 
 ## 4. Cloud sessions (bonus credits)
-- Prerequisite: the base branch is pushed; the cloud environment should have Godot 4.8 for
-  `make lint` / `make test` (without it the session says so and checks run locally).
+- Prerequisite: the base branch is pushed; the cloud environment runs `tools/ci/cloud_setup.sh`
+  as its setup script (Godot 4.8 headless + gdtoolkit) so `make lint` / `make test` work there.
 - One task per session, written as a complete brief: files, rules (CLAUDE.md, D-065), what done
   looks like, branch name. The session pushes its own branch and opens a draft PR when code or
   docs change.
@@ -47,7 +47,8 @@ they do well. Model and effort per Claude agent: docs/agent_usage.md. Art rules:
 - The main session reviews each result (diff, previews) before telling the developer it is done.
 
 ## 5. Codex
-Command base: `codex exec --skip-git-repo-check -s workspace-write ...` (image work adds
+Command base: `codex exec -m gpt-6-sol -c model_reasoning_effort=low --skip-git-repo-check -s workspace-write ...`
+(default model gpt-6-sol, effort low; raise effort per task only on the developer's word) (image work adds
 `--enable image_generation -i <ref.png>` and a `$imagegen` prompt; see docs/agent_usage.md §4).
 
 | Use | How | Output |

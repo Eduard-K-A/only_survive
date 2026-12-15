@@ -42,6 +42,7 @@ Use `opus` or effort above medium in a subagent only with the developer's OK.
   `$imagegen` and `--enable image_generation` is passed. Reference images go in with `-i`
   ("Image 1 is the character reference..."). Test: the Chaser in a new pose kept its head, face,
   bone spikes, loincloth and ink style (art_src/codex_test/compare_chaser.png).
+- Default model: gpt-6-sol, effort low (`-m gpt-6-sol -c model_reasoning_effort=low`).
 - Command: `echo '$imagegen <prompt, save to art_src/...>' | codex exec --skip-git-repo-check
   -s workspace-write --enable image_generation -i <ref.png> -`
 - End every Codex image prompt with: "Only generate and save the image. Do not run tests, lint, builds or any other command." (Codex otherwise runs `make test` on its own and spends quota.)
