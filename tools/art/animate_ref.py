@@ -275,22 +275,22 @@ def speedster_poses(anim: str, n: int) -> list[dict]:
                         "head": (3 * math.sin(t - 1.2), 0, 3 * math.sin(t - 1.0)),
                         "tail": (10 * math.sin(t - 1.8), 0, 0)})
         elif anim == "hit":
-            out.append([{"body": (-14, 0, 5), "head": (5, 0, 0), "tail": (10, 0, 0), "flash": 0.9,
+            out.append([{"body": (-14, 0, 5), "head": (5, 0, 0), "tail": (10, 0, 0), "flash": 0.6,
                          "squash": 0.06, "carry": True},
                         {"body": (-6, 0, 2), "head": (2, 0, 0), "tail": (-5, 0, 0), "carry": True}][i])
         else:  # death: recoil, buckle, legs fold and it drops, impact, settle, rest (game fades)
             def fold(k: float) -> dict:
                 return {"leg_front_near": (-k, 0, 0), "leg_front_far": (-k * 0.9, 0, 0),
                         "leg_back_near": (k, 0, 0), "leg_back_far": (k * 0.9, 0, 0)}
-            seq = [({"body": (-10, 0, 6), "head": (6, 0, 0), "tail": (10, 0, 0), "flash": 0.6}, 0),
-                   ({"body": (-6, 30, -4), "squash": 0.08, "head": (-6, 0, 0), "tail": (14, 0, 0)}, 20),
-                   ({"body": (-2, 75, -10), "squash": 0.1, "head": (-14, 0, 0), "tail": (12, 0, 0)}, 45),
-                   ({"body": (0, 105, -12), "squash": 0.16, "spread": 0.07, "head": (-18, 0, 0),
-                     "tail": (-4, 0, 0)}, 62),
-                   ({"body": (0, 100, -11), "squash": 0.12, "spread": 0.04, "head": (-16, 0, 0),
-                     "tail": (-14, 0, 0)}, 64),
-                   ({"body": (0, 104, -12), "squash": 0.13, "spread": 0.04, "head": (-19, 0, 0),
-                     "tail": (-20, 0, 0)}, 66)]
+            seq = [({"body": (-10, 0, 6), "head": (6, 0, 0), "tail": (10, 0, 0), "flash": 0.5}, 0),
+                   ({"body": (-6, 35, -4), "squash": 0.08, "head": (-6, 0, 0), "tail": (14, 0, 0)}, 20),
+                   ({"body": (-2, 85, -8), "squash": 0.1, "head": (-12, 0, 0), "tail": (10, 0, 0)}, 45),
+                   ({"body": (0, 125, -9), "squash": 0.16, "spread": 0.07, "head": (-16, 0, 0),
+                     "tail": (-6, 0, 0)}, 62),
+                   ({"body": (0, 140, -12), "squash": 0.12, "spread": 0.05, "head": (-20, 0, 0),
+                     "tail": (-18, 0, 0)}, 70),
+                   ({"body": (0, 155, -14), "squash": 0.14, "spread": 0.05, "head": (-26, 0, 0),
+                     "tail": (-30, 0, 0)}, 80)]
             p, k = seq[i]
             p.update(fold(k))
             p["carry"] = True
