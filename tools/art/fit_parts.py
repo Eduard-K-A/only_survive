@@ -2,7 +2,8 @@
 
 Usage: python3 -I tools/art/fit_parts.py tools/art/rigs/<name>.json <parts_dir> <out.png>
 Boned parts: scaled so their anchor span equals the bone length, rotated to the bone angle and
-pinned at the pivot joint. Parts with a box: scaled to the box width at its top-left.
+pinned at the pivot joint. Parts with a box: scaled to the box width at its top-left. Optional "girth" widens a
+boned part across its bone (keeps the bone length).
 """
 import json
 import math
@@ -28,8 +29,12 @@ def place(canvas: Image.Image, part: Image.Image, spec: dict, joints: dict) -> N
     pivot = joints[spec["pivot"]]
     s = math.dist(j0, j1) / math.dist(a0, a1)
     ang = math.atan2(j1[1] - j0[1], j1[0] - j0[0]) - math.atan2(a1[1] - a0[1], a1[0] - a0[0])
-    p = part.resize((round(part.width * s), round(part.height * s)), Image.LANCZOS)
-    ax, ay = a0[0] * s, a0[1] * s
+    # girth: extra thickness across the bone (vertical parts widen, horizontal parts thicken)
+    g = spec.get("girth", 1.0)
+    vertical = abs(a1[1] - a0[1]) >= abs(a1[0] - a0[0])
+    sx, sy = (s * g, s) if vertical else (s, s * g)
+    p = part.resize((round(part.width * sx), round(part.height * sy)), Image.LANCZOS)
+    ax, ay = a0[0] * sx, a0[1] * sy
     # rotate around the anchor: pad so the anchor is the centre, then rotate
     pad = int(math.hypot(p.width, p.height)) + 4
     big = Image.new("RGBA", (pad * 2, pad * 2), (0, 0, 0, 0))
