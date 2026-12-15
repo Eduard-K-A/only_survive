@@ -3,6 +3,7 @@ extends GdUnitTestSuite
 
 const CHASER: String = "res://resources/enemies/enemy_chaser.tres"
 const RUNNER: String = "res://resources/enemies/enemy_runner.tres"
+const TANK: String = "res://resources/enemies/enemy_tank.tres"
 
 
 func _stats(with_frames: bool) -> EnemyStats:
@@ -25,6 +26,10 @@ func test_chaser_has_every_clip() -> void:
 
 func test_runner_has_every_clip() -> void:
 	_assert_clips((load(RUNNER) as EnemyData).sprite_frames)
+
+
+func test_tank_has_every_clip() -> void:
+	_assert_clips((load(TANK) as EnemyData).sprite_frames)
 
 
 func _assert_clips(frames: SpriteFrames) -> void:
