@@ -141,6 +141,13 @@ Rule (D-072): after every image generation and after every assembly (cutouts, ri
 UI composition) the `asset-inspector` agent (UI/UX + 2D design) checks the result: right
 character, part placement, design details, readability, cutout quality, AI faults. Its FIX items
 are fixed before the next step.
+Rule (D-074), stickman first: every character starts as a plain stickman built by Claude in
+`tools/art/rigs/<name>.json` (joints, bone lengths, pivot of each part, draw order, base pose
+measured from the approved reference) and rendered as `<name>_stickman.png`, with an overlay on
+the reference. The asset-inspector checks proportions and joint placement against the
+reference before any part is generated. Parts are then generated and fitted to the stickman:
+each part is scaled to its bone length, its pivot pinned to its joint, rotated to the bone
+angle, coloured per the bible; the same stickman drives every animation pose.
 Rule (D-073), misaligned body parts: a part is first moved/rotated only within its natural
 joint range. If it still does not sit correctly (wrong angle, hand or foot off its place,
 seam or gap), it is not forced: Codex redraws that ONE part at the correct angle and

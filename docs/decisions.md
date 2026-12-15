@@ -109,3 +109,6 @@ After every image generation and every assembly step, the asset-inspector agent 
 
 ## D-073 Misaligned body parts are redrawn, not forced (Locked, 2026-12-15)
 If a part cannot be placed correctly within its natural joint range, Codex regenerates that one part at the correct angle and placement from the reference and the current assembly; then reassemble and inspect.
+
+## D-074 Characters start as a stickman (Locked, 2026-12-15)
+Every character is first built as a plain stickman (joints, bone lengths, pivots, draw order, base pose from the reference) and inspected; body parts and assets are then generated and fitted to it in correct placement, angle, size and colour. The stickman is the animation rig.
