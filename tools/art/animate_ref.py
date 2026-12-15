@@ -88,7 +88,7 @@ def moved(layer: Image.Image, pivot: tuple, deg: float, dx: float, dy: float) ->
                         translate=(dx, dy))
 
 
-def despeck(img: Image.Image, min_px: int = 60) -> Image.Image:
+def despeck(img: Image.Image, min_px: int = 400) -> Image.Image:
     from scipy.ndimage import label
     a = np.asarray(img).copy()
     lab, n = label(a[:, :, 3] > 0)
@@ -153,7 +153,9 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     if flash:
         arr = np.asarray(canvas).astype(np.float32)
         lum = arr[:, :, :3].mean(axis=2)
-        k = (flash * np.clip((lum - 70) / 60, 0, 1))[:, :, None]
+        from scipy.ndimage import minimum_filter
+        inner = minimum_filter(arr[:, :, 3], size=5) > 250
+        k = (flash * np.clip((lum - 70) / 60, 0, 1) * inner)[:, :, None]
         arr[:, :, :3] = arr[:, :, :3] * (1 - k) + np.array([250, 247, 239]) * k
         canvas = Image.fromarray(arr.astype(np.uint8), "RGBA")
     fade = pose.get("alpha", 1.0)
@@ -198,24 +200,24 @@ def poses(anim: str, n: int) -> list[dict]:
                         "bright": 0.15 + 0.1 * s1})
         elif anim == "attack":
             # wind-up: pull back, arm raises the lantern; release: lunge, arm thrusts, lantern blazes
-            seq = [{"body": (-5, 2, 3), "arm": (14, 0, 0), "lantern": (-12, 0, 0), "head": (2, -1, 0),
-                    "drape": (2, 0, 0), "squash": 0.02, "bright": 0.3},
-                   {"body": (-9, 3, 5), "arm": (26, 0, 0), "lantern": (-22, 0, 0), "head": (3, -2, 0),
-                    "drape": (4, 0, 0), "squash": 0.03, "bright": 0.6},
-                   {"body": (16, -3, -5), "arm": (-8, 0, 0), "lantern": (4, 0, 0), "head": (-3, 3, 0),
-                    "drape": (-2, 0, 0), "squash": -0.03, "bright": 1.0},
-                   {"body": (8, -1, -2), "arm": (-6, 3, 0), "lantern": (10, 0, 0), "head": (-1, 1, 0),
-                    "drape": (-5, 0, 0), "bright": 0.5},
-                   {"body": (2, 0, 0), "arm": (-1, 0, 0), "lantern": (3, 0, 0), "drape": (-2, 0, 0),
-                    "bright": 0.15}]
+            seq = [{"body": (-6, 2, 4), "arm": (18, 0, 0), "lantern": (-14, 0, 0), "head": (2, -1, 0),
+                    "drape": (3, 0, 0), "squash": 0.03, "bright": 0.3},
+                   {"body": (-12, 4, 8), "arm": (34, 0, 0), "lantern": (-26, 0, 0), "head": (4, -2, 0),
+                    "drape": (5, 0, 0), "squash": 0.05, "bright": 0.6},
+                   {"body": (14, -6, -9), "arm": (-18, 0, 0), "lantern": (8, 0, 0), "head": (-4, 3, 0),
+                    "drape": (-4, 0, 0), "squash": -0.07, "bright": 1.0},
+                   {"body": (12, -5, -8), "arm": (-16, 0, 0), "lantern": (14, 0, 0), "head": (-3, 2, 0),
+                    "drape": (-7, 0, 0), "squash": -0.05, "bright": 0.8},
+                   {"body": (3, 0, -1), "arm": (-3, 0, 0), "lantern": (4, 0, 0), "drape": (-3, 0, 0),
+                    "bright": 0.2}]
             out.append(seq[i])
         elif anim == "hit":
-            seq = [{"body": (-14, 0, 9), "head": (6, -3, 0), "arm": (10, 0, 0), "lantern": (-14, 0, 0),
-                    "drape": (5, 0, 0), "flash": 0.9, "squash": 0.04, "carry": True},
-                   {"body": (-10, 0, 7), "head": (4, -2, 0), "arm": (6, 0, 0), "lantern": (8, 0, 0),
-                    "drape": (6, 0, 0), "squash": 0.05, "carry": True},
-                   {"body": (-3, 0, 2), "head": (1, 0, 0), "arm": (2, 0, 0), "lantern": (3, 0, 0),
-                    "drape": (2, 0, 0), "carry": True}]
+            seq = [{"body": (-10, 0, 6), "head": (4, -2, 0), "arm": (8, 0, 0), "lantern": (-10, 0, 0),
+                    "drape": (4, 0, 0), "flash": 0.9, "squash": 0.03, "carry": True},
+                   {"body": (-16, 2, 11), "head": (8, -4, 0), "arm": (12, 0, 0), "lantern": (-6, 0, 0),
+                    "drape": (8, 0, 0), "squash": 0.07, "carry": True},
+                   {"body": (-4, 0, 2), "head": (-2, 1, 0), "arm": (2, 0, 0), "lantern": (8, 0, 0),
+                    "drape": (-2, 0, 0), "squash": -0.02, "carry": True}]
             out.append(seq[i])
         elif anim == "death":
             # 0 stagger, 1-2 knees buckle, 3-4 topple back, 5 impact squash, 6-7 settle (game fades)
@@ -233,16 +235,16 @@ def poses(anim: str, n: int) -> list[dict]:
                    {"body": (100, 22, 80), "carry": True, "squash": 0.06, "spread": 0.03,
                     "head": (-4, 0, 0), "arm": (-20, 0, 0), "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.5},
                    {"body": (100, 18, 78), "carry": True, "spread": 0.02, "head": (-2, 0, 0),
-                    "arm": (-22, 0, 0), "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.6},
+                    "arm": (-22, 0, 0), "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.75},
                    {"body": (100, 18, 78), "carry": True, "arm": (-22, 0, 0),
-                    "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.7}]
+                    "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.85}]
             out.append(seq[i])
         else:
             # run: contact (dip) / passing (high); legs stride; drape, head and lantern overlap late
-            bob = -8 * abs(s1) + 4 * (abs(s1) < 0.2)
+            bob = -10 * abs(s1) + 5 * (abs(s1) < 0.2)
             out.append({"body": (0, bob, -5),
-                        "leg_l": (14 * s1, 0, -6 * max(0, s1) + bob),
-                        "leg_r": (-14 * s1, 0, -6 * max(0, -s1) + bob),
+                        "leg_l": (22 * s1, 6 * s1, -8 * max(0, s1) + bob),
+                        "leg_r": (-22 * s1, -6 * s1, -8 * max(0, -s1) + bob),
                         "arm": (5 * math.sin(t + math.pi), 0, 0),
                         "head": (2 * math.sin(2 * t - 1.0), 0, 2 * math.sin(2 * t - 0.8)),
                         "drape": (6 + 4 * math.sin(2 * t - 1.6), 0, 0),
