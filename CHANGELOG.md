@@ -4,6 +4,9 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Tests
+- Edge-case tests for wave pacing and mix bands, spawn cap backlog, and run wallet snapshots
+
 ### Added
 - Chaser enemies are drawn with the approved animation set: move, hit and a death clip that
   plays where they fall, then fades (enemy types without frames stay graybox shapes).
