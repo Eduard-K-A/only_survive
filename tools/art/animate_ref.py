@@ -53,6 +53,8 @@ def split(ref: Image.Image, anim: dict) -> tuple[Image.Image, dict]:
         band = np.asarray(m) > 0
         if name in back:  # soft edge so the cut never reads as a line
             m = m.filter(ImageFilter.GaussianBlur(1.5))
+        elif anim.get("feather"):  # front layers fade into the body instead of a hard cut
+            m = m.filter(ImageFilter.GaussianBlur(anim["feather"]))
         a = np.minimum(np.asarray(ref.getchannel("A")), np.asarray(m))
         if name in anim.get("erode", []):
             a = minimum_filter(a, size=3)
@@ -74,8 +76,16 @@ def split(ref: Image.Image, anim: dict) -> tuple[Image.Image, dict]:
         ys, xs = np.nonzero(h)
         y0, y1, x0, x1 = ys.min() - 8, ys.max() + 9, xs.min() - 8, xs.max() + 9
         body[y0:y1, x0:x1, :3] = inpaint_biharmonic(rgba[y0:y1, x0:x1, :3], h[y0:y1, x0:x1], channel_axis=-1)
+        floor = anim.get("fill_floor")  # fills never darker than the body tone (no ink smudges)
+        if floor:
+            f = body[:, :, :3]
+            lum = f.mean(axis=2, keepdims=True)
+            body[:, :, :3] = np.where(h[:, :, None] & (lum < floor / 255), f + (floor / 255 - lum), f)
     body[cl, 3] = 0  # layers drawn behind the body, or with nothing behind them, leave a clean hole
-    return Image.fromarray((body * 255).astype(np.uint8), "RGBA"), out
+    img = Image.fromarray((body * 255).astype(np.uint8), "RGBA")
+    if anim.get("despeck_body"):  # remove ink slivers the cuts left floating
+        img = despeck(img, anim["despeck_body"])
+    return img, out
 
 
 def moved(layer: Image.Image, pivot: tuple, deg: float, dx: float, dy: float) -> Image.Image:
@@ -258,34 +268,33 @@ def speedster_poses(anim: str, n: int) -> list[dict]:
         t = 2 * math.pi * i / n
         s1 = math.sin(t)
         if anim == "run":
-            out.append({"body": (0, -14 * s1, -4 * math.cos(t)), "carry": True,
-                        "squash": 0.06 * max(0.0, -s1) - 0.03 * max(0.0, s1),
-                        "leg_front_near": (28 * s1, 0, 0), "leg_front_far": (28 * math.sin(t - 0.7), 0, 0),
-                        "leg_back_near": (-28 * s1, 0, 0), "leg_back_far": (-28 * math.sin(t - 0.7), 0, 0),
+            out.append({"body": (0, -8 * s1, -3 * math.cos(t)), "carry": True,
+                        "squash": 0.05 * max(0.0, -s1) - 0.02 * max(0.0, s1),
+                        "leg_front_near": (22 * s1, 0, 0), "leg_front_far": (22 * math.sin(t - 0.7), 0, 0),
+                        "leg_back_near": (-22 * s1, 0, 0), "leg_back_far": (-22 * math.sin(t - 0.7), 0, 0),
                         "head": (3 * math.sin(t - 1.2), 0, 3 * math.sin(t - 1.0)),
-                        "tail": (12 * math.sin(t - 1.8), 0, 0)})
+                        "tail": (10 * math.sin(t - 1.8), 0, 0)})
         elif anim == "hit":
-            out.append([{"body": (-14, 0, 6), "head": (8, 0, 0), "tail": (10, 0, 0), "flash": 0.9,
+            out.append([{"body": (-14, 0, 5), "head": (5, 0, 0), "tail": (10, 0, 0), "flash": 0.9,
                          "squash": 0.06, "carry": True},
-                        {"body": (-6, 0, 2), "head": (3, 0, 0), "tail": (-5, 0, 0), "carry": True}][i])
-        else:  # death: recoil, legs buckle, collapse nose-first, impact, settle (game fades)
-            out.append([
-                {"body": (-10, 0, 8), "head": (8, 0, 0), "tail": (10, 0, 0), "flash": 0.6, "carry": True},
-                {"body": (-6, 25, 0), "squash": 0.1, "head": (-8, 0, 0), "tail": (14, 0, 0), "carry": True,
-                 "leg_front_near": (20, 0, 0), "leg_front_far": (16, 0, 0),
-                 "leg_back_near": (-20, 0, 0), "leg_back_far": (-16, 0, 0)},
-                {"body": (0, 60, -10), "squash": 0.08, "head": (-18, 0, 0), "tail": (18, 0, 0), "carry": True,
-                 "leg_front_near": (40, 0, 0), "leg_front_far": (34, 0, 0),
-                 "leg_back_near": (-40, 0, 0), "leg_back_far": (-34, 0, 0)},
-                {"body": (4, 88, -16), "squash": 0.12, "spread": 0.06, "head": (-24, 0, 0), "tail": (-6, 0, 0),
-                 "carry": True, "leg_front_near": (55, 0, 0), "leg_front_far": (48, 0, 0),
-                 "leg_back_near": (-55, 0, 0), "leg_back_far": (-48, 0, 0)},
-                {"body": (4, 86, -15), "squash": 0.05, "spread": 0.02, "head": (-22, 0, 0), "tail": (-16, 0, 0),
-                 "carry": True, "leg_front_near": (52, 0, 0), "leg_front_far": (46, 0, 0),
-                 "leg_back_near": (-52, 0, 0), "leg_back_far": (-46, 0, 0)},
-                {"body": (4, 86, -15), "squash": 0.05, "spread": 0.02, "head": (-22, 0, 0), "tail": (-18, 0, 0),
-                 "carry": True, "leg_front_near": (52, 0, 0), "leg_front_far": (46, 0, 0),
-                 "leg_back_near": (-52, 0, 0), "leg_back_far": (-46, 0, 0), "bright": 0.0}][i])
+                        {"body": (-6, 0, 2), "head": (2, 0, 0), "tail": (-5, 0, 0), "carry": True}][i])
+        else:  # death: recoil, buckle, legs fold and it drops, impact, settle, rest (game fades)
+            def fold(k: float) -> dict:
+                return {"leg_front_near": (-k, 0, 0), "leg_front_far": (-k * 0.9, 0, 0),
+                        "leg_back_near": (k, 0, 0), "leg_back_far": (k * 0.9, 0, 0)}
+            seq = [({"body": (-10, 0, 6), "head": (6, 0, 0), "tail": (10, 0, 0), "flash": 0.6}, 0),
+                   ({"body": (-6, 30, -4), "squash": 0.08, "head": (-6, 0, 0), "tail": (14, 0, 0)}, 20),
+                   ({"body": (-2, 75, -10), "squash": 0.1, "head": (-14, 0, 0), "tail": (12, 0, 0)}, 45),
+                   ({"body": (0, 105, -12), "squash": 0.16, "spread": 0.07, "head": (-18, 0, 0),
+                     "tail": (-4, 0, 0)}, 62),
+                   ({"body": (0, 100, -11), "squash": 0.12, "spread": 0.04, "head": (-16, 0, 0),
+                     "tail": (-14, 0, 0)}, 64),
+                   ({"body": (0, 104, -12), "squash": 0.13, "spread": 0.04, "head": (-19, 0, 0),
+                     "tail": (-20, 0, 0)}, 66)]
+            p, k = seq[i]
+            p.update(fold(k))
+            p["carry"] = True
+            out.append(p)
     return out
 
 

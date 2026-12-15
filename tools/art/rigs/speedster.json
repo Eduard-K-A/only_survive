@@ -402,7 +402,7 @@
    "leg_back_near": [
     [
      -9999,
-     575,
+     540,
      9999,
      9999
     ]
@@ -410,7 +410,7 @@
    "leg_front_near": [
     [
      -9999,
-     585,
+     560,
      9999,
      9999
     ]
@@ -430,6 +430,9 @@
     "fps": 10
    }
   },
-  "root": "center"
+  "root": "center",
+  "feather": 3,
+  "fill_floor": 60,
+  "despeck_body": 600
  }
 }
