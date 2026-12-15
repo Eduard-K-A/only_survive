@@ -1,6 +1,7 @@
 # Art Bible — ONLY SURVIVE (D-066)
 
-Status: **Locked** with the approved style test v2 (D-068, 2026-12-15). Look references:
+Status: **Locked** with the approved style test v2 (D-068, 2026-12-15) and reference set v2.
+Canonical references (fed to every generation): `art_src/reference/ref_<name>.png`. Look references:
 `docs/art_tests/style_test_screen_v2.png`, `docs/art_tests/style_test_lineup_v2.png` (row A).
 
 Source: the developer's "Roguelite Survivor Game Art Bible" (2026-12-15), condensed. Reference
@@ -93,13 +94,13 @@ All share chibi proportions (head about 40 % of height, short limbs).
 
 | Who | Locked design | Accent |
 |---|---|---|
-| Hero | Small hooded wanderer, ivory/bone cloak, warm rim light, short staff with a lantern (row B's lantern-only pose for the silhouette), orange glowing eyes; fires warm orange fire bolts. No blue anywhere | Flame Orange `#F28B35` |
-| Speedster | Four-legged horned beast, low to the ground, bone skull mask, thin legs | Red eyes |
+| Hero | Small hooded wanderer, ivory/bone cloak, warm rim light, **lantern held out in one hand, no staff**, orange glowing eyes; fires warm orange fire bolts. No blue anywhere | Flame Orange `#F28B35` |
+| Speedster | Four-legged horned beast, low to the ground, bone skull mask, thin legs; body graded one step darker (Slate) in production | Red eyes |
 | Chaser | Hunched big-headed ghoul, teeth, oversized claws, shoulder spikes | Crimson eyes |
 | Runner | Chibi skeleton mid-stride, big skull, long torn muted-yellow scarf | Yellow eyes + scarf |
-| Tank | Broad stone-and-iron golem, ONE shield (left arm), gauntlet (not a plate) on the right, glowing green cracks | Toxic Green cracks + eyes |
-| Elite | Horned knight, spiked armor, torn cape, ONE spear; **1.4× Chaser height**, purple rim/ground glow; abstract runes, never letter shapes | Arcane Purple |
-| Boss | Not yet designed (next design step), red-orange jagged core | Crimson → Blood Red |
+| Tank | Broad stone-and-iron golem, ONE tower shield on its near/left arm, spiked iron gauntlet on the right, two stone ridges on the shoulders, glowing green cracks | Toxic Green cracks + eyes |
+| Elite | Horned knight, spiked armor, torn cape, ONE spear (small torn pennant allowed); **1.4× Chaser height**; purple only in eyes, chest gem and inner rim; **in-game purple ground glow required**; no outer glow baked in; never letter shapes | Arcane Purple |
+| Boss | Big-headed (≈30 % of height) corrupted warlord-beast, open fanged face, uneven broken horns, ram-skull pauldron on one shoulder, skeletal claw dragging a chain (keep the chain end thick), short torn cloak, jagged cracked chest core | Crimson → Blood Red |
 
 Fixes carried from the v2 review into production: same Speedster everywhere, no blank or fused
 figures, no letter-like marks, dim edge lanterns, short burn tints that do not read as hero orange.

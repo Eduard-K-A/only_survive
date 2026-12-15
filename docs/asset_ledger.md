@@ -14,3 +14,4 @@ Status: planned · sketch · wip · review · done · cut. AI use: none · refer
 
 Full inventory: docs/plans/P1-art-and-animation.md §4 (art bible D-066). Reference boards in docs/art_refs/ are AI-generated inspiration (developer supplied), not shipped.
 | A-000 | docs/art_tests/style_test_*_v1/v2 | style test | stills | 1376×768, 768×1376 | P1 | done (approved v2) | Figma generate_image + Claude | own (check Figma AI terms) | Figma | generated: gemini-3.1-flash-image, 2026-12-15 |
+| A-010 | art_src/reference/ref_{hero,speedster,chaser,runner,tank,elite,boss}.png | character references | stills | 1024² raw, trimmed cutouts | P1 | done (review PASS v2) | Figma generate_image + Claude (cutout) | own (check Figma AI terms) | Figma | generated: gemini-3.1-flash-image, 2026-12-15; 10 generations (7 + 3 redraws) |

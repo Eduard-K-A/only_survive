@@ -120,9 +120,8 @@ rounds) → developer ("approved: <set>"). Reports in `docs/art_reviews/<set>-<d
 ## 8. Order
 **Stage A**
 1. ~~Style test~~ **Done, approved v2** (D-068; `docs/art_tests/`, Figma page "Art style test").
-2. Style anchor set: clean single-subject concepts of the six locked designs (fixes from §4b of
-   the bible applied) + Boss design + 64 px silhouette sheet; approved images become the reference
-   set fed to every later request.
+2. ~~Style anchor set~~ **Done, review PASS** (`art_src/reference/`, sheet
+   `docs/art_tests/reference_set_v2.png`, Figma page "Reference set"); waiting for developer approval.
 3. Hero: parts, rig, all states, sheets, previews.
 4. Common enemies (Speedster, Chaser, Runner, Tank), then Elite and Boss with telegraphs.
 5. Haunted Forest biome kit + crowd preview (first complete vertical slice, bible §14 gate).
