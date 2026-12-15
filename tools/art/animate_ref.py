@@ -281,13 +281,13 @@ def speedster_poses(anim: str, n: int) -> list[dict]:
         else:  # death: recoil, buckle, legs fold and it drops, impact, settle, rest (game fades)
             def fold(k: float) -> dict:
                 return {"leg_front_near": (-k, 0, 0), "leg_front_far": (-k * 0.9, 0, 0),
-                        "leg_back_near": (k, 0, 0), "leg_back_far": (k * 0.9, 0, 0)}
+                        "leg_back_near": (k * 0.8, 0, 0), "leg_back_far": (k * 0.9, 0, 0)}
             seq = [({"body": (-10, 0, 6), "head": (6, 0, 0), "tail": (10, 0, 0), "flash": 0.5}, 0),
                    ({"body": (-6, 35, -4), "squash": 0.08, "head": (-6, 0, 0), "tail": (14, 0, 0)}, 20),
                    ({"body": (-2, 85, -8), "squash": 0.1, "head": (-12, 0, 0), "tail": (10, 0, 0)}, 45),
                    ({"body": (0, 125, -9), "squash": 0.16, "spread": 0.07, "head": (-16, 0, 0),
                      "tail": (-6, 0, 0)}, 62),
-                   ({"body": (0, 140, -12), "squash": 0.12, "spread": 0.05, "head": (-20, 0, 0),
+                   ({"body": (0, 148, -12), "squash": 0.12, "spread": 0.05, "head": (-14, 0, 0),
                      "tail": (-18, 0, 0)}, 70),
                    ({"body": (0, 155, -14), "squash": 0.14, "spread": 0.05, "head": (-26, 0, 0),
                      "tail": (-30, 0, 0)}, 80)]
