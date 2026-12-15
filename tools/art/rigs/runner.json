@@ -412,6 +412,9 @@
   "ceiling_layers": [
    "arm_b",
    "arm_f"
-  ]
+  ],
+  "export_names": {
+   "run": "move"
+  }
  }
 }

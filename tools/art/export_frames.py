@@ -23,6 +23,7 @@ def main(rig_path: str, src: str, out: str, tres: str, ref_h: int) -> None:
     rig = json.load(open(rig_path))
     name = rig["name"]
     pre = rig["anim"].get("prefix", "chr")
+    names = rig["anim"].get("export_names", {})  # game clip names, e.g. enemies walk as "move"
     clips = rig["anim"]["clips"]
     frames = {c: [Image.open(os.path.join(src, f"{pre}_{name}_{c}_{i:02d}.png")) for i in range(s["frames"])]
               for c, s in clips.items()}
@@ -49,7 +50,7 @@ def main(rig_path: str, src: str, out: str, tres: str, ref_h: int) -> None:
             ext.append(f'[ext_resource type="Texture2D" path="{res_dir}{fn}" id="{n}"]')
             entries.append(f'{{"duration": 1.0, "texture": ExtResource("{n}")}}')
         anims.append('{"frames": [' + ", ".join(entries) + f'], "loop": {str(c in LOOPING).lower()}, '
-                     f'"name": &"{c}", "speed": {float(clips[c]["fps"])}}}')
+                     f'"name": &"{names.get(c, c)}", "speed": {float(clips[c]["fps"])}}}')
     with open(tres, "w") as fh:
         fh.write(f"[gd_resource type=\"SpriteFrames\" load_steps={n + 1} format=3]\n\n")
         fh.write("\n".join(ext) + "\n\n[resource]\nanimations = [" + ", ".join(anims) + "]\n")
