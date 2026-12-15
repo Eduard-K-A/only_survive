@@ -19,6 +19,9 @@ const SLIDER_STEP: float = 0.05
 const PREVIEW_COLOR: Color = Color(1.0, 1.0, 1.0, 0.3)
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 const BOUGHT_FLASH: Color = Color(0.7, 1.0, 0.7)
+## Hero shown in the Hub (hub idle): box height and sprite scale (frames are 2x).
+const HERO_BOX_HEIGHT: int = 280
+const HERO_SCALE: float = 0.9
 
 var model: HubModel
 var catalog: GameCatalog
@@ -34,6 +37,7 @@ var _settings: SettingsModel
 var _save_timer: Timer
 ## 0 = no reset asked, 1 = first confirm shown, 2 = second confirm shown.
 var _reset_step: int = 0
+var _hero_sprite: AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -120,6 +124,7 @@ func _build_frame() -> void:
 	_header = _label("")
 	_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(_header)
+	_add_hero(root)
 	if GameFlow.recovered_on_launch:
 		# Shown once: the last run was banked after the app closed mid-run (D-041).
 		GameFlow.recovered_on_launch = false
@@ -150,6 +155,22 @@ func _build_frame() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tabs.add_child(b)
 	root.add_child(tabs)
+
+
+func _add_hero(root: VBoxContainer) -> void:
+	if catalog.hero.sprite_frames == null:
+		return
+	var box: Control = Control.new()
+	box.custom_minimum_size = Vector2(0, HERO_BOX_HEIGHT)
+	root.add_child(box)
+	_hero_sprite = AnimatedSprite2D.new()
+	_hero_sprite.sprite_frames = catalog.hero.sprite_frames
+	_hero_sprite.scale = Vector2.ONE * HERO_SCALE
+	box.add_child(_hero_sprite)
+	box.resized.connect(
+		func() -> void: _hero_sprite.position = Vector2(box.size.x / 2.0, box.size.y / 2.0)
+	)
+	_hero_sprite.play(HeroAnim.HUB_IDLE)
 
 
 func _fill_stats() -> void:

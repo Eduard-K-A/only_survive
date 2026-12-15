@@ -29,3 +29,12 @@ Pin exact versions once installed. Do not upgrade mid-production.
 Apple Silicon Mac (arm64), macOS (Darwin 27). Homebrew.
 
 **Do not run `brew upgrade` on the `godot` cask** — it would move the pinned engine version. Upgrade only as a deliberate, documented decision.
+
+## Live testing on the Android emulator
+1. Start the emulator: `~/Library/Android/sdk/emulator/emulator -avd Pixel_10a &`, check `adb devices`.
+2. Godot editor, Debug menu: tick Deploy with Remote Debug, Synchronize Scene Changes and
+   Synchronize Script Changes. Leave **Small Deploy with Network File System off**: with it on,
+   ResourceLoader.list_directory returns nothing, so the game loads no enemies, upgrades or gear.
+3. Remote Deploy button (right of Stop) → the emulator, or Shift+Cmd+B. Untick "Mirror Android
+   devices" unless scrcpy is installed (`brew install scrcpy`).
+4. Saved scripts and scenes update the running game; `.tres` data or images need a redeploy.

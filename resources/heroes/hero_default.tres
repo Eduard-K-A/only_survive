@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="HeroData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="HeroData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/hero_data.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/heroes/hero_frames.tres" id="2_frames"]
 
 [resource]
 script = ExtResource("1_script")
@@ -16,3 +17,9 @@ pickup_radius_max = 240.0
 iframes_s = 0.5
 hp_regen = 0.0
 body_radius_px = 32.0
+sprite_frames = ExtResource("2_frames")
+sprite_scale = 0.5
+sprite_offset_px = Vector2(-1.6, -43.7)
+flare_offset_px = Vector2(56, 10)
+flare_radius_px = 30.0
+flare_s = 0.2

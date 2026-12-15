@@ -3,6 +3,9 @@ extends Node2D
 ## The hero's auto-weapon (roadmap 3.3). WeaponLogic decides when and how hard to fire; this
 ## node aims at the nearest enemy in range and owns the pooled projectiles.
 
+## Emitted once per volley (the hero plays its attack).
+signal fired
+
 var shots_fired: int = 0
 var live: Array[Projectile] = []
 
@@ -66,4 +69,5 @@ func _fire(origin: Vector2, target: Vector2, stats: StatAggregator) -> void:
 		)
 		live.append(p)
 	shots_fired += 1
+	fired.emit()
 	_logic.on_fired(stats.get_stat(Stats.ATTACK_SPEED))

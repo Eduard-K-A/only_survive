@@ -15,6 +15,17 @@ extends Resource
 @export var hp_regen: float = 0.0
 ## Collision and arena-edge radius of the hero body.
 @export var body_radius_px: float = 32.0
+## Animations (idle, run, attack, hit, death, hub_idle); null draws the graybox circle.
+@export var sprite_frames: SpriteFrames
+## Drawn size of the sprite frames (frames are exported at 2x for sharp scaling).
+@export var sprite_scale: float = 0.5
+## Frame offset that puts the hero's pelvis on the body centre, in frame px.
+@export var sprite_offset_px: Vector2 = Vector2.ZERO
+## Lantern flare on attack (stand-in VFX until step 6): position from the body centre,
+## radius and duration.
+@export var flare_offset_px: Vector2 = Vector2.ZERO
+@export var flare_radius_px: float = 0.0
+@export var flare_s: float = 0.0
 
 
 func validate() -> PackedStringArray:
@@ -33,6 +44,10 @@ func validate() -> PackedStringArray:
 		errors.append("pickup_radius must be in (0, pickup_radius_max]")
 	if body_radius_px <= 0.0:
 		errors.append("body_radius_px must be > 0")
+	if sprite_scale <= 0.0:
+		errors.append("sprite_scale must be > 0")
+	if flare_radius_px < 0.0 or flare_s < 0.0:
+		errors.append("flare radius and duration must be >= 0")
 	if iframes_s < 0.0:
 		errors.append("iframes_s must be >= 0")
 	return errors

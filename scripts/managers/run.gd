@@ -126,6 +126,7 @@ func _ready() -> void:
 	player.setup(catalog.hero)
 	player.position = BALANCE.arena_size / 2.0
 	add_child(player)
+	weapon.fired.connect(player.play.bind(HeroAnim.ATTACK))
 	camera = Camera2D.new()
 	# Physics interpolation is on, so the camera follows in physics frames.
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
@@ -407,6 +408,7 @@ func _on_pickup_collected(kind: StringName, amount: int) -> void:
 
 
 func _on_player_died() -> void:
+	player.play(HeroAnim.DEATH)
 	machine.player_died()
 	EventBus.player_died.emit()
 	# Bank at once (D-026), so an app kill during the delay or on Results loses nothing.
@@ -445,6 +447,7 @@ func _on_tutorial_finished() -> void:
 
 
 func _on_hero_hit() -> void:
+	player.play(HeroAnim.HIT)
 	shake.add(FEEL.shake_hero_hit)
 	haptics.buzz()
 

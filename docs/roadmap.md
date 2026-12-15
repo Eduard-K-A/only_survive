@@ -186,7 +186,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 
 | ID | Task | Owner |
 |---|---|---|
-| 1.1 | One-page style bible (workflow §5.1): palette, 6 px outline at 256 px, flat + 1 shadow + 1 highlight, top-left light, proportions | Dev |
+| 1.1 ✅ (art_bible.md, D-066/D-068) | One-page style bible (workflow §5.1): palette, 6 px outline at 256 px, flat + 1 shadow + 1 highlight, top-left light, proportions | Dev |
 | 1.2 | Figma: colour and text styles, the base UI-kit primitives (panel, button ×3 states, card, bar) | Dev (Claude can scaffold via Figma tools) |
 | 1.3 | Hero design: 4–6 thumbnails → silhouette test at 64 px → final (O-002) | Dev |
 | 1.4 | Chaser and Runner designs (silhouette-distinct) | Dev |
@@ -409,7 +409,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 7.3 ✅ (emulator; phone pending, D-063) | Feel polish: hit-stop on elite kills, toggleable shake, squash/stretch, damage flash, haptics |
 | 7.4 ✅ (emulator; phone pending, D-063) | Accessibility: reduced shake/flash, shape + label rarity, left-handed joystick |
 | 7.5 ✅ (emulator; phone pending, D-063) | Interruption handling: calls and notifications pause the game and resume cleanly |
-| 7.6 | Decide healing pickup (D-024) from playtest data |
+| 7.6 | Tune the healing pickup (D-067) from playtest data |
 | 7.7 | 20-minute thermal soak on each phone |
 
 **Tests:** performance regression test: a seeded 150-enemy scene must stay under a frame-time threshold in CI (headless timing, used only as a trend). All earlier suites still green.

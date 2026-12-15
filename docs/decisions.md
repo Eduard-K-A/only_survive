@@ -11,7 +11,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 |---|---|---|---|---|
 | D-001 | Title: **ONLY SURVIVE** (display uppercase; "Only Survive" in store metadata/bundle name) | Developer choice | 2026-12-13 | Locked |
 | D-002 | Single-player, offline, portrait 9:16, Android + iOS. No backend, ads, IAP, analytics or accounts in MVP | Scope; store privacy simplicity | 2026-12-07 | Locked |
-| D-003 | Original art only, chunky thick-outline cartoon style. Nothing copied from Brotato, Survivor.io or any other game | Legal; store review | 2026-12-07 | Locked |
+| D-003 | Original art only, chunky thick-outline cartoon style. Nothing copied from Brotato, Survivor.io or any other game | Legal; store review | 2026-12-07 | Superseded by D-066 (originality rule kept) |
 
 ## Engine & tooling
 
@@ -19,7 +19,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 |---|---|---|---|---|
 | D-010 | **Godot 4.8.stable.official.6b1d9928d**, Mobile renderer, Compatibility build as fallback test. Supersedes 4.7.x | Installed on dev Mac; no code existed yet | 2026-12-13 | Locked |
 | D-011 | GDScript, fully statically typed; no C#. GDExtension only if profiling proves a need | iOS export maturity; agent readability | 2026-12-07 | Locked |
-| D-012 | Art: **Krita** (all sprites, animation, environments, VFX, store art). UI: **Figma** (UI kit, icons, wireframes, styles) | Developer choice | 2026-12-13 | Locked |
+| D-012 | Art: **Krita** (all sprites, animation, environments, VFX, store art). UI: **Figma** (UI kit, icons, wireframes, styles) | Developer choice | 2026-12-13 | Amended by D-064 (AI agents produce, Krita for cleanup and touch-ups) |
 | D-013 | Test framework: **GdUnit4** (pinned version, headless in CI). GUT not used | Closes "GdUnit4 or GUT"; GdUnit4 has headless CLI + rich assertions | 2026-12-13 | Locked |
 | D-014 | Lint/format: gdtoolkit 4.x (`gdlint`, `gdformat`) in pre-commit and CI | Consistency for agent-written code | 2026-12-13 | Locked |
 | D-015 | Balance numbers live in `docs/balance_data.md` (human source) → `.tres` Resources (runtime source). Once .tres exist, they are canonical and the doc is regenerated from them | Single source of truth; no magic numbers | 2026-12-13 | Locked |
@@ -32,7 +32,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-021 | Wave transition: **automatic and non-blocking** (GDD §21.6). 1.5 s toast; next wave after 1.5 s while combat continues. The §3.4 wave banner/summary is removed | Survival rhythm | 2026-12-07 | Locked |
 | D-022 | Run state machine: `RUN_START → WAVE_ACTIVE ⇄ WAVE_TRANSITION`, overlays `LEVEL_UP` and `PAUSED` freeze sim + timer; `PLAYER_DEAD → RESULTS`. WAVE_TRANSITION does **not** freeze sim; it only holds spawning/timer | Merges GDD §3.2 and §22.3 | 2026-12-13 | Locked |
 | D-023 | Wave timer counts **active time only**; level-up, pause and app background never consume it | GDD §3.3 | 2026-12-07 | Locked |
-| D-024 | Healing pickup: **off by default** (data flag); decide in P7 playtests | Avoid luck-dependent survival | 2026-12-07 | Locked |
+| D-024 | Healing pickup: **off by default** (data flag); decide in P7 playtests | Avoid luck-dependent survival | 2026-12-07 | Superseded by D-067 |
 | D-025 | Upgrade rarity: **off in MVP** (all cards Common). Data field exists | GDD §6.5 says optional; reduces scope | 2026-12-13 | Locked |
 | D-026 | Pause → "Return to Camp" **ends the run and settles it** exactly like death (coins/diamonds/items banked). "Restart Run" also settles first | No silent reward loss; one settlement path | 2026-12-13 | Locked |
 | D-027 | Score = kills×10 + waves_completed×100 + survival_seconds×2 + coins_collected×5 (data-driven) | GDD §3.5 | 2026-12-07 | Locked |
@@ -79,6 +79,11 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-061 | Apple Developer and Play Console accounts are created **when publishing gets close**: Play Console by the start of P7 (identity verification can take days, and the 14-day test runs in P8); Apple Developer by the start of P8 (TestFlight). Until then, iPhone builds use free Apple ID signing (7-day profiles) | Defer cost until needed | 2026-12-13 | Locked |
 | D-062 | `balance_data.md` starting values approved | Developer approval | 2026-12-13 | Locked |
 | D-063 | **Android first.** Development and ⚑ checkpoints run on Android (emulator until a phone is available). iOS (task 2.9) is deferred, not dropped: the iOS preset stays, the code stays cross-platform, and the iPhone build must pass before the P8 TestFlight start (D-061). Narrows the P2 exit gate and stop rule to Android for now | Developer choice | 2026-12-14 | Locked |
+| D-064 | **Shipped art is made by AI image agents, orchestrated by Claude.** Claude writes briefs from the art bible, runs the image agents, post-processes the results (background removal, palette lock, outline and size normalisation, frames, atlases), and logs every asset in the ledger with the tool and model used. Nothing traced or prompted with other games' assets or names. Every set passes `art-reviewer`, then the developer approves. Krita is used for cleanup and touch-ups. Replaces the "AI only for moodboards/placeholders" rule (workflow §5.5, CLAUDE.md) | Developer decision: Claude cannot hand-draw this style; developer assigns Claude as orchestrator | 2026-12-15 | Locked |
+| D-065 | **Art first, code later.** Art and animation are made and reviewed on their own (`tools/art/`, `art_src/`, `assets/`, Figma, previews). Nothing is wired into the game (`scripts/`, `scenes/`, `resources/`, `tests/`) until the developer approves that art set in chat. Every set passes the `art-reviewer` agent first | Developer rule | 2026-12-14 | Locked |
+| D-066 | **Art style = `docs/art_bible.md`**: hand-inked chibi dark fantasy, grayscale base with selective accent colors carrying gameplay meaning; six enemy archetypes (Speedster, Chaser, Runner, Tank, Elite, Boss); six biomes. Replaces the D-003 cartoon style and the workflow §5.1 palette. Original art only; the reference boards' made-up title is not a real game (confirmed by developer) | Developer decision | 2026-12-15 | Locked |
+| D-067 | **Healing pickup is in the game** (art bible §5 look). Drop rate and heal amount go in `balance_data.md` for approval at Stage B; until then balance stays frozen | Developer decision; replaces D-024 | 2026-12-15 | Locked |
+| D-068 | **Style test v2 approved; look locked.** Locked designs for hero, Speedster, Chaser, Runner, Tank, Elite (art_bible §4b). Warm orange = the player; Boss core uses harsher red-orange with a jagged shape. Production image model: Figma `generate_image` with `gemini-3.1-flash-image` (Figma AI credits), reference images from the approved set; a trained style model (Scenario) only if drift appears | Developer approval in chat | 2026-12-15 | Locked |
 
 ## Open (must be decided by the phase shown)
 
@@ -89,3 +94,28 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | O-003 | Store/domain availability check for "Only Survive" | End of P0 |
 | O-004 | Test devices actually owned (low-end Android, iPhone model) | P2 smoke test |
 | ~~O-005~~ | All Proposed rows approved by developer 2026-12-13 | Closed |
+
+## D-069 Agent and model usage (Locked, 2026-12-15)
+Main session Opus 5.5 at low effort. Other agents only when scope needs them, with the model and effort in docs/agent_usage.md. Codex exec has no image tool on this plan yet; image work stays on Figma (D-068).
+
+## D-070 Image prompts are descriptive, detailed and accurate (Locked, 2026-12-15)
+Every image request follows the 8-part prompt rule in docs/plans/P1-art-and-animation.md §3 (purpose, references, subject, pose, style, colour, constraints, output), using only facts from the bible, plan or approved references.
+
+## D-071 Codex image_gen for characters (Locked, 2026-12-15)
+Characters, enemies and animation parts are generated with Codex built-in image_gen from the approved references; Figma generate_image stays for props, tiles, icons and backgrounds. Amends D-068.
+
+## D-072 Asset inspector after every generation and assembly (Locked, 2026-12-15)
+After every image generation and every assembly step, the asset-inspector agent (UI/UX and 2D design) checks the right character, part placement, design details, readability, cutout and AI faults. FIX items are fixed before the next step; art-reviewer still reviews each finished set.
+
+## D-073 Misaligned body parts are redrawn, not forced (Locked, 2026-12-15)
+If a part cannot be placed correctly within its natural joint range, Codex regenerates that one part at the correct angle and placement from the reference and the current assembly; then reassemble and inspect.
+
+## D-074 Humanoid characters start as a stickman (Locked, 2026-12-15)
+Every humanoid character is first built as a plain stickman (joints, bone lengths, pivots, draw order, base pose from the reference) and inspected; body parts and assets are then generated and fitted to it in correct placement, angle, size and colour. The stickman is the animation rig.
+
+## D-075 Inspections are comprehensive critiques with fixes (Locked, 2026-12-15)
+The asset-inspector (and the art-reviewer) give a full, critical evaluation of every frame, not a
+pass/fail list. Each issue states the problem, an exact fix, a workaround when the fix is not
+possible, and optional improvements toward shipped-game quality. Animations are checked frame by
+frame at full and in-game size for motion principles, seams revealed by motion, loops and
+registration. Developer request 2026-12-15.

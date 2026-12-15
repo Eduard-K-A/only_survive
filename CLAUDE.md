@@ -5,8 +5,11 @@ Portrait, offline, single-player survivors-like for Android + iOS.
 Read before any task: docs/roadmap.md (what to do next, gates, sanity checks) and docs/architecture.md.
 Precedence on conflict: docs/decisions.md > docs/roadmap.md > docs/gdd_mvp.md > docs/workflow.md.
 Numbers: docs/balance_data.md (then .tres). Checklists: docs/acceptance.md. Tools: docs/toolchain.md.
-Equipment: docs/equipment_spec.md. Practices: docs/best_practices.md (BP-xx). QA: docs/qa_process.md. Git/release: docs/release_process.md. UI designs: Figma file linked in README.
+Equipment: docs/equipment_spec.md. Practices: docs/best_practices.md (BP-xx). QA: docs/qa_process.md. Git/release: docs/release_process.md. UI designs: Figma file linked in README. Art style: docs/art_bible.md.
 docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
+
+## Agents and models
+- Main session is locked to Opus 5.5, effort low. Spawn other agents only per docs/agent_usage.md (D-069): scope decides, cheapest model that does the job.
 
 ## Tech rules
 - Godot 4.8 stable (exact version in docs/toolchain.md). Mobile renderer. 1080x1920 portrait.
@@ -20,9 +23,13 @@ docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 - Saves: user://profile.json, schema_version, atomic write (tmp -> rename) + .bak. Settlement idempotent via run_id.
 
 ## Art
-- Made in Krita (sources in art_src/, .kra via LFS) and Figma (UI). Linear filtering; never mix with pixel art.
+- All art and agent rules in one place: docs/art_rules.md.
+- Style: docs/art_bible.md (D-066), hand-inked chibi dark fantasy, grayscale + meaningful accents. Plan: docs/plans/P1-art-and-animation.md.
+- Made by AI image agents with Claude orchestrating (D-064); Krita for cleanup (sources in art_src/, .kra via LFS); Figma for UI. Linear filtering; never mix with pixel art.
 - Names: chr_hero_run_03.png, enm_tank_death_05.png, ico_upg_magnet.png, ui_btn_primary_pressed.png
-- AI art only for moodboards/placeholders; log any AI use per asset.
+- Image prompts are always descriptive, detailed and accurate: follow the 8-part prompt rule in docs/plans/P1-art-and-animation.md §3 (D-070).
+- Log every asset in docs/asset_ledger.md with tool and model. Never prompt with or trace other games' assets or names.
+- Art first, code later (D-065): art and animation work touches only tools/art/, art_src/, assets/, docs/ and Figma. Wire a set into the game only after the developer approves it in chat. Every generated or assembled image is checked by the asset-inspector agent (D-072); every set passes the art-reviewer agent before the developer sees it.
 
 ## Folder layout
 scenes/ scripts/{managers,player,enemies,combat,pickups,upgrades,ui}/

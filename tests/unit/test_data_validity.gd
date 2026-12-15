@@ -17,7 +17,12 @@ func _collect(dir_path: String, out: PackedStringArray) -> void:
 func _all_paths() -> PackedStringArray:
 	var paths: PackedStringArray = []
 	_collect(DATA_ROOT, paths)
-	return paths
+	# Animation frames (SpriteFrames) are art data, not tunable data classes.
+	var data: PackedStringArray = []
+	for path: String in paths:
+		if not (load(path) is SpriteFrames):
+			data.append(path)
+	return data
 
 
 func test_every_resource_loads_and_validates() -> void:

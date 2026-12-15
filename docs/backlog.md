@@ -5,7 +5,7 @@ Owner: Dev · Practice: BP-06. New ideas land here, **never** in the current tas
 ## MVP scope (MoSCoW): frozen at the end of P0
 
 **Must:** GDD §14.1 + D-030 equipment: joystick, auto-weapon, 3 enemies + Elite, waves 45 s, XP/level-up 1-of-3, 8 run upgrades, 3 biomes × A/B/C, coins + diamonds banked, permanent upgrades (5), equipment (4 slots, 12 items), Hub, Results, Pause, Settings, save safety, tutorial overlay.
-**Should:** healing pickup (D-024 decides), rarity on upgrades (D-025), hub idle animation, music per biome.
+**Should:** healing pickup now in (D-067), rarity on upgrades (D-025), hub idle animation, music per biome.
 **Could:** run seed sharing, achievements (local), extra weapon.
 **Won't (MVP):** diamond boxes, ads, IAP, cloud save, leaderboards, accounts, analytics SDKs, more heroes, bosses. See workflow §13 for the post-MVP order.
 
