@@ -438,7 +438,48 @@ def runner_poses(anim: str, n: int) -> list[dict]:
     return out
 
 
-POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses, "runner": runner_poses}
+def elite_poses(anim: str, n: int) -> list[dict]:
+    """Horned spear knight: upright heavy walk with the cape lagging; telegraph draws the spear
+    back and up while the body coils; attack lunges the level spear to screen-right, then recovers."""
+    out = []
+    lag = 2 * math.pi / 6  # cape follows the body one walk frame late
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        s1, c1 = math.sin(t), math.cos(t)
+        if anim == "walk":
+            out.append({"body": (2 * s1, -6 * abs(s1), 1.5 * s1), "carry": True,
+                        "squash": 0.02 * (1 - abs(s1)),
+                        "leg_b": (6 * s1, 0, -14 * max(0.0, s1)), "leg_f": (6 * s1, 0, -14 * max(0.0, -s1)),
+                        "spear": (-2 * math.sin(t - 0.6), 0, 3 * math.sin(t - 0.6)),
+                        "head": (1.5 * math.sin(t - 0.8), 0, 0),
+                        "cape": (-4 * math.sin(t - lag), 0, 0)})
+        elif anim == "telegraph":  # spear drawn back and raised, body coils back, hold on the last
+            k = [0.35, 0.75, 1.0, 1.0][i]
+            out.append({"body": (-14 * k, 4 * k, 7 * k), "carry": True, "squash": 0.05 * k,
+                        "spear": (-55 * k, -40 * k, -75 * k + 4 * (i == 3)), "head": (-4 * k, 0, 0),
+                        "cape": (5 * k, 0, 0), "leg_f": (4 * k, 0, 0)})
+        elif anim == "attack":  # lunge: spear level and driven forward, body leans in; recover
+            seq = [(1.0, 1.0), (1.0, 0.85), (0.55, 0.45), (0.2, 0.15)]
+            k, r = seq[i]
+            out.append({"body": (40 * r, 0, -9 * r), "carry": True, "spread": 0.03 * r * (i < 2),
+                        "spear": (-88 * k, 120 * r + 10 * (i == 0), 40 * k), "head": (-3 * r, 0, 0),
+                        "cape": (12 * r, 0, 0), "leg_f": (-10 * r, 0, 0), "leg_b": (8 * r, 0, 0)})
+        elif anim == "hit":
+            out.append([{"body": (-12, 0, 6), "head": (7, 0, 0), "spear": (8, 0, 0), "cape": (6, 0, 0),
+                         "flash": 0.35, "squash": 0.05, "carry": True},
+                        {"body": (-5, 0, 2), "head": (3, 0, 0), "spear": (3, 0, 0), "carry": True}][i])
+        else:  # death: jolt, spear drops flat, knees buckle, armor slumps to the floor, settles
+            k = [0.0, 0.15, 0.35, 0.6, 0.85, 1.0, 1.0, 1.0][i]
+            out.append({"body": (-30 * k, 0, 4 * k), "carry": True,
+                        "squash": 0.42 * k + 0.04 * (i == 5) - 0.02 * (i == 6), "spread": 0.12 * k,
+                        "head": (14 * k + 8 * (i == 0), 0, 40 * k), "cape": (14 * k, 0, 0),
+                        "spear": (88 * k + 10 * (i == 0), 20 * k, 300 * k),
+                        "leg_b": (-12 * k, 0, 0), "leg_f": (12 * k, 0, 0), "flash": 0.35 * (i == 0)})
+    return out
+
+
+POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses, "runner": runner_poses,
+         "elite": elite_poses}
 
 
 def main(rig_path: str, out_dir: str) -> None:
