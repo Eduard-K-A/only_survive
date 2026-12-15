@@ -5,7 +5,8 @@ between clips. Prints the pivot (pelvis) position inside the exported frame, for
 
 Usage: python3 -I tools/art/export_frames.py tools/art/rigs/hero.json art_src/hero/anim \
            assets/characters/hero resources/heroes/hero_frames.tres 256
-(last argument: exported height in px of the reference image, i.e. the standing hero)
+(last argument: exported height in px of the reference image, i.e. the standing character;
+ the pivot printed is the rig root joint, e.g. pelvis or center)
 """
 import json
 import os
@@ -14,15 +15,16 @@ import sys
 import numpy as np
 from PIL import Image
 
-LOOPING = {"idle", "run", "hub_idle"}
+LOOPING = {"idle", "run", "hub_idle", "move"}
 MARGIN = 4
 
 
 def main(rig_path: str, src: str, out: str, tres: str, ref_h: int) -> None:
     rig = json.load(open(rig_path))
     name = rig["name"]
+    pre = rig["anim"].get("prefix", "chr")
     clips = rig["anim"]["clips"]
-    frames = {c: [Image.open(os.path.join(src, f"chr_{name}_{c}_{i:02d}.png")) for i in range(s["frames"])]
+    frames = {c: [Image.open(os.path.join(src, f"{pre}_{name}_{c}_{i:02d}.png")) for i in range(s["frames"])]
               for c, s in clips.items()}
     boxes = [f.getbbox() for fs in frames.values() for f in fs if f.getbbox()]
     x0 = min(b[0] for b in boxes) - MARGIN
@@ -32,8 +34,8 @@ def main(rig_path: str, src: str, out: str, tres: str, ref_h: int) -> None:
     ref = Image.open(rig["reference"])
     k = ref_h / ref.height
     size = (round((x1 - x0) * k), round((y1 - y0) * k))
-    pad = (frames["idle"][0].width - ref.width) // 2  # animate_ref PAD
-    px, py = rig["joints"]["pelvis"]
+    pad = (next(iter(frames.values()))[0].width - ref.width) // 2  # animate_ref PAD
+    px, py = rig["joints"][rig["anim"].get("root", "pelvis")]
     pivot = ((px + pad - x0) * k, (py + pad - y0) * k)
     os.makedirs(out, exist_ok=True)
     res_dir = "res://" + out.strip("/") + "/"
@@ -41,7 +43,7 @@ def main(rig_path: str, src: str, out: str, tres: str, ref_h: int) -> None:
     for c, fs in frames.items():
         entries = []
         for i, f in enumerate(fs):
-            fn = f"chr_{name}_{c}_{i:02d}.png"
+            fn = f"{pre}_{name}_{c}_{i:02d}.png"
             f.crop((x0, y0, x1, y1)).resize(size, Image.LANCZOS).save(os.path.join(out, fn))
             n += 1
             ext.append(f'[ext_resource type="Texture2D" path="{res_dir}{fn}" id="{n}"]')

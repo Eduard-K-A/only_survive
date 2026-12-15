@@ -2,7 +2,8 @@ class_name EnemyController
 extends Area2D
 ## One pooled enemy (roadmap 3.4). Steers straight at its target, flashes when hit and, as an
 ## elite, draws a pulsing aura. Damage rules live in EnemyStats / PlayerHealth; this node only
-## moves and reports death to its spawner; EnemySpawner draws all enemies in one batch (7.2).
+## moves and reports death to its spawner. Types with sprite frames play move/hit clips on their
+## own AnimatedSprite2D; the rest are drawn by EnemySpawner in one batch (7.2).
 
 signal died(enemy: EnemyController)
 ## Every hit that lands, before the death check (damage numbers, 7.3).
@@ -25,6 +26,9 @@ const AURA_COLOR: Color = Color(1.0, 0.8, 0.2)
 const AURA_WIDTH_PX: float = 6.0
 const AURA_PULSE_HZ: float = 2.0
 const AURA_PULSE_PX: float = 8.0
+const ANIM_MOVE: StringName = &"move"
+const ANIM_HIT: StringName = &"hit"
+const ANIM_DEATH: StringName = &"death"
 
 var stats: EnemyStats
 var hp: float = 0.0
@@ -33,6 +37,7 @@ var _shape: CircleShape2D = CircleShape2D.new()
 var _flash_s: float = 0.0
 var _flash_left_s: float = 0.0
 var _aura_phase: float = 0.0
+var _sprite: AnimatedSprite2D = AnimatedSprite2D.new()
 
 
 func _init() -> void:
@@ -42,6 +47,9 @@ func _init() -> void:
 	var collider: CollisionShape2D = CollisionShape2D.new()
 	collider.shape = _shape
 	add_child(collider)
+	_sprite.visible = false
+	_sprite.animation_finished.connect(_on_sprite_finished)
+	add_child(_sprite)
 
 
 func spawn(enemy_stats: EnemyStats, at: Vector2, hit_flash_s: float) -> void:
@@ -52,9 +60,18 @@ func spawn(enemy_stats: EnemyStats, at: Vector2, hit_flash_s: float) -> void:
 	_aura_phase = 0.0
 	_shape.radius = enemy_stats.radius_px
 	global_position = at
+	_sprite.visible = has_sprite()
+	if has_sprite():
+		_sprite.sprite_frames = enemy_stats.sprite_frames
+		_sprite.offset = enemy_stats.sprite_offset_px
+		_sprite.scale = Vector2.ONE * enemy_stats.sprite_scale
+		_sprite.flip_h = false
+		_sprite.play(ANIM_MOVE)
 
 
 func step(delta: float, target: Vector2) -> void:
+	if has_sprite() and absf(target.x - global_position.x) > 1.0:
+		_sprite.flip_h = target.x < global_position.x  # the art faces right
 	global_position = global_position.move_toward(target, stats.speed * delta)
 	_flash_left_s = maxf(0.0, _flash_left_s - delta)
 	if stats.is_elite:
@@ -71,7 +88,24 @@ func take_damage(amount: float) -> bool:
 	if hp <= 0.0:
 		died.emit(self)
 		return true
+	if has_sprite():
+		_sprite.play(ANIM_HIT)
 	return false
+
+
+## True when this enemy type has an animation set (drawn by its own sprite, not the batch).
+func has_sprite() -> bool:
+	return stats != null and stats.sprite_frames != null
+
+
+## Whether the sprite faces left (the corpse keeps the facing).
+func facing_left() -> bool:
+	return _sprite.flip_h
+
+
+func _on_sprite_finished() -> void:
+	if _sprite.animation == ANIM_HIT:
+		_sprite.play(ANIM_MOVE)
 
 
 ## Body colour this frame: towards white while the hit flash runs (roadmap 3.4); `flash` < 1

@@ -54,6 +54,7 @@ func test_already_settled_run_is_not_banked_again() -> void:
 
 
 func test_hub_shows_recovery_note_once() -> void:
+	GameFlow.boot()  # boot once first: the hub's boot() must not reset the flag (test order safe)
 	GameFlow.recovered_on_launch = true
 	var hub: Node = auto_free(HUB_SCENE.instantiate())
 	add_child(hub)

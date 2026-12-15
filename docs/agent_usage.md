@@ -1,5 +1,7 @@
 # Agent and model usage (D-069)
 
+Which pool does a task (Claude local, cloud sessions, Codex): docs/model_budget.md (D-077).
+
 Goal: spend tokens only where they buy quality. Rule of thumb: do it in the main session
 unless a separate agent is clearly cheaper or clearly better.
 
@@ -34,11 +36,13 @@ Use `opus` or effort above medium in a subagent only with the developer's OK.
 ## 4. Codex (ChatGPT plan)
 - Installed: codex-cli 0.177.4, signed in with ChatGPT. Models on this plan: gpt-6-luna,
   gpt-5.6-luna (listed), gpt-5.6-terra (current default).
-- Use Codex only for what Claude cannot do (image generation with reference images).
+- Use Codex per docs/model_budget.md (D-077): images, redraws, cross-model review, tests, sweeps,
+  translations, audits. Codex never commits.
 - Verified 2026-12-15: image generation works in `codex exec` when the prompt starts with
   `$imagegen` and `--enable image_generation` is passed. Reference images go in with `-i`
   ("Image 1 is the character reference..."). Test: the Chaser in a new pose kept its head, face,
   bone spikes, loincloth and ink style (art_src/codex_test/compare_chaser.png).
+- Default model: gpt-6-sol, effort low (`-m gpt-6-sol -c model_reasoning_effort=low`).
 - Command: `echo '$imagegen <prompt, save to art_src/...>' | codex exec --skip-git-repo-check
   -s workspace-write --enable image_generation -i <ref.png> -`
 - End every Codex image prompt with: "Only generate and save the image. Do not run tests, lint, builds or any other command." (Codex otherwise runs `make test` on its own and spends quota.)

@@ -24,6 +24,8 @@ var _rules: SpawnRules
 var _config: BalanceConfig
 var _enemies: Dictionary[StringName, EnemyData]
 var _pool: Pool
+## Death clips of sprite enemies, played after the enemy itself is recycled.
+var _corpses: Pool
 ## Pending elites: [{"at": Vector2, "left": float, "stats": EnemyStats}, ...]
 var _telegraphs: Array[Dictionary] = []
 ## All enemies and elite auras in one draw call (roadmap 7.2).
@@ -42,6 +44,10 @@ func setup(
 	_pool = Pool.new()
 	add_child(_pool)
 	_pool.setup(_make_enemy, table.live_cap_max)
+	_corpses = Pool.new()
+	add_child(_corpses)
+	_corpses.setup(_make_corpse, table.live_cap_max)
+	move_child(_corpses, 0)  # corpses draw under live enemies
 	_batch = ShapeBatch.new()
 	_batch.setup(table.live_cap_max * 2)
 	add_child(_batch)
@@ -83,6 +89,8 @@ func redraw_enemies() -> void:
 				width
 			)
 	for enemy: EnemyController in live:
+		if enemy.has_sprite():
+			continue
 		_batch.add(
 			to_local(enemy.global_position),
 			enemy.stats.radius_px * (1.0 + hit_squash * enemy.hit_pulse()),
@@ -141,6 +149,10 @@ func _on_enemy_died(enemy: EnemyController) -> void:
 	EventBus.enemy_killed.emit(enemy.stats.id, enemy.global_position, enemy.stats.is_elite)
 	killed.emit(enemy.stats, enemy.global_position)
 	live.erase(enemy)
+	if enemy.has_sprite():
+		var corpse: EnemyCorpse = _corpses.acquire() as EnemyCorpse
+		if corpse != null:
+			corpse.start(enemy.stats, enemy.global_position, enemy.facing_left())
 	_pool.release.call_deferred(enemy)
 
 
@@ -149,6 +161,12 @@ func _make_enemy() -> Node:
 	enemy.died.connect(_on_enemy_died)
 	enemy.damaged.connect(_on_enemy_damaged)
 	return enemy
+
+
+func _make_corpse() -> Node:
+	var corpse: EnemyCorpse = EnemyCorpse.new()
+	corpse.done.connect(func() -> void: _corpses.release(corpse))
+	return corpse
 
 
 func _draw() -> void:
