@@ -88,6 +88,10 @@ func enemy_stats(data: EnemyData, wave: int, is_elite: bool) -> EnemyStats:
 	s.coin_chance = data.coin_chance
 	s.diamond_chance = data.diamond_chance
 	s.item_chance = data.item_chance
+	s.sprite_frames = data.sprite_frames
+	s.sprite_scale = data.sprite_scale
+	s.sprite_offset_px = data.sprite_offset_px
+	s.death_fade_s = data.death_fade_s
 	if is_elite:
 		s.hp *= _config.elite_hp_multiplier
 		s.contact_damage *= _config.elite_damage_multiplier

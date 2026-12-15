@@ -1,0 +1,356 @@
+{
+ "name": "chaser",
+ "reference": "art_src/reference/ref_chaser.png",
+ "units": "reference pixels (865x854), approved ref",
+ "note": "biped: big head on neck, two clawed arms, two legs under the loincloth",
+ "joints": {
+  "neck": [
+   470,
+   410
+  ],
+  "shoulder_r": [
+   525,
+   500
+  ],
+  "hand_r": [
+   790,
+   560
+  ],
+  "shoulder_l": [
+   270,
+   400
+  ],
+  "hand_l": [
+   110,
+   640
+  ],
+  "hip_l": [
+   270,
+   620
+  ],
+  "foot_l": [
+   220,
+   830
+  ],
+  "hip_r": [
+   500,
+   610
+  ],
+  "foot_r": [
+   590,
+   830
+  ],
+  "center": [
+   430,
+   560
+  ]
+ },
+ "bones": [
+  [
+   "neck",
+   "center"
+  ],
+  [
+   "center",
+   "hip_l"
+  ],
+  [
+   "hip_l",
+   "foot_l"
+  ],
+  [
+   "center",
+   "hip_r"
+  ],
+  [
+   "hip_r",
+   "foot_r"
+  ],
+  [
+   "neck",
+   "shoulder_r"
+  ],
+  [
+   "shoulder_r",
+   "hand_r"
+  ],
+  [
+   "neck",
+   "shoulder_l"
+  ],
+  [
+   "shoulder_l",
+   "hand_l"
+  ]
+ ],
+ "anim": {
+  "prefix": "enm",
+  "pad": 300,
+  "root": "center",
+  "feather": 6,
+  "fill_floor": 60,
+  "despeck_body": 600,
+  "layers": {
+   "leg_l": [
+    [
+     90,
+     600
+    ],
+    [
+     330,
+     600
+    ],
+    [
+     335,
+     690
+    ],
+    [
+     300,
+     760
+    ],
+    [
+     320,
+     854
+    ],
+    [
+     90,
+     854
+    ]
+   ],
+   "leg_r": [
+    [
+     425,
+     590
+    ],
+    [
+     570,
+     580
+    ],
+    [
+     590,
+     680
+    ],
+    [
+     575,
+     740
+    ],
+    [
+     650,
+     800
+    ],
+    [
+     650,
+     854
+    ],
+    [
+     470,
+     854
+    ],
+    [
+     465,
+     760
+    ],
+    [
+     435,
+     700
+    ]
+   ],
+   "arm_l": [
+    [
+     0,
+     380
+    ],
+    [
+     250,
+     355
+    ],
+    [
+     300,
+     420
+    ],
+    [
+     262,
+     470
+    ],
+    [
+     262,
+     740
+    ],
+    [
+     0,
+     740
+    ]
+   ],
+   "arm_r": [
+    [
+     495,
+     470
+    ],
+    [
+     700,
+     455
+    ],
+    [
+     865,
+     455
+    ],
+    [
+     865,
+     665
+    ],
+    [
+     700,
+     645
+    ],
+    [
+     560,
+     622
+    ],
+    [
+     495,
+     572
+    ]
+   ],
+   "head": [
+    [
+     340,
+     0
+    ],
+    [
+     730,
+     0
+    ],
+    [
+     730,
+     465
+    ],
+    [
+     620,
+     455
+    ],
+    [
+     540,
+     425
+    ],
+    [
+     470,
+     385
+    ],
+    [
+     400,
+     335
+    ],
+    [
+     345,
+     305
+    ]
+   ]
+  },
+  "pivots": {
+   "leg_l": "hip_l",
+   "leg_r": "hip_r",
+   "arm_l": "shoulder_l",
+   "arm_r": "shoulder_r",
+   "head": "neck"
+  },
+  "back": [
+   "leg_l",
+   "leg_r"
+  ],
+  "hem_y": {
+   "leg_l": 640,
+   "leg_r": 650
+  },
+  "front": [
+   "arm_l",
+   "arm_r",
+   "head"
+  ],
+  "feet": [
+   "foot_l",
+   "foot_r"
+  ],
+  "clear_rects": {
+   "head": [
+    [
+     330,
+     -9999,
+     9999,
+     305
+    ],
+    [
+     368,
+     305,
+     9999,
+     330
+    ],
+    [
+     560,
+     -9999,
+     9999,
+     470
+    ]
+   ],
+   "arm_r": [
+    [
+     543,
+     450,
+     9999,
+     700
+    ],
+    [
+     512,
+     548,
+     9999,
+     640
+    ]
+   ],
+   "arm_l": [
+    [
+     -9999,
+     430,
+     262,
+     9999
+    ]
+   ]
+  },
+  "clips": {
+   "move": {
+    "frames": 6,
+    "fps": 10
+   },
+   "hit": {
+    "frames": 2,
+    "fps": 12
+   },
+   "death": {
+    "frames": 6,
+    "fps": 10,
+    "redraw": {
+     "3": [
+      "art_src/chaser/redraw/death_03_raw.png",
+      0.86,
+      0
+     ],
+     "4": [
+      "art_src/chaser/redraw/death_05_raw.png",
+      0.91,
+      0.08
+     ],
+     "5": [
+      "art_src/chaser/redraw/death_05_raw.png",
+      0.91,
+      0
+     ]
+    }
+   }
+  },
+  "ground": 841,
+  "despeck_frame": 1500,
+  "fill_ceiling": 130,
+  "ceiling_layers": [
+   "arm_r",
+   "arm_l"
+  ]
+ }
+}

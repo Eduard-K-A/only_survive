@@ -1,0 +1,47 @@
+"""Fit a redrawn key frame (flat #FF00FF background) into an animation frame canvas.
+
+Usage: python3 -I tools/art/fit_redraw.py raw.png like.png out.png scale floor_y [squash]
+Keys out magenta, removes spill on soft edges, scales, centres on like.png's figure and puts the
+lowest point on floor_y (frame px). Optional squash (e.g. 0.04) for a settle variant."""
+import sys
+import numpy as np
+from PIL import Image
+
+
+def key(img: Image.Image) -> Image.Image:
+    a = np.asarray(img.convert("RGB")).astype(np.float32)
+    d = np.sqrt((a[:, :, 0] - 255) ** 2 + a[:, :, 1] ** 2 + (a[:, :, 2] - 255) ** 2)
+    alpha = np.clip((d - 60) / 90, 0, 1)
+    soft = alpha < 1
+    g = a[:, :, 1]
+    a[:, :, 0] = np.where(soft, np.minimum(a[:, :, 0], g + 10), a[:, :, 0])
+    a[:, :, 2] = np.where(soft, np.minimum(a[:, :, 2], g + 10), a[:, :, 2])
+    from scipy.ndimage import binary_erosion
+    rim = ~binary_erosion(alpha > 0.5, iterations=8)  # band along the outline (eyes are far inside)
+    spill = rim & (a[:, :, 0] > g + 15) & (a[:, :, 2] > g + 15)
+    a[:, :, 0] = np.where(spill, g, a[:, :, 0])
+    a[:, :, 2] = np.where(spill, g, a[:, :, 2])
+    out = np.dstack([a, alpha * 255]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
+def fit(raw: str, ref: Image.Image, scale: float, floor: int, squash: float = 0.0) -> Image.Image:
+    fig = key(Image.open(raw))
+    fig = fig.crop(fig.getbbox())
+    w, h = round(fig.width * scale * (1 + squash)), round(fig.height * scale * (1 - squash))
+    fig = fig.resize((w, h), Image.LANCZOS)
+    x0, _, x1, _ = ref.getbbox()
+    canvas = Image.new("RGBA", ref.size, (0, 0, 0, 0))
+    x = min(max(round((x0 + x1) / 2 - w / 2), 12), ref.width - w - 12)  # keep a 12 px margin
+    canvas.alpha_composite(fig, (x, floor - h))
+    return canvas
+
+
+def main() -> None:
+    raw, like, out, scale, floor = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), int(sys.argv[5])
+    squash = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0
+    fit(raw, Image.open(like), scale, floor, squash).save(out)
+
+
+if __name__ == "__main__":
+    main()

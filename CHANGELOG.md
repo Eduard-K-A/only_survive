@@ -5,6 +5,8 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- Chaser enemies are drawn with the approved animation set: move, hit and a death clip that
+  plays where they fall, then fades (enemy types without frames stay graybox shapes).
 - Hero art in game: the approved animations (idle, run, attack, hit, death) replace the graybox circle, facing the move direction; hub idle in the Hub; a short lantern flare on each shot as stand-in VFX
 
 ### Changed

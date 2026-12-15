@@ -16,12 +16,15 @@ from PIL import Image, ImageDraw
 from skimage.restoration import inpaint_biharmonic
 
 GROUND = (44, 51, 43, 255)
-INPAINT_X_MAX = 518  # reference px: cloak edge behind the lantern; right of it is cleared
-HEM_Y = {"leg_l": 712, "leg_r": 690}  # reference px: below this the leg is bare; above it the body draws over the leg
-CLEAR = ("leg_l", "leg_r")  # back layers: their area is cut out of the body, not inpainted
-CLEAR_ABOVE = {"head": 315}  # reference px: the hood has nothing behind it above the scarf
-DRAPE_OUTER_X = 130  # reference px: left of this the drape is the silhouette edge
-PAD = 230  # transparent margin around the reference so motion does not clip
+PAD = 230  # default transparent margin; a rig may set anim.pad
+# Rig "anim" options (all optional except layers/pivots/back/front/clips):
+#   hem_y {layer: y}: back layer; above y the body keeps its own pixels over the layer top
+#   clear_rects {layer: [[x0, y0, x1, y1], ...]}: inside these the cut area has nothing behind it,
+#       so it becomes transparent instead of inpainted
+#   erode [layer]: shrink 1 px and drop blue fringe pixels
+#   carried {layer: {"by": layer, "point": joint}}: layer rides on that joint of another layer
+#   bright_layer: layer that pose "bright" lightens or dims; "free" pose key detaches carried
+#   prefix: file prefix (chr, enm); poses: which pose set to use (default: rig name)
 
 
 def poly_mask(size: tuple[int, int], pts: list) -> Image.Image:
@@ -30,62 +33,109 @@ def poly_mask(size: tuple[int, int], pts: list) -> Image.Image:
     return m
 
 
-def split(ref: Image.Image, layers: dict) -> tuple[Image.Image, dict]:
-    """Body = reference minus moving layers, holes inpainted; returns (body, {name: layer})."""
+def layer_mask(size: tuple[int, int], spec) -> Image.Image:
+    """A layer is a polygon, or {"poly": [...], "within": [x0, y0, x1, y1]} (polygon cut to a box,
+    used to split one part into segments)."""
+    if isinstance(spec, list):
+        return poly_mask(size, spec)
+    m = poly_mask(size, spec["poly"])
+    x0, y0, x1, y1 = spec["within"]
+    box = Image.new("L", size, 0)
+    ImageDraw.Draw(box).rectangle([x0 + PAD, y0 + PAD, x1 + PAD - 1, y1 + PAD - 1], fill=255)
+    return Image.fromarray(np.minimum(np.asarray(m), np.asarray(box)))
+
+
+def split(ref: Image.Image, anim: dict) -> tuple[Image.Image, dict]:
+    """Body = reference minus moving layers; returns (body, {name: layer}). Areas under front
+    layers are inpainted, areas under back layers cleared (below their hem), clear_rects cut."""
+    from PIL import ImageFilter
+    from scipy.ndimage import minimum_filter
+    layers = anim["layers"]
+    back = set(anim["back"])
+    hem = anim.get("hem_y", {})
+    rects = anim.get("clear_rects", {})
+    rows = np.arange(ref.height)[:, None]
+    cols = np.arange(ref.width)[None, :]
+    rgb = np.asarray(ref)[:, :, :3].astype(int)
     out = {}
-    hole = Image.new("L", ref.size, 0)
+    hole = np.zeros((ref.height, ref.width), bool)
+    cl = np.zeros_like(hole)
+    ring = np.zeros_like(hole)
     for name, pts in layers.items():
-        m = poly_mask(ref.size, pts)
-        if name in CLEAR:  # soft edge so the cut never reads as a line
-            from PIL import ImageFilter
-            m = m.filter(ImageFilter.GaussianBlur(1.5))
-        layer = ref.copy()
+        m = layer_mask(ref.size, pts)
+        band = np.asarray(m) > 0
+        poly = poly_mask(ref.size, pts["poly"] if isinstance(pts, dict) else pts)
+        if name in back:  # soft edge so the cut never reads as a line
+            poly = poly.filter(ImageFilter.GaussianBlur(1.5))
+        elif anim.get("feather"):  # front layers fade into the body instead of a hard cut
+            poly = poly.filter(ImageFilter.GaussianBlur(anim["feather"]))
+        # segment boundaries stay hard (feathering them would open a gap at the joint)
+        m = Image.fromarray(np.where(band | (not isinstance(pts, dict)), np.asarray(poly), 0).astype(np.uint8))
+        if isinstance(pts, dict):
+            m = Image.fromarray(np.minimum(np.asarray(poly), np.asarray(layer_mask(ref.size, {"poly": [[-PAD, -PAD], [99999, -PAD], [99999, 99999], [-PAD, 99999]], "within": pts["within"]}))))
         a = np.minimum(np.asarray(ref.getchannel("A")), np.asarray(m))
-        if name == "lantern":  # erode 1 px and drop blue-tinted fringe pixels
-            from scipy.ndimage import minimum_filter
+        if name in anim.get("erode", []):
             a = minimum_filter(a, size=3)
-            rgb = np.asarray(ref)[:, :, :3].astype(int)
             a = np.where((rgb[:, :, 2] > rgb[:, :, 0] + 8) & (rgb[:, :, 2] >= rgb[:, :, 1]), 0, a).astype(np.uint8)
+        layer = ref.copy()
         layer.putalpha(Image.fromarray(a))
         out[name] = layer
-        hole = Image.fromarray(np.maximum(np.asarray(hole), np.asarray(m)))
-    # inpaint only where the hole lies inside the body's silhouette
+        if name in back:
+            below = band & (rows >= hem[name] + PAD) if name in hem else band
+            cl |= below
+        else:
+            hole |= band
+            if name in anim.get("ceiling_layers", []):
+                ring |= band
+        for x0, y0, x1, y1 in rects.get(name, []):
+            cl |= band & (cols >= x0 + PAD) & (cols < x1 + PAD) & (rows >= y0 + PAD) & (rows < y1 + PAD)
     rgba = np.asarray(ref).astype(np.float64) / 255
-    clear = Image.new("L", ref.size, 0)
-    for name in CLEAR:
-        if name in layers:
-            clear = Image.fromarray(np.maximum(np.asarray(clear), np.asarray(poly_mask(ref.size, layers[name]))))
-    cl = np.asarray(clear) > 0
-    lim = INPAINT_X_MAX + PAD
-    cols = np.arange(ref.width)[None, :]
-    hole_a = np.asarray(hole) > 0
-    cl |= hole_a & (cols >= lim)  # behind the lantern, outside the cloak: transparent
-    rows = np.arange(ref.height)[:, None]
-    for name in CLEAR:  # above the hem the body keeps its cloth and covers the leg top
-        band = np.asarray(poly_mask(ref.size, layers[name])) > 0
-        cl &= ~(band & (rows < HEM_Y[name] + PAD))
-        hole_a &= ~(band & (rows < HEM_Y[name] + PAD))
-    for name, y_max in CLEAR_ABOVE.items():  # nothing lies behind this part above y_max: cut, don't fill
-        if name in layers:
-            band = np.asarray(poly_mask(ref.size, layers[name])) > 0
-            cl |= band & (rows < y_max + PAD)
-    if "drape" in layers:  # outer cloak edge has nothing behind it: cut, so a swung drape leaves no strip
-        cl |= (np.asarray(poly_mask(ref.size, layers["drape"])) > 0) & (cols < DRAPE_OUTER_X + PAD)
-    h = hole_a & (rgba[:, :, 3] > 0.5) & ~cl
-    ys, xs = np.nonzero(h)
-    y0, y1, x0, x1 = ys.min() - 8, ys.max() + 9, xs.min() - 8, xs.max() + 9
-    crop = rgba[y0:y1, x0:x1, :3]
-    filled = inpaint_biharmonic(crop, h[y0:y1, x0:x1], channel_axis=-1)
+    h = hole & (rgba[:, :, 3] > 0.5) & ~cl
     body = rgba.copy()
-    body[y0:y1, x0:x1, :3] = filled
-    body[cl, 3] = 0  # layers drawn behind the body leave a clean hole
-    return Image.fromarray((body * 255).astype(np.uint8), "RGBA"), out
+    if h.any():
+        ys, xs = np.nonzero(h)
+        y0, y1, x0, x1 = ys.min() - 8, ys.max() + 9, xs.min() - 8, xs.max() + 9
+        body[y0:y1, x0:x1, :3] = inpaint_biharmonic(rgba[y0:y1, x0:x1, :3], h[y0:y1, x0:x1], channel_axis=-1)
+        floor = anim.get("fill_floor")  # fills never darker than the body tone (no ink smudges)
+        if floor:
+            f = body[:, :, :3]
+            lum = f.mean(axis=2, keepdims=True)
+            body[:, :, :3] = np.where(h[:, :, None] & (lum < floor / 255), f + (floor / 255 - lum), f)
+    ceil = anim.get("fill_ceiling")  # no pale outline fringe left on the body around these cuts
+    if ceil and ring.any():
+        from scipy.ndimage import binary_dilation
+        near = binary_dilation(ring, iterations=14)
+        f = body[:, :, :3]
+        lum = f.mean(axis=2, keepdims=True)
+        body[:, :, :3] = np.where(near[:, :, None] & (lum > ceil / 255), f * (ceil / 255) / np.maximum(lum, 1e-6), f)
+    body[cl, 3] = 0  # layers drawn behind the body, or with nothing behind them, leave a clean hole
+    img = Image.fromarray((body * 255).astype(np.uint8), "RGBA")
+    if anim.get("despeck_body"):  # remove ink slivers the cuts left floating
+        img = despeck(img, anim["despeck_body"])
+    return img, out
 
 
 def moved(layer: Image.Image, pivot: tuple, deg: float, dx: float, dy: float) -> Image.Image:
     px, py = pivot[0] + PAD, pivot[1] + PAD
     return layer.rotate(deg, resample=Image.BICUBIC, center=(px, py),
                         translate=(dx, dy))
+
+
+def bend(layer: Image.Image, pivot: tuple, deg: float, reach: float) -> Image.Image:
+    """Curl a layer: each pixel turns about the pivot by deg * (distance / reach), capped at deg,
+    so a tail bends smoothly along its length instead of swinging as a board."""
+    from scipy.ndimage import map_coordinates
+    a = np.asarray(layer).astype(np.float32)
+    h, w = a.shape[:2]
+    px, py = pivot[0] + PAD, pivot[1] + PAD
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    dx, dy = xx - px, yy - py
+    ang = np.radians(deg) * np.clip(np.hypot(dx, dy) / reach, 0, 1)
+    c, s_ = np.cos(ang), np.sin(ang)
+    sx = px + dx * c - dy * s_  # inverse of a counter-clockwise turn (PIL convention)
+    sy = py + dx * s_ + dy * c
+    out = np.stack([map_coordinates(a[:, :, k], [sy, sx], order=1, mode="constant") for k in range(4)], axis=2)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
 
 
 def despeck(img: Image.Image, min_px: int = 400) -> Image.Image:
@@ -111,40 +161,55 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     (lean about the pelvis + bx, by). The lantern rides on the hand of the arm layer."""
     j = rig["joints"]
     piv = rig["anim"]["pivots"]
+    root = rig["anim"].get("root", "pelvis")
     bx, by, lean = pose.get("body", (0, 0, 0))
     carry = pose.get("carry", False)
 
+    parents = rig["anim"].get("parent", {})
+
+    def chain(img, name):
+        """Own rotation about its pivot, then each parent's (a shin follows its thigh)."""
+        b = pose.get(name + "_bend")
+        if b:
+            img = bend(img, j[piv[name]], b, rig["anim"]["bend_reach"][name])
+        n = name
+        while n:
+            deg, dx, dy = pose.get(n, (0, 0, 0))
+            if deg or dx or dy:
+                img = moved(img, j[piv[n]], deg, dx, dy)
+            n = parents.get(n)
+        return img
+
     def place(img, name):
-        deg, dx, dy = pose.get(name, (0, 0, 0))
-        own = moved(img, j[piv[name]], deg, dx, dy) if (deg or dx or dy) else img
-        return moved(own, j["pelvis"], lean, bx, by)
+        return moved(chain(img, name), j[root], lean, bx, by)
 
     canvas = Image.new("RGBA", body.size, (0, 0, 0, 0))
     for name in rig["anim"]["back"]:
-        deg, dx, dy = pose.get(name, (0, 0, 0))
-        img = moved(layers[name], j[piv[name]], deg, dx, dy)
-        canvas.alpha_composite(moved(img, j["pelvis"], lean, bx, by) if carry else img)
-    canvas.alpha_composite(moved(body, j["pelvis"], lean, bx, by))
+        img = chain(layers[name], name)
+        canvas.alpha_composite(moved(img, j[root], lean, bx, by) if carry else img)
+    canvas.alpha_composite(moved(body, j[root], lean, bx, by))
     for name in rig["anim"]["front"]:
-        if name == "lantern":
-            a_deg, a_dx, a_dy = pose.get("arm", (0, 0, 0))
-            hand = rot_point(j["hand_r"], j[piv["arm"]], a_deg)
-            ox, oy = hand[0] - j["hand_r"][0] + a_dx, hand[1] - j["hand_r"][1] + a_dy
+        carried = rig["anim"].get("carried", {}).get(name)
+        if carried:
+            carrier, pt = carried["by"], carried["point"]
+            a_deg, a_dx, a_dy = pose.get(carrier, (0, 0, 0))
+            hand = rot_point(j[pt], j[piv[carrier]], a_deg)
+            ox, oy = hand[0] - j[pt][0] + a_dx, hand[1] - j[pt][1] + a_dy
             deg, dx, dy = pose.get("lantern", (0, 0, 0))
             img = moved(layers[name], j[piv[name]], deg, dx + ox, dy + oy)
             img = brighten(img, pose.get("bright", 0.0))
-            if pose.get("lantern_free"):  # dropped: no longer carried by hand or body
+            if pose.get("free"):  # dropped: no longer carried by hand or body
                 canvas.alpha_composite(brighten(moved(layers[name], j[piv[name]], deg, dx, dy),
                                                 pose.get("bright", 0.0)))
             else:
-                canvas.alpha_composite(moved(img, j["pelvis"], lean, bx, by))
+                canvas.alpha_composite(moved(img, j[root], lean, bx, by))
         else:
             canvas.alpha_composite(place(layers[name], name))
     # squash / spread of the whole figure about the ground point under the pelvis
     sq, sp = pose.get("squash", 0.0), pose.get("spread", 0.0)
     if sq or sp:
-        gx = j["pelvis"][0] + PAD + bx
-        gy = max(j["foot_l"][1], j["foot_r"][1]) + PAD + by
+        gx = j[root][0] + PAD + bx
+        gy = max(j[f][1] for f in rig["anim"].get("feet", ["foot_l", "foot_r"])) + PAD + by
         w, h = round(canvas.width * (1 + sp)), round(canvas.height * (1 - sq))
         scaled = canvas.resize((w, h), Image.LANCZOS)
         canvas = Image.new("RGBA", body.size, (0, 0, 0, 0))
@@ -155,7 +220,8 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
         lum = arr[:, :, :3].mean(axis=2)
         from scipy.ndimage import minimum_filter
         inner = minimum_filter(arr[:, :, 3], size=5) > 250
-        k = (flash * np.clip((lum - 70) / 60, 0, 1) * inner)[:, :, None]
+        red = (arr[:, :, 0] > arr[:, :, 1] + 60)  # the eyes keep their red
+        k = (flash * inner * ~red * np.clip((lum - 40) / 40, 0, 1))[:, :, None]  # ink stays black
         arr[:, :, :3] = arr[:, :, :3] * (1 - k) + np.array([250, 247, 239]) * k
         canvas = Image.fromarray(arr.astype(np.uint8), "RGBA")
     fade = pose.get("alpha", 1.0)
@@ -164,7 +230,15 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     arr = np.asarray(canvas).copy()  # no blue on the hero (bible): drop blue-dominant specks
     c = arr[:, :, :3].astype(int)
     arr[(c[:, :, 2] > c[:, :, 0] + 20) & (c[:, :, 2] > c[:, :, 1] + 10), 3] = 0
-    return despeck(Image.fromarray(arr, "RGBA"))
+    out = despeck(Image.fromarray(arr, "RGBA"), rig["anim"].get("despeck_frame", 400))
+    ground = rig["anim"].get("ground")  # pin the lowest point to one floor line (reference px)
+    if ground is not None:
+        a = np.asarray(out)
+        rows = np.nonzero((a[:, :, 3] > 40).any(axis=1))[0]
+        if len(rows):
+            dy = ground + PAD - int(rows.max())
+            out = Image.fromarray(np.roll(a, dy, axis=0), "RGBA")
+    return out
 
 
 def brighten(img: Image.Image, amount: float) -> Image.Image:
@@ -180,7 +254,7 @@ def brighten(img: Image.Image, amount: float) -> Image.Image:
     return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGBA")
 
 
-def poses(anim: str, n: int) -> list[dict]:
+def hero_poses(anim: str, n: int) -> list[dict]:
     out = []
     for i in range(n):
         t = 2 * math.pi * i / n
@@ -226,18 +300,18 @@ def poses(anim: str, n: int) -> list[dict]:
                    {"body": (-6, 28, 4), "squash": 0.08, "head": (4, 0, 0), "arm": (-10, 0, 0),
                     "lantern": (10, 0, 0), "drape": (4, 0, 0), "leg_l": (12, 0, 0), "leg_r": (-12, 0, 0)},
                    {"body": (-4, 55, 8), "squash": 0.14, "head": (-3, 0, 0), "arm": (-30, 0, 0),
-                    "lantern": (15, 20, 60), "lantern_free": True, "drape": (6, 0, 0), "leg_l": (22, 0, 0),
+                    "lantern": (15, 20, 60), "free": True, "drape": (6, 0, 0), "leg_l": (22, 0, 0),
                     "leg_r": (-22, 0, 0), "bright": -0.2},
                    {"body": (50, 30, 35), "carry": True, "head": (8, 0, 0), "arm": (-40, 0, 0),
-                    "lantern": (30, 25, 150), "lantern_free": True, "drape": (10, 0, 0), "bright": -0.3},
+                    "lantern": (30, 25, 150), "free": True, "drape": (10, 0, 0), "bright": -0.3},
                    {"body": (95, 30, 70), "carry": True, "head": (6, 0, 0), "arm": (-30, 0, 0),
-                    "lantern": (55, 30, 170), "lantern_free": True, "drape": (6, 0, 0), "bright": -0.4},
+                    "lantern": (55, 30, 170), "free": True, "drape": (6, 0, 0), "bright": -0.4},
                    {"body": (100, 22, 80), "carry": True, "squash": 0.06, "spread": 0.03,
-                    "head": (-4, 0, 0), "arm": (-20, 0, 0), "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.5},
+                    "head": (-4, 0, 0), "arm": (-20, 0, 0), "lantern": (60, 32, 170), "free": True, "bright": -0.5},
                    {"body": (100, 18, 78), "carry": True, "spread": 0.02, "head": (-2, 0, 0),
-                    "arm": (-22, 0, 0), "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.75},
+                    "arm": (-22, 0, 0), "lantern": (60, 32, 170), "free": True, "bright": -0.75},
                    {"body": (100, 18, 78), "carry": True, "arm": (-22, 0, 0),
-                    "lantern": (60, 32, 170), "lantern_free": True, "bright": -0.85}]
+                    "lantern": (60, 32, 170), "free": True, "bright": -0.85}]
             out.append(seq[i])
         else:
             # run: contact (dip) / passing (high); legs stride; drape, head and lantern overlap late
@@ -252,28 +326,115 @@ def poses(anim: str, n: int) -> list[dict]:
     return out
 
 
+def speedster_poses(anim: str, n: int) -> list[dict]:
+    """Quadruped gallop: crouch-spring on an arc, near/far legs out of phase, head and tail lag."""
+    out = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        s1 = math.sin(t)
+        if anim == "run":
+            c1 = math.cos(t)
+            out.append({"body": (0, -5 * s1, -3 * c1), "carry": True,
+                        "squash": 0.05 * max(0.0, -s1) - 0.02 * max(0.0, s1),
+                        "leg_front_near": (22 * s1, 0, 0), "leg_front_far": (22 * math.sin(t - 0.7), 0, 0),
+                        "leg_back_near": (-22 * s1, 0, 0), "leg_back_far": (-22 * math.sin(t - 0.7), 0, 0),
+                        "shin_front_near": (-24 * max(0.0, -c1), 0, 0),
+                        "shin_back_near": (24 * max(0.0, c1), 0, 0),
+                        "head": (3 * math.sin(t - 1.2), 0, 3 * math.sin(t - 1.0)),
+                        "tail": (5 * math.sin(t - 1.2), 0, 0), "tail_bend": 14 * math.sin(t - 2.4)})
+        elif anim == "hit":
+            out.append([{"body": (-14, 0, 5), "head": (5, 0, 0), "tail": (10, 0, 0), "flash": 0.4,
+                         "squash": 0.06, "carry": True},
+                        {"body": (-6, 0, 2), "head": (2, 0, 0), "tail": (-5, 0, 0), "carry": True}][i])
+        else:  # death: recoil, buckle, legs fold and it drops, impact, settle, rest (game fades)
+            def fold(k: float) -> dict:
+                return {"leg_front_near": (-k, 0, 0), "leg_front_far": (-k * 0.9, 0, 0),
+                        "shin_front_near": (-k * 0.25, 0, 0), "shin_back_near": (k * 0.25, 0, 0),
+                        "tail_bend": -k * 0.3,
+                        "leg_back_near": (k * 0.8, 0, 0), "leg_back_far": (k * 0.9, 0, 0)}
+            seq = [({"body": (-10, 0, 6), "head": (6, 0, 0), "tail": (10, 0, 0), "flash": 0.5}, 0),
+                   ({"body": (-6, 35, -4), "squash": 0.08, "head": (-6, 0, 0), "tail": (14, 0, 0)}, 20),
+                   ({"body": (-2, 85, -8), "squash": 0.1, "head": (-12, 0, 0), "tail": (10, 0, 0)}, 45),
+                   ({"body": (0, 140, -9), "squash": 0.16, "spread": 0.07, "head": (-16, 0, 0),
+                     "tail": (-6, 0, 0)}, 62),
+                   ({"body": (0, 148, -12), "squash": 0.12, "spread": 0.05, "head": (-14, 0, 0),
+                     "tail": (-18, 0, 0)}, 70),
+                   ({"body": (0, 155, -14), "squash": 0.14, "spread": 0.05, "head": (-26, 0, 0),
+                     "tail": (-30, 0, 0)}, 80)]
+            p, k = seq[i]
+            p.update(fold(k))
+            p["carry"] = True
+            out.append(p)
+    return out
+
+
+def chaser_poses(anim: str, n: int) -> list[dict]:
+    """Hunched lurch: heavy forward lean, bob on each step, claws swing on arcs opposite the legs."""
+    out = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        s1, c1 = math.sin(t), math.cos(t)
+        if anim == "move":
+            out.append({"body": (0, -10 * abs(c1), -3 + 2 * s1), "carry": True,
+                        "squash": 0.04 * (1 - abs(c1)) - 0.02 * abs(c1),
+                        "leg_r": (20 * s1, 0, 0), "leg_l": (-20 * s1, 0, 0),
+                        "arm_r": (-14 * math.sin(t - 0.5), 0, 0), "arm_l": (12 * math.sin(t - 0.5), 0, 0),
+                        "head": (3 * math.sin(2 * t - 1.0), 0, 2 * math.sin(2 * t - 1.0))})
+        elif anim == "hit":
+            out.append([{"body": (-16, 0, 6), "head": (8, 0, 0), "arm_r": (10, 0, 0), "arm_l": (-8, 0, 0),
+                         "flash": 0.25, "squash": 0.06, "carry": True},
+                        {"body": (-7, 0, 2), "head": (3, 0, 0), "arm_r": (4, 0, 0), "carry": True}][i])
+        else:  # death: jolt back, knees give, pitches forward with the head lagging, lands flat, settles
+            seq = [{"body": (-12, 0, 8), "head": (10, 0, 0), "arm_r": (18, 0, 0), "arm_l": (-14, 0, 0),
+                    "flash": 0.25},
+                   {"body": (-4, 0, 0), "squash": 0.1, "head": (4, 0, 0), "arm_r": (-6, 0, 0),
+                    "arm_l": (8, 0, 0), "leg_r": (30, 0, 0), "leg_l": (-20, 0, 0)},
+                   {"body": (20, 0, -35), "squash": 0.06, "head": (16, 0, 0), "arm_r": (25, 0, 0),
+                    "arm_l": (20, 0, 0), "leg_r": (35, 0, 0), "leg_l": (5, 0, 0)},
+                   {"body": (50, 0, -70), "squash": 0.08, "spread": 0.05, "head": (30, 0, 0),
+                    "arm_r": (50, 0, 0), "arm_l": (20, 0, 0), "leg_r": (30, 0, 0), "leg_l": (10, 0, 0)},
+                   {"body": (60, 0, -82), "head": (36, 0, 0),
+                    "arm_r": (62, 0, 0), "arm_l": (22, 0, 0), "leg_r": (22, 0, 0), "leg_l": (12, 0, 0)},
+                   {"body": (62, 0, -86), "squash": 0.1, "spread": 0.05, "head": (26, 0, 0),
+                    "arm_r": (74, 0, 0), "arm_l": (24, 0, 0), "leg_r": (15, 0, 0), "leg_l": (8, 0, 0)}]
+            p = seq[i]
+            p["carry"] = True
+            out.append(p)
+    return out
+
+
+POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses}
+
+
 def main(rig_path: str, out_dir: str) -> None:
+    global PAD
     rig = json.load(open(rig_path))
+    PAD = rig["anim"].get("pad", PAD)
     src = Image.open(rig["reference"]).convert("RGBA")
     ref = Image.new("RGBA", (src.width + 2 * PAD, src.height + 2 * PAD), (0, 0, 0, 0))
     ref.alpha_composite(src, (PAD, PAD))
-    body, layers = split(ref, rig["anim"]["layers"])
+    body, layers = split(ref, rig["anim"])
     os.makedirs(out_dir, exist_ok=True)
     name = rig["name"]
+    pre = rig["anim"].get("prefix", "chr")
     for anim, spec in rig["anim"]["clips"].items():
-        frames = [frame(body, layers, rig, p) for p in poses(anim, spec["frames"])]
+        pose_fn = POSES[rig["anim"].get("poses", name)]
+        frames = [frame(body, layers, rig, p) for p in pose_fn(anim, spec["frames"])]
+        for k, (raw, scale, squash) in spec.get("redraw", {}).items():  # D-073 key frames redrawn by Codex
+            from fit_redraw import fit
+            frames[int(k)] = fit(raw, frames[int(k)], scale, rig["anim"]["ground"] + PAD + 1, squash)
         for i, f in enumerate(frames):
-            f.save(os.path.join(out_dir, f"chr_{name}_{anim}_{i:02d}.png"))
+            f.save(os.path.join(out_dir, f"{pre}_{name}_{anim}_{i:02d}.png"))
         sheet = Image.new("RGBA", (ref.width * len(frames), ref.height), (0, 0, 0, 0))
         for i, f in enumerate(frames):
             sheet.alpha_composite(f, (i * ref.width, 0))
-        sheet.save(os.path.join(out_dir, f"chr_{name}_{anim}_sheet.png"))
+        sheet.save(os.path.join(out_dir, f"{pre}_{name}_{anim}_sheet.png"))
         prev = []
         for f in frames:
             g = Image.new("RGBA", ref.size, GROUND)
             g.alpha_composite(f)
             prev.append(g.convert("RGB").resize((ref.width // 2, ref.height // 2), Image.LANCZOS))
-        prev[0].save(os.path.join(out_dir, f"chr_{name}_{anim}_preview.gif"), save_all=True,
+        prev[0].save(os.path.join(out_dir, f"{pre}_{name}_{anim}_preview.gif"), save_all=True,
                      append_images=prev[1:], duration=round(1000 / spec["fps"]), loop=0)
         print(anim, len(frames), "frames")
 
