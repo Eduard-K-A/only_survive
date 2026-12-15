@@ -42,13 +42,13 @@ The week estimates include a **20–30% buffer** (D-052). If a phase runs past 1
 | Phase | Name | Weeks (est.) | Status |
 |---|---|---|---|
 | P0 | Pre-production & scope lock | 1–2 | **In progress** |
-| P1 | Style lock & vertical-slice art ∥ | 2–4 | Not started |
+| P1 | Style lock & vertical-slice art ∥ | 2–4 | **In progress** (style, hero, Chaser, Runner in game; Speedster art approved) |
 | P2 | Foundation, tooling & CI | 2–4 | Partially done (skeleton) |
-| P3 | Graybox core loop | 5–8 | Not started |
-| P4 | Run flow, economy, save, equipment | 8–12 | Not started |
+| P3 | Graybox core loop | 5–8 | Built (#1); exit gate (playtest) pending |
+| P4 | Run flow, economy, save, equipment | 8–12 | Built (#1); exit gate pending |
 | P5 | Full assets & audio ∥ | 9–16 | Not started |
-| P6 | UI integration & art pass | 13–17 | Not started |
-| P7 | Alpha: balance, performance, polish | 17–20 | Not started |
+| P6 | UI integration & art pass | 13–17 | Partly done (6.3–6.5 in #1) |
+| P7 | Alpha: balance, performance, polish | 17–20 | Partly done (7.2–7.5 in #1) |
 | P8 | Beta | 20–24 | Not started |
 | P9 | Release candidate & store submission | 24–26 | Not started |
 | P10 | Launch & live ops | 26+ | Not started |
@@ -488,6 +488,7 @@ Follow workflow §13: watch vitals daily; halt the rollout on spikes; hotfix fro
 
 | Date | Phase | Result | Evidence | Follow-ups |
 |---|---|---|---|---|
+| 2026-12-15 | P1 | Hero, Chaser and Runner animation sets in the game; developer checked them on the Android emulator: good | #4, #5, #7, #8 | Tank, Elite, Boss; Speedster after GDD (#2); Haunted Forest kit; density scene 1.7 |
 | 2026-12-14 | P2 | Android-first (D-063): Gradle debug APK (min 26, target 36) runs on the Pixel_10a emulator with zero errors; iOS 2.9 deferred | `make apk`, commit ad686dd | Real Android phone for the 2.8 gate |
 | 2026-12-13 | P2 → P3 | **Deviation (approved by dev):** P3/P4 logic started while the P2 exit gate (device builds 2.8/2.9) is pending; no Mac access this week. All logic is unit-tested in CI | 108 tests green | Device builds before any P3 ⚑ checkpoint |
 | 2026-12-13 | P0 | Best-practice process adopted (best_practices.md, D-050–D-059) | this commit | Dev approval |

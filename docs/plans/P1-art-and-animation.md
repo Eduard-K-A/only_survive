@@ -163,7 +163,7 @@ and angle described; then reassemble and inspect again. Reports in `docs/art_rev
    from the approved `ref_hero.png` cut into layers (`tools/art/animate_ref.py`, rig
    `tools/art/rigs/hero.json`): idle, run, attack, hit, death, hub idle in `art_src/hero/anim/`.
    Review log `docs/art_reviews/hero-anim-2026-12-15.md`. Attack flare is runtime VFX.
-4. Common enemies (Speedster, Chaser, Runner, Tank), then Elite and Boss with telegraphs. Speedster approved 2026-12-15 (A-014; not wired, needs GDD + balance). Chaser approved 2026-12-15 (A-015).
+4. Common enemies (Speedster, Chaser, Runner, Tank), then Elite and Boss with telegraphs. Speedster approved 2026-12-15 (A-014; not wired, needs GDD + balance). Chaser approved 2026-12-15 (A-015), in game (A-016). Runner approved 2026-12-15 (A-017), in game (A-018). Both checked on the emulator by the developer. Tank in progress.
 5. Haunted Forest biome kit + crowd preview (first complete vertical slice, bible §14 gate).
 6. Pickups incl. healing, projectile and combat VFX.
 7. Icons, UI kit in Figma.
