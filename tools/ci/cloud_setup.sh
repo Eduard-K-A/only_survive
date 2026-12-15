@@ -16,4 +16,7 @@ fi
 pip install --quiet "gdtoolkit==4.5.0"
 export PATH="$DEST:$PATH"
 godot --version
+# PNG/art are Git LFS objects; without them every texture is a pointer and imports as invalid.
+git lfs install --local >/dev/null
+git lfs pull
 godot --headless --path . --import >/dev/null 2>&1 || true  # first import builds .godot/ for tests
