@@ -12,7 +12,7 @@ pinned to one floor line (y=1090 on the 1487x1404 canvas).
   - the head polygon takes the skull outline
   - the leg hems are raised
 - Round 3 (after the art-reviewer run/hit rework): FIX, because the skull clipped the right edge in death_04.
-- Round 4: see below.
+- Round 4: PASS. Death fits the canvas (right margin 59-72 px). Floor y=1090, with death_04/05 at 1091 (1 px). The run seam and the evened stride pass. Only optional residue polish remains.
 
 ## art-reviewer
 - Round 1: FIX on two blocking items:
