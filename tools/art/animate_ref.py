@@ -156,7 +156,10 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     fade = pose.get("alpha", 1.0)
     if fade < 1:
         canvas.putalpha(canvas.getchannel("A").point(lambda v: int(v * fade)))
-    return despeck(canvas)
+    arr = np.asarray(canvas).copy()  # no blue on the hero (bible): drop blue-dominant specks
+    c = arr[:, :, :3].astype(int)
+    arr[(c[:, :, 2] > c[:, :, 0] + 20) & (c[:, :, 2] > c[:, :, 1] + 10), 3] = 0
+    return despeck(Image.fromarray(arr, "RGBA"))
 
 
 def brighten(img: Image.Image, amount: float) -> Image.Image:
@@ -196,7 +199,7 @@ def poses(anim: str, n: int) -> list[dict]:
                     "drape": (2, 0, 0), "squash": 0.02, "bright": 0.3},
                    {"body": (-9, 3, 5), "arm": (26, 0, 0), "lantern": (-22, 0, 0), "head": (3, -2, 0),
                     "drape": (4, 0, 0), "squash": 0.03, "bright": 0.6},
-                   {"body": (16, -3, -5), "arm": (-14, 6, 0), "lantern": (20, 0, 0), "head": (-3, 3, 0),
+                   {"body": (16, -3, -5), "arm": (-12, 0, 0), "lantern": (10, 0, 0), "head": (-3, 3, 0),
                     "drape": (-2, 0, 0), "squash": -0.03, "bright": 1.0},
                    {"body": (8, -1, -2), "arm": (-6, 3, 0), "lantern": (10, 0, 0), "head": (-1, 1, 0),
                     "drape": (-5, 0, 0), "bright": 0.5},
@@ -205,7 +208,7 @@ def poses(anim: str, n: int) -> list[dict]:
             out.append(seq[i])
         elif anim == "hit":
             seq = [{"body": (-14, 0, 9), "head": (6, -3, 0), "arm": (10, 0, 0), "lantern": (-14, 0, 0),
-                    "drape": (5, 0, 0), "flash": 0.55, "squash": 0.04, "carry": True},
+                    "drape": (5, 0, 0), "flash": 0.9, "squash": 0.04, "carry": True},
                    {"body": (-10, 0, 7), "head": (4, -2, 0), "arm": (6, 0, 0), "lantern": (8, 0, 0),
                     "drape": (6, 0, 0), "squash": 0.05, "carry": True},
                    {"body": (-3, 0, 2), "head": (1, 0, 0), "arm": (2, 0, 0), "lantern": (3, 0, 0),
@@ -220,16 +223,16 @@ def poses(anim: str, n: int) -> list[dict]:
                    {"body": (-4, 55, 8), "squash": 0.14, "head": (-3, 0, 0), "arm": (-30, 0, 0),
                     "lantern": (15, 20, 60), "lantern_free": True, "drape": (6, 0, 0), "leg_l": (22, 0, 0),
                     "leg_r": (-22, 0, 0), "bright": -0.2},
-                   {"body": (30, 110, 35), "carry": True, "head": (8, 0, 0), "arm": (-40, 0, 0),
-                    "lantern": (45, 35, 150), "lantern_free": True, "drape": (10, 0, 0), "bright": -0.3},
-                   {"body": (75, 170, 70), "carry": True, "head": (6, 0, 0), "arm": (-30, 0, 0),
-                    "lantern": (80, 45, 175), "lantern_free": True, "drape": (6, 0, 0), "bright": -0.4},
-                   {"body": (85, 185, 80), "carry": True, "squash": 0.06, "spread": 0.06,
-                    "head": (-4, 0, 0), "arm": (-20, 0, 0), "lantern": (88, 48, 172), "lantern_free": True, "bright": -0.5},
-                   {"body": (85, 180, 78), "carry": True, "spread": 0.02, "head": (-2, 0, 0),
-                    "arm": (-22, 0, 0), "lantern": (90, 48, 175), "lantern_free": True, "bright": -0.6},
-                   {"body": (85, 180, 78), "carry": True, "arm": (-22, 0, 0),
-                    "lantern": (90, 48, 175), "lantern_free": True, "bright": -0.7}]
+                   {"body": (35, 30, 35), "carry": True, "head": (8, 0, 0), "arm": (-40, 0, 0),
+                    "lantern": (40, 25, 150), "lantern_free": True, "drape": (10, 0, 0), "bright": -0.3},
+                   {"body": (70, 30, 70), "carry": True, "head": (6, 0, 0), "arm": (-30, 0, 0),
+                    "lantern": (80, 30, 170), "lantern_free": True, "drape": (6, 0, 0), "bright": -0.4},
+                   {"body": (80, 22, 80), "carry": True, "squash": 0.06, "spread": 0.03,
+                    "head": (-4, 0, 0), "arm": (-20, 0, 0), "lantern": (88, 32, 170), "lantern_free": True, "bright": -0.5},
+                   {"body": (80, 18, 78), "carry": True, "spread": 0.02, "head": (-2, 0, 0),
+                    "arm": (-22, 0, 0), "lantern": (90, 32, 170), "lantern_free": True, "bright": -0.6},
+                   {"body": (80, 18, 78), "carry": True, "arm": (-22, 0, 0),
+                    "lantern": (90, 32, 170), "lantern_free": True, "bright": -0.7}]
             out.append(seq[i])
         else:
             # run: contact (dip) / passing (high); legs stride; drape, head and lantern overlap late
