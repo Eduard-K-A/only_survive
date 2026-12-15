@@ -199,7 +199,7 @@ Recommended rule: wave timer counts only active gameplay time. It pauses during 
 
 ### 3.4 Wave completion
 
-At 45 seconds, briefly show a wave-complete banner and summary. The next wave starts automatically after a short transition (recommended 1.5–2.0 seconds). Avoid a required Continue tap in the MVP because it interrupts the survival rhythm. A Continue button may be retained as an accessibility or pause option if playtests show it is needed.
+At 45 seconds the next wave starts automatically and without blocking (D-021): a 1.5 s toast, then the next wave after 1.5 s while combat continues. There is no wave-complete banner, summary or Continue tap, because they interrupt the survival rhythm.
 
 ### 3.5 Score
 

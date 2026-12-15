@@ -54,7 +54,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-040 | `user://profile.json`, `schema_version`, atomic write (tmp → flush → rename) + `.bak`; settlement idempotent via `run_id` / `last_settled_run_id` in the same write | Corruption & duplication safety | 2026-12-07 | Locked |
 | D-041 | Mid-run app kill: on next launch, **recover the unbanked run wallet** (settle the snapshot); do not resume the run itself in MVP | Simpler than full run resume; never loses rewards | 2026-12-13 | Locked |
 | D-042 | Android min SDK 26, **target SDK 36**, 16 KB page support verified at RC. iOS: A12+, Xcode 26+ (dev Mac has 27.1) | Store requirements | 2026-12-07 | Locked |
-| D-043 | Performance: 60 FPS on ~2021 mid-range Android; 30 FPS fallback mode on low-end; live enemy cap starts at 150 | GDD/workflow budget | 2026-12-07 | Locked |
+| D-043 | Performance: 60 FPS on ~2021 mid-range Android; 30 FPS fallback mode on low-end; live enemy cap up to 150 (the wave table ramps it from 40) | GDD/workflow budget | 2026-12-07 | Locked |
 
 ## Process & best practices (see best_practices.md)
 
