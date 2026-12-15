@@ -457,11 +457,11 @@ def elite_poses(anim: str, n: int) -> list[dict]:
                         "head": (1.5 * math.sin(t - 0.8), 0, 0),
                         "cape": (-4 * math.sin(t - lag), 0, 0)})
         elif anim == "telegraph":  # spear drawn back and raised, body coils back, hold on the last
-            k = [0.3, 0.65, 0.9, 1.0][i]
-            out.append({"body": (-14 * k - 6 * (i == 3), 4 * k, 7 * k + 3 * (i == 3)), "carry": True,
-                        "squash": 0.05 * k + 0.03 * (i == 3),
-                        "spear": (-45 * k, -55 * k, -60 * k), "head": (-4 * k, 0, 0),
-                        "cape": (5 * k, 0, 0), "leg_f": (4 * k, 0, 0)})
+            k = [0.4, 0.8, 1.0, 1.0][i]
+            out.append({"body": (-18 * k - 4 * (i == 3), 6 * k, 10 * k + 2 * (i == 3)), "carry": True,
+                        "squash": 0.08 * k + 0.02 * (i == 3), "spread": 0.03 * k,
+                        "spear": (38 * k, -30 * k, -70 * k), "head": (-5 * k, 0, 0),
+                        "cape": (6 * k, 0, 0), "leg_f": (5 * k, 0, 0), "leg_b": (-4 * k, 0, 0)})
         elif anim == "attack":  # lunge: spear level and driven forward, body leans in; recover
             seq = [(0.9, 0.7), (1.0, 1.15), (0.55, 0.45), (0.2, 0.15)]
             k, r = seq[i]
@@ -478,7 +478,7 @@ def elite_poses(anim: str, n: int) -> list[dict]:
             out.append({"body": (-30 * k, 0, 4 * k), "carry": True,
                         "squash": 0.42 * k + 0.04 * (i == 5) - 0.02 * (i == 6), "spread": 0.12 * k,
                         "head": (14 * k + 8 * (i == 0), 0, 40 * k), "cape": (14 * k, 0, 0),
-                        "spear": (88 * k + 10 * (i == 0), 20 * k, 300 * k),
+                        "spear": (88 * k + 10 * (i == 0), 260 * k, 300 * k),
                         "leg_b": (-12 * k, 0, 0), "leg_f": (12 * k, 0, 0), "flash": 0.35 * (i == 0)})
     return out
 
