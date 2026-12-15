@@ -49,6 +49,26 @@
 
 All enemy values **[C]**. GDD gives only relative roles. Elite = any base type with aura + telegraph; GDD §5.2.
 
+### Speedster (Proposed, D-076; GDD §5.2.1)
+
+All values **[C]**. Not in a `.tres` yet: the burst values need new `EnemyData` fields (code change).
+
+| Stat | Value | Why |
+|---|---|---|
+| HP | 10 | One base hero hit (ATK 10) kills it unscaled; 2 hits by wave 5 scaling (×1.48). Fragile, so the dart is the threat |
+| Cruise speed (stalk) | 90 px/s | Slower than Chaser (110), so the hero (220) can always open space between darts |
+| Contact damage | 7 | Between Runner (6) and Chaser (8); it hits less often, so a dart lands with weight but no spike |
+| XP | 2 | Harder to hit than Chaser/Runner (1) and much less tanky than Tank (4) |
+| Coin / diamond / item chance | 15% / 0.5% / 0.5% | Same as the other small enemies; no farming incentive |
+| Collision radius | 20 px | Smallest body (Runner 22), matching the low, small silhouette |
+| Dart trigger range | 380 px | Inside weapon range (450), so the player usually sees it before it darts |
+| Wind-up (telegraph) | 0.4 s | Above typical mobile reaction time (~0.25 s) with margin; elite telegraph is 0.8 s for comparison |
+| Dart speed | 450 px/s | Above the hero speed clamp (400), so running straight away never escapes it |
+| Dart duration | 0.35 s (≈158 px) | Long enough to cross the gap, short enough that one sidestep (≥ 1 body width) dodges it |
+| Recover | 0.5 s | Clear punish window: about 1 weapon cooldown (0.6 s) |
+| Dart cooldown | 2.0 s (from dart start) | At most one dart every ~2 s each, so a group of 3–4 does not chain into unavoidable damage |
+| Elite | Standard elite rules (6× HP, 1.3× damage/radius) | No special case; see open question in D-076 |
+
 ## Waves (`WaveConfig`)
 
 | Parameter | Rule | Source |
@@ -64,6 +84,8 @@ All enemy values **[C]**. GDD gives only relative roles. Elite = any base type w
 | Elite chance per spawn | 0% waves 1–3; 2% wave 4; +1% per wave; clamp 10% | [C] |
 
 **Mix weights (Chaser / Runner / Tank):** waves 1–2: 100/0/0 · wave 3: 80/20/0 · waves 4–6: 60/25/15 · waves 7+: 50/30/20. **[C]**
+
+**Proposed with Speedster (D-076), Chaser / Runner / Tank / Speedster:** waves 1–2: 100/0/0/0 · wave 3: 80/20/0/0 · wave 4: 60/25/15/0 · waves 5–6: 55/20/15/10 · waves 7+: 40/25/20/15. **[C]** The wave table needs a new band `from_wave = 5`; the other bands get `speedster: 0`. Not applied until D-076 is approved.
 
 ## Controls (`ControlsConfig`) and arena, roadmap 3.2
 
