@@ -106,3 +106,6 @@ Characters, enemies and animation parts are generated with Codex built-in image_
 
 ## D-072 Asset inspector after every generation and assembly (Locked, 2026-12-15)
 After every image generation and every assembly step, the asset-inspector agent (UI/UX and 2D design) checks the right character, part placement, design details, readability, cutout and AI faults. FIX items are fixed before the next step; art-reviewer still reviews each finished set.
+
+## D-073 Misaligned body parts are redrawn, not forced (Locked, 2026-12-15)
+If a part cannot be placed correctly within its natural joint range, Codex regenerates that one part at the correct angle and placement from the reference and the current assembly; then reassemble and inspect.

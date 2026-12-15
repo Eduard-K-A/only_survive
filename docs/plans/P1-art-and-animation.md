@@ -140,7 +140,12 @@ rounds) → developer ("approved: <set>").
 Rule (D-072): after every image generation and after every assembly (cutouts, rig pose, sheet,
 UI composition) the `asset-inspector` agent (UI/UX + 2D design) checks the result: right
 character, part placement, design details, readability, cutout quality, AI faults. Its FIX items
-are fixed before the next step. Reports in `docs/art_reviews/<set>-<date>.md`.
+are fixed before the next step.
+Rule (D-073), misaligned body parts: a part is first moved/rotated only within its natural
+joint range. If it still does not sit correctly (wrong angle, hand or foot off its place,
+seam or gap), it is not forced: Codex redraws that ONE part at the correct angle and
+placement, with the reference and the current assembly attached and the exact joint position
+and angle described; then reassemble and inspect again. Reports in `docs/art_reviews/<set>-<date>.md`.
 
 ## 8. Order
 **Stage A**
