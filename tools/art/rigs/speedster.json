@@ -1,0 +1,435 @@
+{
+ "name": "speedster",
+ "reference": "art_src/speedster/ref_speedster_dark.png",
+ "units": "reference pixels (819x729), darkened approved ref",
+ "note": "quadruped skeleton (D-074 adapted): spine, neck/head, tail, four legs",
+ "joints": {
+  "skull": [
+   690,
+   400
+  ],
+  "neck": [
+   585,
+   330
+  ],
+  "withers": [
+   470,
+   260
+  ],
+  "pelvis": [
+   230,
+   340
+  ],
+  "tail_base": [
+   215,
+   315
+  ],
+  "tail_tip": [
+   120,
+   75
+  ],
+  "hip_near": [
+   185,
+   470
+  ],
+  "paw_back_near": [
+   95,
+   675
+  ],
+  "hip_far": [
+   315,
+   505
+  ],
+  "paw_back_far": [
+   385,
+   625
+  ],
+  "shoulder_near": [
+   430,
+   470
+  ],
+  "paw_front_near": [
+   510,
+   705
+  ],
+  "shoulder_far": [
+   545,
+   480
+  ],
+  "paw_front_far": [
+   650,
+   665
+  ],
+  "center": [
+   400,
+   420
+  ]
+ },
+ "bones": [
+  [
+   "skull",
+   "neck"
+  ],
+  [
+   "neck",
+   "withers"
+  ],
+  [
+   "withers",
+   "pelvis"
+  ],
+  [
+   "pelvis",
+   "tail_base"
+  ],
+  [
+   "tail_base",
+   "tail_tip"
+  ],
+  [
+   "pelvis",
+   "hip_near"
+  ],
+  [
+   "hip_near",
+   "paw_back_near"
+  ],
+  [
+   "pelvis",
+   "hip_far"
+  ],
+  [
+   "hip_far",
+   "paw_back_far"
+  ],
+  [
+   "withers",
+   "shoulder_near"
+  ],
+  [
+   "shoulder_near",
+   "paw_front_near"
+  ],
+  [
+   "withers",
+   "shoulder_far"
+  ],
+  [
+   "shoulder_far",
+   "paw_front_far"
+  ]
+ ],
+ "anim": {
+  "prefix": "enm",
+  "pad": 150,
+  "layers": {
+   "leg_back_far": [
+    [
+     272,
+     495
+    ],
+    [
+     345,
+     495
+    ],
+    [
+     372,
+     560
+    ],
+    [
+     425,
+     600
+    ],
+    [
+     422,
+     650
+    ],
+    [
+     325,
+     650
+    ],
+    [
+     288,
+     585
+    ]
+   ],
+   "leg_front_far": [
+    [
+     500,
+     470
+    ],
+    [
+     585,
+     465
+    ],
+    [
+     605,
+     560
+    ],
+    [
+     695,
+     635
+    ],
+    [
+     695,
+     690
+    ],
+    [
+     598,
+     692
+    ],
+    [
+     540,
+     585
+    ]
+   ],
+   "tail": [
+    [
+     0,
+     55
+    ],
+    [
+     262,
+     55
+    ],
+    [
+     262,
+     175
+    ],
+    [
+     240,
+     290
+    ],
+    [
+     222,
+     322
+    ],
+    [
+     180,
+     345
+    ],
+    [
+     100,
+     385
+    ],
+    [
+     15,
+     395
+    ],
+    [
+     0,
+     300
+    ]
+   ],
+   "leg_back_near": [
+    [
+     55,
+     560
+    ],
+    [
+     118,
+     478
+    ],
+    [
+     205,
+     470
+    ],
+    [
+     248,
+     540
+    ],
+    [
+     178,
+     620
+    ],
+    [
+     158,
+     705
+    ],
+    [
+     50,
+     705
+    ]
+   ],
+   "leg_front_near": [
+    [
+     378,
+     468
+    ],
+    [
+     478,
+     465
+    ],
+    [
+     488,
+     560
+    ],
+    [
+     565,
+     665
+    ],
+    [
+     560,
+     725
+    ],
+    [
+     455,
+     725
+    ],
+    [
+     438,
+     620
+    ],
+    [
+     392,
+     560
+    ]
+   ],
+   "head": [
+    [
+     300,
+     5
+    ],
+    [
+     480,
+     0
+    ],
+    [
+     640,
+     115
+    ],
+    [
+     735,
+     195
+    ],
+    [
+     818,
+     295
+    ],
+    [
+     818,
+     540
+    ],
+    [
+     728,
+     545
+    ],
+    [
+     648,
+     475
+    ],
+    [
+     598,
+     425
+    ],
+    [
+     575,
+     335
+    ],
+    [
+     535,
+     268
+    ],
+    [
+     468,
+     215
+    ],
+    [
+     398,
+     180
+    ],
+    [
+     328,
+     120
+    ]
+   ]
+  },
+  "pivots": {
+   "leg_back_far": "hip_far",
+   "leg_front_far": "shoulder_far",
+   "tail": "tail_base",
+   "leg_back_near": "hip_near",
+   "leg_front_near": "shoulder_near",
+   "head": "neck"
+  },
+  "back": [
+   "leg_back_far",
+   "leg_front_far"
+  ],
+  "hem_y": {
+   "leg_back_far": 530,
+   "leg_front_far": 520
+  },
+  "front": [
+   "tail",
+   "leg_back_near",
+   "leg_front_near",
+   "head"
+  ],
+  "feet": [
+   "paw_back_near",
+   "paw_front_near"
+  ],
+  "clear_rects": {
+   "head": [
+    [
+     -9999,
+     -9999,
+     9999,
+     212
+    ],
+    [
+     695,
+     -9999,
+     9999,
+     9999
+    ]
+   ],
+   "tail": [
+    [
+     -9999,
+     -9999,
+     200,
+     9999
+    ],
+    [
+     -9999,
+     -9999,
+     9999,
+     285
+    ]
+   ],
+   "leg_back_near": [
+    [
+     -9999,
+     575,
+     9999,
+     9999
+    ]
+   ],
+   "leg_front_near": [
+    [
+     -9999,
+     585,
+     9999,
+     9999
+    ]
+   ]
+  },
+  "clips": {
+   "run": {
+    "frames": 6,
+    "fps": 14
+   },
+   "hit": {
+    "frames": 2,
+    "fps": 12
+   },
+   "death": {
+    "frames": 6,
+    "fps": 10
+   }
+  },
+  "root": "center"
+ }
+}
