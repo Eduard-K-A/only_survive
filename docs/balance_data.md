@@ -48,9 +48,9 @@
 | Collision radius (px) | 28 | 22 | 44 | 1.3× base type |
 
 All enemy values **[C]**. GDD gives only relative roles. Elite = any base type with aura + telegraph; GDD §5.2.
-Proposed by D-078: the Elite becomes its own character with the values below (replaces the column above once approved).
+D-078 (approved 2026-12-15): the Elite becomes its own character with the values below; the column above applies until the Elite knight is in the game.
 
-### Elite knight (proposed, D-078; awaiting approval)
+### Elite knight (D-078, approved 2026-12-15)
 
 | Value | Proposed | Note |
 |---|---|---|
@@ -66,7 +66,7 @@ Proposed by D-078: the Elite becomes its own character with the values below (re
 | XP / coins / diamond / item | 15 / 3–5 / 10 % / 8 % | unchanged rewards |
 | Spawn | elite roll as today (0 % waves 1–3, 2 % at wave 4, +1 %/wave, max 10 %) | spawn telegraph 0.8 s, purple aura |
 
-### Boss (proposed, D-079; awaiting approval)
+### Boss (D-079, approved 2026-12-15)
 
 | Value | Proposed | Note |
 |---|---|---|
