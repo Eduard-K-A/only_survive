@@ -414,8 +414,8 @@ def runner_poses(anim: str, n: int) -> list[dict]:
             ca = math.cos(t - 0.4)
             out.append({"body": (0, -12 * abs(s1), -4 + 2 * abs(c1)), "carry": True,
                         "squash": 0.04 * (1 - abs(s1)) - 0.02 * abs(s1),
-                        "leg_f": (-35 + 35 * c1, 0, 0), "leg_b": (45 - 45 * c1, 0, 0),
-                        "arm_f": (-35 * (1 - ca), 0, 0), "arm_b": (30 * (1 - ca), 0, 0),
+                        "leg_f": (-48 + 33 * c1, 0, 0), "leg_b": (55 - 40 * c1, 0, 0),
+                        "arm_f": (-45 * (1 - ca), 0, 0), "arm_b": (30 * (1 - ca), 0, 0),
                         "head": (2 * math.sin(2 * t - 1.0), 0, 2 * math.sin(2 * t - 1.0)),
                         "scarf": (-6 * math.sin(2 * (t - lag)), 0, 0)})
         elif anim == "hit":
@@ -430,9 +430,9 @@ def runner_poses(anim: str, n: int) -> list[dict]:
                 return (deg * k, dx * k, dy * k - lift * math.sin(math.pi * k))
             p = {"body": (10 * k, 225 * k - 30 * math.sin(math.pi * k), -50 * k + 8 * (i == 0)),
                  "flash": 0.5 * (i == 0), "squash": 0.08 * (i == 4) + 0.04 * (i == 5),
-                 "head": fly(30, 260, -90 - 25 * (i == 4), 140), "arm_f": fly(-80, 230, -445, 100),
+                 "head": fly(30, 200, -53 - 25 * (i == 4), 140), "arm_f": fly(-80, 180, -419, 100),
                  "arm_b": fly(70, -230, 310, 90), "leg_f": fly(45, 120, 260, 40),
-                 "leg_b": fly(25, -110, 75, 40), "scarf": fly(25, -140, 260, 70)}
+                 "leg_b": fly(25, -110, 75, 40), "scarf": fly(25 + 22 * (i >= 4), -140, 260 - 105 * (i >= 4), 70)}
             out.append(p)
     return out
 
