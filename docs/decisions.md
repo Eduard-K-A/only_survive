@@ -100,3 +100,6 @@ Main session Opus 5.5 at low effort. Other agents only when scope needs them, wi
 
 ## D-070 Image prompts are descriptive, detailed and accurate (Locked, 2026-12-15)
 Every image request follows the 8-part prompt rule in docs/plans/P1-art-and-animation.md §3 (purpose, references, subject, pose, style, colour, constraints, output), using only facts from the bible, plan or approved references.
+
+## D-071 Codex image_gen for characters (Locked, 2026-12-15)
+Characters, enemies and animation parts are generated with Codex built-in image_gen from the approved references; Figma generate_image stays for props, tiles, icons and backgrounds. Amends D-068.

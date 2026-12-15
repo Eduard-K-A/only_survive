@@ -1,6 +1,6 @@
 # Plan P1/P5/6.6: Art, animation and asset production
 
-Status: **Approved by developer** (2026-12-15). Rules: D-064 (AI agents make the art, Claude
+Status: **Approved by developer, final (D-071)** (2026-12-15). Rules: D-064 (AI agents make the art, Claude
 orchestrates), D-065 (art first, code later), D-066 (style = `docs/art_bible.md`), D-067 (healing
 pickup in the game), D-068 (style test v2 approved, designs locked, production tool chosen).
 
@@ -32,14 +32,17 @@ does badly. So (D-064) image agents draw, and Claude runs the pipeline around th
 - Krita 5.3.5: headless conversion works (PNG ↔ layered `.kra`); used for cleanup and touch-ups.
 - Python + Pillow + NumPy + SciPy: post-processing, rigging, sheets, checks.
 
-## 3. Image tool (decided, D-068)
-- **Production:** Figma `generate_image` with `gemini-3.1-flash-image`, into the project Figma file
-  (only-you-survive), every request carrying the approved reference images and the bible prompt
-  block. Uses Figma AI credits; each set reports how many generations it used.
-- **Fallbacks, only with the developer's OK** (new account or key): Scenario (trained style model)
-  if drift appears across sets; Gemini / GPT Image API for heavy pose editing.
-- Canva's image tool is out of credits; not used.
-- Generated images are downloaded right away (Figma links expire after 7 days) into `art_src/`.
+## 3. Image tools (D-068, D-071)
+- **Characters, enemies, animation parts, pose variants: Codex built-in `image_gen`** (ChatGPT
+  plan), run by Claude with `codex exec`, approved references attached with `-i`. Verified
+  2026-12-15: keeps a character's design from its reference. Command and settings:
+  `docs/agent_usage.md` §4. Uses ChatGPT plan limits.
+- **Props, tiles, icons, backgrounds, one-off concepts: Figma `generate_image`**
+  (`gemini-3.1-flash-image`, only-you-survive file). Uses Figma AI credits; downloaded right
+  away (links expire after 7 days).
+- Every output lands in `art_src/`, is cut out, checked (§6), reviewed (§7) and logged in the
+  ledger with tool and model.
+- Fallbacks, only with the developer's OK: Scenario, Gemini / GPT Image API. Canva: not used.
 
 ### Prompt rule: descriptive, detailed, accurate (D-070)
 Every image request is written in full; never a short or vague prompt. Each one states:
@@ -135,7 +138,9 @@ rounds) → developer ("approved: <set>"). Reports in `docs/art_reviews/<set>-<d
 1. ~~Style test~~ **Done, approved v2** (D-068; `docs/art_tests/`, Figma page "Art style test").
 2. ~~Style anchor set~~ **Done, review PASS** (`art_src/reference/`, sheet
    `docs/art_tests/reference_set_v2.png`, Figma page "Reference set"); waiting for developer approval.
-3. Hero: parts, rig, all states, sheets, previews.
+3. Hero (Codex, from `ref_hero.png`): layered parts sheet (hood/head, cloak front/back, torso,
+   arms, hands, legs, lantern, eyes glow), cutout rig in `tools/art/`, idle/run/attack/hit/death
+   and hub idle per §5, sprite sheets, preview video, art review, developer approval.
 4. Common enemies (Speedster, Chaser, Runner, Tank), then Elite and Boss with telegraphs.
 5. Haunted Forest biome kit + crowd preview (first complete vertical slice, bible §14 gate).
 6. Pickups incl. healing, projectile and combat VFX.
