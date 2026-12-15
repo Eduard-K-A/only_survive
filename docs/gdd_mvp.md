@@ -262,7 +262,35 @@ MVP combat uses one automatically firing weapon. The weapon selects the nearest 
 | Chaser    | Basic pressure    | Moves directly toward player; low health and damage.              | Common; baseline speed and HP.                |
 | Runner    | Movement pressure | Fast, low-health enemy; closes distance quickly.                  | Spawn in small groups; avoid excessive speed. |
 | Tank      | Space control     | Slow, high-health enemy that obstructs movement.                  | Lower spawn frequency; clear silhouette.      |
+| Speedster | Burst pressure    | Small horned beast; creeps in, then darts at the player in short bursts. | From wave 5; see §5.2.1. Proposed (D-076). |
 | Elite     | Reward threat     | Stronger variant with increased stats and guaranteed coin reward. | Rare; telegraph its stronger status.          |
+
+#### 5.2.1 Speedster (Proposed, D-076)
+
+**Role.** Fast melee rusher that attacks in bursts. The Chaser is steady pressure and the Runner is constant speed. The Speedster is a timing threat: it is slow most of the time, then fast for a moment.
+
+**Look.** Horned skull-beast on four legs, low to the ground, red eyes (art_bible §4b, approved run/hit/death art).
+
+**Behaviour (state loop):**
+1. **Stalk:** moves straight at the player at a low cruise speed, like a slow Chaser.
+2. **Wind-up (telegraph):** inside trigger range, it stops, crouches and its eyes flare. Readable for 0.4 s. The dart direction locks at the end of the wind-up, aimed at where the player is then.
+3. **Dart:** a straight line at high speed for a fixed time. It does not steer during the dart. Contact during the dart does normal contact damage.
+4. **Recover:** a short stop after the dart (it is vulnerable here), then back to Stalk. Darts cannot repeat until the cooldown ends.
+
+Pooled like the other enemies. It needs no pathfinding: the dart is a fixed-direction move inside the existing step.
+
+**Counterplay.** Watch for the crouch and eye flare, then step sideways when the dart starts. Running straight away loses, because dart speed is above the hero speed clamp. Recover is the punish window. One base hit (ATK 10) kills an unscaled Speedster; with wave-5 HP scaling it takes two, so damage upgrades handle it well. Pierce and multishot help against groups.
+
+**Waves and biomes.** None in Jungle (waves 1–3), so players learn Chaser, Runner and Tank first. It first appears at wave 5 (Pyramid/Desert, the second wave of the biome after Tank arrives at wave 4) at a low weight. A little more often in Graveyard and later (wave 7+). Its numbers and weights are in balance_data.md, Enemies and Waves.
+
+**Compared with Chaser and Runner:**
+
+| | Chaser | Runner | Speedster |
+|---|---|---|---|
+| Movement | Constant, medium | Constant, fast | Slow stalk, then a very fast straight dart |
+| Threat | Mass and body-blocking | Closes gaps and flanks | Burst damage that rewards timing |
+| Readability | Always approaching | Always fast | Telegraph (crouch + eye flare) before each dart |
+| Counter | Kite and shoot | Keep moving, kill early | Sidestep the dart, punish during recover |
 
 ### 5.3 Enemy behavior
 
@@ -281,7 +309,7 @@ Use a centralized EnemySpawner driven by wave configuration. Spawn around the pl
 | **Parameter**  | **MVP rule**                                                                            |
 |----------------|-----------------------------------------------------------------------------------------|
 | Spawn interval | Decreases gradually by wave; clamp to a safe minimum.                                   |
-| Enemy mix      | Start with Chaser; add Runner and Tank based on wave bands.                             |
+| Enemy mix      | Start with Chaser; add Runner and Tank based on wave bands; Speedster from wave 5 (D-076). |
 | Spawn distance | Never spawn within a minimum radius of the player.                                      |
 | Enemy cap      | Set a device-tested maximum; recycle or despawn distant low-priority enemies if needed. |
 | Elite chance   | Low in early waves; increases slowly after the first biome.                             |

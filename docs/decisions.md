@@ -84,6 +84,7 @@ Status: **Locked** (do not change without a new entry) · **Proposed** (Claude's
 | D-066 | **Art style = `docs/art_bible.md`**: hand-inked chibi dark fantasy, grayscale base with selective accent colors carrying gameplay meaning; six enemy archetypes (Speedster, Chaser, Runner, Tank, Elite, Boss); six biomes. Replaces the D-003 cartoon style and the workflow §5.1 palette. Original art only; the reference boards' made-up title is not a real game (confirmed by developer) | Developer decision | 2026-12-15 | Locked |
 | D-067 | **Healing pickup is in the game** (art bible §5 look). Drop rate and heal amount go in `balance_data.md` for approval at Stage B; until then balance stays frozen | Developer decision; replaces D-024 | 2026-12-15 | Locked |
 | D-068 | **Style test v2 approved; look locked.** Locked designs for hero, Speedster, Chaser, Runner, Tank, Elite (art_bible §4b). Warm orange = the player; Boss core uses harsher red-orange with a jagged shape. Production image model: Figma `generate_image` with `gemini-3.1-flash-image` (Figma AI credits), reference images from the approved set; a trained style model (Scenario) only if drift appears | Developer approval in chat | 2026-12-15 | Locked |
+| D-076 | **Speedster enemy design (Proposed).** Burst melee rusher: stalk, telegraphed wind-up, fixed-direction dart, recover. From wave 5. Values in balance_data.md, design in GDD §5.2.1 | Art approved; Stage B needs GDD + balance | 2026-12-15 | Proposed |
 
 ## Open (must be decided by the phase shown)
 
@@ -119,3 +120,11 @@ pass/fail list. Each issue states the problem, an exact fix, a workaround when t
 possible, and optional improvements toward shipped-game quality. Animations are checked frame by
 frame at full and in-game size for motion principles, seams revealed by motion, loops and
 registration. Developer request 2026-12-15.
+
+## D-076 Speedster enemy design (Proposed, 2026-12-15)
+The Speedster joins as a fourth base enemy: a burst melee rusher (stalk at 90 px/s, 0.4 s wind-up
+telegraph, 450 px/s straight dart for 0.35 s, 0.5 s recover, 2.0 s cooldown; HP 10, contact 7,
+XP 2). It first spawns at wave 5 at weight 10, and at weight 15 from wave 7. Design in GDD §5.2.1,
+numbers in balance_data.md. Wiring needs new `EnemyData` fields for the burst values, a state loop
+in `EnemyController.step`, `ENEMY_SPEEDSTER_NAME` in strings.csv, `resources/enemies/enemy_speedster.tres`
+and a new wave-table band, with tests. Each is a separate task after approval.
