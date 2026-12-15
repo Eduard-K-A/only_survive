@@ -243,8 +243,8 @@ def poses(anim: str, n: int) -> list[dict]:
             # run: contact (dip) / passing (high); legs stride; drape, head and lantern overlap late
             bob = -10 * abs(s1) + 5 * (abs(s1) < 0.2)
             out.append({"body": (0, bob, -5),
-                        "leg_l": (22 * s1, 6 * s1, -8 * max(0, s1) + bob),
-                        "leg_r": (-22 * s1, -6 * s1, -8 * max(0, -s1) + bob),
+                        "leg_l": (17 * s1, 4 * s1, -8 * max(0, s1) + bob),
+                        "leg_r": (-17 * s1, -4 * s1, -8 * max(0, -s1) + bob),
                         "arm": (5 * math.sin(t + math.pi), 0, 0),
                         "head": (2 * math.sin(2 * t - 1.0), 0, 2 * math.sin(2 * t - 0.8)),
                         "drape": (6 + 4 * math.sin(2 * t - 1.6), 0, 0),
