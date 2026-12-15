@@ -142,7 +142,7 @@ rounds) → developer ("approved: <set>"). Reports in `docs/art_reviews/<set>-<d
 **Stage A**
 1. ~~Style test~~ **Done, approved v2** (D-068; `docs/art_tests/`, Figma page "Art style test").
 2. ~~Style anchor set~~ **Done, review PASS** (`art_src/reference/`, sheet
-   `docs/art_tests/reference_set_v2.png`, Figma page "Reference set"); waiting for developer approval.
+   `docs/art_tests/reference_set_v2.png`, Figma page "Reference set"); **approved by developer 2026-12-15**.
 3. Hero (Codex, from `ref_hero.png`): layered parts sheet (hood/head, cloak front/back, torso,
    arms, hands, legs, lantern, eyes glow), cutout rig in `tools/art/`, idle/run/attack/hit/death
    and hub idle per §5, sprite sheets, preview video, art review, developer approval.
