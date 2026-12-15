@@ -219,7 +219,15 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     arr = np.asarray(canvas).copy()  # no blue on the hero (bible): drop blue-dominant specks
     c = arr[:, :, :3].astype(int)
     arr[(c[:, :, 2] > c[:, :, 0] + 20) & (c[:, :, 2] > c[:, :, 1] + 10), 3] = 0
-    return despeck(Image.fromarray(arr, "RGBA"))
+    out = despeck(Image.fromarray(arr, "RGBA"))
+    ground = rig["anim"].get("ground")  # pin the lowest point to one floor line (reference px)
+    if ground is not None:
+        a = np.asarray(out)
+        rows = np.nonzero((a[:, :, 3] > 40).any(axis=1))[0]
+        if len(rows):
+            dy = ground + PAD - int(rows.max())
+            out = Image.fromarray(np.roll(a, dy, axis=0), "RGBA")
+    return out
 
 
 def brighten(img: Image.Image, amount: float) -> Image.Image:
@@ -358,26 +366,26 @@ def chaser_poses(anim: str, n: int) -> list[dict]:
         if anim == "move":
             out.append({"body": (0, -10 * abs(c1), -3 + 2 * s1), "carry": True,
                         "squash": 0.04 * (1 - abs(c1)) - 0.02 * abs(c1),
-                        "leg_r": (18 * s1, 0, 0), "leg_l": (-18 * s1, 0, 0),
+                        "leg_r": (20 * s1, 0, 0), "leg_l": (-20 * s1, 0, 0),
                         "arm_r": (-14 * math.sin(t - 0.5), 0, 0), "arm_l": (12 * math.sin(t - 0.5), 0, 0),
                         "head": (3 * math.sin(2 * t - 1.0), 0, 2 * math.sin(2 * t - 1.0))})
         elif anim == "hit":
             out.append([{"body": (-16, 0, 6), "head": (8, 0, 0), "arm_r": (10, 0, 0), "arm_l": (-8, 0, 0),
                          "flash": 0.4, "squash": 0.06, "carry": True},
                         {"body": (-7, 0, 2), "head": (3, 0, 0), "arm_r": (4, 0, 0), "carry": True}][i])
-        else:  # death: jolt back, knees give, pitches forward, hits the ground, settles (game fades)
+        else:  # death: jolt back, knees give, pitches forward with the head lagging, lands flat, settles
             seq = [{"body": (-12, 0, 8), "head": (10, 0, 0), "arm_r": (18, 0, 0), "arm_l": (-14, 0, 0),
                     "flash": 0.5},
-                   {"body": (-6, 25, 2), "squash": 0.06, "head": (2, 0, 0), "arm_r": (-10, 0, 0),
-                    "arm_l": (10, 0, 0), "leg_r": (25, 0, 0), "leg_l": (-15, 0, 0)},
-                   {"body": (10, -10, -18), "squash": 0.08, "head": (-8, 0, 0), "arm_r": (-35, 0, 0),
-                    "arm_l": (25, 0, 0), "leg_r": (55, 0, 0), "leg_l": (-35, 0, 0)},
-                   {"body": (30, -50, -40), "squash": 0.14, "spread": 0.06, "head": (-14, 0, 0),
-                    "arm_r": (-55, 0, 0), "arm_l": (40, 0, 0), "leg_r": (70, 0, 0), "leg_l": (-50, 0, 0)},
-                   {"body": (34, -44, -46), "squash": 0.12, "spread": 0.05, "head": (-18, 0, 0),
-                    "arm_r": (-62, 0, 0), "arm_l": (46, 0, 0), "leg_r": (72, 0, 0), "leg_l": (-54, 0, 0)},
-                   {"body": (36, -30, -50), "squash": 0.13, "spread": 0.05, "head": (-24, 0, 0),
-                    "arm_r": (-68, 0, 0), "arm_l": (50, 0, 0), "leg_r": (74, 0, 0), "leg_l": (-58, 0, 0)}]
+                   {"body": (-4, 0, 0), "squash": 0.1, "head": (4, 0, 0), "arm_r": (-6, 0, 0),
+                    "arm_l": (8, 0, 0), "leg_r": (30, 0, 0), "leg_l": (-20, 0, 0)},
+                   {"body": (20, 0, -35), "squash": 0.06, "head": (16, 0, 0), "arm_r": (25, 0, 0),
+                    "arm_l": (20, 0, 0), "leg_r": (35, 0, 0), "leg_l": (5, 0, 0)},
+                   {"body": (50, 0, -70), "squash": 0.08, "spread": 0.05, "head": (30, 0, 0),
+                    "arm_r": (50, 0, 0), "arm_l": (40, 0, 0), "leg_r": (30, 0, 0), "leg_l": (10, 0, 0)},
+                   {"body": (60, 0, -82), "head": (36, 0, 0),
+                    "arm_r": (62, 0, 0), "arm_l": (48, 0, 0), "leg_r": (22, 0, 0), "leg_l": (12, 0, 0)},
+                   {"body": (62, 0, -86), "squash": 0.06, "spread": 0.03, "head": (30, 0, 0),
+                    "arm_r": (70, 0, 0), "arm_l": (52, 0, 0), "leg_r": (15, 0, 0), "leg_l": (8, 0, 0)}]
             p = seq[i]
             p["carry"] = True
             out.append(p)
