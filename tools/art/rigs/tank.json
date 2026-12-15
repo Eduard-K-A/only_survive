@@ -361,7 +361,29 @@
    },
    "death": {
     "frames": 8,
-    "fps": 10
+    "fps": 10,
+    "redraw": {
+     "4": [
+      "art_src/tank/redraw/death_04_raw.png",
+      1.1,
+      0
+     ],
+     "5": [
+      "art_src/tank/redraw/death_05_raw.png",
+      1.1,
+      0.05
+     ],
+     "6": [
+      "art_src/tank/redraw/death_06_cracks_raw.png",
+      0.9,
+      0.07
+     ],
+     "7": [
+      "art_src/tank/redraw/death_07_raw.png",
+      0.9,
+      0.015
+     ]
+    }
    }
   },
   "ground": 870,
