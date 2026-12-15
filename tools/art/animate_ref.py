@@ -33,6 +33,18 @@ def poly_mask(size: tuple[int, int], pts: list) -> Image.Image:
     return m
 
 
+def layer_mask(size: tuple[int, int], spec) -> Image.Image:
+    """A layer is a polygon, or {"poly": [...], "within": [x0, y0, x1, y1]} (polygon cut to a box,
+    used to split one part into segments)."""
+    if isinstance(spec, list):
+        return poly_mask(size, spec)
+    m = poly_mask(size, spec["poly"])
+    x0, y0, x1, y1 = spec["within"]
+    box = Image.new("L", size, 0)
+    ImageDraw.Draw(box).rectangle([x0 + PAD, y0 + PAD, x1 + PAD - 1, y1 + PAD - 1], fill=255)
+    return Image.fromarray(np.minimum(np.asarray(m), np.asarray(box)))
+
+
 def split(ref: Image.Image, anim: dict) -> tuple[Image.Image, dict]:
     """Body = reference minus moving layers; returns (body, {name: layer}). Areas under front
     layers are inpainted, areas under back layers cleared (below their hem), clear_rects cut."""
@@ -49,12 +61,17 @@ def split(ref: Image.Image, anim: dict) -> tuple[Image.Image, dict]:
     hole = np.zeros((ref.height, ref.width), bool)
     cl = np.zeros_like(hole)
     for name, pts in layers.items():
-        m = poly_mask(ref.size, pts)
+        m = layer_mask(ref.size, pts)
         band = np.asarray(m) > 0
+        poly = poly_mask(ref.size, pts["poly"] if isinstance(pts, dict) else pts)
         if name in back:  # soft edge so the cut never reads as a line
-            m = m.filter(ImageFilter.GaussianBlur(1.5))
+            poly = poly.filter(ImageFilter.GaussianBlur(1.5))
         elif anim.get("feather"):  # front layers fade into the body instead of a hard cut
-            m = m.filter(ImageFilter.GaussianBlur(anim["feather"]))
+            poly = poly.filter(ImageFilter.GaussianBlur(anim["feather"]))
+        # segment boundaries stay hard (feathering them would open a gap at the joint)
+        m = Image.fromarray(np.where(band | (not isinstance(pts, dict)), np.asarray(poly), 0).astype(np.uint8))
+        if isinstance(pts, dict):
+            m = Image.fromarray(np.minimum(np.asarray(poly), np.asarray(layer_mask(ref.size, {"poly": [[-PAD, -PAD], [99999, -PAD], [99999, 99999], [-PAD, 99999]], "within": pts["within"]}))))
         a = np.minimum(np.asarray(ref.getchannel("A")), np.asarray(m))
         if name in anim.get("erode", []):
             a = minimum_filter(a, size=3)
@@ -94,6 +111,23 @@ def moved(layer: Image.Image, pivot: tuple, deg: float, dx: float, dy: float) ->
                         translate=(dx, dy))
 
 
+def bend(layer: Image.Image, pivot: tuple, deg: float, reach: float) -> Image.Image:
+    """Curl a layer: each pixel turns about the pivot by deg * (distance / reach), capped at deg,
+    so a tail bends smoothly along its length instead of swinging as a board."""
+    from scipy.ndimage import map_coordinates
+    a = np.asarray(layer).astype(np.float32)
+    h, w = a.shape[:2]
+    px, py = pivot[0] + PAD, pivot[1] + PAD
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    dx, dy = xx - px, yy - py
+    ang = np.radians(deg) * np.clip(np.hypot(dx, dy) / reach, 0, 1)
+    c, s_ = np.cos(ang), np.sin(ang)
+    sx = px + dx * c - dy * s_  # inverse of a counter-clockwise turn (PIL convention)
+    sy = py + dx * s_ + dy * c
+    out = np.stack([map_coordinates(a[:, :, k], [sy, sx], order=1, mode="constant") for k in range(4)], axis=2)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+
+
 def despeck(img: Image.Image, min_px: int = 400) -> Image.Image:
     from scipy.ndimage import label
     a = np.asarray(img).copy()
@@ -121,15 +155,27 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
     bx, by, lean = pose.get("body", (0, 0, 0))
     carry = pose.get("carry", False)
 
+    parents = rig["anim"].get("parent", {})
+
+    def chain(img, name):
+        """Own rotation about its pivot, then each parent's (a shin follows its thigh)."""
+        b = pose.get(name + "_bend")
+        if b:
+            img = bend(img, j[piv[name]], b, rig["anim"]["bend_reach"][name])
+        n = name
+        while n:
+            deg, dx, dy = pose.get(n, (0, 0, 0))
+            if deg or dx or dy:
+                img = moved(img, j[piv[n]], deg, dx, dy)
+            n = parents.get(n)
+        return img
+
     def place(img, name):
-        deg, dx, dy = pose.get(name, (0, 0, 0))
-        own = moved(img, j[piv[name]], deg, dx, dy) if (deg or dx or dy) else img
-        return moved(own, j[root], lean, bx, by)
+        return moved(chain(img, name), j[root], lean, bx, by)
 
     canvas = Image.new("RGBA", body.size, (0, 0, 0, 0))
     for name in rig["anim"]["back"]:
-        deg, dx, dy = pose.get(name, (0, 0, 0))
-        img = moved(layers[name], j[piv[name]], deg, dx, dy)
+        img = chain(layers[name], name)
         canvas.alpha_composite(moved(img, j[root], lean, bx, by) if carry else img)
     canvas.alpha_composite(moved(body, j[root], lean, bx, by))
     for name in rig["anim"]["front"]:
@@ -268,24 +314,29 @@ def speedster_poses(anim: str, n: int) -> list[dict]:
         t = 2 * math.pi * i / n
         s1 = math.sin(t)
         if anim == "run":
-            out.append({"body": (0, -8 * s1, -3 * math.cos(t)), "carry": True,
+            c1 = math.cos(t)
+            out.append({"body": (0, -5 * s1, -3 * c1), "carry": True,
                         "squash": 0.05 * max(0.0, -s1) - 0.02 * max(0.0, s1),
                         "leg_front_near": (22 * s1, 0, 0), "leg_front_far": (22 * math.sin(t - 0.7), 0, 0),
                         "leg_back_near": (-22 * s1, 0, 0), "leg_back_far": (-22 * math.sin(t - 0.7), 0, 0),
+                        "shin_front_near": (-24 * max(0.0, -c1), 0, 0),
+                        "shin_back_near": (24 * max(0.0, c1), 0, 0),
                         "head": (3 * math.sin(t - 1.2), 0, 3 * math.sin(t - 1.0)),
-                        "tail": (10 * math.sin(t - 1.8), 0, 0)})
+                        "tail": (5 * math.sin(t - 1.2), 0, 0), "tail_bend": 14 * math.sin(t - 2.4)})
         elif anim == "hit":
-            out.append([{"body": (-14, 0, 5), "head": (5, 0, 0), "tail": (10, 0, 0), "flash": 0.6,
+            out.append([{"body": (-14, 0, 5), "head": (5, 0, 0), "tail": (10, 0, 0), "flash": 0.4,
                          "squash": 0.06, "carry": True},
                         {"body": (-6, 0, 2), "head": (2, 0, 0), "tail": (-5, 0, 0), "carry": True}][i])
         else:  # death: recoil, buckle, legs fold and it drops, impact, settle, rest (game fades)
             def fold(k: float) -> dict:
                 return {"leg_front_near": (-k, 0, 0), "leg_front_far": (-k * 0.9, 0, 0),
+                        "shin_front_near": (-k * 0.25, 0, 0), "shin_back_near": (k * 0.25, 0, 0),
+                        "tail_bend": -k * 0.3,
                         "leg_back_near": (k * 0.8, 0, 0), "leg_back_far": (k * 0.9, 0, 0)}
             seq = [({"body": (-10, 0, 6), "head": (6, 0, 0), "tail": (10, 0, 0), "flash": 0.5}, 0),
                    ({"body": (-6, 35, -4), "squash": 0.08, "head": (-6, 0, 0), "tail": (14, 0, 0)}, 20),
                    ({"body": (-2, 85, -8), "squash": 0.1, "head": (-12, 0, 0), "tail": (10, 0, 0)}, 45),
-                   ({"body": (0, 125, -9), "squash": 0.16, "spread": 0.07, "head": (-16, 0, 0),
+                   ({"body": (0, 140, -9), "squash": 0.16, "spread": 0.07, "head": (-16, 0, 0),
                      "tail": (-6, 0, 0)}, 62),
                    ({"body": (0, 148, -12), "squash": 0.12, "spread": 0.05, "head": (-14, 0, 0),
                      "tail": (-18, 0, 0)}, 70),
