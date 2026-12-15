@@ -7,9 +7,6 @@ extends RefCounted
 ## `choose_enemy`, `roll_elite`, `spawn_position` and `enemy_stats`. The live cap is checked
 ## per spawn so the cap is never exceeded even with batches.
 
-## Extra distance beyond the screen corner so enemies never pop in on screen.
-const OFFSCREEN_MARGIN_PX: float = 64.0
-
 var _table: WaveTable
 var _config: BalanceConfig
 var _rng: RandomNumberGenerator
@@ -70,7 +67,7 @@ func roll_elite(wave: int) -> bool:
 ## `view_half_size` is half the visible area in world units.
 func spawn_position(player_pos: Vector2, view_half_size: Vector2) -> Vector2:
 	var radius: float = maxf(
-		_table.min_spawn_distance_px, view_half_size.length() + OFFSCREEN_MARGIN_PX
+		_table.min_spawn_distance_px, view_half_size.length() + _table.offscreen_margin_px
 	)
 	var angle: float = _rng.randf() * TAU
 	return player_pos + Vector2.from_angle(angle) * radius

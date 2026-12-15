@@ -80,6 +80,8 @@ func _ready() -> void:
 	biomes = BiomeSchedule.new(BALANCE.biome_order, BALANCE.waves_per_biome)
 	upgrades = RunUpgrades.new(stats)
 	level_up = LevelUpModel.new(progress, upgrades, catalog.upgrades, rng, machine)
+	level_up.offer_size = BALANCE.level_up_offer_size
+	hud.low_hp_ratio = BALANCE.low_hp_warning_ratio
 	level_up.picked.connect(_on_upgrade_picked)
 	level_up.opened.connect(_on_level_up_opened)
 	tutorial = TutorialModel.new(BALANCE, bool(Profile.data.get("tutorial_done", true)))

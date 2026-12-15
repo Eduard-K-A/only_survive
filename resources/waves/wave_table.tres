@@ -34,6 +34,7 @@ live_cap_start = 40
 live_cap_step = 10
 live_cap_max = 150
 min_spawn_distance_px = 600.0
+offscreen_margin_px = 64.0
 hp_scale_per_wave = 0.12
 damage_scale_per_wave = 0.08
 elite_from_wave = 4

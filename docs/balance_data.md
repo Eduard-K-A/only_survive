@@ -58,7 +58,7 @@ All enemy values **[C]**. GDD gives only relative roles. Elite = any base type w
 | Spawn interval | 1.0 s at wave 1, ×0.92 per wave, clamp min 0.25 s | [C] |
 | Spawn batch | 1 (waves 1–3), 2 (4–6), 3 (7+) | [C] |
 | Live enemy cap | 40 + 10 × (wave − 1), clamp 150 | [C] / D-043 |
-| Min spawn distance | 600 px from player, off-screen ring | [C] |
+| Min spawn distance | 600 px from player, off-screen ring (screen corner + 64 px margin) | [C] |
 | HP scaling | × (1 + 0.12 × (wave − 1)) | [C] |
 | Damage scaling | × (1 + 0.08 × (wave − 1)) | [C] |
 | Elite chance per spawn | 0% waves 1–3; 2% wave 4; +1% per wave; clamp 10% | [C] |
@@ -88,6 +88,8 @@ All enemy values **[C]**. GDD gives only relative roles. Elite = any base type w
 | Toasts | 2.0 s (rare drop 3.0 s), 0.3 s fade, max 3 queued, rare never dropped | [C], approved 2026-12-14 |
 | Biomes (graybox) | 40 props per wave, kept 200 px from the hero; 0.5 s floor cross-fade; order Jungle → Pyramid → Graveyard | [C], approved 2026-12-14 |
 | Wave banner | 1.5 s on screen, last 0.4 s fading; top centre, 64 px | [C], approved 2026-12-14 |
+| Low-HP warning | HUD HP number turns to a warning below 25% of max HP | [C] |
+| Death-clip slots | 2 per live-enemy slot; when all are busy a death plays no clip | [C] |
 
 ## Pickups (`BalanceConfig`), roadmap 3.6
 
@@ -104,6 +106,8 @@ All enemy values **[C]**. GDD gives only relative roles. Elite = any base type w
 Target: first level-up at about 15–20 s and about 8–10 levels by wave 6. Verify with the simulator in P7.
 
 ## In-run upgrades (`UpgradeData`), GDD §6.4
+
+Each level-up offers 3 cards (`BalanceConfig.level_up_offer_size`).
 
 | Upgrade | Effect per stack | Max stacks |
 |---|---|---|

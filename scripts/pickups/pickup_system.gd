@@ -23,7 +23,6 @@ const GLOW_HZ: float = 1.5
 const GLOW_PX: float = 10.0
 const HALO_ALPHA: float = 0.35
 const HALO_SCALE: float = 1.6
-const XP_COLOR: Color = Color(0.35, 0.65, 1.0)
 const COIN_COLOR: Color = Color(1.0, 0.82, 0.2)
 
 var positions: PackedVector2Array = []
@@ -127,7 +126,7 @@ func redraw() -> void:
 				positions[i], r * RARITY_SIZES[rarity], RARITY_COLORS[rarity], RARITY_SHAPES[rarity]
 			)
 		elif kinds[i] == XP:
-			_batch.add(positions[i], r, XP_COLOR, ShapeBatch.Shape.DIAMOND)
+			_batch.add(positions[i], r, Palette.XP, ShapeBatch.Shape.DIAMOND)
 		else:
 			_batch.add(positions[i], r, COIN_COLOR, ShapeBatch.Shape.CIRCLE)
 	_batch.end()

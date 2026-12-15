@@ -17,7 +17,6 @@ const BAR_HEIGHT_PX: float = 28.0
 const BG_COLOR: Color = Color(0.0, 0.0, 0.0, 0.35)
 const BAR_BACK: Color = Color(0.15, 0.15, 0.18)
 const HP_COLOR: Color = Color(0.85, 0.3, 0.3)
-const XP_COLOR: Color = Color(0.35, 0.65, 1.0)
 const WARN_COLOR: Color = Color(1.0, 0.35, 0.3)
 const WARN_PULSE_HZ: float = 2.0
 
@@ -120,5 +119,5 @@ func _draw() -> void:
 	var xp_bar: Rect2 = Rect2(0.0, _top + STRIP_HEIGHT_PX, w, XP_BAR_HEIGHT_PX)
 	draw_rect(xp_bar, BAR_BACK)
 	draw_rect(
-		Rect2(xp_bar.position, Vector2(xp_bar.size.x * model.xp_ratio(), xp_bar.size.y)), XP_COLOR
+		Rect2(xp_bar.position, Vector2(xp_bar.size.x * model.xp_ratio(), xp_bar.size.y)), Palette.XP
 	)
