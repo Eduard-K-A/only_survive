@@ -356,45 +356,45 @@
     "fps": 8,
     "redraw": {
      "0": [
-      "art_src/tank/redraw/walk/walk_00d_tone.png",
-      1.243,
+      "art_src/tank/redraw/walk/golem_00_tone.png",
+      1.012,
       0,
-      613.6,
+      494.0,
       740.0
      ],
      "1": [
-      "art_src/tank/redraw/walk/walk_01d_tone.png",
-      1.286,
+      "art_src/tank/redraw/walk/golem_01_tone.png",
+      1.012,
       0,
-      629.1,
+      486.6,
       740.0
      ],
      "2": [
-      "art_src/tank/redraw/walk/walk_02d_tone.png",
-      1.051,
+      "art_src/tank/redraw/walk/golem_02_tone.png",
+      1.012,
       0,
-      669.7,
+      482.2,
       740.0
      ],
      "3": [
-      "art_src/tank/redraw/walk/walk_03d_tone.png",
-      1.033,
+      "art_src/tank/redraw/walk/golem_03_tone.png",
+      1.012,
       0,
-      652.2,
+      492.7,
       740.0
      ],
      "4": [
-      "art_src/tank/redraw/walk/walk_04d_tone.png",
-      1.014,
+      "art_src/tank/redraw/walk/golem_04_tone.png",
+      1.012,
       0,
-      589.0,
+      490.5,
       740.0
      ],
      "5": [
-      "art_src/tank/redraw/walk/walk_05d_tone.png",
-      0.918,
+      "art_src/tank/redraw/walk/golem_05_tone.png",
+      1.012,
       0,
-      683.2,
+      481.9,
       740.0
      ]
     }
