@@ -4,6 +4,10 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- All art images and animation poses are made with Codex image_gen; Figma image generation is retired (D-081)
+- Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
+
 ### Added
 - Boss (D-079): the Bone Warlord opens every fifth wave with a telegraphed chain slam and horn charge, roars into a faster phase two at half HP, holds the wave open until it dies, and has its own health bar
 - Tank and Elite walk with real steps: a swaying, heavy earth-golem walk for the Tank, an upright war march for the Elite

@@ -5,6 +5,7 @@ Status: planned · sketch · wip · review · done · cut. AI use: none · refer
 
 | ID | File / set | Type | States / frames | Size (src) | Phase | Status | Author | Licence | Source | AI use |
 |---|---|---|---|---|---|---|---|---|---|---|
+| A-000 | docs/art_tests/style_test_*_v1/v2 | style test | stills | 1376×768, 768×1376 | P1 | done (approved v2) | Figma generate_image + Claude | own (check Figma AI terms) | Figma | generated: gemini-3.1-flash-image, 2026-12-15 |
 | A-001 | chr_hero_* | character | idle, run, hit, death | 256 px | P1 | planned | Image agent + Claude | own (check tool terms) | tbd | generated |
 | A-002 | enm_chaser_* | enemy | move, hit, death | 256 px | P1 | planned | Image agent + Claude | own (check tool terms) | tbd | generated |
 | A-003 | enm_runner_* | enemy | move, hit, death | 256 px | P1 | planned | Image agent + Claude | own (check tool terms) | tbd | generated |
@@ -12,8 +13,6 @@ Status: planned · sketch · wip · review · done · cut. AI use: none · refer
 | A-005 | bio_jungle_a_* | environment | ground + 4 props | 512 px tile | P1 | planned | Image agent + Claude | own (check tool terms) | tbd | generated |
 | A-006 | ui_bar_hp/xp, ui_joystick, ui_card_upgrade | ui | — | 1080 ref | P1 | planned | Image agent + Claude | own (check tool terms) | Figma | generated |
 
-Full inventory: docs/plans/P1-art-and-animation.md §4 (art bible D-066). Reference boards in docs/art_refs/ are AI-generated inspiration (developer supplied), not shipped.
-| A-000 | docs/art_tests/style_test_*_v1/v2 | style test | stills | 1376×768, 768×1376 | P1 | done (approved v2) | Figma generate_image + Claude | own (check Figma AI terms) | Figma | generated: gemini-3.1-flash-image, 2026-12-15 |
 | A-010 | art_src/reference/ref_{hero,speedster,chaser,runner,tank,elite,boss}.png | character references | stills | 1024² raw, trimmed cutouts | P1 | done (review PASS v2) | Figma generate_image + Claude (cutout) | own (check Figma AI terms) | Figma | generated: gemini-3.1-flash-image, 2026-12-15; 10 generations (7 + 3 redraws) |
 | A-011 | art_src/hero/chr_hero_parts_raw.png, art_src/hero/parts/chr_hero_*.png | hero rig parts | 11 parts | 1536x1024 sheet, trimmed parts | P1 | in progress (fit test) | Codex image_gen + Claude (split_parts.py) | own (check OpenAI terms) | - | generated: Codex built-in image_gen, 2026-12-15; 8 generations (parts, redraws: 5-part, cloak, arm x4, 7-part) |
 | A-012 | art_src/hero/anim/chr_hero_{idle,run,attack,hit,death,hub_idle}_*.png | hero animations | 38 frames | 1091x1286 | P1 | approved 2026-12-15 | Claude (animate_ref.py) from approved ref_hero | own | - | animated from ref_hero.png (Figma gemini-3.1-flash-image), no new generation |
@@ -30,3 +29,5 @@ Full inventory: docs/plans/P1-art-and-animation.md §4 (art bible D-066). Refere
 | A-023 | art_src/reference/ref_boss.png (+ ref_boss_raw.png; previous Figma version kept as ref_boss_v2_figma.png, ref_boss_raw_v2_figma.png) | Boss design reference | still | 1024² raw on magenta, trimmed cutout 934×1008 | P1 | inspected PASS (3 rounds); approved by the developer 2026-12-16 | Codex image_gen + Claude (magenta key, edge trim, red-haze cleanup) | own | repo | generated: gpt-6-sol image_gen, 2026-12-16; 2 generations (1 + 1 fix); chain moved to the skeletal claw, no edge frame, hard-edged core |
 | A-024 | art_src/boss/anim/enm_boss_{idle,walk,telegraph_slam,slam,telegraph_charge,charge,phase_change,hit,death}_NN.png (+ sheets, preview GIFs; redraws in art_src/boss/redraw/, pose guides in art_src/boss/poses/) | Boss animation set | 9 clips, 40 frames | 2134x2208 frames, feet pivot y 1600 | P1 | inspector FIX x2, art review PASS with notes; approved by the developer 2026-12-16 ("approved: boss") | Codex image_gen + Claude (rig, sheet slicing, fitting, magenta despill) | own | repo | generated: gpt-6-sol image_gen, 2026-12-16; 41 single frames + 5 clip sheets + 4 sheet fixes; log docs/art_reviews/boss-anim-2026-12-16.md |
 | A-025 | assets/enemies/boss/enm_boss_*.png, resources/enemies/frames/boss_frames.tres | Boss animations, game size | 40 frames | 749x456 (drawn at 0.5) | P1 | approved 2026-12-16 (A-024) | Claude (tools/art/export_frames.py) from A-024 | own | - | walk exported as "move"; slam_01 held 2 ticks |
+
+Full inventory: docs/plans/P1-art-and-animation.md §4 (art bible D-066). Reference boards in docs/art_refs/ are AI-generated inspiration (developer supplied), not shipped.
