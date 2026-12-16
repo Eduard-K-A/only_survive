@@ -1,0 +1,440 @@
+{
+  "name": "boss",
+  "reference": "art_src/reference/ref_boss.png",
+  "units": "reference pixels (934x1008), approved Codex ref (A-023)",
+  "note": "corrupted warlord-beast. Stickman only (D-074): every frame is a Codex redraw (D-073), fitted on the chest core (anchor x) and pinned to the floor line. Clips are drawn in three-quarter view facing screen-right (flip_h for left): the gauntlet and ram-skull side is near the camera, the skeletal claw dragging the chain is on the far side.",
+  "joints": {
+    "head": [
+      500,
+      330
+    ],
+    "neck": [
+      495,
+      440
+    ],
+    "core": [
+      486,
+      558
+    ],
+    "center": [
+      495,
+      700
+    ],
+    "hip_b": [
+      410,
+      760
+    ],
+    "knee_b": [
+      405,
+      860
+    ],
+    "foot_b": [
+      400,
+      980
+    ],
+    "hip_f": [
+      590,
+      760
+    ],
+    "knee_f": [
+      600,
+      860
+    ],
+    "foot_f": [
+      620,
+      980
+    ],
+    "shoulder_claw": [
+      300,
+      470
+    ],
+    "claw": [
+      200,
+      760
+    ],
+    "chain_end": [
+      170,
+      990
+    ],
+    "shoulder_gauntlet": [
+      700,
+      480
+    ],
+    "gauntlet": [
+      780,
+      720
+    ]
+  },
+  "bones": [
+    [
+      "head",
+      "neck"
+    ],
+    [
+      "neck",
+      "core"
+    ],
+    [
+      "core",
+      "center"
+    ],
+    [
+      "center",
+      "hip_b"
+    ],
+    [
+      "hip_b",
+      "knee_b"
+    ],
+    [
+      "knee_b",
+      "foot_b"
+    ],
+    [
+      "center",
+      "hip_f"
+    ],
+    [
+      "hip_f",
+      "knee_f"
+    ],
+    [
+      "knee_f",
+      "foot_f"
+    ],
+    [
+      "neck",
+      "shoulder_claw"
+    ],
+    [
+      "shoulder_claw",
+      "claw"
+    ],
+    [
+      "claw",
+      "chain_end"
+    ],
+    [
+      "neck",
+      "shoulder_gauntlet"
+    ],
+    [
+      "shoulder_gauntlet",
+      "gauntlet"
+    ]
+  ],
+  "anim": {
+    "prefix": "enm",
+    "pad": 600,
+    "root": "center",
+    "layers": {},
+    "pivots": {},
+    "back": [],
+    "front": [],
+    "feet": [
+      "foot_b",
+      "foot_f"
+    ],
+    "ground": 999,
+    "despeck_frame": 1500,
+    "export_names": {
+      "walk": "move"
+    },
+    "clips": {
+      "idle": {
+        "frames": 4,
+        "fps": 6,
+        "redraw": {
+          "0": [
+            "art_src/boss/redraw/idle_00_raw.png",
+            1.0,
+            0,
+            607.4
+          ],
+          "1": [
+            "art_src/boss/redraw/idle_01_raw.png",
+            1.0,
+            0,
+            576.7
+          ],
+          "2": [
+            "art_src/boss/redraw/idle_02_raw.png",
+            1.0,
+            0,
+            559.6
+          ],
+          "3": [
+            "art_src/boss/redraw/idle_03_raw.png",
+            1.0,
+            0,
+            611.9
+          ]
+        }
+      },
+      "walk": {
+        "frames": 6,
+        "fps": 8,
+        "redraw": {
+          "0": [
+            "art_src/boss/redraw/walk_00_raw.png",
+            1.0,
+            0,
+            896.8
+          ],
+          "1": [
+            "art_src/boss/redraw/walk_01_raw.png",
+            1.0,
+            0,
+            893.0
+          ],
+          "2": [
+            "art_src/boss/redraw/walk_02_raw.png",
+            1.0,
+            0,
+            897.5
+          ],
+          "3": [
+            "art_src/boss/redraw/walk_03_raw.png",
+            1.0,
+            0,
+            890.5
+          ],
+          "4": [
+            "art_src/boss/redraw/walk_04_raw.png",
+            1.0,
+            0,
+            887.2
+          ],
+          "5": [
+            "art_src/boss/redraw/walk_05_raw.png",
+            1.0,
+            0,
+            898.1
+          ]
+        }
+      },
+      "telegraph_slam": {
+        "frames": 4,
+        "fps": 7,
+        "redraw": {
+          "0": [
+            "art_src/boss/redraw/telegraph_slam_00_raw.png",
+            1.0,
+            0,
+            600.3
+          ],
+          "1": [
+            "art_src/boss/redraw/telegraph_slam_01_raw.png",
+            1.0,
+            0,
+            619.4
+          ],
+          "2": [
+            "art_src/boss/redraw/telegraph_slam_02_raw.png",
+            1.0,
+            0,
+            482.7
+          ],
+          "3": [
+            "art_src/boss/redraw/telegraph_slam_03_raw.png",
+            1.0,
+            0,
+            517.5
+          ]
+        }
+      },
+      "slam": {
+        "frames": 4,
+        "fps": 12,
+        "redraw": {
+          "0": [
+            "art_src/boss/redraw/slam_00_raw.png",
+            1.0,
+            0,
+            794.6
+          ],
+          "1": [
+            "art_src/boss/redraw/slam_01_raw.png",
+            1.0,
+            0,
+            750.7
+          ],
+          "2": [
+            "art_src/boss/redraw/slam_02_raw.png",
+            1.0,
+            0,
+            781.2
+          ],
+          "3": [
+            "art_src/boss/redraw/slam_03_raw.png",
+            1.0,
+            0,
+            762.1
+          ]
+        }
+      },
+      "telegraph_charge": {
+        "frames": 3,
+        "fps": 7,
+        "redraw": {
+          "0": [
+            "art_src/boss/redraw/telegraph_charge_00_raw.png",
+            1.0,
+            0,
+            517.5
+          ],
+          "1": [
+            "art_src/boss/redraw/telegraph_charge_01_raw.png",
+            1.0,
+            0,
+            517.6
+          ],
+          "2": [
+            "art_src/boss/redraw/telegraph_charge_02_raw.png",
+            1.0,
+            0,
+            548.1
+          ]
+        }
+      },
+      "charge": {
+        "frames": 4,
+        "fps": 12,
+        "redraw": {
+          "0": [
+            "art_src/boss/redraw/charge_00_raw.png",
+            1.0,
+            0,
+            1001.8
+          ],
+          "1": [
+            "art_src/boss/redraw/charge_01_raw.png",
+            1.0,
+            0,
+            960.7
+          ],
+          "2": [
+            "art_src/boss/redraw/charge_02_raw.png",
+            1.0,
+            0,
+            996.8
+          ],
+          "3": [
+            "art_src/boss/redraw/charge_03_raw.png",
+            1.0,
+            0,
+            961.0
+          ]
+        }
+      },
+      "phase_change": {
+        "frames": 6,
+        "fps": 8,
+        "redraw": {
+          "0": [
+            "art_src/boss/redraw/phase_change_00_raw.png",
+            1.0,
+            0,
+            856.8
+          ],
+          "1": [
+            "art_src/boss/redraw/phase_change_01_raw.png",
+            1.0,
+            0,
+            808.7
+          ],
+          "2": [
+            "art_src/boss/redraw/phase_change_02_raw.png",
+            1.0,
+            0,
+            929.8
+          ],
+          "3": [
+            "art_src/boss/redraw/phase_change_03_raw.png",
+            1.0,
+            0,
+            934.9
+          ],
+          "4": [
+            "art_src/boss/redraw/phase_change_04_raw.png",
+            1.0,
+            0,
+            895.2
+          ],
+          "5": [
+            "art_src/boss/redraw/phase_change_05_raw.png",
+            1.0,
+            0,
+            869.9
+          ]
+        }
+      },
+      "hit": {
+        "frames": 2,
+        "fps": 12,
+        "redraw": {
+          "0": [
+            "art_src/boss/redraw/hit_00_raw.png",
+            1.0,
+            0,
+            588.2
+          ],
+          "1": [
+            "art_src/boss/redraw/hit_01_raw.png",
+            1.0,
+            0,
+            572.6
+          ]
+        }
+      },
+      "death": {
+        "frames": 7,
+        "fps": 10,
+        "redraw": {
+          "0": [
+            "art_src/boss/redraw/death_00_raw.png",
+            1.0,
+            0,
+            912.0
+          ],
+          "1": [
+            "art_src/boss/redraw/death_01_raw.png",
+            1.0,
+            0,
+            912.0
+          ],
+          "2": [
+            "art_src/boss/redraw/death_02_raw.png",
+            1.0,
+            0,
+            912.0
+          ],
+          "3": [
+            "art_src/boss/redraw/death_03_raw.png",
+            1.0,
+            0,
+            912.0
+          ],
+          "4": [
+            "art_src/boss/redraw/death_04_raw.png",
+            1.0,
+            0,
+            912.0
+          ],
+          "5": [
+            "art_src/boss/redraw/death_05_raw.png",
+            1.0,
+            0,
+            912.0
+          ],
+          "6": [
+            "art_src/boss/redraw/death_06_raw.png",
+            1.0,
+            0,
+            912.0
+          ]
+        }
+      }
+    }
+  }
+}
