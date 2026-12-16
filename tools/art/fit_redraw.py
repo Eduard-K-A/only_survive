@@ -50,7 +50,12 @@ def fit(
     sx = w / max(1, box[2] - box[0])
     centre = (x0 + x1) / 2 if centre_x is None else centre_x
     x = round(centre - w / 2) if anchor_x is None else round(centre - (anchor_x - box[0]) * sx)
-    x = min(max(x, 12), ref.width - w - 12)  # keep a 12 px margin
+    if centre_x is None:
+        x = min(max(x, 12), ref.width - w - 12)  # keep a 12 px margin
+    else:  # a pinned loop must not shift: trim what overflows the canvas instead
+        left, right = max(0, -x), max(0, x + w - ref.width)
+        fig = fig.crop((left, 0, w - right, h))
+        x += left
     canvas.alpha_composite(fig, (x, floor - h))
     return canvas
 
