@@ -17,4 +17,16 @@ Frames that broke the cycle were redrawn again from their mirror frame (tank 00,
 - Notes for the game: check both against their move speed for foot skating. Re-export
   `assets/enemies/{tank,elite}` after approval.
 
+## Dramatic pass (developer: "more dramatic, and strong")
+Codex redrew both cycles again with exaggerated keys. Tank: juggernaut stomp (huge stride, hard
+lean, crash-down impact, high knee). Elite first came out as a deep fencing stance that read as
+its own lunge; on the developer's word ("more upright") Codex redrew it as an upright heavy war
+march, spear near vertical, cape hanging. Mirror steps share one height; bob held to ±5-10 %.
+A pinned loop now trims canvas overflow instead of shifting (`fit_redraw`).
+
+- Reviewer round 1: FIX (size pops, elite reads as the lunge, edge clipping).
+- Reviewer round 2: Elite PASS with notes (feet partly hidden by the cape, frame 01 spear could
+  drop 15-25 px); Tank FIX small: step widths differ (1402 vs 1258 px, reads as a slight
+  lumber, accepted) and frame 01 edge clip (fixed by moving the pin 25 px left).
+
 Status: pending developer approval.

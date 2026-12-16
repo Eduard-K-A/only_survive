@@ -424,46 +424,46 @@
     "fps": 10,
     "redraw": {
      "0": [
-      "art_src/elite/redraw/walk/walk_00d_tone.png",
-      1.295,
+      "art_src/elite/redraw/walk/walk_00e_tone.png",
+      1.286,
       0,
-      827.7,
-      932.0
+      594.4,
+      852.0
      ],
      "1": [
-      "art_src/elite/redraw/walk/walk_01d_tone.png",
-      1.434,
+      "art_src/elite/redraw/walk/walk_01e_tone.png",
+      1.223,
       0,
-      611.6,
-      932.0
+      597.5,
+      852.0
      ],
      "2": [
-      "art_src/elite/redraw/walk/walk_02d_tone.png",
-      1.122,
+      "art_src/elite/redraw/walk/walk_02e_tone.png",
+      1.323,
       0,
-      684.2,
-      932.0
+      600.4,
+      852.0
      ],
      "3": [
-      "art_src/elite/redraw/walk/walk_03d_tone.png",
-      1.151,
+      "art_src/elite/redraw/walk/walk_03e_tone.png",
+      1.267,
       0,
-      674.0,
-      932.0
+      601.9,
+      852.0
      ],
      "4": [
-      "art_src/elite/redraw/walk/walk_04d_tone.png",
-      1.163,
+      "art_src/elite/redraw/walk/walk_04e_tone.png",
+      1.202,
       0,
-      597.4,
-      932.0
+      609.8,
+      852.0
      ],
      "5": [
-      "art_src/elite/redraw/walk/walk_05d_tone.png",
-      1.17,
+      "art_src/elite/redraw/walk/walk_05e_tone.png",
+      1.327,
       0,
-      644.4,
-      932.0
+      613.8,
+      852.0
      ]
     }
    },

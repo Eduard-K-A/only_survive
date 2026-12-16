@@ -360,42 +360,42 @@
       1.243,
       0,
       613.6,
-      765.0
+      740.0
      ],
      "1": [
       "art_src/tank/redraw/walk/walk_01d_tone.png",
       1.286,
       0,
       629.1,
-      765.0
+      740.0
      ],
      "2": [
       "art_src/tank/redraw/walk/walk_02d_tone.png",
       1.051,
       0,
       669.7,
-      765.0
+      740.0
      ],
      "3": [
       "art_src/tank/redraw/walk/walk_03d_tone.png",
       1.033,
       0,
       652.2,
-      765.0
+      740.0
      ],
      "4": [
       "art_src/tank/redraw/walk/walk_04d_tone.png",
       1.014,
       0,
       589.0,
-      765.0
+      740.0
      ],
      "5": [
       "art_src/tank/redraw/walk/walk_05d_tone.png",
       0.918,
       0,
       683.2,
-      765.0
+      740.0
      ]
     }
    },
