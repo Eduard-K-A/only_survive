@@ -74,9 +74,9 @@ Codex rules:
 
 | Task | First choice | Fallback |
 |---|---|---|
-| New animation set | Cloud session (rig pipeline) | Main session |
-| Hard pose / redraw | Codex image_gen | Figma generate_image |
-| New static art (icons, props, UI) | Codex image_gen | Figma generate_image |
+| New animation set | Codex image_gen draws every pose; main or local session fits it in the rig (D-081) | - |
+| Hard pose / redraw | Codex image_gen | - |
+| New static art (icons, props, UI) | Codex image_gen | - |
 | Inspect art | Codex (`tools/art/inspect.sh`, required) | - |
 | Review art sets | Claude Sonnet art-reviewer (required) | - |
 | Design / balance proposal | Cloud session | Main session |

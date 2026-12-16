@@ -129,3 +129,6 @@ end in a branch or PR. Supersedes the "Codex only for images" line of D-069. Dev
 
 ## D-080 Asset inspector runs on Codex (Locked, 2026-12-16)
 The asset inspector (D-072, D-075) runs on Codex instead of a Claude Sonnet agent: `tools/art/inspect.sh` sends the prompt in `tools/art/inspector.md` plus the images to `codex exec` (gpt-6-sol, low effort, read-only sandbox). Checks and output format are unchanged; the art-reviewer stays a Claude agent, so every set still gets a second model's opinion. Developer request 2026-12-16, to rebalance model use. Amends D-072 and D-077.
+
+## D-081 Codex makes every image and every animation (Locked, 2026-12-16)
+All image generation (characters, bosses, references, props, tiles, icons, backgrounds, UI images) and every animation pose or frame is made with Codex image_gen via `codex exec`, with the reference and, for animation, the previous frame attached. The rig tools only register, fit and assemble Codex frames; rig deformation alone does not count as animation. Walk cycles are real stepping cycles with the torso registered. Figma generate_image is no longer used for art. Cloud sessions, which cannot run Codex, do not make art. Developer request 2026-12-16. Replaces the tool split in D-068 and D-071.

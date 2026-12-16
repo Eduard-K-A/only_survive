@@ -50,5 +50,5 @@ Use `opus` or effort above medium in a subagent only with the developer's OK.
 - Output only under art_src/. Log the model as "Codex built-in image_gen" in the ledger.
 
 ## 5. Image generation cost
-- Figma generate_image uses Figma AI credits: batch a full set per call round, max 3 fix rounds
-  (plan §7), regenerate only the assets the reviewer failed.
+- All image generation runs on Codex (D-081) and uses ChatGPT plan limits: batch a full set per
+  round, max 3 fix rounds (plan §7), regenerate only the assets the reviewer failed.

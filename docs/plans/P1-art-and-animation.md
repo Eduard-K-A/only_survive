@@ -37,9 +37,9 @@ does badly. So (D-064) image agents draw, and Claude runs the pipeline around th
   plan), run by Claude with `codex exec`, approved references attached with `-i`. Verified
   2026-12-15: keeps a character's design from its reference. Command and settings:
   `docs/agent_usage.md` §4. Uses ChatGPT plan limits.
-- **Props, tiles, icons, backgrounds, one-off concepts: Figma `generate_image`**
-  (`gemini-3.1-flash-image`, only-you-survive file). Uses Figma AI credits; downloaded right
-  away (links expire after 7 days).
+- **Everything else too (D-081): props, tiles, icons, backgrounds, bosses, one-off concepts and
+  every animation pose/frame are made with Codex `image_gen`.** Figma `generate_image` is no
+  longer used for art; the rig only fits and assembles Codex frames.
 - **Storage:** Codex saves straight to its final path in `art_src/` (git + LFS is the archive).
   Figma gets only review sheets (lineups, comparisons, animation frame strips) and UI-bound
   images (icons, buttons, portraits); raw images, parts and frames stay in the repo.

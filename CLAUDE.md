@@ -25,7 +25,7 @@ docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 ## Art
 - All art and agent rules in one place: docs/art_rules.md.
 - Style: docs/art_bible.md (D-066), hand-inked chibi dark fantasy, grayscale + meaningful accents. Plan: docs/plans/P1-art-and-animation.md.
-- Made by AI image agents with Claude orchestrating (D-064); Krita for cleanup (sources in art_src/, .kra via LFS); Figma for UI. Linear filtering; never mix with pixel art.
+- Every image generation and every animation pose is made with Codex image_gen (`codex exec`, references attached), never another image tool (D-081). Claude orchestrates (D-064); Krita for cleanup (sources in art_src/, .kra via LFS); Figma for UI. Linear filtering; never mix with pixel art.
 - Names: chr_hero_run_03.png, enm_tank_death_05.png, ico_upg_magnet.png, ui_btn_primary_pressed.png
 - Image prompts are always descriptive, detailed and accurate: follow the 8-part prompt rule in docs/plans/P1-art-and-animation.md §3 (D-070).
 - Log every asset in docs/asset_ledger.md with tool and model. Never prompt with or trace other games' assets or names.
