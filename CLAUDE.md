@@ -25,11 +25,11 @@ docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 ## Art
 - All art and agent rules in one place: docs/art_rules.md.
 - Style: docs/art_bible.md (D-066), hand-inked chibi dark fantasy, grayscale + meaningful accents. Plan: docs/plans/P1-art-and-animation.md.
-- Made by AI image agents with Claude orchestrating (D-064); Krita for cleanup (sources in art_src/, .kra via LFS); Figma for UI. Linear filtering; never mix with pixel art.
+- Every image generation and every animation pose is made with Codex image_gen (`codex exec`, references attached), never another image tool (D-081). Claude orchestrates (D-064); Krita for cleanup (sources in art_src/, .kra via LFS); Figma for UI. Linear filtering; never mix with pixel art.
 - Names: chr_hero_run_03.png, enm_tank_death_05.png, ico_upg_magnet.png, ui_btn_primary_pressed.png
 - Image prompts are always descriptive, detailed and accurate: follow the 8-part prompt rule in docs/plans/P1-art-and-animation.md §3 (D-070).
 - Log every asset in docs/asset_ledger.md with tool and model. Never prompt with or trace other games' assets or names.
-- Art first, code later (D-065): art and animation work touches only tools/art/, art_src/, assets/, docs/ and Figma. Wire a set into the game only after the developer approves it in chat. Every generated or assembled image is checked by the asset-inspector agent (D-072); every set passes the art-reviewer agent before the developer sees it.
+- Art first, code later (D-065): art and animation work touches only tools/art/, art_src/, assets/, docs/ and Figma. Wire a set into the game only after the developer approves it in chat. Every generated or assembled image is checked by the asset inspector on Codex, tools/art/inspect.sh (D-072, D-080); every set passes the art-reviewer agent before the developer sees it.
 
 ## Folder layout
 scenes/ scripts/{managers,player,enemies,combat,pickups,upgrades,ui}/
