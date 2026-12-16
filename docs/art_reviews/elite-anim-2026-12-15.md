@@ -44,4 +44,4 @@ spear about body width.
   start the corpse fade quickly. Optional: trim the frame-01 cloak 15-20 %.
 - Open: telegraph_03 cut-out seam on the cape (rig frame), paint out in Krita.
 
-Status: pending developer approval. Not wired into the game.
+Status: approved by the developer on 2026-12-16 ("approved: elite"). Not wired into the game yet.
