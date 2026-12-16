@@ -20,12 +20,13 @@ Reuse a finished agent with SendMessage instead of starting a new one.
 Never run two agents on the same files.
 
 ## 3. Model and effort per task type (Claude agents)
+The asset inspector is no longer a Claude agent: it runs on Codex via `tools/art/inspect.sh` (D-080).
+
 | Task | Agent | Model | Effort |
 |---|---|---|---|
 | Find files / code locations | Explore | haiku | low |
 | Read a web page / summarise docs | web-fetch | default | - |
 | Multi-source research | general-purpose | sonnet | medium |
-| Check every generated / assembled image (D-072) | asset-inspector | sonnet | medium |
 | Art / animation set review (D-065) | art-reviewer | sonnet | medium |
 | Re-review after a fix round | same art-reviewer via SendMessage | - | - |
 | Code review of a PR | code-review skill | sonnet | medium |
@@ -49,5 +50,5 @@ Use `opus` or effort above medium in a subagent only with the developer's OK.
 - Output only under art_src/. Log the model as "Codex built-in image_gen" in the ledger.
 
 ## 5. Image generation cost
-- Figma generate_image uses Figma AI credits: batch a full set per call round, max 3 fix rounds
-  (plan §7), regenerate only the assets the reviewer failed.
+- All image generation runs on Codex (D-081) and uses ChatGPT plan limits: batch a full set per
+  round, max 3 fix rounds (plan §7), regenerate only the assets the reviewer failed.

@@ -49,7 +49,7 @@ def main(rig_path: str, src: str, out: str, tres: str, ref_h: int) -> None:
             n += 1
             ext.append(f'[ext_resource type="Texture2D" path="{res_dir}{fn}" id="{n}"]')
             entries.append(f'{{"duration": 1.0, "texture": ExtResource("{n}")}}')
-        anims.append('{"frames": [' + ", ".join(entries) + f'], "loop": {str(c in LOOPING).lower()}, '
+        anims.append('{"frames": [' + ", ".join(entries) + f'], "loop": {str(names.get(c, c) in LOOPING).lower()}, '
                      f'"name": &"{names.get(c, c)}", "speed": {float(clips[c]["fps"])}}}')
     with open(tres, "w") as fh:
         fh.write(f"[gd_resource type=\"SpriteFrames\" load_steps={n + 1} format=3]\n\n")

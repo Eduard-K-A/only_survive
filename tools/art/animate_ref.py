@@ -229,7 +229,10 @@ def frame(body, layers, rig, pose: dict) -> Image.Image:
         canvas.putalpha(canvas.getchannel("A").point(lambda v: int(v * fade)))
     arr = np.asarray(canvas).copy()  # no blue on the hero (bible): drop blue-dominant specks
     c = arr[:, :, :3].astype(int)
-    arr[(c[:, :, 2] > c[:, :, 0] + 20) & (c[:, :, 2] > c[:, :, 1] + 10), 3] = 0
+    blue = (c[:, :, 2] > c[:, :, 0] + 20) & (c[:, :, 2] > c[:, :, 1] + 10)
+    if rig["anim"].get("keep_purple"):  # opt-in: purple accents (red well above green) are kept
+        blue &= ~(c[:, :, 0] > c[:, :, 1] + 30)
+    arr[blue, 3] = 0
     out = despeck(Image.fromarray(arr, "RGBA"), rig["anim"].get("despeck_frame", 400))
     ground = rig["anim"].get("ground")  # pin the lowest point to one floor line (reference px)
     if ground is not None:
@@ -438,7 +441,90 @@ def runner_poses(anim: str, n: int) -> list[dict]:
     return out
 
 
-POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses, "runner": runner_poses}
+def tank_poses(anim: str, n: int) -> list[dict]:
+    """Heavy golem stomp: body drops on each footfall, legs lift little, shield and gauntlet sway late."""
+    out = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        s1, c1 = math.sin(t), math.cos(t)
+        if anim == "walk":
+            lift = max(0.0, s1)  # near (right) leg lifts in the first half, far leg in the second
+            out.append({"body": (0, 0, 2 * s1), "carry": True,
+                        "squash": 0.05 * abs(c1) ** 3 - 0.015 * abs(s1), "spread": 0.025 * abs(c1) ** 3,
+                        "leg_r": (-6 * s1, 0, -14 * lift), "leg_l": (-6 * s1, 0, -14 * max(0.0, -s1)),
+                        "shield": (3 * math.sin(t - 1.05), 0, 0), "arm_r": (-5 * math.sin(t - 1.05), 0, 0),
+                        "head": (1.5 * math.sin(2 * t - 1.0), 0, 0)})
+        elif anim == "hit":
+            out.append([{"body": (-5, 0, 3), "head": (4, 0, 0), "shield": (-4, 0, 0), "arm_r": (6, 0, 0),
+                         "flash": 0.25, "squash": 0.1, "spread": 0.06, "carry": True},
+                        {"body": (-2, 0, 1), "head": (2, 0, 0), "arm_r": (3, 0, 0),
+                         "squash": 0.04, "spread": 0.02, "carry": True},
+                        {"body": (0, 0, 0), "squash": -0.015, "carry": True}][i])
+        else:  # death: jolt, sags, knees buckle, topples to its gauntlet side, slams, settles
+            seq = [{"body": (6, 0, 4), "head": (5, 0, 0), "shield": (-5, 0, 0), "arm_r": (8, 0, 0), "flash": 0.25},
+                   {"body": (4, 0, 2), "squash": 0.06, "head": (-4, 0, 0), "shield": (6, 0, 0), "arm_r": (-6, 0, 0)},
+                   {"body": (0, 0, -6), "squash": 0.14, "spread": 0.04, "head": (-8, 0, 0), "shield": (10, 0, 0),
+                    "arm_r": (-10, 0, 0), "leg_r": (6, 0, 0), "leg_l": (-6, 0, 0)},
+                   {"body": (20, 0, -30), "squash": 0.1, "head": (-10, 0, 0), "shield": (12, 0, 0),
+                    "arm_r": (-12, 0, 0), "leg_r": (12, 0, 0), "leg_l": (-4, 0, 0)},
+                   {"body": (45, 0, -58), "squash": 0.06, "head": (-8, 0, 0), "shield": (6, 0, 0),
+                    "arm_r": (-16, 0, 0), "leg_r": (16, 0, 0), "leg_l": (0, 0, 0)},
+                   {"body": (65, 0, -80), "squash": 0.04, "head": (-6, 0, 0), "shield": (0, 0, 0),
+                    "arm_r": (-30, 0, 0), "leg_r": (14, 0, 0), "leg_l": (4, 0, 0)},
+                   {"body": (70, 0, -90), "squash": 0.1, "spread": 0.04, "head": (-4, 0, 0), "shield": (-4, 0, 0),
+                    "arm_r": (-45, 0, 0), "leg_r": (12, 0, 0), "leg_l": (6, 0, 0)},
+                   {"body": (70, 0, -90), "squash": 0.07, "spread": 0.03, "head": (-6, 0, 0), "shield": (-3, 0, 0),
+                    "arm_r": (-48, 0, 0), "leg_r": (12, 0, 0), "leg_l": (6, 0, 0)}]
+            p = seq[i]
+            p["carry"] = True
+            out.append(p)
+    return out
+
+
+def elite_poses(anim: str, n: int) -> list[dict]:
+    """Horned spear knight: upright heavy walk with the cape lagging; telegraph draws the spear
+    back and up while the body coils; attack lunges the level spear to screen-right, then recovers."""
+    out = []
+    lag = 2 * math.pi / 6  # cape follows the body one walk frame late
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        s1, c1 = math.sin(t), math.cos(t)
+        if anim == "walk":
+            out.append({"body": (2 * s1, -6 * abs(s1), 1.5 * s1), "carry": True,
+                        "squash": 0.02 * (1 - abs(s1)),
+                        "leg_b": (6 * s1, 0, -14 * max(0.0, s1)), "leg_f": (6 * s1, 0, -14 * max(0.0, -s1)),
+                        "spear": (-2 * math.sin(t - 0.6), 0, 3 * math.sin(t - 0.6)),
+                        "head": (1.5 * math.sin(t - 0.8), 0, 0),
+                        "cape": (-4 * math.sin(t - lag), 0, 0)})
+        elif anim == "telegraph":  # spear drawn back and raised, body coils back, hold on the last
+            k = [0.4, 0.8, 1.0, 1.0][i]
+            out.append({"body": (-18 * k - 4 * (i == 3), 6 * k, 10 * k + 2 * (i == 3)), "carry": True,
+                        "squash": 0.08 * k + 0.02 * (i == 3), "spread": 0.03 * k,
+                        "spear": (38 * k, -30 * k, -70 * k), "head": (-5 * k, 0, 0),
+                        "cape": (6 * k, 0, 0), "leg_f": (5 * k, 0, 0), "leg_b": (-4 * k, 0, 0)})
+        elif anim == "attack":  # lunge: spear level and driven forward, body leans in; recover
+            seq = [(0.9, 0.7), (1.0, 1.15), (0.55, 0.45), (0.2, 0.15)]
+            k, r = seq[i]
+            out.append({"body": (70 * r, 0, -11 * r), "carry": True, "spread": 0.03 * r * (i < 2),
+                        "spear": (-88 * k, 120 * r + 10 * (i == 0), 40 * k), "head": (-3 * r, 0, 0),
+                        "cape": (12 * r, 0, 0), "leg_f": (-10 * r, 0, 0), "leg_b": (8 * r, 0, 0)})
+        elif anim == "hit":
+            out.append([{"body": (-22, 0, 10), "head": (10, 0, 0), "spear": (12, 0, 0), "cape": (8, 0, 0),
+                         "flash": 0.45, "squash": 0.08, "spread": 0.06, "carry": True},
+                        {"body": (-9, 0, 4), "head": (4, 0, 0), "spear": (5, 0, 0), "squash": 0.03,
+                         "carry": True}][i])
+        else:  # death: jolt, spear drops flat, knees buckle, armor slumps to the floor, settles
+            k = [0.0, 0.15, 0.35, 0.6, 0.85, 1.0, 1.0, 1.0][i]
+            out.append({"body": (-30 * k, 0, 4 * k), "carry": True,
+                        "squash": 0.42 * k + 0.04 * (i == 5) - 0.02 * (i == 6), "spread": 0.12 * k,
+                        "head": (14 * k + 8 * (i == 0), 0, 40 * k), "cape": (14 * k, 0, 0),
+                        "spear": (88 * k + 10 * (i == 0), 260 * k, 300 * k),
+                        "leg_b": (-12 * k, 0, 0), "leg_f": (12 * k, 0, 0), "flash": 0.35 * (i == 0)})
+    return out
+
+
+POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses, "runner": runner_poses,
+         "elite": elite_poses, "tank": tank_poses}
 
 
 def main(rig_path: str, out_dir: str) -> None:
@@ -455,9 +541,10 @@ def main(rig_path: str, out_dir: str) -> None:
     for anim, spec in rig["anim"]["clips"].items():
         pose_fn = POSES[rig["anim"].get("poses", name)]
         frames = [frame(body, layers, rig, p) for p in pose_fn(anim, spec["frames"])]
-        for k, (raw, scale, squash) in spec.get("redraw", {}).items():  # D-073 key frames redrawn by Codex
+        for k, (raw, scale, squash, *anchor) in spec.get("redraw", {}).items():  # D-073 redraws by Codex
             from fit_redraw import fit
-            frames[int(k)] = fit(raw, frames[int(k)], scale, rig["anim"]["ground"] + PAD + 1, squash)
+            floor = rig["anim"]["ground"] + PAD + 1
+            frames[int(k)] = fit(raw, frames[int(k)], scale, floor, squash, *anchor)
         for i, f in enumerate(frames):
             f.save(os.path.join(out_dir, f"{pre}_{name}_{anim}_{i:02d}.png"))
         sheet = Image.new("RGBA", (ref.width * len(frames), ref.height), (0, 0, 0, 0))

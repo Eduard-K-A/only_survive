@@ -8,6 +8,16 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Elite knight (D-078) and an end-of-biome Boss (D-079) added to the plan as proposals with starting values for approval
 
 ### Changed
+- All art images and animation poses are made with Codex image_gen; Figma image generation is retired (D-081)
+- Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
+
+### Added
+- Tank and Elite walk with real steps: a heavy stomp for the Tank, an upright war march for the Elite
+- Elites are now the horned spear knight (D-078): it stops, raises its spear for 0.6 s, then dashes in a straight line for 1.5x contact damage, with a 3 s cooldown; the elite aura is purple
+- Tank enemies are drawn with the approved animation set (move, hit, and a death where the golem crumbles into rubble)
+- Art: Elite knight animation set (walk, telegraph, attack, hit, death), approved (A-021, A-022)
+
+### Changed
 - Level-up offer size, low-HP warning ratio, death-clip slots and the off-screen spawn margin are tunable data instead of script constants; the XP colour is defined once
 - Docs: design doc §3.4 matches the non-blocking wave transition (D-021); D-043 reads "live enemy cap up to 150"
 
@@ -16,6 +26,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 
 ### Added
 - Runner enemies are drawn with the approved animation set (move, hit, death clip)
+- Tank animation set (walk as move, hit, death) in art_src/tank/anim, pending developer approval (A-019); not wired into the game yet
 - Chaser enemies are drawn with the approved animation set: move, hit and a death clip that
   plays where they fall, then fades (enemy types without frames stay graybox shapes).
 - Hero art in game: the approved animations (idle, run, attack, hit, death) replace the graybox circle, facing the move direction; hub idle in the Hub; a short lantern flare on each shot as stand-in VFX
@@ -37,6 +48,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 
 ### Added
 - Runner enemies are drawn with the approved animation set (move, hit, death clip)
+- Tank animation set (walk as move, hit, death) in art_src/tank/anim, pending developer approval (A-019); not wired into the game yet
 - Art direction locked: dark-fantasy ink art bible, approved style test, art and animation plan
 - Pulling down the notification shade on Android now pauses the run (the app polls window focus, since Godot reports only pause/resume); interruption tests and a phone test script
 - Accessibility: "Reduce flashing and shake" setting (no shake, hit-stop or squash, softer hit flash), text size 100/115/130%, enemy types and dropped-item rarities differ by shape (runner diamond, tank square; rare diamond, epic star), and a left-side joystick moves the pause button to the left

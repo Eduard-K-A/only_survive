@@ -3,11 +3,14 @@ extends Area2D
 ## One pooled enemy (roadmap 3.4). Steers straight at its target, flashes when hit and, as an
 ## elite, draws a pulsing aura. Damage rules live in EnemyStats / PlayerHealth; this node only
 ## moves and reports death to its spawner. Types with sprite frames play move/hit clips on their
-## own AnimatedSprite2D; the rest are drawn by EnemySpawner in one batch (7.2).
+## own AnimatedSprite2D; the rest are drawn by EnemySpawner in one batch (7.2). Types with a lunge
+## (the Elite knight, D-078) stop, raise the spear, then dash in a straight line.
 
 signal died(enemy: EnemyController)
 ## Every hit that lands, before the death check (damage numbers, 7.3).
 signal damaged(enemy: EnemyController, amount: float)
+
+enum Lunge { CHASE, WINDUP, DASH }
 
 const COLLISION_LAYER_ENEMY: int = 3
 const COLORS: Dictionary[StringName, Color] = {
@@ -22,13 +25,17 @@ const SHAPES: Dictionary[StringName, ShapeBatch.Shape] = {
 }
 const DEFAULT_COLOR: Color = Color(0.7, 0.7, 0.7)
 const FLASH_COLOR: Color = Color(1.0, 1.0, 1.0)
-const AURA_COLOR: Color = Color(1.0, 0.8, 0.2)
+const AURA_COLOR: Color = Color(0.6, 0.3, 1.0)  # elite purple (D-078, art bible accent)
 const AURA_WIDTH_PX: float = 6.0
 const AURA_PULSE_HZ: float = 2.0
 const AURA_PULSE_PX: float = 8.0
 const ANIM_MOVE: StringName = &"move"
 const ANIM_HIT: StringName = &"hit"
 const ANIM_DEATH: StringName = &"death"
+const ANIM_TELEGRAPH: StringName = &"telegraph"
+const ANIM_ATTACK: StringName = &"attack"
+## Clips drawn facing left; every other clip faces right.
+const LEFT_FACING_CLIPS: Array[StringName] = [ANIM_TELEGRAPH, ANIM_ATTACK]
 
 var stats: EnemyStats
 var hp: float = 0.0
@@ -38,6 +45,11 @@ var _flash_s: float = 0.0
 var _flash_left_s: float = 0.0
 var _aura_phase: float = 0.0
 var _sprite: AnimatedSprite2D = AnimatedSprite2D.new()
+var _left: bool = false
+var _lunge: Lunge = Lunge.CHASE
+var _lunge_left_s: float = 0.0
+var _lunge_cooldown_left_s: float = 0.0
+var _lunge_dir: Vector2 = Vector2.ZERO
 
 
 func _init() -> void:
@@ -58,6 +70,9 @@ func spawn(enemy_stats: EnemyStats, at: Vector2, hit_flash_s: float) -> void:
 	_flash_s = hit_flash_s
 	_flash_left_s = 0.0
 	_aura_phase = 0.0
+	_lunge = Lunge.CHASE
+	_lunge_left_s = 0.0
+	_lunge_cooldown_left_s = 0.0
 	_shape.radius = enemy_stats.radius_px
 	global_position = at
 	_sprite.visible = has_sprite()
@@ -65,14 +80,15 @@ func spawn(enemy_stats: EnemyStats, at: Vector2, hit_flash_s: float) -> void:
 		_sprite.sprite_frames = enemy_stats.sprite_frames
 		_sprite.offset = enemy_stats.sprite_offset_px
 		_sprite.scale = Vector2.ONE * enemy_stats.sprite_scale
+		_play(ANIM_MOVE)
 		_face(false)
-		_sprite.play(ANIM_MOVE)
 
 
 func step(delta: float, target: Vector2) -> void:
-	if has_sprite() and absf(target.x - global_position.x) > 1.0:
-		_face(target.x < global_position.x)  # the art faces right
-	global_position = global_position.move_toward(target, stats.speed * delta)
+	if not _step_lunge(delta, target):
+		if has_sprite() and absf(target.x - global_position.x) > 1.0:
+			_face(target.x < global_position.x)
+		global_position = global_position.move_toward(target, stats.speed * delta)
 	_flash_left_s = maxf(0.0, _flash_left_s - delta)
 	if stats.is_elite:
 		_aura_phase = fmod(_aura_phase + delta * AURA_PULSE_HZ, 1.0)
@@ -88,9 +104,54 @@ func take_damage(amount: float) -> bool:
 	if hp <= 0.0:
 		died.emit(self)
 		return true
-	if has_sprite():
-		_sprite.play(ANIM_HIT)
+	if has_sprite() and _lunge == Lunge.CHASE:  # a hit never cancels the lunge read
+		_play(ANIM_HIT)
 	return false
+
+
+## Contact damage right now: higher while dashing (D-078).
+func contact_damage() -> float:
+	if _lunge == Lunge.DASH:
+		return stats.contact_damage * stats.lunge_damage_multiplier
+	return stats.contact_damage
+
+
+func lunge_state() -> Lunge:
+	return _lunge
+
+
+## Runs the lunge; returns true while it owns the movement (wind-up and dash).
+func _step_lunge(delta: float, target: Vector2) -> bool:
+	if stats.lunge_range_px <= 0.0:
+		return false
+	match _lunge:
+		Lunge.CHASE:
+			_lunge_cooldown_left_s = maxf(0.0, _lunge_cooldown_left_s - delta)
+			var to_target: Vector2 = target - global_position
+			if _lunge_cooldown_left_s > 0.0 or to_target.length() > stats.lunge_range_px:
+				return false
+			_lunge = Lunge.WINDUP
+			_lunge_left_s = stats.lunge_windup_s
+			_lunge_dir = to_target.normalized()  # aimed at the start of the wind-up, then locked
+			if has_sprite():
+				_play(ANIM_TELEGRAPH)
+				_face(_lunge_dir.x < 0.0)
+		Lunge.WINDUP:
+			_lunge_left_s -= delta
+			if _lunge_left_s <= 0.0:
+				_lunge = Lunge.DASH
+				_lunge_left_s = stats.lunge_duration_s
+				if has_sprite():
+					_play(ANIM_ATTACK)
+		Lunge.DASH:
+			global_position += _lunge_dir * stats.lunge_speed * delta
+			_lunge_left_s -= delta
+			if _lunge_left_s <= 0.0:
+				_lunge = Lunge.CHASE
+				_lunge_cooldown_left_s = stats.lunge_cooldown_s
+				if has_sprite():
+					_play(ANIM_MOVE)
+	return true
 
 
 ## True when this enemy type has an animation set (drawn by its own sprite, not the batch).
@@ -100,7 +161,7 @@ func has_sprite() -> bool:
 
 ## Whether the sprite faces left (the corpse keeps the facing).
 func facing_left() -> bool:
-	return _sprite.flip_h
+	return _left
 
 
 ## Godot's flip_h mirrors the texture but not the offset, so mirror the offset too.
@@ -109,13 +170,22 @@ static func mirrored(offset_px: Vector2, left: bool) -> Vector2:
 
 
 func _face(left: bool) -> void:
-	_sprite.flip_h = left
-	_sprite.offset = mirrored(stats.sprite_offset_px, left)
+	_left = left
+	var art_left: bool = _sprite.animation in LEFT_FACING_CLIPS
+	var flip: bool = left != art_left
+	_sprite.flip_h = flip
+	_sprite.offset = mirrored(stats.sprite_offset_px, flip)
+
+
+## Plays a clip and keeps the facing (clips drawn facing left need the opposite flip).
+func _play(clip: StringName) -> void:
+	_sprite.play(clip)
+	_face(_left)
 
 
 func _on_sprite_finished() -> void:
 	if _sprite.animation == ANIM_HIT:
-		_sprite.play(ANIM_MOVE)
+		_play(ANIM_MOVE)
 
 
 ## Body colour this frame: towards white while the hit flash runs (roadmap 3.4); `flash` < 1

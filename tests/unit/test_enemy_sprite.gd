@@ -3,6 +3,8 @@ extends GdUnitTestSuite
 
 const CHASER: String = "res://resources/enemies/enemy_chaser.tres"
 const RUNNER: String = "res://resources/enemies/enemy_runner.tres"
+const TANK: String = "res://resources/enemies/enemy_tank.tres"
+const ELITE: String = "res://resources/enemies/enemy_elite.tres"
 
 
 func _stats(with_frames: bool) -> EnemyStats:
@@ -25,6 +27,72 @@ func test_chaser_has_every_clip() -> void:
 
 func test_runner_has_every_clip() -> void:
 	_assert_clips((load(RUNNER) as EnemyData).sprite_frames)
+
+
+func test_tank_has_every_clip() -> void:
+	_assert_clips((load(TANK) as EnemyData).sprite_frames)
+
+
+func test_elite_has_every_clip_and_the_lunge_clips() -> void:
+	var frames: SpriteFrames = (load(ELITE) as EnemyData).sprite_frames
+	_assert_clips(frames)
+	for clip: StringName in [EnemyController.ANIM_TELEGRAPH, EnemyController.ANIM_ATTACK]:
+		assert_bool(frames.has_animation(clip)).is_true()
+		assert_bool(frames.get_animation_loop(clip)).is_false()
+
+
+func _elite_stats() -> EnemyStats:
+	var rules: SpawnRules = SpawnRules.new(
+		load("res://resources/waves/wave_table.tres"),
+		load("res://resources/balance_config.tres"),
+		RandomNumberGenerator.new()
+	)
+	return rules.enemy_stats(load(ELITE) as EnemyData, 1, true)
+
+
+func test_elite_winds_up_then_dashes_straight_then_cools_down() -> void:
+	var enemy: EnemyController = auto_free(EnemyController.new())
+	add_child(enemy)
+	var s: EnemyStats = _elite_stats()
+	enemy.spawn(s, Vector2.ZERO, 0.08)
+	var target: Vector2 = Vector2(-200, 0)  # inside the 260 px range
+	enemy.step(0.016, target)
+	assert_int(enemy.lunge_state()).is_equal(EnemyController.Lunge.WINDUP)
+	assert_bool(enemy.facing_left()).is_true()
+	var is_sprite: Callable = func(n: Node) -> bool: return n is AnimatedSprite2D
+	var sprite: AnimatedSprite2D = enemy.get_children().filter(is_sprite)[0]
+	assert_str(sprite.animation).is_equal(EnemyController.ANIM_TELEGRAPH)
+	assert_bool(sprite.flip_h).is_false()  # the telegraph art already faces left
+	# Stands still through the wind-up; a hit does not cancel it.
+	enemy.take_damage(1.0)
+	var steps: int = 0
+	while enemy.lunge_state() == EnemyController.Lunge.WINDUP and steps < 100:
+		enemy.step(0.05, target)
+		steps += 1
+	assert_int(steps).is_between(12, 13)  # 0.6 s at 0.05 s, float rounding
+	assert_vector(enemy.global_position).is_equal(Vector2.ZERO)
+	assert_int(enemy.lunge_state()).is_equal(EnemyController.Lunge.DASH)
+	assert_float(enemy.contact_damage()).is_equal_approx(s.contact_damage * 1.5, 0.001)
+	# The dash is a straight line: moving the target does not steer it.
+	steps = 0
+	while enemy.lunge_state() == EnemyController.Lunge.DASH and steps < 100:
+		enemy.step(0.05, Vector2(0, 500))
+		steps += 1
+	assert_float(enemy.global_position.y).is_equal_approx(0.0, 0.001)
+	assert_float(enemy.global_position.x).is_less(-140.0)
+	assert_int(enemy.lunge_state()).is_equal(EnemyController.Lunge.CHASE)
+	assert_float(enemy.contact_damage()).is_equal_approx(s.contact_damage, 0.001)
+	# Cooldown: no new wind-up right away.
+	enemy.step(0.016, enemy.global_position + Vector2(-50, 0))
+	assert_int(enemy.lunge_state()).is_equal(EnemyController.Lunge.CHASE)
+
+
+func test_enemy_without_lunge_never_winds_up() -> void:
+	var enemy: EnemyController = auto_free(EnemyController.new())
+	add_child(enemy)
+	enemy.spawn(_stats(true), Vector2.ZERO, 0.08)
+	enemy.step(0.016, Vector2(-10, 0))
+	assert_int(enemy.lunge_state()).is_equal(EnemyController.Lunge.CHASE)
 
 
 func _assert_clips(frames: SpriteFrames) -> void:
