@@ -4,6 +4,10 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- All art images and animation poses are made with Codex image_gen; Figma image generation is retired (D-081)
+- Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
+
 ### Added
 - Tank enemies are drawn with the approved animation set (move, hit, and a death where the golem crumbles into rubble)
 
