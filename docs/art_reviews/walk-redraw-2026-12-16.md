@@ -40,4 +40,16 @@ both steps match (widths 979/977, 936/930); frame 04 re-toned to frame 03.
 - Reviewer round 2: PASS with notes (frame 01 shield slightly lighter/left; 02/05 differ 32 px
   in width; fist swing small, acceptable for a common enemy).
 
+Status: superseded by the golem pass below.
+
+## Tank golem pass (developer: "not stiff, more like an earth golem", references online)
+Heavy-walk principles from general animation guides (Animation Mentor, Tom Jones walk anatomy,
+Animation Apprentice heavy walk): motion led by the hips, weight shift as the main beat, flat
+planted foot with the body sinking, arms and head trailing (overlap, drag). Codex drew the whole
+cycle as one 3x2 sheet (`art_src/tank/redraw/walk/golem_sheet_raw.png`) so the body stays the same
+in every frame: rolling shoulders, side-to-side sway, torso twist, loose lagging arms, short steps.
+
+- Reviewer: PASS with notes (frame 01 shield slightly larger; down frames 01/04 differ 22 px at
+  source, about 2 px in game; fist swing snaps once per loop from 05 to 00).
+
 Status: pending developer approval.
