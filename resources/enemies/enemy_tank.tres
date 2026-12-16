@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/frames/tank_frames.tres" id="2_frames"]
 
 [resource]
 script = ExtResource("1_script")
@@ -14,3 +15,7 @@ coin_chance = 0.35
 diamond_chance = 0.01
 item_chance = 0.01
 radius_px = 44.0
+sprite_frames = ExtResource("2_frames")
+sprite_scale = 0.5
+sprite_offset_px = Vector2(-21.2, -23.1)
+death_fade_s = 0.5

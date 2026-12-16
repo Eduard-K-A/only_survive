@@ -441,6 +441,46 @@ def runner_poses(anim: str, n: int) -> list[dict]:
     return out
 
 
+def tank_poses(anim: str, n: int) -> list[dict]:
+    """Heavy golem stomp: body drops on each footfall, legs lift little, shield and gauntlet sway late."""
+    out = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        s1, c1 = math.sin(t), math.cos(t)
+        if anim == "walk":
+            lift = max(0.0, s1)  # near (right) leg lifts in the first half, far leg in the second
+            out.append({"body": (0, 0, 2 * s1), "carry": True,
+                        "squash": 0.05 * abs(c1) ** 3 - 0.015 * abs(s1), "spread": 0.025 * abs(c1) ** 3,
+                        "leg_r": (-6 * s1, 0, -14 * lift), "leg_l": (-6 * s1, 0, -14 * max(0.0, -s1)),
+                        "shield": (3 * math.sin(t - 1.05), 0, 0), "arm_r": (-5 * math.sin(t - 1.05), 0, 0),
+                        "head": (1.5 * math.sin(2 * t - 1.0), 0, 0)})
+        elif anim == "hit":
+            out.append([{"body": (-5, 0, 3), "head": (4, 0, 0), "shield": (-4, 0, 0), "arm_r": (6, 0, 0),
+                         "flash": 0.25, "squash": 0.1, "spread": 0.06, "carry": True},
+                        {"body": (-2, 0, 1), "head": (2, 0, 0), "arm_r": (3, 0, 0),
+                         "squash": 0.04, "spread": 0.02, "carry": True},
+                        {"body": (0, 0, 0), "squash": -0.015, "carry": True}][i])
+        else:  # death: jolt, sags, knees buckle, topples to its gauntlet side, slams, settles
+            seq = [{"body": (6, 0, 4), "head": (5, 0, 0), "shield": (-5, 0, 0), "arm_r": (8, 0, 0), "flash": 0.25},
+                   {"body": (4, 0, 2), "squash": 0.06, "head": (-4, 0, 0), "shield": (6, 0, 0), "arm_r": (-6, 0, 0)},
+                   {"body": (0, 0, -6), "squash": 0.14, "spread": 0.04, "head": (-8, 0, 0), "shield": (10, 0, 0),
+                    "arm_r": (-10, 0, 0), "leg_r": (6, 0, 0), "leg_l": (-6, 0, 0)},
+                   {"body": (20, 0, -30), "squash": 0.1, "head": (-10, 0, 0), "shield": (12, 0, 0),
+                    "arm_r": (-12, 0, 0), "leg_r": (12, 0, 0), "leg_l": (-4, 0, 0)},
+                   {"body": (45, 0, -58), "squash": 0.06, "head": (-8, 0, 0), "shield": (6, 0, 0),
+                    "arm_r": (-16, 0, 0), "leg_r": (16, 0, 0), "leg_l": (0, 0, 0)},
+                   {"body": (65, 0, -80), "squash": 0.04, "head": (-6, 0, 0), "shield": (0, 0, 0),
+                    "arm_r": (-30, 0, 0), "leg_r": (14, 0, 0), "leg_l": (4, 0, 0)},
+                   {"body": (70, 0, -90), "squash": 0.1, "spread": 0.04, "head": (-4, 0, 0), "shield": (-4, 0, 0),
+                    "arm_r": (-45, 0, 0), "leg_r": (12, 0, 0), "leg_l": (6, 0, 0)},
+                   {"body": (70, 0, -90), "squash": 0.07, "spread": 0.03, "head": (-6, 0, 0), "shield": (-3, 0, 0),
+                    "arm_r": (-48, 0, 0), "leg_r": (12, 0, 0), "leg_l": (6, 0, 0)}]
+            p = seq[i]
+            p["carry"] = True
+            out.append(p)
+    return out
+
+
 def elite_poses(anim: str, n: int) -> list[dict]:
     """Horned spear knight: upright heavy walk with the cape lagging; telegraph draws the spear
     back and up while the body coils; attack lunges the level spear to screen-right, then recovers."""
@@ -484,7 +524,7 @@ def elite_poses(anim: str, n: int) -> list[dict]:
 
 
 POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses, "runner": runner_poses,
-         "elite": elite_poses}
+         "elite": elite_poses, "tank": tank_poses}
 
 
 def main(rig_path: str, out_dir: str) -> None:
