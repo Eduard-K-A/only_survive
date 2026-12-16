@@ -356,45 +356,45 @@
     "fps": 8,
     "redraw": {
      "0": [
-      "art_src/tank/redraw/walk/walk_00d_tone.png",
-      1.243,
+      "art_src/tank/redraw/walk/walk_00g_tone.png",
+      1.283,
       0,
-      613.6,
+      638.8,
       740.0
      ],
      "1": [
-      "art_src/tank/redraw/walk/walk_01d_tone.png",
-      1.286,
+      "art_src/tank/redraw/walk/walk_01g_tone.png",
+      1.245,
       0,
-      629.1,
+      641.9,
       740.0
      ],
      "2": [
-      "art_src/tank/redraw/walk/walk_02d_tone.png",
-      1.051,
+      "art_src/tank/redraw/walk/walk_02f_tone.png",
+      1.275,
       0,
-      669.7,
+      632.0,
       740.0
      ],
      "3": [
-      "art_src/tank/redraw/walk/walk_03d_tone.png",
-      1.033,
+      "art_src/tank/redraw/walk/walk_03f_tone.png",
+      1.279,
       0,
-      652.2,
+      638.7,
       740.0
      ],
      "4": [
-      "art_src/tank/redraw/walk/walk_04d_tone.png",
-      1.014,
+      "art_src/tank/redraw/walk/walk_04f_tone.png",
+      1.237,
       0,
-      589.0,
+      641.7,
       740.0
      ],
      "5": [
-      "art_src/tank/redraw/walk/walk_05d_tone.png",
-      0.918,
+      "art_src/tank/redraw/walk/walk_05f_tone.png",
+      1.35,
       0,
-      683.2,
+      642.6,
       740.0
      ]
     }
