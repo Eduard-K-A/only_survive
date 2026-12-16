@@ -29,7 +29,7 @@ docs/PROJECT_HANDOFF.md is an archive. Do not load it unless asked.
 - Names: chr_hero_run_03.png, enm_tank_death_05.png, ico_upg_magnet.png, ui_btn_primary_pressed.png
 - Image prompts are always descriptive, detailed and accurate: follow the 8-part prompt rule in docs/plans/P1-art-and-animation.md §3 (D-070).
 - Log every asset in docs/asset_ledger.md with tool and model. Never prompt with or trace other games' assets or names.
-- Art first, code later (D-065): art and animation work touches only tools/art/, art_src/, assets/, docs/ and Figma. Wire a set into the game only after the developer approves it in chat. Every generated or assembled image is checked by the asset-inspector agent (D-072); every set passes the art-reviewer agent before the developer sees it.
+- Art first, code later (D-065): art and animation work touches only tools/art/, art_src/, assets/, docs/ and Figma. Wire a set into the game only after the developer approves it in chat. Every generated or assembled image is checked by the asset inspector on Codex, tools/art/inspect.sh (D-072, D-080); every set passes the art-reviewer agent before the developer sees it.
 
 ## Folder layout
 scenes/ scripts/{managers,player,enemies,combat,pickups,upgrades,ui}/

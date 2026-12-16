@@ -53,7 +53,8 @@ not run tests, lint, builds or any other command."
 5. The same stickman drives every animation pose.
 
 ## Checks (D-072, D-065)
-- **asset-inspector** (UI/UX + 2D design): after every generation and every assembly step. It
+- **asset inspector** (UI/UX + 2D design), run on Codex with `tools/art/inspect.sh` (D-080; prompt
+  in `tools/art/inspector.md`): after every generation and every assembly step. It
   checks the right character, part placement, design details, readability, cutout and AI faults.
   FIX items are fixed before the next step. For animations it checks every frame at full and
   in-game size: motion principles, timing, loops, registration, and seams revealed by motion.

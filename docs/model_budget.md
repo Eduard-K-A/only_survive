@@ -19,7 +19,7 @@ they do well. Model and effort per Claude agent: docs/agent_usage.md. Art rules:
    pushed branch, one session per set of files.
 3. **Needs image generation, a second model's opinion, or bulk text/test output?** -> Codex.
 4. **Everything else short** (one edit, a grep, a status) -> main session inline, no agent.
-5. Independent checks still apply to every pool: asset-inspector + art-reviewer for art (D-065,
+5. Independent checks still apply to every pool: asset inspector (Codex) + art-reviewer for art (D-065,
    D-072), lint + tests + code review for code, developer approval before wiring.
 
 ## 3. Claude main session (local)
@@ -27,7 +27,7 @@ they do well. Model and effort per Claude agent: docs/agent_usage.md. Art rules:
   results.
 - Owns: planning, approvals in chat, merging branches the developer accepts, live-device tests,
   final reports.
-- Subagents only per docs/agent_usage.md §2-3 (Sonnet for inspector/reviewer, Haiku for search).
+- Subagents only per docs/agent_usage.md §2-3 (Sonnet for the art-reviewer, Haiku for search; the inspector runs on Codex, D-080).
 - Reuses finished agents with SendMessage; never two agents on the same files.
 
 ## 4. Cloud sessions (bonus credits)
@@ -61,6 +61,7 @@ Command base: `codex exec -m gpt-6-sol -c model_reasoning_effort=low --skip-git-
 | Typing / lint / magic-number sweeps | One folder per run | Proposed diff on a branch |
 | Localization | Translate `localization/strings.csv`, keys untouched | New language columns for review |
 | Audits | balance_data.md vs .tres vs GDD; docs consistency | A report, no edits |
+| Asset inspection (D-072, D-080) | `tools/art/inspect.sh "<brief>" <images>`, read-only sandbox, prompt `tools/art/inspector.md` | A D-075 critique; FIX items fixed before the next step |
 
 Codex rules:
 - End every prompt with its scope limit (images: "Only generate and save the image. Do not run
@@ -76,7 +77,8 @@ Codex rules:
 | New animation set | Cloud session (rig pipeline) | Main session |
 | Hard pose / redraw | Codex image_gen | Figma generate_image |
 | New static art (icons, props, UI) | Codex image_gen | Figma generate_image |
-| Inspect / review art | Claude Sonnet agents (required) | - |
+| Inspect art | Codex (`tools/art/inspect.sh`, required) | - |
+| Review art sets | Claude Sonnet art-reviewer (required) | - |
 | Design / balance proposal | Cloud session | Main session |
 | Feature code | Cloud session (approved scope) | Main session |
 | Tests, lint sweeps | Codex | Cloud session |

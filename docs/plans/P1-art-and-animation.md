@@ -135,16 +135,16 @@ Reduce motion (7.4) will turn off trails, debris arcs, freezes and shake in Stag
 - Crowd preview: still + 10 s video of 150 animated enemies on each biome with HUD mock.
 
 ## 7. Review loop
-Brief → generate → **`asset-inspector`** → post-process / assemble → **`asset-inspector`** again → checks → **`art-reviewer`** (PASS / FIX / FAIL, max 3 fix
+Brief → generate → **asset inspector** → post-process / assemble → **asset inspector** again → checks → **`art-reviewer`** (PASS / FIX / FAIL, max 3 fix
 rounds) → developer ("approved: <set>").
 Rule (D-072): after every image generation and after every assembly (cutouts, rig pose, sheet,
-UI composition) the `asset-inspector` agent (UI/UX + 2D design) checks the result: right
+UI composition) the asset inspector (UI/UX + 2D design; on Codex via `tools/art/inspect.sh`, D-080) checks the result: right
 character, part placement, design details, readability, cutout quality, AI faults. Its FIX items
 are fixed before the next step.
 Rule (D-074), stickman first: every humanoid character starts as a plain stickman built by Claude in
 `tools/art/rigs/<name>.json` (joints, bone lengths, pivot of each part, draw order, base pose
 measured from the approved reference) and rendered as `<name>_stickman.png`, with an overlay on
-the reference. The asset-inspector checks proportions and joint placement against the
+the reference. The asset inspector checks proportions and joint placement against the
 reference before any part is generated. Parts are then generated and fitted to the stickman:
 each part is scaled to its bone length, its pivot pinned to its joint, rotated to the bone
 angle, coloured per the bible; the same stickman drives every animation pose.
