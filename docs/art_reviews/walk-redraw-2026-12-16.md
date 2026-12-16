@@ -1,0 +1,20 @@
+# Walk redraw: Tank and Elite (2026-12-16)
+
+Developer: the old walks looked static, "not walking but drifting". Both walk cycles (6 frames)
+were redrawn with Codex gpt-6-sol image_gen (D-081) as real stepping cycles: contact, down,
+passing, then the other leg. Raws in `art_src/<name>/redraw/walk/`.
+
+Fitting: tone-matched to the original walk value; torso anchored on a fixed canvas x
+(`fit_redraw.fit` gained `centre_x`); tank eyes recoloured to the approved green and its cracks
+matched to the hit clip; elite violet eye/gem restored and the attack's rim/value pass applied.
+Frames that broke the cycle were redrawn again from their mirror frame (tank 00, 04, 05; elite
+01, 05); the elite's second step was levelled by scale.
+
+- Inspector (Codex): FIX (planted foot, drift, loop seam, tone), addressed.
+- Reviewer round 1: FIX (uneven bob, tank 00 crouch, tank 05 kick, elite cape/spear boil).
+- Reviewer round 2: Tank PASS with notes; Elite FIX (bob 45 px uneven, fixed by scale to
+  517/528/431 | 517/521/434; frame 01 helmet turns a little more than 00, open as polish).
+- Notes for the game: check both against their move speed for foot skating. Re-export
+  `assets/enemies/{tank,elite}` after approval.
+
+Status: pending developer approval.

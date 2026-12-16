@@ -28,10 +28,18 @@ def key(img: Image.Image) -> Image.Image:
 
 
 def fit(
-    raw: str, ref: Image.Image, scale: float, floor: int, squash: float = 0.0, anchor_x: float | None = None
+    raw: str,
+    ref: Image.Image,
+    scale: float,
+    floor: int,
+    squash: float = 0.0,
+    anchor_x: float | None = None,
+    centre_x: float | None = None,
 ) -> Image.Image:
     """anchor_x: raw-image x placed at the centre of `ref`, so a chain of redraws drawn with one
-    camera keeps its positions; without it each figure is centred on its own width."""
+    camera keeps its positions; without it each figure is centred on its own width.
+    centre_x: canvas x for anchor_x instead of the centre of `ref`'s opaque box (a fixed point,
+    so a redrawn loop keeps its torso still)."""
     fig = key(Image.open(raw))
     box = fig.getbbox()
     fig = fig.crop(box)
@@ -40,7 +48,7 @@ def fit(
     x0, _, x1, _ = ref.getbbox()
     canvas = Image.new("RGBA", ref.size, (0, 0, 0, 0))
     sx = w / max(1, box[2] - box[0])
-    centre = (x0 + x1) / 2
+    centre = (x0 + x1) / 2 if centre_x is None else centre_x
     x = round(centre - w / 2) if anchor_x is None else round(centre - (anchor_x - box[0]) * sx)
     x = min(max(x, 12), ref.width - w - 12)  # keep a 12 px margin
     canvas.alpha_composite(fig, (x, floor - h))

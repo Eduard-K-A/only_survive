@@ -421,7 +421,51 @@
   "clips": {
    "walk": {
     "frames": 6,
-    "fps": 10
+    "fps": 10,
+    "redraw": {
+     "0": [
+      "art_src/elite/redraw/walk/walk_00_tone.png",
+      1.347,
+      0,
+      597.1,
+      852.0
+     ],
+     "1": [
+      "art_src/elite/redraw/walk/walk_01b_tone.png",
+      1.347,
+      0,
+      596.8,
+      852.0
+     ],
+     "2": [
+      "art_src/elite/redraw/walk/walk_02_tone.png",
+      1.347,
+      0,
+      592.8,
+      852.0
+     ],
+     "3": [
+      "art_src/elite/redraw/walk/walk_03_tone.png",
+      1.121,
+      0,
+      556.5,
+      852.0
+     ],
+     "4": [
+      "art_src/elite/redraw/walk/walk_04_tone.png",
+      1.121,
+      0,
+      555.3,
+      852.0
+     ],
+     "5": [
+      "art_src/elite/redraw/walk/walk_05b_tone.png",
+      1.347,
+      0,
+      593.1,
+      852.0
+     ]
+    }
    },
    "telegraph": {
     "frames": 4,
