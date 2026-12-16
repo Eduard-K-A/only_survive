@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 
 RIG = "tools/art/rigs/boss.json"
-CLIPS = {"idle": (4, 6), "walk": (6, 8), "telegraph_slam": (4, 7), "slam": (4, 12),
+CLIPS = {"idle": (4, 6), "walk": (6, 6), "telegraph_slam": (4, 7), "slam": (4, 12),
          "telegraph_charge": (3, 7), "charge": (4, 12), "phase_change": (6, 8), "hit": (2, 12),
          "death": (7, 10)}
 FIXED_CAMERA = {"death"}

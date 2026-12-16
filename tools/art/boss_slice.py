@@ -12,8 +12,9 @@ from PIL import Image
 
 MAGENTA = (255, 0, 255)
 TARGET_H = 1000  # upright figure height on the 1024 canvas (matches the reference)
-# clip: (cols, rows, upright frame used for the scale, or a scale borrowed from another clip)
-GRIDS = {"walk": (3, 2, 2), "charge": (2, 2, "walk"), "slam": (2, 2, 3),
+# clip: (cols, rows, upright frame used for the scale, a scale borrowed from another clip, or a
+# fixed scale: the heavy hunched walk has no upright frame, so it keeps the scale of its first sheet)
+GRIDS = {"walk": (3, 2, 2.128), "charge": (2, 2, "walk"), "slam": (2, 2, 3),
          "phase_change": (3, 2, 0), "death": (4, 2, 0)}
 DROP = {"death": [6]}  # near-identical prone frame (review round 2): the dead frame follows impact + settle
 
@@ -38,7 +39,8 @@ def main() -> None:
     scales: dict[str, float] = {}
     for clip, (cols, rows, up) in GRIDS.items():
         cs = cells(f"art_src/boss/redraw/{clip}_strip_raw.png", cols, rows)
-        scales[clip] = scales[up] if isinstance(up, str) else TARGET_H / height(cs[up])
+        scales[clip] = (scales[up] if isinstance(up, str) else up if isinstance(up, float)
+                        else TARGET_H / height(cs[up]))
         k = scales[clip]
         floor = max(int(np.nonzero(mask(np.asarray(c)).any(axis=1))[0].max()) for c in cs)
         cs = [c for i, c in enumerate(cs) if i not in DROP.get(clip, [])]

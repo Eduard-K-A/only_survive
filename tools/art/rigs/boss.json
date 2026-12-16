@@ -173,43 +173,43 @@
       },
       "walk": {
         "frames": 6,
-        "fps": 8,
+        "fps": 6,
         "redraw": {
           "0": [
             "art_src/boss/redraw/walk_00_raw.png",
             1.0,
             0,
-            896.8
+            927.8
           ],
           "1": [
             "art_src/boss/redraw/walk_01_raw.png",
             1.0,
             0,
-            893.0
+            919.0
           ],
           "2": [
             "art_src/boss/redraw/walk_02_raw.png",
             1.0,
             0,
-            897.5
+            926.6
           ],
           "3": [
             "art_src/boss/redraw/walk_03_raw.png",
             1.0,
             0,
-            890.5
+            927.3
           ],
           "4": [
             "art_src/boss/redraw/walk_04_raw.png",
             1.0,
             0,
-            887.2
+            924.7
           ],
           "5": [
             "art_src/boss/redraw/walk_05_raw.png",
             1.0,
             0,
-            898.1
+            936.9
           ]
         }
       },
@@ -305,19 +305,19 @@
             "art_src/boss/redraw/charge_00_raw.png",
             1.0,
             0,
-            1001.8
+            1001.9
           ],
           "1": [
             "art_src/boss/redraw/charge_01_raw.png",
             1.0,
             0,
-            960.7
+            960.5
           ],
           "2": [
             "art_src/boss/redraw/charge_02_raw.png",
             1.0,
             0,
-            996.8
+            996.7
           ],
           "3": [
             "art_src/boss/redraw/charge_03_raw.png",

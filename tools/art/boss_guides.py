@@ -31,13 +31,13 @@ def knee(hip: tuple, foot: tuple) -> tuple:
 
 
 # per frame: pelvis y, near foot, far foot, lean (deg, + = forward), arm swing (+ = near arm forward)
-WALK = [
-    (772, (600, 990), (425, 984), 4, -1),   # contact, near leg forward
-    (800, (560, 990), (408, 958), 6, -0.5),  # down: weight onto near leg, far heel lifts
-    (768, (515, 990), (522, 932), 4, 0),    # passing: far leg swings past, knee up
-    (772, (425, 984), (600, 990), 4, 1),    # contact, far leg forward
-    (800, (408, 958), (560, 990), 6, 0.5),  # down
-    (768, (522, 932), (515, 990), 4, 0),    # passing: near leg swings past
+WALK = [  # heavy, slow giant: short lift, deep sink on each footfall, forward slump
+    (780, (590, 990), (430, 986), 8, -0.6),   # contact, near leg forward, heel lands
+    (818, (560, 990), (415, 975), 11, -0.3),  # down: deep knee bend, whole body sinks
+    (782, (515, 990), (520, 960), 8, 0),      # passing: far foot just clears the floor
+    (780, (430, 986), (590, 990), 8, 0.6),    # contact, far leg forward
+    (818, (415, 975), (560, 990), 11, 0.3),   # down
+    (782, (520, 960), (515, 990), 8, 0),      # passing: near foot just clears the floor
 ]
 CHARGE = [
     (800, (690, 990), (350, 945), 22, -1),
