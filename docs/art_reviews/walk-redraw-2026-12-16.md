@@ -29,4 +29,4 @@ A pinned loop now trims canvas overflow instead of shifting (`fit_redraw`).
   drop 15-25 px); Tank FIX small: step widths differ (1402 vs 1258 px, reads as a slight
   lumber, accepted) and frame 01 edge clip (fixed by moving the pin 25 px left).
 
-Status: pending developer approval.
+Status: approved by the developer on 2026-12-16 ("approved: walks").
