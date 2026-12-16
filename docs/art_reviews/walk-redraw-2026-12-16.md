@@ -52,4 +52,4 @@ in every frame: rolling shoulders, side-to-side sway, torso twist, loose lagging
 - Reviewer: PASS with notes (frame 01 shield slightly larger; down frames 01/04 differ 22 px at
   source, about 2 px in game; fist swing snaps once per loop from 05 to 00).
 
-Status: pending developer approval.
+Status: approved by the developer on 2026-12-16 ("approved: tank walk").
