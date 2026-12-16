@@ -1,7 +1,8 @@
 class_name EnemyData
 extends Resource
-## One enemy archetype at wave 1 (balance_data.md "Enemies"). Elites are built from a base type
-## using the elite multipliers in BalanceConfig.
+## One enemy archetype at wave 1 (balance_data.md "Enemies"). The elite roll spawns the type
+## marked `is_elite_character` (D-078) with its own values; without one, elites are built from a
+## base type using the elite multipliers in BalanceConfig.
 
 @export var id: StringName = &""
 @export var name_key: String = ""
@@ -22,6 +23,21 @@ extends Resource
 ## After the death clip, the corpse fades out over this long.
 @export var death_fade_s: float = 0.3
 
+@export_group("Elite")
+## The character an elite roll spawns (D-078); it never appears in the normal wave mix.
+@export var is_elite_character: bool = false
+
+@export_group("Lunge")
+## Starts a lunge when the target is this close; 0 = no lunge (D-078).
+@export var lunge_range_px: float = 0.0
+## Stands still with the spear raised this long before dashing (telegraph clip).
+@export var lunge_windup_s: float = 0.6
+@export var lunge_speed: float = 420.0
+@export var lunge_duration_s: float = 0.35
+## Contact damage is multiplied by this while dashing.
+@export var lunge_damage_multiplier: float = 1.5
+@export var lunge_cooldown_s: float = 3.0
+
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
@@ -31,6 +47,10 @@ func validate() -> PackedStringArray:
 		errors.append("hp, speed, radius must be > 0 and contact_damage >= 0")
 	if sprite_scale <= 0.0 or death_fade_s < 0.0:
 		errors.append("sprite_scale must be > 0 and death_fade_s >= 0")
+	if lunge_range_px < 0.0 or lunge_windup_s < 0.0 or lunge_speed < 0.0:
+		errors.append("lunge range, wind-up and speed must be >= 0")
+	if lunge_duration_s < 0.0 or lunge_cooldown_s < 0.0 or lunge_damage_multiplier < 0.0:
+		errors.append("lunge duration, cooldown and damage multiplier must be >= 0")
 	if xp < 0:
 		errors.append("xp must be >= 0")
 	for chance: float in [coin_chance, diamond_chance, item_chance]:

@@ -40,7 +40,7 @@ func choose_enemy(wave: int, available: Dictionary[StringName, EnemyData]) -> St
 	var weights: Dictionary[StringName, float] = _table.mix(wave)
 	var total: float = 0.0
 	for id: StringName in weights:
-		if available.has(id):
+		if available.has(id) and not available[id].is_elite_character:
 			total += weights[id]
 	if total <= 0.0:
 		return &""
@@ -50,13 +50,21 @@ func choose_enemy(wave: int, available: Dictionary[StringName, EnemyData]) -> St
 	keys.sort_custom(func(a: StringName, b: StringName) -> bool: return String(a) < String(b))
 	var last: StringName = &""
 	for id: StringName in keys:
-		if not available.has(id) or weights[id] <= 0.0:
+		if not available.has(id) or available[id].is_elite_character or weights[id] <= 0.0:
 			continue
 		last = id
 		roll -= weights[id]
 		if roll < 0.0:
 			return id
 	return last
+
+
+## The elite character among `available` (D-078), or null to promote base types instead.
+static func elite_character(available: Dictionary[StringName, EnemyData]) -> EnemyData:
+	for id: StringName in available:
+		if available[id].is_elite_character:
+			return available[id]
+	return null
 
 
 func roll_elite(wave: int) -> bool:
@@ -89,10 +97,17 @@ func enemy_stats(data: EnemyData, wave: int, is_elite: bool) -> EnemyStats:
 	s.sprite_scale = data.sprite_scale
 	s.sprite_offset_px = data.sprite_offset_px
 	s.death_fade_s = data.death_fade_s
+	s.lunge_range_px = data.lunge_range_px
+	s.lunge_windup_s = data.lunge_windup_s
+	s.lunge_speed = data.lunge_speed
+	s.lunge_duration_s = data.lunge_duration_s
+	s.lunge_damage_multiplier = data.lunge_damage_multiplier
+	s.lunge_cooldown_s = data.lunge_cooldown_s
 	if is_elite:
-		s.hp *= _config.elite_hp_multiplier
-		s.contact_damage *= _config.elite_damage_multiplier
-		s.radius_px *= _config.elite_radius_multiplier
+		if not data.is_elite_character:  # a base type promoted to elite (no elite character)
+			s.hp *= _config.elite_hp_multiplier
+			s.contact_damage *= _config.elite_damage_multiplier
+			s.radius_px *= _config.elite_radius_multiplier
 		s.xp = _config.elite_xp
 		s.coin_chance = 1.0
 		s.coins_min = _config.elite_coins_min

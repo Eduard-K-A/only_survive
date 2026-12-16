@@ -15,7 +15,7 @@ func _rng(seed_value: int) -> RandomNumberGenerator:
 
 func before_test() -> void:
 	_enemies.clear()
-	for id: String in ["chaser", "runner", "tank"]:
+	for id: String in ["chaser", "runner", "tank", "elite"]:
 		_enemies[StringName(id)] = load("res://resources/enemies/enemy_%s.tres" % id)
 	_rules = SpawnRules.new(_table, _config, _rng(7))
 
@@ -97,3 +97,20 @@ func test_elite_stats() -> void:
 	assert_float(s.coin_chance).is_equal(1.0)
 	assert_int(s.coins_min).is_equal(3)
 	assert_int(s.coins_max).is_equal(5)
+
+
+func test_elite_character_keeps_its_own_values() -> void:
+	var knight: EnemyData = SpawnRules.elite_character(_enemies)
+	assert_str(String(knight.id)).is_equal("elite")
+	var s: EnemyStats = _rules.enemy_stats(knight, 1, true)
+	assert_float(s.hp).is_equal_approx(120.0, 0.001)
+	assert_float(s.contact_damage).is_equal_approx(12.0, 0.001)
+	assert_float(s.radius_px).is_equal(36.0)
+	assert_float(s.lunge_range_px).is_equal(260.0)
+	assert_int(s.xp).is_equal(15)
+	assert_int(s.coins_min).is_equal(3)
+
+
+func test_elite_character_never_in_the_normal_mix() -> void:
+	for i: int in 500:
+		assert_str(String(_rules.choose_enemy(10, _enemies))).is_not_equal("elite")
