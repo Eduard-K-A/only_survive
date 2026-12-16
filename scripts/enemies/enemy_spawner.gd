@@ -125,7 +125,12 @@ func _queue_spawn(wave: int, target: Vector2, view_half: Vector2, arena: Rect2) 
 	if id == &"":
 		return
 	var elite: bool = _rules.roll_elite(wave)
-	var s: EnemyStats = _rules.enemy_stats(_enemies[id], wave, elite)
+	var data: EnemyData = _enemies[id]
+	if elite:
+		var knight: EnemyData = SpawnRules.elite_character(_enemies)
+		if knight != null:
+			data = knight
+	var s: EnemyStats = _rules.enemy_stats(data, wave, elite)
 	var at: Vector2 = _rules.spawn_position(target, view_half).clamp(arena.position, arena.end)
 	if elite:
 		_telegraphs.append({"at": at, "left": _config.elite_telegraph_s, "stats": s})

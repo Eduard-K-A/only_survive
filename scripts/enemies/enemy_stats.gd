@@ -17,6 +17,12 @@ var sprite_frames: SpriteFrames
 var sprite_scale: float = 0.5
 var sprite_offset_px: Vector2 = Vector2.ZERO
 var death_fade_s: float = 0.0
+var lunge_range_px: float = 0.0
+var lunge_windup_s: float = 0.0
+var lunge_speed: float = 0.0
+var lunge_duration_s: float = 0.0
+var lunge_damage_multiplier: float = 1.0
+var lunge_cooldown_s: float = 0.0
 ## Elites drop a guaranteed coin amount in this range (0..0 for normal enemies).
 var coins_min: int = 0
 var coins_max: int = 0

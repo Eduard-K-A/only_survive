@@ -119,7 +119,7 @@ func contact_damage() -> float:
 	for area: Area2D in _hurtbox.get_overlapping_areas():
 		var enemy: EnemyController = area as EnemyController
 		if enemy != null and enemy.hp > 0.0:
-			best = maxf(best, enemy.stats.contact_damage)
+			best = maxf(best, enemy.contact_damage())
 	return best
 
 
