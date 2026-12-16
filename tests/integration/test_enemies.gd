@@ -105,3 +105,32 @@ func test_hero_death_shows_results() -> void:
 	for i: int in 61:  # 1.0 s exit delay
 		run._physics_process(STEP)
 	assert_int(GameFlow.current_screen).is_equal(GameFlow.Screen.RESULTS)
+
+
+func test_boss_wave_holds_until_the_boss_dies() -> void:
+	var run: Run = _run()
+	Debug.god_mode = true
+	run.spawner.on_wave_started(5)
+	assert_bool(run.spawner.boss_active()).is_true()
+	for i: int in 120:  # 1.5 s warning circle
+		run._physics_process(STEP)
+	var boss: EnemyController = run.spawner.boss
+	assert_object(boss).is_not_null()
+	assert_bool(run.hud.has_boss()).is_true()
+	boss.take_damage(boss.hp)
+	for i: int in 30:  # the kill's hit-stop skips a few frames
+		run._physics_process(STEP)
+	assert_object(run.spawner.boss).is_null()
+	assert_bool(run.spawner.boss_active()).is_false()
+	assert_bool(run.hud.has_boss()).is_false()
+	Debug.god_mode = false
+
+
+func test_boss_slam_hits_the_hero_inside_the_ring() -> void:
+	var run: Run = _run()
+	var hero: Vector2 = run.player.global_position
+	var hp: int = run.health.hp
+	run._on_boss_slam(hero + Vector2(500, 0), 220.0, 30.0)
+	assert_int(run.health.hp).is_equal(hp)
+	run._on_boss_slam(hero + Vector2(100, 0), 220.0, 30.0)
+	assert_int(run.health.hp).is_less(hp)

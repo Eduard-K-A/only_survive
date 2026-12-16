@@ -4,11 +4,14 @@ extends Area2D
 ## elite, draws a pulsing aura. Damage rules live in EnemyStats / PlayerHealth; this node only
 ## moves and reports death to its spawner. Types with sprite frames play move/hit clips on their
 ## own AnimatedSprite2D; the rest are drawn by EnemySpawner in one batch (7.2). Types with a lunge
-## (the Elite knight, D-078) stop, raise the spear, then dash in a straight line.
+## (the Elite knight, D-078) stop, raise the spear, then dash in a straight line. The Boss
+## (D-079) runs its BossBrain instead: telegraphed chain slam, horn charge and a phase-two roar.
 
 signal died(enemy: EnemyController)
 ## Every hit that lands, before the death check (damage numbers, 7.3).
 signal damaged(enemy: EnemyController, amount: float)
+## The Boss's chain lands (D-079): everything within radius_px of `at` takes `damage`.
+signal slammed(at: Vector2, radius_px: float, damage: float)
 
 enum Lunge { CHASE, WINDUP, DASH }
 
@@ -34,11 +37,22 @@ const ANIM_HIT: StringName = &"hit"
 const ANIM_DEATH: StringName = &"death"
 const ANIM_TELEGRAPH: StringName = &"telegraph"
 const ANIM_ATTACK: StringName = &"attack"
+## Boss clip per BossBrain state (D-079); the Boss art faces right in every clip.
+const BOSS_CLIPS: Dictionary[BossBrain.State, StringName] = {
+	BossBrain.State.CHASE: &"move",
+	BossBrain.State.SLAM_WINDUP: &"telegraph_slam",
+	BossBrain.State.SLAM: &"slam",
+	BossBrain.State.CHARGE_WINDUP: &"telegraph_charge",
+	BossBrain.State.CHARGE: &"charge",
+	BossBrain.State.ROAR: &"phase_change",
+}
 ## Clips drawn facing left; every other clip faces right.
 const LEFT_FACING_CLIPS: Array[StringName] = [ANIM_TELEGRAPH, ANIM_ATTACK]
 
 var stats: EnemyStats
 var hp: float = 0.0
+## Set only while this enemy is the Boss.
+var brain: BossBrain
 
 var _shape: CircleShape2D = CircleShape2D.new()
 var _flash_s: float = 0.0
@@ -74,18 +88,27 @@ func spawn(enemy_stats: EnemyStats, at: Vector2, hit_flash_s: float) -> void:
 	_lunge_left_s = 0.0
 	_lunge_cooldown_left_s = 0.0
 	_shape.radius = enemy_stats.radius_px
+	brain = null
+	if enemy_stats.boss != null:
+		brain = BossBrain.new(enemy_stats.boss)
+		brain.slammed.connect(
+			func(at: Vector2, radius: float) -> void: slammed.emit(at, radius, stats.slam_damage)
+		)
 	global_position = at
 	_sprite.visible = has_sprite()
 	if has_sprite():
 		_sprite.sprite_frames = enemy_stats.sprite_frames
 		_sprite.offset = enemy_stats.sprite_offset_px
 		_sprite.scale = Vector2.ONE * enemy_stats.sprite_scale
+		_sprite.speed_scale = 1.0
 		_play(ANIM_MOVE)
 		_face(false)
 
 
 func step(delta: float, target: Vector2) -> void:
-	if not _step_lunge(delta, target):
+	if brain != null:
+		_step_boss(delta, target)
+	elif not _step_lunge(delta, target):
 		if has_sprite() and absf(target.x - global_position.x) > 1.0:
 			_face(target.x < global_position.x)
 		global_position = global_position.move_toward(target, stats.speed * delta)
@@ -104,7 +127,8 @@ func take_damage(amount: float) -> bool:
 	if hp <= 0.0:
 		died.emit(self)
 		return true
-	if has_sprite() and _lunge == Lunge.CHASE:  # a hit never cancels the lunge read
+	var busy: bool = _lunge != Lunge.CHASE or (brain != null and brain.is_attacking())
+	if has_sprite() and not busy:  # a hit never cancels an attack read
 		_play(ANIM_HIT)
 	return false
 
@@ -113,11 +137,36 @@ func take_damage(amount: float) -> bool:
 func contact_damage() -> float:
 	if _lunge == Lunge.DASH:
 		return stats.contact_damage * stats.lunge_damage_multiplier
+	if brain != null and brain.state == BossBrain.State.CHARGE:
+		return stats.contact_damage * stats.boss.charge_damage_multiplier
 	return stats.contact_damage
 
 
 func lunge_state() -> Lunge:
 	return _lunge
+
+
+func _step_boss(delta: float, target: Vector2) -> void:
+	var before: BossBrain.State = brain.state
+	var move: Vector2 = brain.step(
+		delta, global_position, target, hp / maxf(1.0, stats.hp), stats.speed
+	)
+	global_position += move
+	if not has_sprite():
+		return
+	if brain.state != before:
+		_play(BOSS_CLIPS[brain.state])
+	match brain.state:
+		BossBrain.State.CHASE:
+			if absf(move.x) > 0.01:
+				_face(move.x < 0.0)
+		BossBrain.State.SLAM_WINDUP:
+			_face(brain.aim.x < global_position.x)
+		BossBrain.State.CHARGE_WINDUP, BossBrain.State.CHARGE:
+			_face(brain.aim.x < 0.0)
+	var walking: bool = _sprite.animation == ANIM_MOVE
+	var pace: float = stats.boss.phase_two_speed_multiplier if brain.phase_two else 1.0
+	_sprite.speed_scale = stats.boss.walk_anim_speed * pace if walking else 1.0
 
 
 ## Runs the lunge; returns true while it owns the movement (wind-up and dash).

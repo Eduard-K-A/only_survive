@@ -112,3 +112,15 @@ func test_ticks_before_start_do_nothing() -> void:
 	_run.tick(10.0)
 	assert_int(_run.state).is_equal(S.IDLE)
 	assert_int(_run.wave).is_equal(0)
+
+
+func test_hold_keeps_the_wave_open_until_released() -> void:
+	_run.start()
+	_run.hold_wave = true
+	_advance(50.0)
+	assert_int(_run.state).is_equal(S.WAVE_ACTIVE)
+	assert_float(_run.wave_time_left_s()).is_equal(0.0)
+	_run.hold_wave = false
+	_advance(STEP)
+	assert_int(_run.state).is_equal(S.WAVE_TRANSITION)
+	assert_array(_events).is_equal(["start 1", "done 1"])

@@ -17,6 +17,10 @@ var sprite_frames: SpriteFrames
 var sprite_scale: float = 0.5
 var sprite_offset_px: Vector2 = Vector2.ZERO
 var death_fade_s: float = 0.0
+## The Boss's rules (D-079), or null.
+var boss: BossData
+## Slam damage scaled to the wave (Boss only).
+var slam_damage: float = 0.0
 var lunge_range_px: float = 0.0
 var lunge_windup_s: float = 0.0
 var lunge_speed: float = 0.0

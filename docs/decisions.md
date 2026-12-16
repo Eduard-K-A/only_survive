@@ -126,3 +126,13 @@ docs/model_budget.md. Codex is no longer limited to images: it also does cross-m
 sweeps, translations and audits, but never commits. Cloud sessions take self-contained tasks that
 end in a branch or PR. Supersedes the "Codex only for images" line of D-069. Developer request
 2026-12-15.
+
+## D-079 The Boss opens every fifth wave (Locked, 2026-12-16)
+The Bone Warlord (`resources/enemies/enemy_boss.tres`, rules in `BossData`) is announced by a red
+circle at the start of waves 5, 10, 15 and so on. While it is alive, normal spawning runs at half
+rate and the wave does not end: its timer stops at 0:00 until the Boss dies. It has two
+telegraphed attacks sharing one cooldown: a chain slam on a close target (landing ring, then an
+area hit) and a horn charge on a mid-range target (ground arrow, then a straight dash for 1.5x
+contact damage). Both lock their aim when the wind-up starts. At half HP it roars once and enters
+phase two: faster, with shorter cooldowns. A Boss bar with its name shows under the HUD strip.
+It never appears in the wave mix or as an elite. Developer approved the design in chat.

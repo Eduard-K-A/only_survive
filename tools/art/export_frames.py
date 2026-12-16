@@ -15,7 +15,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-LOOPING = {"idle", "run", "hub_idle", "move"}
+LOOPING = {"idle", "run", "hub_idle", "move", "charge"}
 MARGIN = 4
 
 

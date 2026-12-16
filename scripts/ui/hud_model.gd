@@ -17,6 +17,13 @@ var xp: int = 0
 var xp_required: int = 1
 var coins: int = 0
 var diamonds: int = 0
+## Boss HP share 0..1, or below 0 when no Boss is alive (D-079).
+var boss_ratio: float = -1.0
+var boss_name_key: String = ""
+
+
+func has_boss() -> bool:
+	return boss_ratio >= 0.0
 
 
 func hp_ratio() -> float:
