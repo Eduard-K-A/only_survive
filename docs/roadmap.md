@@ -192,7 +192,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 1.4 | Chaser and Runner designs (silhouette-distinct) | Dev |
 | 1.5 | Slice set: hero idle and run, Chaser and Runner move/hit/death, XP gem, coin, Jungle A ground and 4 props, HP/XP bars, joystick, one upgrade card | Dev |
 | 1.6 | Krita export preset and naming check script (`tools/check_assets.gd`, or a Python lint for names and sizes) | Claude |
-| 1.7 | `test_density.tscn`: 100+ animated enemies on Jungle A | Claude |
+| 1.7 ⚑ (scene built; device gate pending) | `test_density.tscn`: 100+ animated enemies on Jungle A | Claude |
 | 1.8 | Elite knight (D-078): animation set (walk, telegraph, attack, hit, death), then lunge behaviour after the values are approved | Claude (art), Dev approves |
 | 1.9 | Boss (D-079): design sheet and animation set (idle, walk, 2 telegraphs, slam, phase change, death), then boss wave, attacks and HUD bar after the values are approved | Claude (art), Dev approves |
 
@@ -490,6 +490,7 @@ Follow workflow §13: watch vitals daily; halt the rollout on spikes; hotfix fro
 
 | Date | Phase | Result | Evidence | Follow-ups |
 |---|---|---|---|---|
+| 2026-12-17 | P1 (partial) | **Pass with follow-ups:** developer tested the Boss and Tank on the Android emulator and reported all good for now | Developer confirmation in chat; Boss rules merged in #22 | Real phone check remains pending; Speedster (#2), Haunted Forest kit and density scene 1.7 device gate remain |
 | 2026-12-15 | P1 | Hero, Chaser and Runner animation sets in the game; developer checked them on the Android emulator: good | #4, #5, #7, #8 | Tank, Elite, Boss; Speedster after GDD (#2); Haunted Forest kit; density scene 1.7 |
 | 2026-12-14 | P2 | Android-first (D-063): Gradle debug APK (min 26, target 36) runs on the Pixel_10a emulator with zero errors; iOS 2.9 deferred | `make apk`, commit ad686dd | Real Android phone for the 2.8 gate |
 | 2026-12-13 | P2 → P3 | **Deviation (approved by dev):** P3/P4 logic started while the P2 exit gate (device builds 2.8/2.9) is pending; no Mac access this week. All logic is unit-tested in CI | 108 tests green | Device builds before any P3 ⚑ checkpoint |
