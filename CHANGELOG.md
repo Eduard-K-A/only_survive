@@ -15,6 +15,8 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Tank and Elite walk with real steps: a heavy stomp for the Tank, an upright war march for the Elite
 - Elites are now the horned spear knight (D-078): it stops, raises its spear for 0.6 s, then dashes in a straight line for 1.5x contact damage, with a 3 s cooldown; the elite aura is purple
 - Tank enemies are drawn with the approved animation set (move, hit, and a death where the golem crumbles into rubble)
+- Art: Boss animation set drawn with Codex: idle, stepping walk, chain-slam and charge telegraphs and attacks, phase change, hit and death (A-024)
+- Art: Boss design reference redrawn with Codex: chain in the skeletal claw, hard-edged core (A-023)
 - Art: Elite knight animation set (walk, telegraph, attack, hit, death), approved (A-021, A-022)
 
 ### Changed

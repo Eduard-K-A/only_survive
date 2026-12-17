@@ -523,8 +523,14 @@ def elite_poses(anim: str, n: int) -> list[dict]:
     return out
 
 
+def boss_poses(anim: str, n: int) -> list[dict]:
+    """Corrupted warlord: every frame is a Codex redraw (rig 'redraw' entries), so the rig frame is
+    only the registration canvas (figure centre and floor line) the redraw is fitted onto."""
+    return [{} for _ in range(n)]
+
+
 POSES = {"hero": hero_poses, "speedster": speedster_poses, "chaser": chaser_poses, "runner": runner_poses,
-         "elite": elite_poses, "tank": tank_poses}
+         "elite": elite_poses, "tank": tank_poses, "boss": boss_poses}
 
 
 def main(rig_path: str, out_dir: str) -> None:
