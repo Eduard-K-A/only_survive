@@ -15,7 +15,7 @@ func _rng(seed_value: int) -> RandomNumberGenerator:
 
 func before_test() -> void:
 	_enemies.clear()
-	for id: String in ["chaser", "runner", "tank", "elite"]:
+	for id: String in ["chaser", "runner", "tank", "elite", "boss"]:
 		_enemies[StringName(id)] = load("res://resources/enemies/enemy_%s.tres" % id)
 	_rules = SpawnRules.new(_table, _config, _rng(7))
 
@@ -114,3 +114,27 @@ func test_elite_character_keeps_its_own_values() -> void:
 func test_elite_character_never_in_the_normal_mix() -> void:
 	for i: int in 500:
 		assert_str(String(_rules.choose_enemy(10, _enemies))).is_not_equal("elite")
+
+
+func test_boss_opens_every_fifth_wave() -> void:
+	var boss: EnemyData = SpawnRules.boss(_enemies)
+	assert_str(String(boss.id)).is_equal("boss")
+	var waves: Array[int] = []
+	for wave: int in range(1, 16):
+		if SpawnRules.boss_wave(boss, wave):
+			waves.append(wave)
+	assert_array(waves).is_equal([5, 10, 15])
+	assert_bool(SpawnRules.boss_wave(null, 5)).is_false()
+
+
+func test_boss_never_in_the_normal_mix() -> void:
+	for i: int in 500:
+		assert_str(String(_rules.choose_enemy(12, _enemies))).is_not_equal("boss")
+
+
+func test_boss_stats_at_wave_five() -> void:
+	var s: EnemyStats = _rules.enemy_stats(_enemies[&"boss"], 5, false)
+	assert_float(s.hp).is_equal_approx(1500.0, 5.0)
+	assert_float(s.contact_damage).is_equal_approx(20.0, 0.5)
+	assert_float(s.slam_damage).is_equal_approx(35.0, 1.0)
+	assert_object(s.boss).is_not_null()

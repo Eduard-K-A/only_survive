@@ -168,6 +168,20 @@ If fewer than 3 eligible upgrades remain, the fallback card is **"Patch Up": hea
 Cost: `cost(level) = round_to_5(20 × (1 + level)^1.6)`. Level here is the current level, so the first purchase costs 20 and the second 60. **[C]** for base 20 and exponent 1.6.
 Target: first purchase after 2–3 runs (workflow §9.1).
 
+## Boss (`EnemyData` + `BossData`, `enemy_boss.tres`), D-079
+| Value | Wave 1 base | At wave 5 | Why |
+|---|---|---|---|
+| HP | 1015 | ~1500 | about a minute of focused fire with a wave-5 build |
+| Speed | 60 px/s (x1.25 in phase two) | | slower than every other enemy: the threat is the attacks |
+| Contact damage | 15 | ~20 | |
+| Slam | 27 dmg, 220 px ring, 1.0 s wind-up, used within 280 px | ~35 dmg | one slam ~ a third of starting HP; the wind-up is long enough to walk out |
+| Charge | 0.8 s wind-up, 500 px/s for 0.7 s (350 px), used within 700 px | 1.5x contact | punishes standing in line with it |
+| Shared cooldown | 2.5 s (x0.75 in phase two) | | |
+| Phase two | at 50 % HP, 1.0 s roar | | |
+| Spawn | every 5th wave, 1.5 s warning; normal spawns x0.5 while alive | | |
+| Drops | 150 XP, coins, 50 % diamond, guaranteed item | | the milestone reward (GDD P1 table) |
+| Walk clip speed | 0.3 | | one drawn step covers ~125 px; keeps the feet from sliding at 60 px/s |
+
 ## Rewards (`RewardTable`)
 
 | Reward | Value | Source |

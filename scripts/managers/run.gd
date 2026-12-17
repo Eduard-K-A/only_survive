@@ -112,6 +112,7 @@ func _ready() -> void:
 	add_child(spawner)
 	spawner.killed.connect(_on_enemy_killed)
 	spawner.hit.connect(damage_numbers.add)
+	spawner.slammed.connect(_on_boss_slam)
 	spawner.hit_squash = 0.0 if reduced_motion else FEEL.squash_amount
 	spawner.flash_strength = FEEL.reduced_flash_strength if reduced_motion else 1.0
 	var numbers_view: DamageNumberView = DamageNumberView.new()
@@ -183,6 +184,7 @@ func _physics_process(delta: float) -> void:
 	camera.offset = shake.tick(delta)
 	if hit_stop.tick(delta):
 		return
+	machine.hold_wave = spawner.boss_active()
 	machine.tick(delta)
 	_fill_hud()
 	var frozen: bool = machine.is_simulation_frozen()
@@ -274,6 +276,9 @@ func _fill_hud() -> void:
 	hud.xp_required = progress.xp_required()
 	hud.coins = Economy.wallet.coins
 	hud.diamonds = Economy.wallet.diamonds
+	var boss: EnemyController = spawner.boss
+	hud.boss_ratio = boss.hp / maxf(1.0, boss.stats.hp) if boss != null else -1.0
+	hud.boss_name_key = catalog.enemies[boss.stats.id].name_key if boss != null else ""
 
 
 ## Final or current numbers of this run (pause menu now, Results in 4.5).
@@ -309,7 +314,7 @@ func _on_run_exit_confirmed(choice: PauseModel.View) -> void:
 
 
 func _on_wave_started(wave: int) -> void:
-	spawner.on_wave_started()
+	spawner.on_wave_started(wave)
 	banner.on_wave_started(wave)
 	biome_view.on_wave_started(wave, rng.seed, player.global_position)
 	EventBus.wave_started.emit(wave, biomes.biome_for_wave(wave).id, biomes.variant_for_wave(wave))
@@ -359,7 +364,7 @@ func _on_item_dropped(item_id: StringName, rarity: int) -> void:
 
 
 func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
-	if enemy.is_elite and not reduced_motion:
+	if (enemy.is_elite or enemy.boss != null) and not reduced_motion:
 		hit_stop.request(FEEL.hitstop_s)
 		shake.add(FEEL.shake_elite_kill)
 	var drop: DropRoller.Drop = drops.roll_enemy(enemy)
@@ -369,6 +374,15 @@ func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
 	Economy.add_diamonds(drop.diamonds)
 	if drop.item_id != &"":
 		pickups.drop_item(drop.item_id, drop.item_rarity, at)
+
+
+## The Boss's chain lands (D-079): hits the hero if the ring reaches the body.
+func _on_boss_slam(at: Vector2, radius_px: float, damage: float) -> void:
+	if not reduced_motion:
+		shake.add(FEEL.shake_elite_kill)
+	if Debug.god_mode or at.distance_to(player.global_position) > radius_px + player.body_radius:
+		return
+	health.take_hit(damage)
 
 
 ## Debug cheat: fills the current level as if XP were collected.

@@ -2,14 +2,23 @@ class_name EnemySpawner
 extends Node2D
 ## Spawns, moves and recycles enemies (roadmap 3.4 and the 3.5 node). Every decision comes from
 ## SpawnRules (seeded, tested); elites first show a warning circle for elite_telegraph_s.
+## Every Nth wave opens with the Boss (D-079): it is announced by a red circle, slows normal
+## spawning while alive, and its slam ring and charge arrow are drawn on the ground.
 
 ## For drops: the dead enemy's stats and where it died.
 signal killed(stats: EnemyStats, at: Vector2)
 ## A hit landed: enemy instance id, where, how much (damage numbers, 7.3).
 signal hit(key: int, at: Vector2, amount: float)
+## The Boss's chain lands (D-079).
+signal slammed(at: Vector2, radius_px: float, damage: float)
 
 const TELEGRAPH_COLOR: Color = Color(1.0, 0.8, 0.2, 0.6)
 const TELEGRAPH_WIDTH_PX: float = 6.0
+## Boss warnings use the boss accent (art bible: crimson), filled faintly so the area reads.
+const BOSS_WARN_COLOR: Color = Color(0.85, 0.26, 0.26, 0.8)
+const BOSS_WARN_FILL: Color = Color(0.85, 0.26, 0.26, 0.18)
+const BOSS_ARROW_WIDTH_PX: float = 10.0
+const BOSS_ARROW_HEAD_PX: float = 60.0
 
 var live: Array[EnemyController] = []
 var kills: int = 0
@@ -19,6 +28,8 @@ var spawn_time_scale: float = 1.0
 var hit_squash: float = 0.0
 ## How far the hit flash goes towards white (Reduced motion lowers it, 7.4).
 var flash_strength: float = 1.0
+## The live Boss, or null.
+var boss: EnemyController
 
 var _rules: SpawnRules
 var _config: BalanceConfig
@@ -30,6 +41,9 @@ var _corpses: Pool
 var _telegraphs: Array[Dictionary] = []
 ## All enemies and elite auras in one draw call (roadmap 7.2).
 var _batch: ShapeBatch
+var _boss_data: EnemyData
+## The Boss still has to be announced this wave.
+var _boss_due: bool = false
 
 
 func setup(
@@ -41,6 +55,7 @@ func setup(
 	_rules = SpawnRules.new(table, config, rng)
 	_config = config
 	_enemies = enemies
+	_boss_data = SpawnRules.boss(enemies)
 	_pool = Pool.new()
 	add_child(_pool)
 	_pool.setup(_make_enemy, table.live_cap_max)
@@ -60,8 +75,19 @@ func set_frozen(frozen: bool) -> void:
 	_corpses.process_mode = mode
 
 
-func on_wave_started() -> void:
+func on_wave_started(wave: int) -> void:
 	_rules.reset_timer()
+	_boss_due = SpawnRules.boss_wave(_boss_data, wave) and boss == null
+
+
+## True while the Boss is due, announced or alive: the wave waits for it (D-079).
+func boss_active() -> bool:
+	if boss != null or _boss_due:
+		return true
+	for t: Dictionary in _telegraphs:
+		if (t["stats"] as EnemyStats).boss != null:
+			return true
+	return false
 
 
 ## One physics step. Does nothing while the run is frozen (pause, level-up).
@@ -69,10 +95,16 @@ func step(
 	delta: float, wave: int, can_spawn: bool, target: Vector2, view_half: Vector2, arena: Rect2
 ) -> void:
 	_tick_telegraphs(delta)
+	if can_spawn and _boss_due:
+		_boss_due = false
+		var s: EnemyStats = _rules.enemy_stats(_boss_data, wave, false)
+		var at: Vector2 = _rules.spawn_position(target, view_half).clamp(arena.position, arena.end)
+		_telegraphs.append({"at": at, "left": _boss_data.boss.spawn_telegraph_s, "stats": s})
 	if can_spawn:
-		var due: int = _rules.spawns_due(
-			delta * spawn_time_scale, wave, live.size() + _telegraphs.size()
-		)
+		var rate: float = spawn_time_scale
+		if boss != null:
+			rate *= _boss_data.boss.spawn_rate_while_alive
+		var due: int = _rules.spawns_due(delta * rate, wave, live.size() + _telegraphs.size())
 		for i: int in due:
 			_queue_spawn(wave, target, view_half, arena)
 	for enemy: EnemyController in live:
@@ -153,6 +185,8 @@ func _spawn(s: EnemyStats, at: Vector2) -> EnemyController:
 		return null
 	enemy.spawn(s, at, _config.hit_flash_s)
 	live.append(enemy)
+	if s.boss != null:
+		boss = enemy
 	return enemy
 
 
@@ -161,6 +195,8 @@ func _on_enemy_died(enemy: EnemyController) -> void:
 	EventBus.enemy_killed.emit(enemy.stats.id, enemy.global_position, enemy.stats.is_elite)
 	killed.emit(enemy.stats, enemy.global_position)
 	live.erase(enemy)
+	if enemy == boss:
+		boss = null
 	if enemy.has_sprite():
 		var corpse: EnemyCorpse = _corpses.acquire() as EnemyCorpse
 		if corpse != null:
@@ -172,6 +208,7 @@ func _make_enemy() -> Node:
 	var enemy: EnemyController = EnemyController.new()
 	enemy.died.connect(_on_enemy_died)
 	enemy.damaged.connect(_on_enemy_damaged)
+	enemy.slammed.connect(slammed.emit)
 	return enemy
 
 
@@ -190,9 +227,28 @@ func _draw() -> void:
 			0.0,
 			TAU,
 			32,
-			TELEGRAPH_COLOR,
+			BOSS_WARN_COLOR if s.boss != null else TELEGRAPH_COLOR,
 			TELEGRAPH_WIDTH_PX
 		)
+	if boss != null:
+		_draw_boss_warning()
+
+
+## The slam's landing ring or the charge's path, for as long as the wind-up lasts.
+func _draw_boss_warning() -> void:
+	var brain: BossBrain = boss.brain
+	if brain.state == BossBrain.State.SLAM_WINDUP:
+		var centre: Vector2 = to_local(brain.aim)
+		var radius: float = boss.stats.boss.slam_radius_px
+		draw_circle(centre, radius, BOSS_WARN_FILL)
+		draw_arc(centre, radius, 0.0, TAU, 48, BOSS_WARN_COLOR, TELEGRAPH_WIDTH_PX)
+	elif brain.state == BossBrain.State.CHARGE_WINDUP:
+		var from: Vector2 = to_local(boss.global_position)
+		var to: Vector2 = from + brain.aim * brain.charge_length_px()
+		draw_line(from, to, BOSS_WARN_COLOR, BOSS_ARROW_WIDTH_PX)
+		var back: Vector2 = -brain.aim * BOSS_ARROW_HEAD_PX
+		draw_line(to, to + back.rotated(PI / 6.0), BOSS_WARN_COLOR, BOSS_ARROW_WIDTH_PX)
+		draw_line(to, to + back.rotated(-PI / 6.0), BOSS_WARN_COLOR, BOSS_ARROW_WIDTH_PX)
 
 
 func _on_enemy_damaged(enemy: EnemyController, amount: float) -> void:

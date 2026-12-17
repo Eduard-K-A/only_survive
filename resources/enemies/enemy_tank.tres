@@ -17,5 +17,5 @@ item_chance = 0.01
 radius_px = 44.0
 sprite_frames = ExtResource("2_frames")
 sprite_scale = 0.5
-sprite_offset_px = Vector2(-20.2, -24.3)
+sprite_offset_px = Vector2(-21.2, -23.1)
 death_fade_s = 0.5

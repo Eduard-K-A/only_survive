@@ -19,6 +19,11 @@ const BAR_BACK: Color = Color(0.15, 0.15, 0.18)
 const HP_COLOR: Color = Color(0.85, 0.3, 0.3)
 const WARN_COLOR: Color = Color(1.0, 0.35, 0.3)
 const WARN_PULSE_HZ: float = 2.0
+## Boss bar (D-079): centred under the level line, this share of the HUD width.
+const BOSS_BAR_WIDTH: float = 0.7
+const BOSS_BAR_HEIGHT_PX: float = 24.0
+const BOSS_BAR_TOP_PX: float = 88.0
+const BOSS_COLOR: Color = Color(0.85, 0.26, 0.26)
 
 var model: HudModel
 
@@ -28,6 +33,7 @@ var _wave_label: Label
 var _time_label: Label
 var _money_label: Label
 var _level_label: Label
+var _boss_label: Label
 var _pause: Button
 var _pulse: float = 0.0
 ## Left edge of the HP block; moves right of the pause button when the HUD is mirrored.
@@ -56,6 +62,9 @@ func setup(hud_model: HudModel, pause_left: bool = false) -> void:
 	_level_label = _label(
 		Vector2(SIDE_MARGIN_PX, _top + STRIP_HEIGHT_PX + XP_BAR_HEIGHT_PX),
 		HORIZONTAL_ALIGNMENT_LEFT
+	)
+	_boss_label = _label(
+		Vector2(0.0, _top + STRIP_HEIGHT_PX + XP_BAR_HEIGHT_PX), HORIZONTAL_ALIGNMENT_CENTER
 	)
 	_pause = Button.new()
 	_pause.name = "PauseButton"
@@ -101,6 +110,8 @@ func _process(delta: float) -> void:
 	_time_label.text = model.time_text()
 	_money_label.text = tr("UI_HUD_MONEY") % [model.coins, model.diamonds]
 	_level_label.text = model.level_text()
+	_boss_label.visible = model.has_boss()
+	_boss_label.text = tr(model.boss_name_key) if model.has_boss() else ""
 	if model.is_low_hp():
 		_hp_label.modulate = WARN_COLOR.lerp(Color.WHITE, 0.5 + 0.5 * sin(_pulse * TAU))
 	else:
@@ -121,3 +132,12 @@ func _draw() -> void:
 	draw_rect(
 		Rect2(xp_bar.position, Vector2(xp_bar.size.x * model.xp_ratio(), xp_bar.size.y)), Palette.XP
 	)
+	if model.has_boss():
+		var bw: float = w * BOSS_BAR_WIDTH
+		var boss_bar: Rect2 = Rect2(
+			(w - bw) / 2.0, xp_bar.end.y + BOSS_BAR_TOP_PX, bw, BOSS_BAR_HEIGHT_PX
+		)
+		draw_rect(boss_bar, BAR_BACK)
+		draw_rect(
+			Rect2(boss_bar.position, Vector2(bw * model.boss_ratio, boss_bar.size.y)), BOSS_COLOR
+		)

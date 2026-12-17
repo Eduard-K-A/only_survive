@@ -25,7 +25,7 @@ func _run() -> Run:
 
 
 func _enemy(run: Run, elite: bool) -> EnemyController:
-	var id: StringName = run.catalog.enemies.keys()[0]
+	var id: StringName = &"chaser"
 	return run.spawner.spawn_now(id, 1, elite, run.player.global_position + Vector2(300.0, 0.0))
 
 

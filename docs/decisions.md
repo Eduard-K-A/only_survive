@@ -147,3 +147,13 @@ The asset inspector (D-072, D-075) runs on Codex instead of a Claude Sonnet agen
 
 ## D-081 Codex makes every image and every animation (Locked, 2026-12-16)
 All image generation (characters, bosses, references, props, tiles, icons, backgrounds, UI images) and every animation pose or frame is made with Codex image_gen via `codex exec`, with the reference and, for animation, the previous frame attached. The rig tools only register, fit and assemble Codex frames; rig deformation alone does not count as animation. Walk cycles are real stepping cycles with the torso registered. Figma generate_image is no longer used for art. Cloud sessions, which cannot run Codex, do not make art. Developer request 2026-12-16. Replaces the tool split in D-068 and D-071.
+
+## D-082 Boss as built: every fifth wave (Proposed, amends D-079, 2026-12-16)
+The Bone Warlord (`resources/enemies/enemy_boss.tres`, rules in `BossData`) is announced by a red
+circle at the start of waves 5, 10, 15 and so on. While it is alive, normal spawning runs at half
+rate and the wave does not end: its timer stops at 0:00 until the Boss dies. It has two
+telegraphed attacks sharing one cooldown: a chain slam on a close target (landing ring, then an
+area hit) and a horn charge on a mid-range target (ground arrow, then a straight dash for 1.5x
+contact damage). Both lock their aim when the wind-up starts. At half HP it roars once and enters
+phase two: faster, with shorter cooldowns. A Boss bar with its name shows under the HUD strip.
+It never appears in the wave mix or as an elite. Developer approved the design in chat.

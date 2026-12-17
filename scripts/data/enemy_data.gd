@@ -27,6 +27,10 @@ extends Resource
 ## The character an elite roll spawns (D-078); it never appears in the normal wave mix.
 @export var is_elite_character: bool = false
 
+@export_group("Boss")
+## Set only on the Boss (D-079); it never appears in the wave mix or as an elite.
+@export var boss: BossData
+
 @export_group("Lunge")
 ## Starts a lunge when the target is this close; 0 = no lunge (D-078).
 @export var lunge_range_px: float = 0.0
@@ -51,6 +55,8 @@ func validate() -> PackedStringArray:
 		errors.append("lunge range, wind-up and speed must be >= 0")
 	if lunge_duration_s < 0.0 or lunge_cooldown_s < 0.0 or lunge_damage_multiplier < 0.0:
 		errors.append("lunge duration, cooldown and damage multiplier must be >= 0")
+	if boss != null:
+		errors.append_array(boss.validate())
 	if xp < 0:
 		errors.append("xp must be >= 0")
 	for chance: float in [coin_chance, diamond_chance, item_chance]:
