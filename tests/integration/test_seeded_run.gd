@@ -50,6 +50,8 @@ func _play(run_seed: int, waves: int) -> Array[int]:
 	while run.machine.waves_completed < waves:
 		if run.level_up.is_open():
 			run.level_up.pick(0)
+		if run.spawner.boss != null:  # the wave-3 Boss (D-079) holds the wave; the bot cannot kill it
+			run.spawner.boss.take_damage(run.spawner.boss.hp)
 		await get_tree().physics_frame
 		assert_int(run.spawner.live.size()).is_less_equal(Run.WAVES.live_cap_max)
 		assert_int(run.pickups.count()).is_less_equal(Run.BALANCE.max_live_pickups)

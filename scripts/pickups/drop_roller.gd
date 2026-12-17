@@ -44,7 +44,9 @@ func roll_enemy(stats: EnemyStats) -> Drop:
 			drop.coins = _rng.randi_range(stats.coins_min, stats.coins_max)
 		else:
 			drop.coins = _rewards.coin_pickup_value
-	if _rng.randf() < stats.diamond_chance:
+	if stats.diamonds > 0:
+		drop.diamonds = stats.diamonds
+	elif _rng.randf() < stats.diamond_chance:
 		drop.diamonds = 1
 	if _rng.randf() < stats.item_chance:
 		_roll_item_into(drop)

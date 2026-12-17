@@ -110,7 +110,7 @@ func test_hero_death_shows_results() -> void:
 func test_boss_wave_holds_until_the_boss_dies() -> void:
 	var run: Run = _run()
 	Debug.god_mode = true
-	run.spawner.on_wave_started(5)
+	run.spawner.on_wave_started(3)
 	assert_bool(run.spawner.boss_active()).is_true()
 	for i: int in 120:  # 1.5 s warning circle
 		run._physics_process(STEP)

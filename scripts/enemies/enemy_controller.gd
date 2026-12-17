@@ -119,7 +119,7 @@ func step(delta: float, target: Vector2) -> void:
 
 ## Returns true if this hit killed the enemy.
 func take_damage(amount: float) -> bool:
-	if hp <= 0.0:
+	if hp <= 0.0 or (brain != null and brain.is_invulnerable()):
 		return false
 	hp -= amount
 	_flash_left_s = _flash_s
@@ -138,7 +138,7 @@ func contact_damage() -> float:
 	if _lunge == Lunge.DASH:
 		return stats.contact_damage * stats.lunge_damage_multiplier
 	if brain != null and brain.state == BossBrain.State.CHARGE:
-		return stats.contact_damage * stats.boss.charge_damage_multiplier
+		return stats.charge_damage
 	return stats.contact_damage
 
 
@@ -165,8 +165,7 @@ func _step_boss(delta: float, target: Vector2) -> void:
 		BossBrain.State.CHARGE_WINDUP, BossBrain.State.CHARGE:
 			_face(brain.aim.x < 0.0)
 	var walking: bool = _sprite.animation == ANIM_MOVE
-	var pace: float = stats.boss.phase_two_speed_multiplier if brain.phase_two else 1.0
-	_sprite.speed_scale = stats.boss.walk_anim_speed * pace if walking else 1.0
+	_sprite.speed_scale = stats.boss.walk_anim_speed if walking else 1.0
 
 
 ## Runs the lunge; returns true while it owns the movement (wind-up and dash).
