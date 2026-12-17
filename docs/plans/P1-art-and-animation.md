@@ -75,7 +75,7 @@ no letters or letter-like runes, no labels, no logos, one subject only.
 |---|---|---|
 | Hero | The locked hooded lantern wanderer (bible §4b): idle, move, attack, hit, death, hub idle | Other classes (Knight, Ranger, Mage, Assassin, Druid) |
 | Enemies | Chaser, Runner, Tank, Elite (already in the game) + **Speedster, Boss** (new gameplay, Stage B needs GDD + balance values) | Biome variants of each |
-| Biomes | Game's 3 restyled: Jungle → **Haunted Forest**, Pyramid → **Desert Wasteland**, Graveyard → **Ruined Kingdom (royal graveyard)**; each with ground, 6–8 props, edge framing, ambient overlay, A/B/C layouts | Frozen Tundra, Volcanic Depths, Shadow Realm |
+| Biomes | **4 in the MVP (D-083):** the game's 3 restyled, Jungle → **Haunted Forest** (done), Pyramid → **Desert Wasteland**, Graveyard → **Ruined Kingdom (royal graveyard)**, plus a new 4th, **Frozen Tundra**; each with ground, 6–8 props, edge framing, ambient overlay, A/B/C layouts | Volcanic Depths, Shadow Realm |
 | Pickups | XP crystal S/M/L, coin, diamond, item drop by rarity, **healing pickup**, chest | Upgrade tokens |
 | Weapon / VFX | Hero projectile + muzzle + impact; hit spark, death breakup, level-up, rare sparkle, biome wipe, elite telegraph, boss telegraph | Skill families (fire, ice, lightning, poison, arcane, physical) |
 | Icons | 8 run upgrades, 5 permanent, ~12 equipment in 4 slots, 15 UI icons, rarity frames | — |
@@ -167,7 +167,13 @@ and angle described; then reassemble and inspect again. Reports in `docs/art_rev
 5. Haunted Forest biome kit + crowd preview (first complete vertical slice, bible §14 gate).
 6. Pickups incl. healing, projectile and combat VFX.
 7. Icons, UI kit in Figma.
-8. Desert Wasteland and Ruined Kingdom kits; store art from approved assets.
+8. The other three biome kits (D-083), one at a time, each the same way as the Forest (concepts,
+   A/B/C layouts, ground, 6–8 props, scatter, crowd preview, inspector, reviewer, developer
+   approval, phone readability check):
+   1. Desert Wasteland (Pyramid restyled)
+   2. Ruined Kingdom (Graveyard restyled)
+   3. Frozen Tundra (new 4th biome; needs a biome resource and schedule change in Stage B)
+9. Store art from approved assets.
 
 **Stage B** (per approved set): sprite frames in the batches, healing pickup and new enemies in
 code with GDD + `balance_data.md` values for approval, in-game animation timing (FeelConfig),

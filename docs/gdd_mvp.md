@@ -740,7 +740,7 @@ A purchase must validate wallet and upgrade cap, deduct the price, increment the
 
 - 45-second wave timer and endless progression.
 
-- Three biomes or three theme sets; transition every 3 waves.
+- Four biomes (D-083): Haunted Forest, Desert Wasteland, Ruined Kingdom, Frozen Tundra; transition every 3 waves.
 
 - XP, level-up, three upgrade choices, eight in-run upgrades.
 
