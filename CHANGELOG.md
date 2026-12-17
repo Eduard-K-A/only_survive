@@ -12,7 +12,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
-- Boss (D-079): the Bone Warlord opens every fifth wave with a telegraphed chain slam and horn charge, roars into a faster phase two at half HP, holds the wave open until it dies, and has its own health bar
+- Boss (D-079): the Bone Warlord opens the last wave of each biome (waves 3, 6, 9) with a telegraphed chain slam and horn charge, roars (invulnerable) into phase two at half HP with shorter cooldowns, holds the wave open until it dies, and has its own health bar
 - Tank and Elite walk with real steps: a swaying, heavy earth-golem walk for the Tank, an upright war march for the Elite
 - Elites are now the horned spear knight (D-078): it stops, raises its spear for 0.6 s, then dashes in a straight line for 1.5x contact damage, with a 3 s cooldown; the elite aura is purple
 - Tank enemies are drawn with the approved animation set (move, hit, and a death where the golem crumbles into rubble)

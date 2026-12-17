@@ -21,6 +21,10 @@ var death_fade_s: float = 0.0
 var boss: BossData
 ## Slam damage scaled to the wave (Boss only).
 var slam_damage: float = 0.0
+## Charge contact damage scaled to the wave (Boss only).
+var charge_damage: float = 0.0
+## Guaranteed diamonds on death (Boss); 0 = roll diamond_chance for one.
+var diamonds: int = 0
 var lunge_range_px: float = 0.0
 var lunge_windup_s: float = 0.0
 var lunge_speed: float = 0.0

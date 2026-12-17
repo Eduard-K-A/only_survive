@@ -124,6 +124,11 @@ func enemy_stats(data: EnemyData, wave: int, is_elite: bool) -> EnemyStats:
 	s.boss = data.boss
 	if data.boss != null:
 		s.slam_damage = data.boss.slam_damage * _table.damage_multiplier(wave)
+		s.charge_damage = data.boss.charge_damage * _table.damage_multiplier(wave)
+		s.coin_chance = 1.0
+		s.coins_min = data.boss.coins
+		s.coins_max = data.boss.coins
+		s.diamonds = data.boss.diamonds
 	if is_elite:
 		if not data.is_elite_character:  # a base type promoted to elite (no elite character)
 			s.hp *= _config.elite_hp_multiplier

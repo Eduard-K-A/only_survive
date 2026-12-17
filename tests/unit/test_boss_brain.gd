@@ -1,5 +1,5 @@
-# Boss (D-079): attack choice by range, locked aim, slam and charge timing, the phase-two roar
-# and the shared cooldown. Pure BossBrain driven tick by tick.
+# Boss (D-079): attack choice by range, locked aim, slam and charge timing, separate cooldowns
+# and the invulnerable phase-two roar. Pure BossBrain driven tick by tick.
 extends GdUnitTestSuite
 
 const S := BossBrain.State
@@ -54,20 +54,29 @@ func test_charges_mid_range_target_in_a_straight_line() -> void:
 	assert_int(_brain.state).is_equal(S.CHASE)
 
 
-func test_attacks_share_a_cooldown() -> void:
+func test_each_attack_has_its_own_cooldown() -> void:
 	_brain.step(STEP, Vector2.ZERO, Vector2(200, 0), 1.0, 60.0)
 	_run(_data.slam_windup_s + _data.slam_recover_s + 0.05, Vector2(200, 0))
 	assert_int(_brain.state).is_equal(S.CHASE)
-	_run(_data.attack_cooldown_s - 0.1, Vector2(10000, 0))  # far away: chases, no new attack
+	_brain.step(STEP, Vector2.ZERO, Vector2(200, 0), 1.0, 60.0)  # slam still cooling down
 	assert_int(_brain.state).is_equal(S.CHASE)
+	_brain.step(STEP, Vector2.ZERO, Vector2(500, 0), 1.0, 60.0)  # but the charge is ready
+	assert_int(_brain.state).is_equal(S.CHARGE_WINDUP)
 
 
-func test_roars_once_at_half_hp_then_is_faster() -> void:
+func test_roars_once_at_half_hp_and_shortens_cooldowns() -> void:
 	_brain.step(STEP, Vector2.ZERO, Vector2(2000, 0), 0.5, 60.0)
 	assert_int(_brain.state).is_equal(S.ROAR)
+	assert_bool(_brain.is_invulnerable()).is_true()
 	assert_bool(_brain.phase_two).is_true()
 	_run(_data.roar_s + STEP, Vector2(2000, 0), 0.4)
 	assert_int(_brain.state).is_equal(S.CHASE)
-	var moved: Vector2 = _run(1.0, Vector2(4000, 0), 0.3)
-	assert_int(_brain.state).is_equal(S.CHASE)  # no second roar
-	assert_float(moved.x).is_equal_approx(60.0 * _data.phase_two_speed_multiplier, 1.0)
+	assert_bool(_brain.is_invulnerable()).is_false()
+	_brain.step(STEP, Vector2.ZERO, Vector2(200, 0), 0.4, 60.0)
+	assert_int(_brain.state).is_equal(S.SLAM_WINDUP)
+	_run(_data.slam_windup_s + _data.slam_recover_s + 0.05, Vector2(200, 0), 0.4)
+	var ready_after: float = _data.slam_cooldown_s * _data.phase_two_cooldown_multiplier
+	# just past the phase-two cooldown, still well short of the normal one
+	_run(ready_after - _data.slam_windup_s - _data.slam_recover_s, Vector2(2000, 0), 0.4)
+	_brain.step(STEP, Vector2.ZERO, Vector2(200, 0), 0.4, 60.0)
+	assert_int(_brain.state).is_equal(S.SLAM_WINDUP)  # no second roar, shorter cooldown
