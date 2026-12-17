@@ -14,6 +14,14 @@ var floor_color: Color = FLOOR_COLOR:
 	set(value):
 		floor_color = value
 		queue_redraw()
+var ground_texture: Texture2D:
+	set(value):
+		ground_texture = value
+		queue_redraw()
+var ground_texture_alpha: float = 0.0:
+	set(value):
+		ground_texture_alpha = value
+		queue_redraw()
 
 
 func setup(size: Vector2) -> void:
@@ -23,6 +31,9 @@ func setup(size: Vector2) -> void:
 
 func _draw() -> void:
 	draw_rect(rect, floor_color)
+	if ground_texture != null:
+		draw_texture_rect(ground_texture, rect, true, Color(1.0, 1.0, 1.0, ground_texture_alpha))
+		return
 	var x: float = GRID_STEP_PX
 	while x < rect.size.x:
 		draw_line(Vector2(x, 0.0), Vector2(x, rect.size.y), GRID_COLOR)

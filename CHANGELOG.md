@@ -12,6 +12,10 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
+- Haunted Forest props fade individually when their painted pixels cover the hero, then restore when clear; smaller muted floor-scatter marks add detail without blocking combat
+- Hero draws above the enemy crowd so its silhouette stays visible at the 150-enemy stress density, while foreground Forest props still fade on overlap
+- Haunted Forest Stage A art concepts: quiet ground, seven scenery props, edge fog and dense forest/ruins/swamp layout references (review in progress)
+- Haunted Forest art in the first biome: tiled ground, floor scatter and A/B/C prop sets
 - Boss (D-079): the Bone Warlord opens the last wave of each biome (waves 3, 6, 9) with a telegraphed chain slam and horn charge, roars (invulnerable) into phase two at half HP with shorter cooldowns, holds the wave open until it dies, and has its own health bar
 - Tank and Elite walk with real steps: a swaying, heavy earth-golem walk for the Tank, an upright war march for the Elite
 - Elites are now the horned spear knight (D-078): it stops, raises its spear for 0.6 s, then dashes in a straight line for 1.5x contact damage, with a 3 s cooldown; the elite aura is purple

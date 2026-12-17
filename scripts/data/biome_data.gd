@@ -8,6 +8,12 @@ extends Resource
 @export var ground_tint: Color = Color.WHITE
 ## Graybox prop colour until biome art exists (P5).
 @export var prop_color: Color = Color.GRAY
+@export var ground_texture: Texture2D
+@export var ground_scatter: Texture2D
+@export var variant_a_props: Array[Texture2D] = []
+@export var variant_b_props: Array[Texture2D] = []
+@export var variant_c_props: Array[Texture2D] = []
+@export_range(0.0, 1.0) var occluded_prop_alpha: float = 0.3
 
 
 func validate() -> PackedStringArray:
