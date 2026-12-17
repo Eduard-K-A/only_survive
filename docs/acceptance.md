@@ -9,6 +9,8 @@ Source: GDD §20 (MVP criteria) and §25 (revised gates), plus D-entries.
 - [ ] Start a run and move with the portrait virtual joystick [P3]
 - [ ] Weapon auto-targets and attacks valid enemies [P3]
 - [ ] Enemies spawn continuously; ≥3 archetypes + Elite [P3]
+- [ ] Elite knight telegraphs its spear lunge before it moves (D-078) [P5]
+- [ ] A Boss appears at the last wave of each biome; its attacks are telegraphed; the wave ends when it dies (D-079) [P5]
 - [ ] Enemy death gives XP and can give coins [P3]
 - [ ] XP triggers level-up at the configured threshold [P3]
 - [ ] Level-up pauses and shows 3 valid choices [P3]

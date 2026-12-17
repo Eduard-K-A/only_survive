@@ -127,6 +127,21 @@ sweeps, translations and audits, but never commits. Cloud sessions take self-con
 end in a branch or PR. Supersedes the "Codex only for images" line of D-069. Developer request
 2026-12-15.
 
+## D-078 Elite is its own character (Locked, 2026-12-15)
+The Elite is the horned spear knight from art_bible §4b, not "any base type with an aura". An
+elite roll (same chance as today) spawns the Elite character, keeping the spawn telegraph, purple
+aura and guaranteed rewards. New behaviour: a telegraphed spear lunge (spear raise, then a short
+straight dash) so its danger reads before it hits. Starting values in balance_data.md "Elite".
+Replaces the Elite column rule of GDD §5.2 once approved. Developer request 2026-12-15; values approved 2026-12-15 ("approved: elite and boss values").
+
+## D-079 Boss at the end of each biome (Locked, 2026-12-15)
+Moves "one boss or elite wave event" (GDD §19) into the MVP: the corrupted warlord from
+art_bible §4b appears at the start of the last wave of each biome (waves 3, 6, 9, ...). Two
+telegraphed attacks (chain slam, charge) and a second phase below 50 % HP. The wave does not end
+until the boss dies; common spawns are halved meanwhile. A boss HP bar shows at the top of the
+HUD. Starting values in balance_data.md "Boss". Replaces the "Boss encounters" line of GDD §14.3.
+Developer request 2026-12-15; values approved 2026-12-15 ("approved: elite and boss values").
+
 ## D-080 Asset inspector runs on Codex (Locked, 2026-12-16)
 The asset inspector (D-072, D-075) runs on Codex instead of a Claude Sonnet agent: `tools/art/inspect.sh` sends the prompt in `tools/art/inspector.md` plus the images to `codex exec` (gpt-6-sol, low effort, read-only sandbox). Checks and output format are unchanged; the art-reviewer stays a Claude agent, so every set still gets a second model's opinion. Developer request 2026-12-16, to rebalance model use. Amends D-072 and D-077.
 

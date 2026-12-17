@@ -4,6 +4,9 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Docs
+- Elite knight (D-078) and an end-of-biome Boss (D-079) added to the plan as proposals with starting values for approval
+
 ### Changed
 - All art images and animation poses are made with Codex image_gen; Figma image generation is retired (D-081)
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)

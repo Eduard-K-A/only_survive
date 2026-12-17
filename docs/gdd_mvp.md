@@ -262,7 +262,8 @@ MVP combat uses one automatically firing weapon. The weapon selects the nearest 
 | Chaser    | Basic pressure    | Moves directly toward player; low health and damage.              | Common; baseline speed and HP.                |
 | Runner    | Movement pressure | Fast, low-health enemy; closes distance quickly.                  | Spawn in small groups; avoid excessive speed. |
 | Tank      | Space control     | Slow, high-health enemy that obstructs movement.                  | Lower spawn frequency; clear silhouette.      |
-| Elite     | Reward threat     | Stronger variant with increased stats and guaranteed coin reward. | Rare; telegraph its stronger status.          |
+| Elite     | Reward threat     | Horned spear knight (D-078): chases, then a telegraphed spear lunge; guaranteed coin reward. | Rare; telegraph its stronger status.          |
+| Boss      | Biome climax      | Corrupted warlord (D-079) at the last wave of each biome: chain slam and charge, both telegraphed; phase 2 below 50 % HP. | One per biome; wave ends when it dies. |
 
 ### 5.3 Enemy behavior
 
@@ -735,7 +736,7 @@ A purchase must validate wallet and upgrade cap, deduct the price, increment the
 
 - One playable character and one weapon.
 
-- Three common enemy archetypes plus one elite variant.
+- Three common enemy archetypes (plus the Speedster, D-076), the Elite knight (D-078) and a Boss at the end of each biome (D-079).
 
 - 45-second wave timer and endless progression.
 
@@ -781,7 +782,7 @@ A purchase must validate wallet and upgrade cap, deduct the price, increment the
 
 - Weapon evolution trees and reroll/banish systems.
 
-- Boss encounters and elaborate map obstacles.
+- Elaborate map obstacles. (Boss encounters moved into the MVP by D-079.)
 
 ### 14.4 Scope control rule
 
@@ -947,7 +948,6 @@ Prefer a staged rollout where available. Monitor crash reports, reviews, and sup
 | **Priority** | **Feature**                          | **Reason to add**                                        |
 |--------------|--------------------------------------|----------------------------------------------------------|
 | P1           | More weapons and weapon synergies    | Increase run variety after core balancing.               |
-| P1           | One boss or elite wave event         | Create a milestone and test build strength.              |
 | P1           | More playable characters             | Give players different starting strategies.              |
 | P2           | Additional biomes and enemy families | Expand content and visual progression.                   |
 | P2           | Achievements and unlocks             | Add long-term goals.                                     |
@@ -1013,7 +1013,7 @@ Monetization should be added only after the game has a stable, enjoyable core lo
 | Level-up               | Choose 1 of 3 randomized upgrades                                                                    |
 | Run currency           | Coins banked on run end                                                                              |
 | Persistent progression | Permanent stat upgrades                                                                              |
-| Content baseline       | 1 hero, 1 weapon, 3 common enemy types + elite, 3 biome themes                                       |
+| Content baseline       | 1 hero, 1 weapon, 3 common enemy types + Elite knight + one Boss per biome, 3 biome themes           |
 | Engine                 | Godot 4 recommended; engine choice should be finalized before implementation                         |
 | Visual direction       | Original art using chunky, thick-outline, hand-drawn cartoon style inspired by Brotato's readability |
 

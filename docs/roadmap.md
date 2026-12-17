@@ -193,6 +193,8 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 | 1.5 | Slice set: hero idle and run, Chaser and Runner move/hit/death, XP gem, coin, Jungle A ground and 4 props, HP/XP bars, joystick, one upgrade card | Dev |
 | 1.6 | Krita export preset and naming check script (`tools/check_assets.gd`, or a Python lint for names and sizes) | Claude |
 | 1.7 | `test_density.tscn`: 100+ animated enemies on Jungle A | Claude |
+| 1.8 | Elite knight (D-078): animation set (walk, telegraph, attack, hit, death), then lunge behaviour after the values are approved | Claude (art), Dev approves |
+| 1.9 | Boss (D-079): design sheet and animation set (idle, walk, 2 telegraphs, slam, phase change, death), then boss wave, attacks and HUD bar after the values are approved | Claude (art), Dev approves |
 
 **Tests:** the asset-naming and size lint passes on `assets/` (runs in CI once P2 is done).
 
