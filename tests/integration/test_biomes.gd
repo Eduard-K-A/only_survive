@@ -25,8 +25,15 @@ func _run() -> Run:
 func test_first_wave_uses_jungle() -> void:
 	var run: Run = _run()
 	assert_str(String(run.biome_view.current.id)).is_equal("jungle")
+	assert_str(run.biome_view.current.name_key).is_equal("BIOME_HAUNTED_FOREST_NAME")
+	assert_object(run.arena.ground_texture).is_not_null()
 	assert_int(run.biome_view.props.size()).is_greater(0)
 	assert_int(run.biome_view.drawn_count()).is_equal(run.biome_view.props.size())
+	assert_int(run.biome_view.current.variant_a_props.size()).is_equal(4)
+	assert_int(run.biome_view.current.variant_b_props.size()).is_equal(4)
+	assert_int(run.biome_view.current.variant_c_props.size()).is_equal(4)
+	assert_int(run.player.z_index).is_greater(run.spawner.z_index)
+	assert_int(run.biome_view.z_index).is_greater(run.player.z_index)
 
 
 func test_biome_changes_at_4_and_7_and_rotates_at_10() -> void:
@@ -58,6 +65,29 @@ func test_props_keep_clear_of_hero() -> void:
 		assert_float((p[0] as Vector2).distance_to(hero)).is_greater_equal(200.0)
 
 
+func test_only_painted_prop_pixels_occlude_hero() -> void:
+	var run: Run = _run()
+	var prop: Array = run.biome_view.props[0]
+	var texture: Texture2D = run.biome_view.current.variant_a_props[int(prop[2])]
+	var image: Image = texture.get_image()
+	var painted: Vector2i = Vector2i(-1, -1)
+	for y: int in image.get_height():
+		for x: int in image.get_width():
+			if image.get_pixel(x, y).a >= 0.25:
+				painted = Vector2i(x, y)
+				break
+		if painted.x >= 0:
+			break
+	assert_bool(painted.x >= 0).is_true()
+	var top_left: Vector2 = (prop[0] as Vector2) - texture.get_size() / 2.0
+	run.biome_view.update_hero_occlusion(
+		top_left + Vector2(painted) + Vector2(0.5, 0.5), run.player.body_radius
+	)
+	assert_int(run.biome_view.faded_props[0]).is_equal(1)
+	run.biome_view.update_hero_occlusion(Vector2(-10000, -10000), run.player.body_radius)
+	assert_int(run.biome_view.faded_props[0]).is_equal(0)
+
+
 func test_floor_cross_fades_on_change() -> void:
 	var run: Run = _run()
 	var before_color: Color = run.arena.floor_color
@@ -67,3 +97,4 @@ func test_floor_cross_fades_on_change() -> void:
 	run.biome_view.tick(0.5)
 	var pyramid: BiomeData = load("res://resources/biomes/biome_pyramid.tres")
 	assert_bool(run.arena.floor_color.is_equal_approx(pyramid.ground_tint.darkened(0.72))).is_true()
+	assert_object(run.arena.ground_texture).is_null()

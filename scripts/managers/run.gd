@@ -126,6 +126,7 @@ func _ready() -> void:
 
 	player = PlayerController.new()
 	player.name = "Player"
+	player.z_index = 2
 	player.setup(catalog.hero)
 	player.position = BALANCE.arena_size / 2.0
 	add_child(player)
@@ -190,6 +191,7 @@ func _physics_process(delta: float) -> void:
 	var frozen: bool = machine.is_simulation_frozen()
 	var input: Vector2 = move_input()
 	player.move(input, stats.get_stat(Stats.MOVE_SPEED), delta, arena.rect, frozen)
+	biome_view.update_hero_occlusion(player.global_position, player.body_radius)
 	spawner.set_frozen(frozen)
 	if frozen:
 		return
