@@ -61,9 +61,9 @@ func test_text_size_button_saves_and_rescales() -> void:
 	var hub: Hub = auto_free(HUB_SCENE.instantiate()) as Hub
 	add_child(hub)
 	hub.press_tab(HubModel.Tab.SETTINGS)
-	(hub.find_child("TextScaleButton", true, false) as Button).pressed.emit()
+	(hub.find_child("TextScale_1", true, false) as Button).pressed.emit()
 	var disk: Dictionary = ProfileStore.new(Profile.SAVE_PATH).load_profile()
 	assert_float(float(disk["settings"]["text_scale"])).is_equal(1.15)
 	assert_float(UiText.scale).is_equal(1.15)
-	var button: Button = hub.find_child("TextScaleButton", true, false) as Button
+	var button: Button = hub.find_child("TextScale_1", true, false) as Button
 	assert_int(button.get_theme_font_size(&"font_size")).is_equal(UiText.px(Hub.FONT_SIZE))

@@ -7,6 +7,8 @@ enum Kind { GEAR, CROSS }
 
 const TEETH: int = 8
 const LINE_FRACTION: float = 0.12
+## The cross is drawn smaller than the gear so both read the same size.
+const CROSS_FRACTION: float = 0.7
 const INK: Color = Color("#171719")
 const BONE: Color = Color("#E5E1D7")
 
@@ -16,6 +18,7 @@ static func paint(item: Control, kind: Kind) -> void:
 	var r: float = minf(item.size.x, item.size.y) * 0.22
 	var w: float = r * LINE_FRACTION * 4.0
 	if kind == Kind.CROSS:
+		r *= CROSS_FRACTION
 		for sign: float in [1.0, -1.0]:
 			var a: Vector2 = c + Vector2(-r, -r * sign)
 			var b: Vector2 = c + Vector2(r, r * sign)

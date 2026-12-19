@@ -14,7 +14,6 @@ const SPACING: int = 24
 const BUTTON_HEIGHT: int = 120
 const PLAY_HEIGHT: int = 200
 const FONT_SIZE: int = 40
-const SHOP_ROW_HEIGHT: int = 150
 ## Tint of the row just bought, for one redraw.
 const SAVE_DEBOUNCE_S: float = 0.5
 const SLIDER_STEP: float = 0.05
@@ -31,6 +30,28 @@ const SCREEN_TITLE_FONT_SIZE: int = 64
 const BEST_HEIGHT: int = 170
 const BADGE_SIZE: int = 72
 const INK: Color = Color("#171719")
+const SMALL_FONT_SIZE: int = 32
+const SHOP_CARD_HEIGHT: int = 230
+const DETAIL_HEIGHT: int = 360
+## Centre of the icon socket in the wide card art, from its left edge (game px).
+const CARD_SOCKET_X: float = 172.0
+const CARD_PAD: float = 30.0
+const ACTION_WIDTH: float = 300.0
+const SLOT_PX: int = 180
+const GEAR_HERO_PX: int = 300
+const BAG_COLUMNS: int = 4
+const DIVIDER_HEIGHT: int = 40
+const TAB_HEIGHT: int = 110
+const TOGGLE_WIDTH: int = 240
+const CONTROL_WIDTH: float = 480.0
+const SLIDER_FILL_PX: float = 14.0
+const GRABBER_PX: int = 80
+const MAXED_TINT: Color = Color(1.0, 1.0, 1.0, 0.6)
+const SELECTED_TINT: Color = Color(1.4, 1.3, 1.1)
+const ON_TINT: Color = Color(1.2, 1.05, 0.9)
+
+## The knob art at slider-grabber size (made once).
+static var _grabber_tex: Texture2D
 
 var model: HubModel
 var catalog: GameCatalog
@@ -380,59 +401,132 @@ func _fill_equipment() -> void:
 	if model.open_slot >= 0:
 		_fill_equip_list(model.open_slot as EquipmentData.Slot)
 		return
-	for slot: EquipmentData.Slot in EquipmentData.EXPOSED_SLOTS:
+	# Figma "Inventory": two slots each side of the hero.
+	var row: HBoxContainer = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", SPACING)
+	_content.add_child(row)
+	var half: int = ceili(EquipmentData.EXPOSED_SLOTS.size() / 2.0)
+	var left: VBoxContainer = VBoxContainer.new()
+	var right: VBoxContainer = VBoxContainer.new()
+	for i: int in EquipmentData.EXPOSED_SLOTS.size():
+		var slot: EquipmentData.Slot = EquipmentData.EXPOSED_SLOTS[i]
 		var id: StringName = model.equipped_in(slot)
 		var item_name: String = tr("UI_EMPTY")
 		if catalog.equipment.has(id):
 			item_name = tr(catalog.equipment[id].name_key)
-		var text: String = "%s: %s" % [tr(HubModel.slot_key(slot)), item_name]
-		_content.add_child(_button(text, press_slot.bind(slot)))
+		var cell: VBoxContainer = _slot_cell(item_name, tr(HubModel.slot_key(slot)), id == &"")
+		var b: Button = cell.get_child(0) as Button
+		b.name = "Slot_%s" % EquipmentData.Slot.keys()[slot]
+		b.pressed.connect(press_slot.bind(slot))
+		(left if i < half else right).add_child(cell)
+	row.add_child(left)
+	var hero: TextureRect = TextureRect.new()
+	if catalog.hero.sprite_frames != null:
+		hero.texture = catalog.hero.sprite_frames.get_frame_texture(HeroAnim.HUB_IDLE, 0)
+	hero.custom_minimum_size = Vector2(GEAR_HERO_PX, GEAR_HERO_PX)
+	hero.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hero.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(hero)
+	row.add_child(right)
 
 
+## A socket button with the item name and the slot name under it.
+func _slot_cell(item_text: String, caption: String, empty: bool) -> VBoxContainer:
+	var kit: UiKitConfig = UiKit.config()
+	var cell: VBoxContainer = VBoxContainer.new()
+	var b: Button = Button.new()
+	b.text = item_text
+	b.custom_minimum_size = Vector2(SLOT_PX, SLOT_PX)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.add_theme_font_size_override("font_size", UiText.px(SMALL_FONT_SIZE))
+	if empty:
+		b.add_theme_color_override("font_color", kit.text_disabled)
+	var socket: StyleBoxTexture = UiKit.frame(kit.socket, kit.socket_margins)
+	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus"]:
+		b.add_theme_stylebox_override(state, socket)
+	cell.add_child(b)
+	var l: Label = _label(caption)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", UiText.px(SMALL_FONT_SIZE))
+	l.add_theme_color_override("font_color", kit.text_secondary)
+	cell.add_child(l)
+	return cell
+
+
+## Bag for one slot (Figma "Inventory"): owned items as sockets, the open one in a detail card.
 func _fill_equip_list(slot: EquipmentData.Slot) -> void:
-	_content.add_child(_label(tr(HubModel.slot_key(slot))))
+	_content.add_child(_section(tr(HubModel.slot_key(slot))))
 	var rows: Array[InventoryModel.Entry] = InventoryModel.entries(
 		Profile.data, catalog.equipment, slot
 	)
-	if _open_item != &"":
-		for e: InventoryModel.Entry in rows:
-			if e.item.id == _open_item:
-				_fill_item_detail(e)
-				return
-		_open_item = &""
 	if rows.is_empty():
 		_content.add_child(_label(tr("UI_NO_ITEMS")))
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = BAG_COLUMNS
+	grid.add_theme_constant_override("h_separation", SPACING)
+	grid.add_theme_constant_override("v_separation", SPACING)
+	_content.add_child(grid)
+	var open: InventoryModel.Entry = null
 	for e: InventoryModel.Entry in rows:
-		var note: String = tr("UI_EQUIPPED")
-		if not e.equipped:
-			note = tr("UI_VS_EQUIPPED") % InventoryModel.amount_text(e.item.primary_op, e.delta)
-		var text: String = (
-			"%s  %s\n%s   %s" % [_rarity_text(e.rarity), tr(e.item.name_key), e.primary_text, note]
-		)
-		var b: Button = _button(text, press_open_item.bind(e.item.id))
+		var cell: VBoxContainer = _slot_cell(tr(e.item.name_key), _rarity_text(e.rarity), false)
+		var b: Button = cell.get_child(0) as Button
 		b.name = "Item_%s" % e.item.id
-		b.custom_minimum_size.y = SHOP_ROW_HEIGHT
-		_content.add_child(b)
-	_content.add_child(_button(tr("UI_UNEQUIP"), press_clear_slot.bind(slot)))
-	_content.add_child(_button(tr("UI_BACK"), _close_list))
+		b.add_theme_color_override("font_color", UiKit.rarity_color(e.rarity))
+		b.pressed.connect(press_open_item.bind(e.item.id))
+		if e.item.id == _open_item:
+			open = e
+			b.add_theme_stylebox_override(&"normal", _selected_socket())
+		grid.add_child(cell)
+	if _open_item != &"" and open == null:
+		_open_item = &""
+	if open != null:
+		_fill_item_detail(open)
+	var actions: HBoxContainer = HBoxContainer.new()
+	actions.add_theme_constant_override("separation", SPACING)
+	_content.add_child(actions)
+	for pair: Array in [
+		[tr("UI_UNEQUIP"), press_clear_slot.bind(slot)], [tr("UI_BACK"), _close_list]
+	]:
+		var b: Button = _button(pair[0], pair[1])
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		actions.add_child(b)
 
 
-## Item detail: rarity (symbol and label, not colour alone), both bonuses, Equip or Unequip.
+func _selected_socket() -> StyleBoxTexture:
+	var kit: UiKitConfig = UiKit.config()
+	var s: StyleBoxTexture = UiKit.frame(kit.socket, kit.socket_margins)
+	s.modulate_color = SELECTED_TINT
+	return s
+
+
+## Item detail on a wide card: slot, name, rarity (symbol and label, not colour alone), both
+## bonuses, how it compares, and Equip or Unequip.
 func _fill_item_detail(e: InventoryModel.Entry) -> void:
-	_content.add_child(_label(tr(e.item.name_key)))
-	_content.add_child(_label(_rarity_text(e.rarity)))
-	_content.add_child(_label(e.primary_text))
+	var card: Panel = _card(DETAIL_HEIGHT)
+	_content.add_child(card)
+	var body: VBoxContainer = _card_body(card)
+	var cap: Label = _small(_rarity_text(e.rarity), UiKit.rarity_color(e.rarity))
+	body.add_child(cap)
+	var title: Label = _label(tr(e.item.name_key).to_upper())
+	UiKit.make_title(title)
+	body.add_child(title)
+	body.add_child(_small(e.primary_text, UiKit.config().text_secondary))
 	if e.secondary_text != "":
-		_content.add_child(_label(e.secondary_text))
+		body.add_child(_small(e.secondary_text, UiKit.config().text_secondary))
+	var note: String = tr("UI_EQUIPPED")
+	if not e.equipped:
+		note = tr("UI_VS_EQUIPPED") % InventoryModel.amount_text(e.item.primary_op, e.delta)
+	body.add_child(_small(note, UiKit.config().text_secondary))
+	var action: Button
 	if e.equipped:
-		var off: Button = _button(tr("UI_UNEQUIP"), press_clear_slot.bind(e.item.slot))
-		off.name = "UnequipButton"
-		_content.add_child(off)
+		action = _button(tr("UI_UNEQUIP"), press_clear_slot.bind(e.item.slot))
+		action.name = "UnequipButton"
 	else:
-		var on: Button = _button(tr("UI_EQUIP"), press_item.bind(e.item))
-		on.name = "EquipButton"
-		_content.add_child(on)
-	_content.add_child(_button(tr("UI_BACK"), press_open_item.bind(&"")))
+		action = _button(tr("UI_EQUIP").to_upper(), press_item.bind(e.item))
+		action.name = "EquipButton"
+		UiKit.make_primary(action)
+	_place_action(card, action)
 
 
 func press_open_item(id: StringName) -> void:
@@ -448,31 +542,122 @@ static func tr_static(key: String) -> String:
 	return TranslationServer.translate(key)
 
 
+## Permanent upgrades (Figma "Shop"): a wide card per upgrade with its icon, level and effect,
+## the price chip and BUY; red price when you cannot afford it, dimmed with MAX when maxed.
 func _fill_upgrades() -> void:
+	var kit: UiKitConfig = UiKit.config()
 	for row: ShopModel.Row in ShopModel.rows(Profile.data, catalog.permanent):
+		var card: Panel = _card(SHOP_CARD_HEIGHT)
+		card.name = "Row_%s" % row.upgrade.id
+		_content.add_child(card)
+		_card_icon(card, row.upgrade.icon)
+		var body: VBoxContainer = _card_body(card)
+		var title: Label = _label(tr(row.upgrade.name_key).to_upper())
+		UiKit.make_title(title)
+		body.add_child(title)
 		var effect: String = row.effect_now
 		if row.state != ShopModel.State.MAXED:
 			effect = tr("UI_SHOP_EFFECT") % [row.effect_now, row.effect_next]
-		var text: String = (
-			"%s  %s %d/%d\n%s"
-			% [tr(row.upgrade.name_key), tr("UI_LEVEL"), row.level, row.upgrade.max_level, effect]
+		var info: String = (
+			"%s %d/%d · %s" % [tr("UI_LEVEL"), row.level, row.upgrade.max_level, effect]
 		)
-		var b: Button
-		if row.state == ShopModel.State.MAXED:
-			b = _button("%s  %s" % [text, tr("UI_MAX")], press_buy.bind(row.upgrade))
-			b.disabled = true
-		else:
-			b = _button(tr("UI_SHOP_BUY") % [text, row.cost], press_buy.bind(row.upgrade))
-			b.disabled = row.state == ShopModel.State.TOO_EXPENSIVE or _buying
+		body.add_child(_small(info, kit.text_secondary))
+		var b: Button = _button(tr("UI_BUY").to_upper(), press_buy.bind(row.upgrade))
 		b.name = "Buy_%s" % row.upgrade.id
-		b.icon = row.upgrade.icon
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_constant_override(&"icon_max_width", int(UiKit.config().shop_icon_px))
-		b.custom_minimum_size.y = SHOP_ROW_HEIGHT
+		UiKit.make_primary(b)
+		if row.state == ShopModel.State.MAXED:
+			b.visible = false
+			b.disabled = true
+			card.modulate = MAXED_TINT
+			body.add_child(_small(tr("UI_MAX"), kit.text_disabled))
+		else:
+			b.disabled = row.state == ShopModel.State.TOO_EXPENSIVE or _buying
+			var price: Label = _price_chip(body, row.cost)
+			if row.state == ShopModel.State.TOO_EXPENSIVE:
+				price.add_theme_color_override("font_color", kit.hp_color)
+		_place_action(card, b)
 		if row.upgrade.id == _just_bought:
-			b.modulate = BOUGHT_FLASH
-		_content.add_child(b)
+			card.modulate = BOUGHT_FLASH
 	_just_bought = &""
+
+
+## Coin chip with the price, at the bottom of a card body; returns the number label.
+func _price_chip(body: VBoxContainer, cost: int) -> Label:
+	var row: HBoxContainer = HBoxContainer.new()
+	body.add_child(row)
+	var label: Label = _chip(row, UiKit.config().coin_icon)
+	label.text = str(cost)
+	return label
+
+
+## Wide card (UI kit v2) as a plain panel so children can sit in the socket and on the right.
+func _card(height: int) -> Panel:
+	var kit: UiKitConfig = UiKit.config()
+	var card: Panel = Panel.new()
+	card.custom_minimum_size = Vector2(0, height * UiText.scale)
+	card.add_theme_stylebox_override(
+		&"panel", UiKit.frame(kit.card_wide, kit.card_wide_margins, 0, kit.tile_rails)
+	)
+	return card
+
+
+func _card_icon(card: Panel, texture: Texture2D) -> void:
+	var kit: UiKitConfig = UiKit.config()
+	var icon: TextureRect = TextureRect.new()
+	icon.texture = texture
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	icon.offset_left = CARD_SOCKET_X - kit.shop_icon_px / 2.0
+	icon.offset_right = CARD_SOCKET_X + kit.shop_icon_px / 2.0
+	card.add_child(icon)
+
+
+func _card_body(card: Panel) -> VBoxContainer:
+	var kit: UiKitConfig = UiKit.config()
+	var body: VBoxContainer = VBoxContainer.new()
+	body.set_anchors_preset(Control.PRESET_FULL_RECT)
+	body.offset_left = kit.card_wide_margins.x
+	body.offset_top = CARD_PAD
+	body.offset_right = -(ACTION_WIDTH + kit.card_wide_margins.z)
+	body.offset_bottom = -CARD_PAD
+	body.alignment = BoxContainer.ALIGNMENT_CENTER
+	body.add_theme_constant_override("separation", 4)
+	card.add_child(body)
+	return body
+
+
+## The card's action button, bottom right.
+func _place_action(card: Panel, b: Button) -> void:
+	b.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	b.offset_left = -(ACTION_WIDTH + CARD_PAD)
+	b.offset_right = -CARD_PAD
+	b.offset_bottom = -CARD_PAD
+	b.offset_top = -(CARD_PAD + BUTTON_HEIGHT)
+	card.add_child(b)
+
+
+func _small(text: String, color: Color) -> Label:
+	var l: Label = _label(text)
+	l.add_theme_font_size_override("font_size", UiText.px(SMALL_FONT_SIZE))
+	l.add_theme_color_override("font_color", color)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
+
+
+## Section heading with the divider under it (Figma "Settings").
+func _section(text: String) -> VBoxContainer:
+	var box: VBoxContainer = VBoxContainer.new()
+	var l: Label = _label(text.to_upper())
+	UiKit.make_title(l)
+	box.add_child(l)
+	var d: TextureRect = TextureRect.new()
+	d.texture = UiKit.config().divider
+	d.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	d.stretch_mode = TextureRect.STRETCH_SCALE
+	d.custom_minimum_size.y = DIVIDER_HEIGHT
+	box.add_child(d)
+	return box
 
 
 func _fill_records() -> void:
@@ -507,51 +692,67 @@ func _button(text: String, on_press: Callable) -> Button:
 	return b
 
 
+static func _grabber() -> Texture2D:
+	if _grabber_tex == null:
+		var img: Image = UiKit.config().knob.get_image()
+		img.resize(GRABBER_PX, GRABBER_PX, Image.INTERPOLATE_LANCZOS)
+		_grabber_tex = ImageTexture.create_from_image(img)
+	return _grabber_tex
+
+
 static func _clear(node: Node) -> void:
 	for child: Node in node.get_children():
 		node.remove_child(child)
 		child.queue_free()
 
 
-## Settings tab (roadmap 6.3): every change applies at once; sliders save after a short pause.
+## Settings (roadmap 6.3, Figma "Settings"): Audio, Controls, Display and Progress sections.
+## Every change applies at once; sliders save after a short pause.
 func _fill_settings() -> void:
 	_settings = SettingsModel.new(Profile.data, CONTROLS)
 	if _reset_step > 0:
 		_fill_reset_confirm()
 		return
+	_content.add_child(_section(tr("UI_SET_AUDIO")))
 	for key: String in SettingsModel.VOLUME_KEYS:
-		_content.add_child(_label(tr("UI_SET_%s" % key.to_upper())))
 		var slider: HSlider = _slider(0.0, 1.0, _settings.volume(key))
 		slider.name = "Slider_%s" % key
 		slider.value_changed.connect(_on_volume.bind(key))
-		_content.add_child(slider)
-	for key: String in SettingsModel.FLAG_KEYS:
-		var state: String = tr("UI_ON") if _settings.flag(key) else tr("UI_OFF")
-		var b: Button = _button(
-			"%s: %s" % [tr("UI_SET_%s" % key.to_upper()), state], press_toggle.bind(key)
-		)
-		b.name = "Toggle_%s" % key
-		_content.add_child(b)
-	_content.add_child(_label(tr("UI_SET_JOYSTICK_SIZE")))
+		_content.add_child(_row(tr("UI_SET_%s" % key.to_upper()), slider))
+	_content.add_child(_section(tr("UI_SET_CONTROLS")))
+	_content.add_child(_label(tr("UI_SET_SIDE")))
+	var sides: Array[String] = []
+	for side: String in SettingsModel.SIDES:
+		sides.append(tr("UI_SIDE_%s" % side.to_upper()))
+	_content.add_child(
+		_tabs("Side_", sides, SettingsModel.SIDES.find(_settings.side()), press_side_to)
+	)
 	var size: HSlider = _slider(CONTROLS.size_min, CONTROLS.size_max, _settings.joystick_size())
 	size.name = "Slider_joystick_size"
-	_content.add_child(size)
+	_content.add_child(_row(tr("UI_SET_JOYSTICK_SIZE"), size))
 	var preview: JoystickPreview = JoystickPreview.new()
 	preview.radius = CONTROLS.joystick_radius_px * _settings.joystick_size()
 	preview.color = PREVIEW_COLOR
 	_content.add_child(preview)
 	size.value_changed.connect(_on_joystick_size.bind(preview))
-	var side: Button = _button(
-		"%s: %s" % [tr("UI_SET_SIDE"), tr("UI_SIDE_%s" % _settings.side().to_upper())], press_side
+	_content.add_child(_section(tr("UI_SET_DISPLAY")))
+	_content.add_child(_label(tr("UI_SET_TEXT_SCALE")))
+	var scales: Array[String] = []
+	for v: float in SettingsModel.TEXT_SCALES:
+		scales.append("%d%%" % roundi(v * 100.0))
+	_content.add_child(
+		_tabs(
+			"TextScale_",
+			scales,
+			SettingsModel.TEXT_SCALES.find(_settings.text_scale()),
+			press_text_scale_to
+		)
 	)
-	side.name = "SideButton"
-	_content.add_child(side)
-	var text: Button = _button(
-		"%s: %d%%" % [tr("UI_SET_TEXT_SCALE"), roundi(_settings.text_scale() * 100.0)],
-		press_text_scale
-	)
-	text.name = "TextScaleButton"
-	_content.add_child(text)
+	for key: String in SettingsModel.FLAG_KEYS:
+		var t: Button = _toggle(_settings.flag(key), press_toggle.bind(key))
+		t.name = "Toggle_%s" % key
+		_content.add_child(_row(tr("UI_SET_%s" % key.to_upper()), t))
+	_content.add_child(_section(tr("UI_SET_PROGRESS")))
 	var queued: bool = not bool(Profile.data.get("tutorial_done", true))
 	var replay: Button = _button(
 		tr("UI_TUT_REPLAY_SET") if queued else tr("UI_SET_REPLAY_TUTORIAL"), press_replay_tutorial
@@ -561,7 +762,60 @@ func _fill_settings() -> void:
 	_content.add_child(replay)
 	var reset: Button = _button(tr("UI_RESET_SAVE"), press_reset)
 	reset.name = "ResetButton"
+	reset.add_theme_color_override("font_color", UiKit.config().hp_color)
 	_content.add_child(reset)
+
+
+## Label on the left, control on the right.
+func _row(text: String, control: Control) -> HBoxContainer:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", SPACING)
+	var l: Label = _label(text)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	row.add_child(l)
+	control.custom_minimum_size.x = maxf(control.custom_minimum_size.x, CONTROL_WIDTH)
+	control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(control)
+	return row
+
+
+## A row of tabs; the selected one uses the active tab art. Each press passes its index.
+func _tabs(
+	prefix: String, labels: Array[String], selected: int, on_press: Callable
+) -> HBoxContainer:
+	var kit: UiKitConfig = UiKit.config()
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", SPACING / 2)
+	for i: int in labels.size():
+		var b: Button = _button(labels[i], on_press.bind(i))
+		b.name = "%s%d" % [prefix, i]
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size.y = TAB_HEIGHT
+		var tex: Texture2D = kit.tab_selected if i == selected else kit.tab_idle
+		var st: StyleBoxTexture = UiKit.frame(tex, kit.control_margins, 0, kit.tile_rails)
+		st.content_margin_left = SPACING / 2.0
+		st.content_margin_right = SPACING / 2.0
+		for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus"]:
+			b.add_theme_stylebox_override(state, st)
+		if i != selected:
+			b.add_theme_color_override("font_color", kit.text_secondary)
+		row.add_child(b)
+	return row
+
+
+## ON/OFF switch on the toggle track art; ON reads in bone, OFF in stone.
+func _toggle(on: bool, on_press: Callable) -> Button:
+	var kit: UiKitConfig = UiKit.config()
+	var b: Button = _button(tr("UI_ON") if on else tr("UI_OFF"), on_press)
+	b.custom_minimum_size = Vector2(TOGGLE_WIDTH, TAB_HEIGHT)
+	var st: StyleBoxTexture = UiKit.frame(kit.toggle_track, kit.control_margins, 0, kit.tile_rails)
+	if on:
+		st.modulate_color = ON_TINT
+	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus"]:
+		b.add_theme_stylebox_override(state, st)
+	b.add_theme_color_override("font_color", kit.text_primary if on else kit.text_disabled)
+	return b
 
 
 func _fill_reset_confirm() -> void:
@@ -589,8 +843,24 @@ func press_text_scale() -> void:
 	refresh()
 
 
+## Text-size tab: steps the setting until it shows tab `index`.
+func press_text_scale_to(index: int) -> void:
+	while SettingsModel.TEXT_SCALES.find(_settings.text_scale()) != index:
+		_settings.next_text_scale()
+	Profile.save()
+	refresh()
+
+
 func press_side() -> void:
 	_settings.next_side()
+	Profile.save()
+	refresh()
+
+
+## Joystick-side tab: steps the setting until it shows tab `index`.
+func press_side_to(index: int) -> void:
+	while SettingsModel.SIDES.find(_settings.side()) != index:
+		_settings.next_side()
 	Profile.save()
 	refresh()
 
@@ -651,7 +921,17 @@ func _exit_tree() -> void:
 
 
 func _slider(lo: float, hi: float, value: float) -> HSlider:
+	var kit: UiKitConfig = UiKit.config()
 	var s: HSlider = HSlider.new()
+	s.add_theme_stylebox_override(&"slider", UiKit.frame(kit.bar, kit.bar_margins))
+	var fill: StyleBoxFlat = StyleBoxFlat.new()
+	fill.bg_color = kit.text_primary
+	fill.content_margin_top = SLIDER_FILL_PX
+	fill.content_margin_bottom = SLIDER_FILL_PX
+	s.add_theme_stylebox_override(&"grabber_area", fill)
+	s.add_theme_stylebox_override(&"grabber_area_highlight", fill)
+	s.add_theme_icon_override(&"grabber", _grabber())
+	s.add_theme_icon_override(&"grabber_highlight", _grabber())
 	s.min_value = lo
 	s.max_value = hi
 	s.step = SLIDER_STEP
