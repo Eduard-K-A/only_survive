@@ -144,3 +144,17 @@ func test_pickup_art_lands_then_idles_then_stretches_when_flying() -> void:
 	for id: StringName in art.quad_px:
 		for clip: String in ["idle", "land", "magnet"]:
 			assert_bool(art.clips.has(StringName(str(id) + "_" + clip))).is_true()
+
+
+func test_heart_heals_on_pickup_and_waits_at_full_hp() -> void:
+	var run: Run = _run()
+	var hero: Vector2 = run.player.global_position
+	run.pickups.drop(PickupSystem.HEAL, Run.BALANCE.heal_amount, hero + Vector2(20, 0))
+	for i: int in 30:
+		run.pickups.step(STEP, hero, run.stats.get_stat(Stats.PICKUP_RADIUS), 32.0, false)
+	assert_int(run.pickups.heal_count()).is_equal(1)  # full HP: left on the ground
+	run.health.hp = run.health.max_hp - 50
+	for i: int in 30:
+		run.pickups.step(STEP, hero, run.stats.get_stat(Stats.PICKUP_RADIUS), 32.0, true)
+	assert_int(run.pickups.heal_count()).is_equal(0)
+	assert_int(run.health.hp).is_equal(run.health.max_hp - 50 + Run.BALANCE.heal_amount)

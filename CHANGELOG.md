@@ -12,6 +12,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
+- Healing pickup (D-067): hearts heal 20 HP; they drop from 1.5 % of common kills, 25 % of elites and every boss, only while the hero is below 90 % HP, at most 3 on the ground, and wait on the ground while the hero is at full HP
 - Pickups in the game use the approved sprites: XP gems grow with their value, coins and item tokens by rarity land, idle and stretch as they fly to the hero, and draw above enemies
 - Pickup animations approved: idle loop, landing squash and magnet stretch for all ten pickups (art only; wiring next)
 - Pickup designs approved: XP crystal (3 sizes), coin, diamond, healing heart, three item-rarity tokens and a chest (art only; animation and wiring next)

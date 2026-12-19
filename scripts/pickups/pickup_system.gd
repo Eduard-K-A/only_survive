@@ -12,6 +12,11 @@ signal item_collected(item_id: StringName, rarity: int)
 const XP: StringName = &"xp"
 const COIN: StringName = &"coin"
 const ITEM: StringName = &"item"
+## Healing heart (D-067): `amount` is the HP it restores.
+const HEAL: StringName = &"heal"
+const HEAL_COLOR: Color = Color(0.85, 0.26, 0.26)
+## Fallback heart shape size, relative to the pickup radius.
+const HEAL_SIZE: float = 1.2
 const RARITY_COLORS: Array[Color] = [
 	Color(0.85, 0.85, 0.85), Color(0.3, 0.6, 1.0), Color(0.8, 0.4, 1.0)
 ]
@@ -88,6 +93,8 @@ func drop_item(item_id: StringName, rarity: int, at: Vector2) -> void:
 
 
 func _add(kind: StringName, amount: int, at: Vector2, item_id: StringName) -> void:
+	if kind == HEAL and count() >= _config.max_live_pickups:
+		return
 	if kind != ITEM and count() >= _config.max_live_pickups:
 		var oldest: int = kinds.find(kind)
 		if oldest >= 0:
@@ -101,11 +108,17 @@ func _add(kind: StringName, amount: int, at: Vector2, item_id: StringName) -> vo
 	ages.append(0.0)
 
 
-func step(delta: float, hero: Vector2, pickup_radius: float, body_radius: float) -> void:
+## `hero_hurt` false leaves hearts on the ground: they are not pulled in or picked up at full HP.
+func step(
+	delta: float, hero: Vector2, pickup_radius: float, body_radius: float, hero_hurt: bool = true
+) -> void:
 	_glow = fmod(_glow + delta * GLOW_HZ, 1.0)
 	for i: int in range(count() - 1, -1, -1):
 		ages[i] += delta
 		var pos: Vector2 = positions[i]
+		if kinds[i] == HEAL and not hero_hurt:
+			flying[i] = -1.0
+			continue
 		if flying[i] < 0.0 and PickupRules.in_magnet_range(pos, hero, pickup_radius):
 			flying[i] = 0.0
 		if flying[i] >= 0.0:
@@ -147,6 +160,8 @@ func redraw() -> void:
 			)
 		elif kinds[i] == XP:
 			_batch.add(positions[i], r, Palette.XP, ShapeBatch.Shape.DIAMOND)
+		elif kinds[i] == HEAL:
+			_batch.add(positions[i], r * HEAL_SIZE, HEAL_COLOR, ShapeBatch.Shape.CIRCLE)
 		else:
 			_batch.add(positions[i], r, COIN_COLOR, ShapeBatch.Shape.CIRCLE)
 	_batch.end()
@@ -158,6 +173,8 @@ func art_of(i: int) -> StringName:
 		return RARITY_ART[clampi(amounts[i], 0, RARITY_ART.size() - 1)]
 	if kinds[i] == XP:
 		return _art.xp_art(amounts[i])
+	if kinds[i] == HEAL:
+		return &"heal"
 	return &"coin"
 
 
@@ -185,3 +202,8 @@ func _redraw_sprites(r: float) -> void:
 			uv = _art.frame(id, &"idle", ages[i] - land_s + phase, _art.idle_fps, true)
 		_sprites.add(positions[i], _art.quad_px.get(id, 0.0), uv)
 	_sprites.end()
+
+
+## Hearts on the ground now (for the drop cap).
+func heal_count() -> int:
+	return kinds.count(HEAL)
