@@ -1,0 +1,15 @@
+$imagegen
+Purpose and use: one sheet of hand-inked UI frames for a top-down mobile dark-fantasy survivor roguelite (portrait 1080x1920). The frames will be cut and used as 9-slice panels in Godot: corners stay fixed, edges and centre stretch. They replace flat rectangles for dialog panels, buttons and level-up cards.
+References: Image 1 is the approved upgrade icon set; match its ink style and its bevelled Stone Gray frame exactly. Image 2 is the current flat UI kit, showing which shapes and colours each frame replaces.
+Layout: a grid of 2 columns x 3 rows on the sheet, one frame centred in each cell, generous empty space between cells, nothing touching another frame.
+Row 1 left: PANEL frame, a wide rectangle about 2:1, Ink Black #171719 fill, thick Stone Gray #85868A bevelled border, small chipped worn notches at the four corners, a thin inner bevel line in Slate Gray #55565B.
+Row 1 right: CARD frame, a wide rectangle about 5:1, Dark Charcoal #303034 fill, thick Ash Gray #B6B5B1 bevelled border (neutral so the game can tint it per rarity), same corner notches, thin inner bevel line.
+Row 2 left: BUTTON frame, default, a wide rectangle about 4.5:1, Dark Charcoal #303034 fill, thick Ash Gray #B6B5B1 border, a slightly thicker lower lip giving a raised look.
+Row 2 right: BUTTON frame, pressed, the same button shape pushed in: Ink Black #171719 fill, thinner lower lip, top inner shadow line, same border.
+Row 3 left: BUTTON frame, disabled, same shape as default, Dark Charcoal fill, Slate Gray #55565B border, flatter and duller, no lip highlight.
+Row 3 right: BAR frame, a long thin rounded bar track about 12:1, Ink Black fill, Stone Gray border, empty inside.
+Every frame: bold hand-inked near-black #171719 outer outline with slight natural width variation, thinner interior lines, flat 3-value cel shading. Borders are even along each straight edge so they stretch cleanly; all detail (notches, chips) sits inside the corners only. Interiors are plain flat fill with no texture, no pattern, no gradient.
+Style: Original 2D game UI, hand-inked, matching the icon frames; no soft gradients, no blur.
+Constraints: flat solid magenta #FF00FF background around and between the frames, no text, letters, numbers, runes, icons or logos, no outer glow, no drop shadow, no grid lines, nothing cropped, frames axis-aligned and not rotated.
+Output: save to art_src/ui/raw/ui_frames_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.
