@@ -1,0 +1,9 @@
+$imagegen
+Purpose and use: fix round 2 of a pickup design sheet for a top-down mobile dark-fantasy survivor roguelite; pickups show at 28 to 64 px on a dark charcoal-green forest floor.
+References: Image 1 is the current sheet. Redraw the whole sheet identical to Image 1 (same 5 x 2 layout, order, ink style, colours and sizes) for every object except the three changes below.
+Change 1, object 4 (coin): remove the separate four-point sparkle outside the coin; keep only a small white glint highlight painted inside the coin's outline. Keep the Golden Yellow #F4C84A disc and bold star mark.
+Change 2, object 7 (common item drop): replace the gift box with a square framed token in the same frame language as the rare rhombus and epic star tokens: a square Ash Gray #B6B5B1 metal frame, lighter values overall so it stands out on a dark floor, and an Ivory #F5F0E5 centre with a small plain raised round boss. Square silhouette, the smallest of the three tokens.
+Change 3, object 8 (rare item drop): keep the rhombus silhouette and size. Frame in Ash Gray #B6B5B1 metal. Centre: a solid Golden Yellow #F4C84A round bead set in a smaller Dark Charcoal #303034 rhombus. Absolutely no blue or cyan anywhere on this token, and nothing that looks like an eye (no almond shape, no pupil).
+Constraints: flat solid magenta #FF00FF background over the whole image, no cell borders, no grid lines, no ground shadows, no text, letters, numbers, runes, labels or logos, no outer glow, no scenery, nothing cropped.
+Output: save to art_src/pickups/raw/pickups_sheet_raw_v3.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.
