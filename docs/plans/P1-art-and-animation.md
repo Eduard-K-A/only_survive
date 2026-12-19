@@ -172,7 +172,7 @@ and angle described; then reassemble and inspect again. Reports in `docs/art_rev
    approval, phone readability check), plus the four arena-border pieces (§8a):
    1. Desert Wasteland (Pyramid restyled): layouts and kit approved 2026-12-19 (A-035)
    2. Ruined Kingdom (Graveyard restyled): layouts and kit approved 2026-12-19 (A-037), wired into waves 7-9
-   3. Frozen Tundra (new 4th biome; needs a biome resource and schedule change in Stage B): layouts approved 2026-12-20, kit in review (A-042)
+   3. Frozen Tundra (new 4th biome; needs a biome resource and schedule change in Stage B): layouts and kit approved 2026-12-20 (A-042), wired into waves 10-12
 9. Store art from approved assets.
 
 **Stage B** (per approved set): sprite frames in the batches, healing pickup and new enemies in

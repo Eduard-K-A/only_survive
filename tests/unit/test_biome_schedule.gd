@@ -6,7 +6,7 @@ var _schedule: BiomeSchedule
 
 func before_test() -> void:
 	var biomes: Array[BiomeData] = []
-	for id: String in ["jungle", "pyramid", "graveyard"]:
+	for id: String in ["jungle", "pyramid", "graveyard", "tundra"]:
 		biomes.append(load("res://resources/biomes/biome_%s.tres" % id))
 	_schedule = BiomeSchedule.new(biomes, 3)
 
@@ -26,6 +26,9 @@ func test_biome_changes_every_three_waves_and_rotates() -> void:
 		"graveyard",
 		"graveyard",
 		"graveyard",
+		"tundra",
+		"tundra",
+		"tundra",
 		"jungle",
 	]
 	for i: int in expected.size():

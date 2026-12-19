@@ -20,7 +20,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
-- Frozen Tundra art kit for review: three approved layouts (snowfield, ice cavern, frozen fortress), ground, scatter, eight props and an ice-cliff arena border (A-042)
+- Frozen Tundra as the fourth biome (waves 10-12, then the rotation starts again): three layouts (snowfield, ice cavern, frozen fortress), ground, scatter, eight props and an ice-cliff arena border, approved (A-042)
 - UI kit v2 art exported at game size to assets/ui/v2/ (A-041), ready for the v2 theme
 - Ruined Kingdom art for waves 7-9: ground, courtyard flagstones, props per layout and a ruined castle wall border (A-037)
 - Desert Wasteland art for waves 4-6: ground, props per layout, bone scatter and sand ridges (A-035)
