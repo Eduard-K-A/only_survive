@@ -44,6 +44,7 @@ func _ready() -> void:
 	GameFlow.boot()
 	catalog = GameCatalog.load_default()
 	model = HubModel.new(catalog, Profile.data)
+	theme = UiKit.theme()
 	_build_frame()
 	EventBus.currency_changed.connect(_on_currency_changed)
 	refresh()
@@ -140,6 +141,7 @@ func _build_frame() -> void:
 	var play: Button = _button(tr("UI_PLAY"), press_play)
 	play.name = "PlayButton"
 	play.custom_minimum_size.y = PLAY_HEIGHT
+	UiKit.make_primary(play)
 	root.add_child(play)
 
 	var scroll: ScrollContainer = ScrollContainer.new()
@@ -270,6 +272,9 @@ func _fill_upgrades() -> void:
 			b = _button(tr("UI_SHOP_BUY") % [text, row.cost], press_buy.bind(row.upgrade))
 			b.disabled = row.state == ShopModel.State.TOO_EXPENSIVE or _buying
 		b.name = "Buy_%s" % row.upgrade.id
+		b.icon = row.upgrade.icon
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_constant_override(&"icon_max_width", int(UiKit.config().shop_icon_px))
 		b.custom_minimum_size.y = SHOP_ROW_HEIGHT
 		if row.upgrade.id == _just_bought:
 			b.modulate = BOUGHT_FLASH

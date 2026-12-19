@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="UiKitConfig" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ui_kit_config.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_frame_panel.png" id="2_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_frame_card.png" id="3_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_frame_card_rim.png" id="4_rim"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_btn_default.png" id="5_btn"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_btn_pressed.png" id="6_btn_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_btn_disabled.png" id="7_btn_d"]
+[ext_resource type="Texture2D" path="res://assets/ui/ui_frame_bar.png" id="8_bar"]
+[ext_resource type="Texture2D" path="res://assets/icons/ico_cur_coin.png" id="9_coin"]
+[ext_resource type="Texture2D" path="res://assets/icons/ico_cur_diamond.png" id="10_diamond"]
+
+[resource]
+script = ExtResource("1_script")
+panel = ExtResource("2_panel")
+card = ExtResource("3_card")
+card_rim = ExtResource("4_rim")
+button_default = ExtResource("5_btn")
+button_pressed = ExtResource("6_btn_p")
+button_disabled = ExtResource("7_btn_d")
+bar = ExtResource("8_bar")
+coin_icon = ExtResource("9_coin")
+diamond_icon = ExtResource("10_diamond")

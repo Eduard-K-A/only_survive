@@ -8,6 +8,8 @@ extends Resource
 @export var stat: StringName = &""
 @export var op: Stats.Op = Stats.Op.PCT
 @export var value_per_level: float = 0.0
+## Card icon (A-032), shown on level-up cards and in the camp.
+@export var icon: Texture2D
 @export var max_level: int = 20
 @export var cost_base: int = 20
 @export var cost_exponent: float = 1.6

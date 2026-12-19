@@ -166,7 +166,7 @@ and angle described; then reassemble and inspect again. Reports in `docs/art_rev
 4. Common enemies (Speedster, Chaser, Runner, Tank), then Elite and Boss with telegraphs. Elite knight = D-078, Boss = D-079: art first; both have approved values in `balance_data.md` before code (roadmap 1.8, 1.9). Speedster approved 2026-12-15 (A-014; not wired, needs GDD + balance). Chaser approved 2026-12-15 (A-015), in game (A-016). Runner approved 2026-12-15 (A-017), in game (A-018). Chaser and Runner were both checked on the emulator by the developer. Tank in progress.
 5. Haunted Forest biome kit + crowd preview (first complete vertical slice, bible §14 gate).
 6. Pickups incl. healing, projectile and combat VFX.
-7. Icons, UI kit in Figma.
+7. Icons, UI kit in Figma. Icons approved 2026-12-19 (A-032), kit approved 2026-12-19 (A-033), wired into the game (A-034).
 8. The other three biome kits (D-083), one at a time, each the same way as the Forest (concepts,
    A/B/C layouts, ground, 6–8 props, scatter, crowd preview, inspector, reviewer, developer
    approval, phone readability check):

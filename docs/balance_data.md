@@ -213,6 +213,24 @@ The walk clip plays at 0.3 speed so the feet do not slide at 60 px/s.
 
 `kills×10 + waves_completed×100 + survival_seconds×2 + coins_collected×5`, per D-027.
 
+## UI kit (`UiKitConfig`, `resources/ui/ui_kit.tres`), A-033
+
+| Value | Number | Note |
+|---|---|---|
+| Frame export scale | panel and card 0.6, buttons 0.58, bar 0.25 | `tools/art/export_ui.py` |
+| 9-slice margin (game px) | panel 34, card 36, button 35, bar 11 | |
+| Content padding inside a frame | 14 px | |
+| HP bar | 360 × 36 px | narrower than the 420 px in the review, to keep the wave text clear |
+| XP bar height | 24 px | full width minus side margins |
+| Boss bar | 760 × 32 px | |
+| Bar fill inset | 7 px | the fill sits inside the inked rim |
+| HUD shade | Ink Black at 50 % → clear over 300 px | replaces the solid strip |
+| Overlay scrim | Ink Black at 70 % | Level-up, Pause |
+| Level-up card | 260 px tall (× text size), icon 112 px | rarity rim colours from art bible §7 |
+| Currency icons | 56 px | from the pickup art |
+| Camp upgrade icons | 96 px | |
+| Primary tint | #F2B27A | warms Play, Resume, Confirm, Run Again |
+
 ## Balance targets (evaluate in P7 with `tools/sim_run.gd`)
 
 | Metric | Target |
