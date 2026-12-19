@@ -113,3 +113,34 @@ func test_item_on_full_ground_is_collected_at_once() -> void:
 	run.pickups.drop_item(run.catalog.equipment.keys()[0], 0, Vector2(10, 10))
 	assert_int(run.pickups.count()).is_equal(_pool_size())
 	assert_int(Economy.wallet.items.size()).is_equal(before + 1)
+
+
+func test_pickups_draw_as_atlas_sprites_above_enemies() -> void:
+	var run: Run = _run()
+	var far: Vector2 = run.player.global_position + Vector2(800, 0)
+	run.pickups.drop(PickupSystem.XP, 1, far)
+	run.pickups.drop(PickupSystem.XP, 4, far + Vector2(0, 40))
+	run.pickups.drop(PickupSystem.XP, 15, far + Vector2(0, 80))
+	run.pickups.drop(PickupSystem.COIN, 3, far + Vector2(0, 120))
+	run.pickups.drop_item(&"helmet_basic", 2, far + Vector2(0, 160))
+	assert_array([0, 1, 2, 3, 4].map(run.pickups.art_of)).is_equal(
+		[&"xp_s", &"xp_m", &"xp_l", &"coin", &"item_epic"]
+	)
+	_step_pickups(run, 1)
+	assert_int(run.pickups.get_node("SpriteBatch").count()).is_equal(5)
+	assert_int(run.pickups.z_index).is_greater(0)
+	assert_int(run.pickups.z_index).is_less(run.player.z_index)
+
+
+func test_pickup_art_lands_then_idles_then_stretches_when_flying() -> void:
+	var art: PickupArt = Run.PICKUP_ART
+	assert_array(art.validate()).is_empty()
+	var land_s: float = art.clip_seconds(&"coin", &"land", art.land_fps)
+	assert_float(land_s).is_equal_approx(3.0 / art.land_fps, 0.001)
+	var land_last: Vector4 = art.frame(&"coin", &"land", 99.0, art.land_fps, false)
+	assert_bool(land_last == art.clips[&"coin_land"][2]).is_true()  # holds the settle frame
+	var idle: Vector4 = art.frame(&"coin", &"idle", 7.0 / art.idle_fps, art.idle_fps, true)
+	assert_bool(idle == art.clips[&"coin_idle"][1]).is_true()  # 7 wraps to frame 1 of 6
+	for id: StringName in art.quad_px:
+		for clip: String in ["idle", "land", "magnet"]:
+			assert_bool(art.clips.has(StringName(str(id) + "_" + clip))).is_true()
