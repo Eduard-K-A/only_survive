@@ -1,6 +1,6 @@
 class_name Results
 extends Control
-## Graybox Results screen (roadmap 4.5): score breakdown, new bests, what was banked, and
+## Results screen (roadmap 4.5, UI kit A-033): score breakdown, new bests, what was banked, and
 ## Run Again / Home. The run was settled before this screen opened; buttons only navigate.
 
 const MARGIN: int = 60
@@ -39,8 +39,9 @@ func _process(delta: float) -> void:
 
 
 func _build() -> void:
+	theme = UiKit.theme()
 	var bg: ColorRect = ColorRect.new()
-	bg.color = Color(0.12, 0.12, 0.14)
+	bg.color = Color(UiKit.config().scrim, 1.0)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var box: VBoxContainer = VBoxContainer.new()
@@ -52,7 +53,9 @@ func _build() -> void:
 	box.offset_bottom = -(MARGIN + inset.w)
 	box.add_theme_constant_override(&"separation", SPACING)
 	add_child(box)
-	box.add_child(_label(tr("UI_RESULTS_TITLE"), TITLE_SIZE))
+	var title: Label = _label(tr("UI_RESULTS_TITLE"), TITLE_SIZE)
+	UiKit.make_title(title)
+	box.add_child(title)
 	box.add_child(_label(tr("UI_WAVE_REACHED") % model.summary.wave_reached, FONT_SIZE))
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 3
@@ -81,7 +84,9 @@ func _build() -> void:
 	var spacer: Control = Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(spacer)
-	box.add_child(_button("RunAgainButton", "UI_RUN_AGAIN", press_run_again))
+	var again: Button = _button("RunAgainButton", "UI_RUN_AGAIN", press_run_again)
+	UiKit.make_primary(again)
+	box.add_child(again)
 	box.add_child(_button("HomeButton", "UI_HOME", press_home))
 
 

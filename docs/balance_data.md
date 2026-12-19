@@ -132,6 +132,30 @@ D-078 (approved 2026-12-15): the Elite becomes its own character with the values
 | Pickup size | 12 px (XP gem blue diamond, coin gold circle) | [C], approved 2026-12-14 |
 | Pickup lifetime | None, until collected or run end | [C], approved 2026-12-14 |
 | Pickups alive at once | 300; when full, new XP merges into the oldest gem | architecture.md, approved 2026-12-14 |
+| Pickup sprites (A-027/A-028) | Drawn height on screen: XP 28 / 36 / 46 px, coin 34, item common 40, rare 48, epic 58. Collision size stays 12 px | Art preview, approved 2026-12-19 |
+| XP sprite size by amount | 1 = small, 2-9 = medium, 10+ = large (a merged gem grows) | [C], approved 2026-12-19 |
+| Pickup animation | idle 8 fps loop (phase offset per pickup), land 3 frames at 12 fps on drop, magnet 2 frames at 12 fps while flying | Art plan §5, approved 2026-12-19 |
+
+### Combat effects (A-030), wired 2026-12-19
+| Value | Value | Source |
+|---|---|---|
+| Effect size on screen (longest side) | bolt 56 px, muzzle 56, impact 96, hit spark 44, death dust 96 (Boss x2), heal 128, level-up 256, rare sparkle 80; warning rings 2.3 x the danger radius; biome wipe covers the screen | Art plan §5 |
+| Timing | 15 fps; level-up, heal and biome wipe 12 fps; warning rings follow their wind-up (0..1) | Art plan §5 |
+| Effects alive at once | 160 per layer; extra ones are skipped | roadmap 7.2 |
+| When | muzzle per volley; hit spark per bolt hit; impact when a bolt is spent; death dust per kill; rare sparkle on a rare+ item drop; heal on a heart; level-up after the pick; biome wipe on a biome change (off with reduced motion); rings for elite and Boss spawns, the elite lunge and the Boss slam | [C] |
+
+### Healing pickup (D-067), approved 2026-12-19
+Kept rare so survival never depends on luck (GDD: "avoid making survival depend on random healing").
+
+| Value | Proposed | Why |
+|---|---|---|
+| Heal amount | 20 HP (20 % of base max HP), never above max HP | Same as the Vitality pick heal; one heart is a top-up, not a rescue |
+| Drop chance | 1.5 % per common enemy kill (Chaser, Runner, Tank); 25 % per Elite kill; Boss always drops 1 | About 2-4 hearts per 45 s wave at wave 5 kill rates; elites and the boss reward the risk |
+| Only when hurt | Rolls only while the hero is below 90 % HP | No wasted hearts at full health |
+| On the ground at once | At most 3; extra rolls are skipped | Stops healing stockpiles |
+| Magnet | Same as XP (900 px/s, +1800 px/s²) | One rule for all pickups |
+| Collected at full HP | Not picked up; it stays on the ground | So it is there when needed |
+| Flag | `healing_pickup_enabled` turns on with these values | D-067 |
 
 ## XP curve
 
@@ -188,6 +212,24 @@ The walk clip plays at 0.3 speed so the feet do not slide at 60 px/s.
 ## Score
 
 `kills×10 + waves_completed×100 + survival_seconds×2 + coins_collected×5`, per D-027.
+
+## UI kit (`UiKitConfig`, `resources/ui/ui_kit.tres`), A-033
+
+| Value | Number | Note |
+|---|---|---|
+| Frame export scale | panel and card 0.6, buttons 0.58, bar 0.25 | `tools/art/export_ui.py` |
+| 9-slice margin (game px) | panel 34, card 36, button 35, bar 11 | |
+| Content padding inside a frame | 14 px | |
+| HP bar | 360 × 36 px | narrower than the 420 px in the review, to keep the wave text clear |
+| XP bar height | 24 px | full width minus side margins |
+| Boss bar | 760 × 32 px | |
+| Bar fill inset | 7 px | the fill sits inside the inked rim |
+| HUD shade | Ink Black at 50 % → clear over 300 px | replaces the solid strip |
+| Overlay scrim | Ink Black at 70 % | Level-up, Pause |
+| Level-up card | 260 px tall (× text size), icon 112 px | rarity rim colours from art bible §7 |
+| Currency icons | 56 px | from the pickup art |
+| Camp upgrade icons | 96 px | |
+| Primary tint | #F2B27A | warms Play, Resume, Confirm, Run Again |
 
 ## Balance targets (evaluate in P7 with `tools/sim_run.gd`)
 

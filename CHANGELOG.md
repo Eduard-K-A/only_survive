@@ -13,8 +13,15 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
+- The UI kit is in the game: hand-inked 9-slice buttons and panels through one shared theme, level-up cards with icons and rarity rims, a "Choose one" hint, inked HUD bars, coin and diamond icons, a fading HUD shade, and icons on camp upgrades
+- Combat effects in the game: the hero's fire bolt with muzzle flash and impact, hit sparks, death dust, heal and level-up bursts, rare item sparkle, biome wipe, and sprite warning rings for elite and Boss spawns, the elite lunge and the Boss slam
+- Combat effects art (A-030), approved: hero fire bolt flight, muzzle and impact; hit spark, death dust, heal, level-up, rare sparkle, biome wipe, elite and boss warnings
+- Healing pickup (D-067): hearts heal 20 HP; they drop from 1.5 % of common kills, 25 % of elites and every boss, only while the hero is below 90 % HP, at most 3 on the ground, and wait on the ground while the hero is at full HP
+- Pickups in the game use the approved sprites: XP gems grow with their value, coins and item tokens by rarity land, idle and stretch as they fly to the hero, and draw above enemies
+- Pickup animations approved: idle loop, landing squash and magnet stretch for all ten pickups (art only; wiring next)
 - Approved UI kit in Figma (A-033): colour, size and type tokens, buttons in three states, level-up cards per rarity, HP/XP/Boss bars, panel and sample HUD, Level-up and Pause screens; hand-inked 9-slice frames in art_src/ui/cut
 - Pickup designs approved: XP crystal (3 sizes), coin, diamond, healing heart, three item-rarity tokens and a chest (art only; animation and wiring next)
+- Upgrade icons art (A-032), approved: 9 level-up upgrades and 5 permanent camp upgrades
 - Haunted Forest props fade individually when their painted pixels cover the hero, then restore when clear; smaller muted floor-scatter marks add detail without blocking combat
 - Hero draws above the enemy crowd so its silhouette stays visible at the 150-enemy stress density, while foreground Forest props still fade on overlap
 - Haunted Forest Stage A art concepts: quiet ground, seven scenery props, edge fog and dense forest/ruins/swamp layout references (review in progress)

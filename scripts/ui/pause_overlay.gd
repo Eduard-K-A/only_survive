@@ -1,6 +1,7 @@
 class_name PauseOverlay
 extends Control
-## Graybox pause overlay (roadmap 4.10). Draws PauseModel and forwards presses; holds no rules.
+## Pause overlay (roadmap 4.10, UI kit A-033): scrim and one inked panel. Draws PauseModel
+## and forwards presses; holds no rules.
 ## The Run scene calls setup() once, show_pause() from the HUD pause button (3.9), and listens to
 ## model.run_exit_confirmed to restart or return to camp. Built in code like the Hub until P6.
 
@@ -10,9 +11,9 @@ signal refreshed
 const MARGIN: int = 96
 const SPACING: int = 24
 const BUTTON_HEIGHT: int = 120
+const PANEL_WIDTH: int = 760
 const FONT_SIZE: int = 40
 const TITLE_FONT_SIZE: int = 64
-const DIM: Color = Color(0.0, 0.0, 0.0, 0.7)
 
 var model: PauseModel
 
@@ -25,20 +26,26 @@ func setup(pause_model: PauseModel) -> void:
 
 
 func _ready() -> void:
+	theme = UiKit.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim: ColorRect = ColorRect.new()
-	dim.color = DIM
+	dim.color = UiKit.config().scrim
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(margin)
 	SafeArea.apply_margins(margin, MARGIN)
+	var center: CenterContainer = CenterContainer.new()
+	margin.add_child(center)
+	var panel: PanelContainer = PanelContainer.new()
+	panel.custom_minimum_size.x = PANEL_WIDTH
+	center.add_child(panel)
 	_content = VBoxContainer.new()
 	_content.alignment = BoxContainer.ALIGNMENT_CENTER
 	_content.add_theme_constant_override("separation", SPACING)
-	margin.add_child(_content)
+	panel.add_child(_content)
 	visible = false
 
 
@@ -98,7 +105,9 @@ func _fill_menu() -> void:
 		_content.add_child(_label(tr("UI_UPGRADES_TAKEN")))
 		for id: StringName in counts:
 			_content.add_child(_label("%s x%d" % [tr(PauseModel.upgrade_name_key(id)), counts[id]]))
-	_content.add_child(_button("UI_RESUME", press_resume, "ResumeButton"))
+	var resume: Button = _button("UI_RESUME", press_resume, "ResumeButton")
+	UiKit.make_primary(resume)
+	_content.add_child(resume)
 	_content.add_child(_button("UI_RESTART_RUN", press_restart, "RestartButton"))
 	_content.add_child(_button("UI_RETURN_TO_CAMP", press_return, "ReturnButton"))
 
@@ -108,7 +117,9 @@ func _fill_confirm(question_key: String) -> void:
 	question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_content.add_child(question)
 	_content.add_child(_label(tr("UI_REWARDS_BANKED")))
-	_content.add_child(_button("UI_CONFIRM", press_confirm, "ConfirmButton"))
+	var confirm: Button = _button("UI_CONFIRM", press_confirm, "ConfirmButton")
+	UiKit.make_primary(confirm)
+	_content.add_child(confirm)
 	_content.add_child(_button("UI_CANCEL", press_cancel, "CancelButton"))
 
 
@@ -120,6 +131,7 @@ func _title(key: String) -> Label:
 	var l: Label = _label(tr(key))
 	l.add_theme_font_size_override("font_size", UiText.px(TITLE_FONT_SIZE))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UiKit.make_title(l)
 	return l
 
 

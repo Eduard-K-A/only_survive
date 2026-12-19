@@ -64,7 +64,7 @@ func pick(index: int) -> void:
 	check()
 
 
-## One row per card: name and description keys plus "stacks after picking / max".
+## One row per card: name and description keys, rarity, icon and "stacks after picking / max".
 func rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for u: UpgradeData in offer:
@@ -75,6 +75,8 @@ func rows() -> Array[Dictionary]:
 				{
 					"name_key": u.name_key,
 					"desc_key": u.desc_key,
+					"rarity": int(u.rarity),
+					"icon": u.icon,
 					"stack": "" if u.is_fallback else tr("UI_STACK") % [next, u.max_stacks],
 				}
 			)

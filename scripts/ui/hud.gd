@@ -1,29 +1,23 @@
 class_name Hud
 extends Control
-## Graybox HUD (roadmap 3.9): HP, wave and timer, coins and diamonds in a top strip inside the
-## safe area, a thin XP bar under it, and the pause button. Draws HudModel; holds no rules.
+## HUD (roadmap 3.9, UI kit A-033): HP, wave and timer, coins and diamonds over a fading shade
+## inside the safe area, an inked XP bar under it, the Boss bar in a Boss fight, and the pause
+## button. Draws HudModel; holds no rules.
 
 signal pause_pressed
 
 const STRIP_HEIGHT_PX: float = 120.0
-const XP_BAR_HEIGHT_PX: float = 16.0
 const SIDE_MARGIN_PX: float = 24.0
 const FONT_SIZE: int = 40
 const PAUSE_SIZE_PX: float = 96.0
 ## Second-line offset as a multiple of the (scaled) font size.
 const LINE_SPACING: float = 1.2
-const BAR_WIDTH_PX: float = 260.0
-const BAR_HEIGHT_PX: float = 28.0
-const BG_COLOR: Color = Color(0.0, 0.0, 0.0, 0.35)
-const BAR_BACK: Color = Color(0.15, 0.15, 0.18)
-const HP_COLOR: Color = Color(0.85, 0.3, 0.3)
 const WARN_COLOR: Color = Color(1.0, 0.35, 0.3)
 const WARN_PULSE_HZ: float = 2.0
-## Boss bar (D-079): centred under the level line, this share of the HUD width.
-const BOSS_BAR_WIDTH: float = 0.7
-const BOSS_BAR_HEIGHT_PX: float = 24.0
+## Boss bar (D-079): centred, this far under the XP bar.
 const BOSS_BAR_TOP_PX: float = 88.0
-const BOSS_COLOR: Color = Color(0.85, 0.26, 0.26)
+const HP_BAR_TOP_PX: float = 20.0
+const CURRENCY_GAP_PX: int = 8
 
 var model: HudModel
 
@@ -31,10 +25,13 @@ var _top: float = 0.0
 var _hp_label: Label
 var _wave_label: Label
 var _time_label: Label
-var _money_label: Label
+var _coin_label: Label
+var _diamond_label: Label
 var _level_label: Label
 var _boss_label: Label
 var _pause: Button
+var _kit: UiKitConfig
+var _bar_style: StyleBoxTexture
 var _pulse: float = 0.0
 ## Left edge of the HP block; moves right of the pause button when the HUD is mirrored.
 var _left_px: float = SIDE_MARGIN_PX
@@ -43,6 +40,9 @@ var _left_px: float = SIDE_MARGIN_PX
 ## `pause_left`: left-handed layout (joystick on the left, 7.4) puts the pause button top-left.
 func setup(hud_model: HudModel, pause_left: bool = false) -> void:
 	model = hud_model
+	_kit = UiKit.config()
+	theme = UiKit.theme()
+	_bar_style = UiKit.frame(_kit.bar, _kit.bar_margin_px)
 	if pause_left:
 		_left_px = SIDE_MARGIN_PX + PAUSE_SIZE_PX + SIDE_MARGIN_PX
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -56,15 +56,23 @@ func setup(hud_model: HudModel, pause_left: bool = false) -> void:
 	_time_label = _label(
 		Vector2(0.0, _top + 8.0 + UiText.px(FONT_SIZE) * LINE_SPACING), HORIZONTAL_ALIGNMENT_CENTER
 	)
-	_money_label = _label(Vector2(0.0, _top + 8.0), HORIZONTAL_ALIGNMENT_RIGHT)
+	var money: VBoxContainer = VBoxContainer.new()
+	money.name = "Money"
+	money.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	money.offset_top = _top + 8.0
+	money.offset_right = -SIDE_MARGIN_PX
 	if not pause_left:
-		_money_label.offset_right = -(SIDE_MARGIN_PX + PAUSE_SIZE_PX + SIDE_MARGIN_PX)
+		money.offset_right = -(SIDE_MARGIN_PX + PAUSE_SIZE_PX + SIDE_MARGIN_PX)
+	money.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(money)
+	_coin_label = _currency_row(money, _kit.coin_icon)
+	_diamond_label = _currency_row(money, _kit.diamond_icon)
 	_level_label = _label(
-		Vector2(SIDE_MARGIN_PX, _top + STRIP_HEIGHT_PX + XP_BAR_HEIGHT_PX),
+		Vector2(SIDE_MARGIN_PX, _top + STRIP_HEIGHT_PX + _kit.xp_bar_height_px),
 		HORIZONTAL_ALIGNMENT_LEFT
 	)
 	_boss_label = _label(
-		Vector2(0.0, _top + STRIP_HEIGHT_PX + XP_BAR_HEIGHT_PX), HORIZONTAL_ALIGNMENT_CENTER
+		Vector2(0.0, _top + STRIP_HEIGHT_PX + _kit.xp_bar_height_px), HORIZONTAL_ALIGNMENT_CENTER
 	)
 	_pause = Button.new()
 	_pause.name = "PauseButton"
@@ -101,6 +109,27 @@ func _label(at: Vector2, align: HorizontalAlignment) -> Label:
 	return label
 
 
+## One right-aligned "icon number" row in the money block; returns the number label.
+func _currency_row(parent: VBoxContainer, icon_texture: Texture2D) -> Label:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_END
+	row.add_theme_constant_override(&"separation", CURRENCY_GAP_PX)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(row)
+	var icon: TextureRect = TextureRect.new()
+	icon.texture = icon_texture
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(_kit.currency_icon_px, _kit.currency_icon_px)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(icon)
+	var label: Label = Label.new()
+	label.add_theme_font_size_override(&"font_size", UiText.px(FONT_SIZE))
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(label)
+	return label
+
+
 func _process(delta: float) -> void:
 	if model == null:
 		return
@@ -108,7 +137,8 @@ func _process(delta: float) -> void:
 	_hp_label.text = model.hp_text()
 	_wave_label.text = model.wave_text()
 	_time_label.text = model.time_text()
-	_money_label.text = tr("UI_HUD_MONEY") % [model.coins, model.diamonds]
+	_coin_label.text = str(model.coins)
+	_diamond_label.text = str(model.diamonds)
 	_level_label.text = model.level_text()
 	_boss_label.visible = model.has_boss()
 	_boss_label.text = tr(model.boss_name_key) if model.has_boss() else ""
@@ -123,21 +153,36 @@ func _draw() -> void:
 	if model == null:
 		return
 	var w: float = size.x
-	draw_rect(Rect2(0.0, 0.0, w, _top + STRIP_HEIGHT_PX), BG_COLOR)
-	var bar: Rect2 = Rect2(_left_px, _top + 20.0, BAR_WIDTH_PX, BAR_HEIGHT_PX)
-	draw_rect(bar, BAR_BACK)
-	draw_rect(Rect2(bar.position, Vector2(bar.size.x * model.hp_ratio(), bar.size.y)), HP_COLOR)
-	var xp_bar: Rect2 = Rect2(0.0, _top + STRIP_HEIGHT_PX, w, XP_BAR_HEIGHT_PX)
-	draw_rect(xp_bar, BAR_BACK)
-	draw_rect(
-		Rect2(xp_bar.position, Vector2(xp_bar.size.x * model.xp_ratio(), xp_bar.size.y)), Palette.XP
+	var shade_h: float = _top + _kit.hud_shade_height_px
+	var ink: Color = Color(_kit.scrim, _kit.hud_shade_alpha)
+	var clear: Color = Color(_kit.scrim, 0.0)
+	draw_polygon(
+		PackedVector2Array(
+			[Vector2.ZERO, Vector2(w, 0.0), Vector2(w, shade_h), Vector2(0.0, shade_h)]
+		),
+		PackedColorArray([ink, ink, clear, clear])
 	)
+	_draw_bar(
+		Rect2(Vector2(_left_px, _top + HP_BAR_TOP_PX), _kit.hp_bar_size),
+		model.hp_ratio(),
+		_kit.hp_color
+	)
+	var xp_bar: Rect2 = Rect2(
+		SIDE_MARGIN_PX, _top + STRIP_HEIGHT_PX, w - SIDE_MARGIN_PX * 2.0, _kit.xp_bar_height_px
+	)
+	_draw_bar(xp_bar, model.xp_ratio(), _kit.xp_color)
 	if model.has_boss():
-		var bw: float = w * BOSS_BAR_WIDTH
+		var bw: float = minf(_kit.boss_bar_size.x, w - SIDE_MARGIN_PX * 2.0)
 		var boss_bar: Rect2 = Rect2(
-			(w - bw) / 2.0, xp_bar.end.y + BOSS_BAR_TOP_PX, bw, BOSS_BAR_HEIGHT_PX
+			(w - bw) / 2.0, xp_bar.end.y + BOSS_BAR_TOP_PX, bw, _kit.boss_bar_size.y
 		)
-		draw_rect(boss_bar, BAR_BACK)
-		draw_rect(
-			Rect2(boss_bar.position, Vector2(bw * model.boss_ratio, boss_bar.size.y)), BOSS_COLOR
-		)
+		_draw_bar(boss_bar, model.boss_ratio, _kit.boss_color)
+
+
+## Inked bar frame with the fill drawn inside its rim, `ratio` of the inner width.
+func _draw_bar(rect: Rect2, ratio: float, color: Color) -> void:
+	draw_style_box(_bar_style, rect)
+	var inner: Rect2 = rect.grow(-_kit.bar_fill_inset_px)
+	inner.size.x *= clampf(ratio, 0.0, 1.0)
+	if inner.size.x > 0.0:
+		draw_rect(inner, color)

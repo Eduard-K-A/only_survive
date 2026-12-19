@@ -21,6 +21,8 @@ const BOSS_ARROW_WIDTH_PX: float = 10.0
 const BOSS_ARROW_HEAD_PX: float = 60.0
 
 var live: Array[EnemyController] = []
+## False when sprite warnings (VfxPlayer, A-030) replace the drawn rings; the charge arrow stays.
+var draw_warning_rings: bool = true
 var kills: int = 0
 ## Below 1 slows spawning (first-run tutorial, 6.5); 0.5 doubles the spawn interval.
 var spawn_time_scale: float = 1.0
@@ -99,7 +101,8 @@ func step(
 		_boss_due = false
 		var s: EnemyStats = _rules.enemy_stats(_boss_data, wave, false)
 		var at: Vector2 = _rules.spawn_position(target, view_half).clamp(arena.position, arena.end)
-		_telegraphs.append({"at": at, "left": _boss_data.boss.spawn_telegraph_s, "stats": s})
+		var boss_s: float = _boss_data.boss.spawn_telegraph_s
+		_telegraphs.append({"at": at, "left": boss_s, "total": boss_s, "stats": s})
 	if can_spawn:
 		var rate: float = spawn_time_scale
 		if boss != null:
@@ -165,7 +168,8 @@ func _queue_spawn(wave: int, target: Vector2, view_half: Vector2, arena: Rect2) 
 	var s: EnemyStats = _rules.enemy_stats(data, wave, elite)
 	var at: Vector2 = _rules.spawn_position(target, view_half).clamp(arena.position, arena.end)
 	if elite:
-		_telegraphs.append({"at": at, "left": _config.elite_telegraph_s, "stats": s})
+		var elite_s: float = _config.elite_telegraph_s
+		_telegraphs.append({"at": at, "left": elite_s, "total": elite_s, "stats": s})
 	else:
 		_spawn(s, at)
 
@@ -218,7 +222,52 @@ func _make_corpse() -> Node:
 	return corpse
 
 
+## Warning rings to show now: [{"at", "ratio" 0..1, "radius", "boss": bool}, ...]. Spawn
+## telegraphs, elite lunge wind-ups and the Boss's slam wind-up. Presentation only.
+func warnings() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for t: Dictionary in _telegraphs:
+		var s: EnemyStats = t["stats"] as EnemyStats
+		var total: float = maxf(float(t["total"]), 0.001)
+		(
+			out
+			. append(
+				{
+					"at": t["at"],
+					"ratio": 1.0 - float(t["left"]) / total,
+					"radius": s.radius_px,
+					"boss": s.boss != null,
+				}
+			)
+		)
+	for e: EnemyController in live:
+		var r: float = e.lunge_windup_ratio()
+		if r >= 0.0:
+			out.append(
+				{"at": e.global_position, "ratio": r, "radius": e.stats.radius_px, "boss": false}
+			)
+	if boss != null:
+		var slam: float = boss.brain.slam_windup_ratio()
+		if slam >= 0.0:
+			(
+				out
+				. append(
+					{
+						"at": boss.brain.aim,
+						"ratio": slam,
+						"radius": boss.stats.boss.slam_radius_px,
+						"boss": true,
+					}
+				)
+			)
+	return out
+
+
 func _draw() -> void:
+	if not draw_warning_rings:
+		if boss != null and boss.brain.state == BossBrain.State.CHARGE_WINDUP:
+			_draw_boss_warning()
+		return
 	for t: Dictionary in _telegraphs:
 		var s: EnemyStats = t["stats"] as EnemyStats
 		draw_arc(

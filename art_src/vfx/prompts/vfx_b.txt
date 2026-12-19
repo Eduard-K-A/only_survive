@@ -1,0 +1,11 @@
+$imagegen
+Purpose and use: one animation sheet of combat effects for a top-down mobile dark-fantasy survivor roguelite (portrait 1080x1920), played over a dark charcoal-and-green forest floor among up to 150 grey skeleton enemies.
+References: Image 1 is the locked hero; Image 2 is the approved hero fire bolt sheet. Match their ink style, outline weight and cel shading exactly.
+Layout: a grid of 8 columns x 2 rows, one frame per cell, read left to right.
+Row 1, level-up, 8 frames (around the hero, about 256 px, a big celebratory moment): 1 a bright Golden Yellow #F4C84A point of light at ground centre, 2 a column of golden light shooting upward with an Ivory #F5F0E5 core, 3 the column at full height with a flat golden ring on the ground, 4 the ground ring expands with 8 small diamond-shaped sparks flying out, 5 ring wider and thinner, sparks higher, column narrowing, 6 column breaks into rising sparks, 7 a few sparks and a faint ring, 8 three tiny fading sparks.
+Row 2, rare item sparkle, 6 frames then 2 empty cells (over a rare item token on the ground, about 96 px): 1 a tiny Ivory four-point star twinkle, 2 a larger four-point star with a Golden Yellow centre, 3 the star at its biggest with 2 smaller twinkles beside it, 4 the big star shrinks while the small ones grow, 5 only the small twinkles, 6 nearly gone.
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold hand-inked near-black outline on every shape, slightly rough ink, flat cel shading in 3 values, no soft gradients, no blur, no airbrush glow. Effects have a readable centre and short particles; each shape still reads in grayscale.
+Constraints: flat solid magenta #FF00FF background over the whole image, no cell borders, no grid lines, no text, letters, numbers or logos, no outer glow halo, no scenery, no characters, nothing cropped, every frame centred in its own cell at the same scale.
+Colour: Ink Black #171719 outlines; only Golden Yellow, Ivory and Flame Orange #F28B35 in small amounts; no blue, no purple, no red, no green.
+Output: save to art_src/vfx/raw/vfx_b_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.
