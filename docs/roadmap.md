@@ -357,7 +357,7 @@ Every PR: LFS checkout → headless import → `gdformat --check` → `gdlint` �
 
 **Exit gate**
 - [ ] Ledger 100% delivered, with licence and AI-use columns filled.
-- [ ] All three biomes readable in a dense wave on the low-end phone.
+- [ ] All four biomes (D-083) readable in a dense wave on the low-end phone.
 - [ ] Memory and draw calls still within budget.
 
 **Stop rule:** if the art falls more than 2 weeks behind, cut variants (for example, two biome layouts instead of three) before cutting quality. Log the cut in `decisions.md`.
