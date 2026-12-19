@@ -1,0 +1,9 @@
+$imagegen
+Purpose and use: fix round for the equipment icon sheet of a top-down mobile dark-fantasy survivor roguelite. Icons are shown at 128 px and 64 px in iron sockets; the small detail that tells row-mates apart must stay readable at 64 px.
+References: Image 1 is the current sheet. Redraw it as the same sheet: keep every object, its shape, angle, colours, ink style, the 3 columns x 4 rows layout and the flat magenta #FF00FF background exactly as they are.
+Changes, only these:
+1. Make every distinguishing detail about 30 percent larger and simpler, with a thick near-black outline and no fine interior lines: the three chevron marks on sword 1, the wing on sword 2, the coin on sword 3 (make the whole pommel a large gold coin), the leaf, crystal and riveted brim on the helmets, the heart, wing and leaf on the jerkins, the magnet, crystal and leaf on the boots.
+2. On the boots, move the hanging charm so it sits fully on the boot side below the buckle, large and centred, not at the toe edge.
+Constraints: no text, letters, numbers, runes or logos, no glow, no drop shadow, no grid lines, nothing cropped.
+Output: save to art_src/icons/raw/ico_eq_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

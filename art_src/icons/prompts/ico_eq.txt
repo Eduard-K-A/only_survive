@@ -1,0 +1,25 @@
+$imagegen
+Purpose and use: one sheet of 12 equipment item icons for a top-down mobile dark-fantasy survivor roguelite (portrait 1080x1920). In game each icon is about 140 px, drawn inside an iron socket on the gear and bag screens and on item cards, over dark panels; each must read instantly by its one central object. Rarity is shown by the socket, so the icons carry no rarity colour.
+References: Image 1 is the locked hero, Image 2 the approved upgrade icon sheet. Match their ink style exactly: bold thick hand-inked near-black outline, thinner interior lines, slightly rough ink, flat 3-value cel shading. The gear should look like it belongs to the hero: worn, plain, practical iron and leather, not ornate.
+Layout: a grid of 3 columns x 4 rows, one object centred in each cell, all objects the same size, generous empty space between cells. No frame or plate behind the objects; each object stands alone on the background, filling about 75 percent of its cell, never touching the cell edge. Every object in a row is the same kind of item seen from the same angle, and differs from its row-mates only by one clear small detail named below.
+Row 1, weapons (a short one-handed sword, blade pointing up-right at 45 degrees, Bone White #E5E1D7 steel, Earth Brown #79543C leather grip, Ash Gray #B6B5B1 crossguard):
+1. the sword with three sharp chevron speed marks along the back of the blade, Golden Yellow #F4C84A marks.
+2. the same sword with a small swept wing on the crossguard, Ash Gray wing.
+3. the same sword with one gold coin set into the pommel, Golden Yellow coin.
+Row 2, helmets (a round open-face iron helmet in three-quarter front view, Ash Gray #B6B5B1 and Stone Gray #85868A iron, short nose guard):
+4. the helmet with a small sprouting leaf on the brow, Nature Green #718D45 leaf.
+5. the helmet with a small faceted crystal set in the brow, Lightning Blue #53BCEB crystal.
+6. the helmet with a thick riveted steel brim plate across the brow, Bone White plate.
+Row 3, body armour (a front-view leather jerkin with iron shoulder plates, Earth Brown leather, Ash Gray plates):
+7. the jerkin with a small plump heart stitched on the chest, Blood Red #D94343 heart.
+8. the same jerkin with a small wing stitched on the chest, Ivory #F5F0E5 wing.
+9. the same jerkin with a small sprouting leaf stitched on the chest, Nature Green leaf.
+Row 4, boots (one tall leather boot in side view, toe pointing right, Earth Brown leather, Ash Gray buckle):
+10. the boot with a small horseshoe magnet hanging from the buckle, Golden Yellow magnet.
+11. the boot with a small faceted crystal on the buckle, Lightning Blue crystal.
+12. the boot with a small sprouting leaf at the cuff, Nature Green leaf.
+Style: Original 2D icon set. Bold hand-inked near-black outline, flat cel shading, one small accent colour per object as named, no soft gradients, no blur.
+Colour: Ink Black #171719 outlines; only the colours named; blue only on the two crystals; green only on the three leaves.
+Constraints: flat solid magenta #FF00FF background around the objects, no text, letters, numbers, runes or logos, no outer glow, no drop shadow, no grid lines, nothing cropped.
+Output: save to art_src/icons/raw/ico_eq_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.
