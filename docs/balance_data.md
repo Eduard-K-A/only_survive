@@ -258,6 +258,7 @@ Art is exported at 50 % of the 2x cuts (`tools/art/ui_v2_export.py`), so texture
 | Socket | 48 all sides | |
 | Content padding inside a frame | 8 px | on top of half the margin; 4 camp buttons must fit in one row |
 | Long rails with chips (tabs, toggle, wide card) | tile the middle, do not stretch | inspector note |
+| Camp | forest ground under Ink Black at 60 %; hero 1.6× in a 560 px lantern glow (#E67A2E at 35 %) | knobs 120 px, chips 88 px, badge 72 px, best-run panel 170 px tall |
 | Minimum touch target | 96 px | text-size tabs draw at 87 px with a 96 px hit area |
 
 ## Balance targets (evaluate in P7 with `tools/sim_run.gd`)

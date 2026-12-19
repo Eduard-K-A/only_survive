@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="UiKitConfig" load_steps=26 format=3]
+[gd_resource type="Resource" script_class="UiKitConfig" load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/ui_kit_config.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/v2/ui_panel_iron.png" id="2_panel"]
@@ -25,6 +25,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/v2/ui_divider.png" id="23_divider"]
 [ext_resource type="Texture2D" path="res://assets/icons/ico_cur_coin.png" id="24_coin"]
 [ext_resource type="Texture2D" path="res://assets/icons/ico_cur_diamond.png" id="25_diamond"]
+
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_ground.png" id="40_ground"]
 
 [resource]
 script = ExtResource("1_script")
@@ -67,3 +69,4 @@ socket_margins = Vector4i(48, 48, 48, 48)
 hp_bar_size = Vector2(780, 64)
 xp_bar_height_px = 64.0
 boss_bar_size = Vector2(1032, 56)
+camp_ground = ExtResource("40_ground")

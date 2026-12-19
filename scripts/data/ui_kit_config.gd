@@ -81,6 +81,15 @@ extends Resource
 @export var card_icon_px: float = 112.0
 @export var shop_icon_px: float = 96.0
 
+@export_group("Camp")
+## Ground tiled behind the camp, darkened by `camp_dim` (Ink Black at this alpha).
+@export var camp_ground: Texture2D
+@export var camp_dim: float = 0.6
+## Warm lantern light behind the hero: colour, strongest alpha, diameter.
+@export var lantern_glow_color: Color = Color("#E67A2E")
+@export var lantern_glow_alpha: float = 0.35
+@export var lantern_glow_px: float = 560.0
+
 @export_group("Fonts")
 ## Cinzel Bold (titles, headings). Null keeps the engine font.
 @export var title_font: Font
