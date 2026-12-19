@@ -6,6 +6,13 @@ extends Node2D
 
 const BALANCE: BalanceConfig = preload("res://resources/balance_config.tres")
 const PICKUP_ART: PickupArt = preload("res://resources/pickups/pickup_art.tres")
+const VFX_ART: VfxArt = preload("res://resources/vfx/vfx_art.tres")
+## The ring art is drawn a little wider than the danger radius so its edge sits on it.
+const WARN_RING_SCALE: float = 1.15
+## The lantern sits this far ahead of the hero's centre.
+const MUZZLE_OFFSET_PX: float = 24.0
+## The hero's feet sit this far below his centre (level-up ring placement).
+const HERO_FEET_PX: float = 34.0
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 const WAVES: WaveTable = preload("res://resources/waves/wave_table.tres")
 const PAUSE_SCENE: PackedScene = preload("res://scenes/pause_overlay.tscn")
@@ -46,6 +53,10 @@ var camera: Camera2D
 ## Reduced motion (7.4): no shake, hit-stop or squash, and a softer hit flash.
 var reduced_motion: bool = false
 var tutorial_view: TutorialOverlay
+## Combat effects (A-030): ground warning rings under enemies, bursts above them, screen wipe.
+var vfx_ground: VfxPlayer
+var vfx: VfxPlayer
+var vfx_screen: VfxPlayer
 
 var _stress: PerfStress
 var _was_moving: bool = false
@@ -102,6 +113,10 @@ func _ready() -> void:
 	biome_view.setup(BALANCE, biomes, arena)
 	add_child(biome_view)
 
+	vfx_ground = VfxPlayer.new()
+	vfx_ground.setup(VFX_ART)
+	add_child(vfx_ground)
+
 	pickups = PickupSystem.new()
 	pickups.setup(BALANCE, PICKUP_ART)
 	pickups.z_index = 1  # above enemies, below the hero (art bible §5 "Approved pickup set")
@@ -117,14 +132,22 @@ func _ready() -> void:
 	spawner.slammed.connect(_on_boss_slam)
 	spawner.hit_squash = 0.0 if reduced_motion else FEEL.squash_amount
 	spawner.flash_strength = FEEL.reduced_flash_strength if reduced_motion else 1.0
+	spawner.draw_warning_rings = false
+	vfx = VfxPlayer.new()
+	vfx.setup(VFX_ART)
+	vfx.z_index = 1  # above enemies, below the hero, like pickups
+	add_child(vfx)
 	var numbers_view: DamageNumberView = DamageNumberView.new()
 	numbers_view.setup(damage_numbers, FEEL)
 	add_child(numbers_view)
 	machine.wave_started.connect(_on_wave_started)
 
 	weapon = WeaponSystem.new()
-	weapon.setup(catalog.weapon)
+	weapon.setup(catalog.weapon, VFX_ART)
+	weapon.z_index = 1
 	add_child(weapon)
+	weapon.shot.connect(_on_shot)
+	weapon.bolt_hit.connect(_on_bolt_hit)
 
 	player = PlayerController.new()
 	player.name = "Player"
@@ -147,6 +170,9 @@ func _ready() -> void:
 	joystick = TouchJoystick.new()
 	joystick.setup(CONTROLS, Profile.data.get("settings", {}))
 	ui.add_child(joystick)
+	vfx_screen = VfxPlayer.new()
+	vfx_screen.setup(VFX_ART)
+	ui.add_child(vfx_screen)
 	var banner_view: WaveBanner = WaveBanner.new()
 	banner_view.setup(banner)
 	ui.add_child(banner_view)
@@ -218,6 +244,7 @@ func _physics_process(delta: float) -> void:
 		arena.rect
 	)
 	weapon.step(delta, player.global_position, spawner.live_positions(), stats)
+	_step_vfx(delta)
 	pickups.step(
 		delta,
 		player.global_position,
@@ -325,6 +352,10 @@ func _on_wave_started(wave: int) -> void:
 	spawner.on_wave_started(wave)
 	banner.on_wave_started(wave)
 	biome_view.on_wave_started(wave, rng.seed, player.global_position)
+	if wave > 1 and biomes.is_biome_change(wave) and not reduced_motion:
+		var view: Vector2 = get_viewport_rect().size
+		var art: Vector2 = VFX_ART.size_of(&"biome_wipe")
+		vfx_screen.play(&"biome_wipe", view / 2.0, maxf(view.x / art.x, view.y / art.y) * 1.1)
 	EventBus.wave_started.emit(wave, biomes.biome_for_wave(wave).id, biomes.variant_for_wave(wave))
 
 
@@ -382,6 +413,9 @@ func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
 	Economy.add_diamonds(drop.diamonds)
 	if drop.item_id != &"":
 		pickups.drop_item(drop.item_id, drop.item_rarity, at)
+		if drop.item_rarity >= 1:
+			vfx.play(&"rare_sparkle", at)
+	vfx.play(&"death_dust", at, 2.0 if enemy.boss != null else 1.0)
 	var hp_ratio: float = float(health.hp) / float(maxi(health.max_hp, 1))
 	if drops.roll_heal(enemy, BALANCE, hp_ratio, pickups.heal_count()):
 		pickups.drop(PickupSystem.HEAL, BALANCE.heal_amount, at)
@@ -420,6 +454,8 @@ func _on_upgrade_picked(_upgrade: UpgradeData, heal: float) -> void:
 	if heal > 0.0:
 		health.heal(heal)
 	tutorial.on_upgrade_picked()
+	var lift: float = VFX_ART.size_of(&"level_up").y * 0.5 - HERO_FEET_PX
+	vfx.play(&"level_up", Vector2(0.0, -lift), 1.0, 0.0, true)
 
 
 func _on_pickup_collected(kind: StringName, amount: int) -> void:
@@ -431,6 +467,7 @@ func _on_pickup_collected(kind: StringName, amount: int) -> void:
 		level_up.check()
 	elif kind == PickupSystem.HEAL:
 		health.heal(amount)
+		vfx.play(&"heal", Vector2.ZERO, 1.0, 0.0, true)
 	else:
 		var coins: int = PickupRules.scaled(amount, stats.get_stat(Stats.COIN_GAIN))
 		Economy.add_coins(coins)
@@ -484,3 +521,24 @@ func _on_hero_hit() -> void:
 
 func _on_level_up_opened(_offer: Array[UpgradeData]) -> void:
 	haptics.buzz()
+
+
+## Advances the effects and shows the current warning rings (presentation only).
+func _step_vfx(delta: float) -> void:
+	for w: Dictionary in spawner.warnings():
+		var clip: StringName = &"boss_warn" if w["boss"] else &"elite_warn"
+		vfx_ground.hold(clip, w["at"], w["ratio"], float(w["radius"]) * 2.0 * WARN_RING_SCALE)
+	vfx_ground.step(delta, player.global_position)
+	vfx.step(delta, player.global_position)
+	vfx_screen.step(delta, Vector2.ZERO)
+
+
+func _on_shot(at: Vector2, angle: float) -> void:
+	var muzzle: Vector2 = at + Vector2.from_angle(angle) * MUZZLE_OFFSET_PX
+	vfx.play(&"bolt_muzzle", muzzle, 1.0, angle)
+
+
+func _on_bolt_hit(at: Vector2, angle: float, spent: bool) -> void:
+	vfx.play(&"hit_spark", at)
+	if spent:
+		vfx.play(&"bolt_impact", at, 1.0, angle)

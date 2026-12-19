@@ -12,6 +12,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
+- Combat effects in the game: the hero's fire bolt with muzzle flash and impact, hit sparks, death dust, heal and level-up bursts, rare item sparkle, biome wipe, and sprite warning rings for elite and Boss spawns, the elite lunge and the Boss slam
 - Combat effects art (A-030), approved: hero fire bolt flight, muzzle and impact; hit spark, death dust, heal, level-up, rare sparkle, biome wipe, elite and boss warnings
 - Healing pickup (D-067): hearts heal 20 HP; they drop from 1.5 % of common kills, 25 % of elites and every boss, only while the hero is below 90 % HP, at most 3 on the ground, and wait on the ground while the hero is at full HP
 - Pickups in the game use the approved sprites: XP gems grow with their value, coins and item tokens by rarity land, idle and stretch as they fly to the hero, and draw above enemies

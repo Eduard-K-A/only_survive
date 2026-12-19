@@ -98,3 +98,10 @@ func _chase(delta: float, pos: Vector2, target: Vector2, hp_ratio: float, speed:
 func _tick(delta: float) -> bool:
 	_left_s -= delta
 	return _left_s <= 0.0
+
+
+## Progress 0..1 through the slam wind-up, or -1 when not winding up (for the warning ring).
+func slam_windup_ratio() -> float:
+	if state != State.SLAM_WINDUP or _data.slam_windup_s <= 0.0:
+		return -1.0
+	return 1.0 - _left_s / _data.slam_windup_s

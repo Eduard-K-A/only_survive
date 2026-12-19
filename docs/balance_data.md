@@ -136,6 +136,14 @@ D-078 (approved 2026-12-15): the Elite becomes its own character with the values
 | XP sprite size by amount | 1 = small, 2-9 = medium, 10+ = large (a merged gem grows) | [C], approved 2026-12-19 |
 | Pickup animation | idle 8 fps loop (phase offset per pickup), land 3 frames at 12 fps on drop, magnet 2 frames at 12 fps while flying | Art plan §5, approved 2026-12-19 |
 
+### Combat effects (A-030), wired 2026-12-19
+| Value | Value | Source |
+|---|---|---|
+| Effect size on screen (longest side) | bolt 56 px, muzzle 56, impact 96, hit spark 44, death dust 96 (Boss x2), heal 128, level-up 256, rare sparkle 80; warning rings 2.3 x the danger radius; biome wipe covers the screen | Art plan §5 |
+| Timing | 15 fps; level-up, heal and biome wipe 12 fps; warning rings follow their wind-up (0..1) | Art plan §5 |
+| Effects alive at once | 160 per layer; extra ones are skipped | roadmap 7.2 |
+| When | muzzle per volley; hit spark per bolt hit; impact when a bolt is spent; death dust per kill; rare sparkle on a rare+ item drop; heal on a heart; level-up after the pick; biome wipe on a biome change (off with reduced motion); rings for elite and Boss spawns, the elite lunge and the Boss slam | [C] |
+
 ### Healing pickup (D-067), approved 2026-12-19
 Kept rare so survival never depends on luck (GDD: "avoid making survival depend on random healing").
 
