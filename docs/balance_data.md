@@ -243,10 +243,14 @@ Art is exported at 50 % of the 2x cuts (`tools/art/ui_v2_export.py`), so texture
 | Tall card | 40, 120, 40, 120 | |
 | Wide card | 120, 40, 40, 40 | arrow tip and socket stay in the fixed left part |
 | Buttons (primary, secondary) | 72, 56, 72, 56 | primary uses its own lantern-rim art, no tint |
-| Bar frame | 40, 20, 40, 20 | fill inset 14 px |
-| HP bar | 420 × 56 px | |
-| XP bar height | 40 px | |
-| Boss bar | 980 × 48 px | full width under the coin row |
+| Bar frame | 40, 20, 40, 20 | fill inset 16 px |
+| HP and XP bars | 64 px tall | width fills the row left of the pause knob (136 px) |
+| Boss bar | full width × 56 px | under the chip row |
+| HUD chips | 88 px tall: coins 340, time 200, wave 230 wide | |
+| Low-HP edge glow | 90 px band, HP red at up to 55 % | pulses with the HP warning |
+| Wave banner | parchment label 330 px under the safe top | |
+| Toast | chained frame, bottom 560 px above the safe bottom | over the joystick zone |
+| Joystick | v2 base and knob art at 85 % opacity | |
 | Tab, chip, toggle track | 48, 40, 48, 40 | |
 | Toast | 140, 40, 40, 40 | parchment tag in the fixed left part |
 | Parchment label | 80, 40, 80, 40 | |

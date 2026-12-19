@@ -9,6 +9,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Elite knight (D-078) and an end-of-biome Boss (D-079) added to the plan as proposals with starting values for approval
 
 ### Changed
+- HUD on UI kit v2: HP and XP numbers on inked bars, a pause knob, chips for coins, time and wave, the Boss bar under the chips, a red edge glow at low HP, the wave banner on parchment, chained toasts above the joystick, and the joystick drawn with the v2 base and knob; diamonds leave the HUD (camp shows them)
 - The game uses the UI kit v2 theme: v2 buttons, lantern-rim primary buttons, iron panels and bar frames; 9-slice margins are set per side; level-up cards show no rarity rim until the wide cards land (plan P1-ui-kit-v2-wiring step 4)
 - Plan: the MVP has four biomes (D-083); Desert Wasteland, Ruined Kingdom and a new Frozen Tundra still need their art kits
 - All art images and animation poses are made with Codex image_gen; Figma image generation is retired (D-081)
