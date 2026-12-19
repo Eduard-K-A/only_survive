@@ -5,6 +5,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Docs
+- UI kit v2 handoff and the plan to wire it into the game
 - Elite knight (D-078) and an end-of-biome Boss (D-079) added to the plan as proposals with starting values for approval
 
 ### Changed
@@ -13,6 +14,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
+- UI kit v2 art exported at game size to assets/ui/v2/ (A-041), ready for the v2 theme
 - Ruined Kingdom art for waves 7-9: ground, courtyard flagstones, props per layout and a ruined castle wall border (A-037)
 - Desert Wasteland art for waves 4-6: ground, props per layout, bone scatter and sand ridges (A-035)
 - Arena border: the Haunted Forest and Desert Wasteland frame the arena with a tree wall and a canyon wall; the camera can scroll onto the band, the hero still stops at the edge (A-036)
