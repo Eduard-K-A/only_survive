@@ -5,6 +5,7 @@ extends Node2D
 ## Level-up cards and HUD join in 3.8-3.9.
 
 const BALANCE: BalanceConfig = preload("res://resources/balance_config.tres")
+const PICKUP_ART: PickupArt = preload("res://resources/pickups/pickup_art.tres")
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 const WAVES: WaveTable = preload("res://resources/waves/wave_table.tres")
 const PAUSE_SCENE: PackedScene = preload("res://scenes/pause_overlay.tscn")
@@ -102,7 +103,8 @@ func _ready() -> void:
 	add_child(biome_view)
 
 	pickups = PickupSystem.new()
-	pickups.setup(BALANCE)
+	pickups.setup(BALANCE, PICKUP_ART)
+	pickups.z_index = 1  # above enemies, below the hero (art bible §5 "Approved pickup set")
 	pickups.collected.connect(_on_pickup_collected)
 	pickups.item_collected.connect(Economy.add_item)
 	add_child(pickups)
