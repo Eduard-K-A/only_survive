@@ -133,10 +133,10 @@ D-078 (approved 2026-12-15): the Elite becomes its own character with the values
 | Pickup lifetime | None, until collected or run end | [C], approved 2026-12-14 |
 | Pickups alive at once | 300; when full, new XP merges into the oldest gem | architecture.md, approved 2026-12-14 |
 | Pickup sprites (A-027/A-028) | Drawn height on screen: XP 28 / 36 / 46 px, coin 34, item common 40, rare 48, epic 58. Collision size stays 12 px | Art preview, approved 2026-12-19 |
-| XP sprite size by amount | 1 = small, 2-9 = medium, 10+ = large (a merged gem grows) | [C], **proposed 2026-12-19** |
-| Pickup animation | idle 8 fps loop (phase offset per pickup), land 3 frames at 12 fps on drop, magnet 2 frames at 12 fps while flying | Art plan §5, **proposed 2026-12-19** |
+| XP sprite size by amount | 1 = small, 2-9 = medium, 10+ = large (a merged gem grows) | [C], approved 2026-12-19 |
+| Pickup animation | idle 8 fps loop (phase offset per pickup), land 3 frames at 12 fps on drop, magnet 2 frames at 12 fps while flying | Art plan §5, approved 2026-12-19 |
 
-### Healing pickup (D-067), **proposed 2026-12-19, needs approval**
+### Healing pickup (D-067), approved 2026-12-19
 Kept rare so survival never depends on luck (GDD: "avoid making survival depend on random healing").
 
 | Value | Proposed | Why |
