@@ -200,7 +200,8 @@ func _redraw_sprites(r: float) -> void:
 			# Offset each pickup's loop by its spot so a pile does not pulse in step.
 			var phase: float = fposmod(positions[i].x * 0.013 + positions[i].y * 0.007, 1.0)
 			uv = _art.frame(id, &"idle", ages[i] - land_s + phase, _art.idle_fps, true)
-		_sprites.add(positions[i], _art.quad_px.get(id, 0.0), uv)
+		var side: float = _art.quad_px.get(id, 0.0)
+		_sprites.add(positions[i], Vector2(side, side), uv)
 	_sprites.end()
 
 

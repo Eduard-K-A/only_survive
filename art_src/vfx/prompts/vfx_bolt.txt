@@ -1,0 +1,12 @@
+$imagegen
+Purpose and use: one animation sheet for the hero's fire bolt in a top-down mobile dark-fantasy survivor roguelite (portrait 1080x1920). In game the bolt is small (about 40 px long), flies fast to the right over a dark charcoal-and-green forest floor among 150 grey skeleton enemies, and must never look like an enemy shot, a pickup or decoration.
+References: Image 1 is the locked hero (ivory hooded wanderer with a lantern); the bolt comes from his lantern and must match his ink style and warm orange fire exactly: bold hand-inked near-black outline, thinner interior lines, slightly rough ink, flat cel shading.
+Layout: a grid of 4 columns x 3 rows, one frame centred in each cell, generous empty space, every frame at the same scale, nothing touching or cropped. The bolt always points to the right.
+Row 1, flight loop, 4 frames: a narrow pointed fire bolt, a sharp flame-tipped spearhead shape with a short tapering tail of 3 flame tongues, Flame Orange #F28B35 body, Golden Yellow #F4C84A hot core, Ivory #F5F0E5 tip highlight; the tail flickers in a smooth loop between frames (frame 4 leads back into frame 1); the head shape and size stay the same in all 4.
+Row 2, muzzle flash, 3 frames then 1 empty cell: a small flame burst opening to the right like a lantern flare: 1 a tight bright spark, 2 a five-point star-shaped flare at its biggest, 3 a few small embers fading; leave the 4th cell empty.
+Row 3, impact, 4 frames: the bolt hits and bursts forward to the right: 1 a bright jagged flash, 2 a jagged ring of flame bursting outward and forward, 3 the ring breaks into 4 to 6 short ember streaks, 4 a few small fading embers and a thin smoke wisp in Slate Gray #55565B.
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold hand-inked near-black outline on the flame shapes, flat cel shading in 3 values, no soft gradients, no blur.
+Colour: Ink Black #171719 outlines; only Flame Orange, Golden Yellow, Ivory and Slate Gray as named; no blue, no purple, no green, no red.
+Constraints: flat solid magenta #FF00FF background over the whole image, no cell borders, no grid lines, no text, letters, numbers, runes or logos, no outer glow halo, no scenery, nothing cropped.
+Output: save to art_src/vfx/raw/vfx_bolt_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

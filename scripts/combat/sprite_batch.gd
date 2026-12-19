@@ -7,6 +7,8 @@ extends Node2D
 var _atlas: Texture2D
 var _capacity: int = 0
 var _count: int = 0
+var _drawn: int = 0
+var _xform: Array[Transform2D] = []
 var _dest: Array[Rect2] = []
 var _src: Array[Rect2] = []
 var _tint: Array[Color] = []
@@ -20,24 +22,33 @@ func setup(capacity: int, atlas: Texture2D) -> void:
 
 func begin() -> void:
 	_count = 0
+	_xform.clear()
 	_dest.clear()
 	_src.clear()
 	_tint.clear()
 
 
-## Adds one sprite of `size_px` centred at `at`, showing atlas region `uv` (x, y, w, h in 0..1).
-func add(at: Vector2, size_px: float, uv: Vector4, tint: Color = Color.WHITE) -> void:
+## Adds one sprite of `size_px` centred at `at`, turned by `angle`, showing atlas region `uv`
+## (x, y, w, h in 0..1).
+func add(
+	at: Vector2, size_px: Vector2, uv: Vector4, tint: Color = Color.WHITE, angle: float = 0.0
+) -> void:
 	if _count >= _capacity or uv.z <= 0.0 or _atlas == null:
 		return
 	var tex: Vector2 = _atlas.get_size()
-	_dest.append(Rect2(at - Vector2(size_px, size_px) * 0.5, Vector2(size_px, size_px)))
+	_xform.append(Transform2D(angle, at))
+	_dest.append(Rect2(-size_px * 0.5, size_px))
 	_src.append(Rect2(uv.x * tex.x, uv.y * tex.y, uv.z * tex.x, uv.w * tex.y))
 	_tint.append(tint)
 	_count += 1
 
 
+## Redraws only when there is something to show or something to clear, so an idle batch costs
+## nothing on screen.
 func end() -> void:
-	queue_redraw()
+	if _count > 0 or _drawn > 0:
+		queue_redraw()
+	_drawn = _count
 
 
 func count() -> int:
@@ -46,4 +57,6 @@ func count() -> int:
 
 func _draw() -> void:
 	for i: int in _count:
+		draw_set_transform_matrix(_xform[i])
 		draw_texture_rect_region(_atlas, _dest[i], _src[i], _tint[i])
+	draw_set_transform_matrix(Transform2D.IDENTITY)

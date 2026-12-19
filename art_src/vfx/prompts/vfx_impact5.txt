@@ -1,0 +1,9 @@
+$imagegen
+Purpose and use: a 5-frame impact animation for the hero's fire bolt in a top-down mobile dark-fantasy survivor roguelite; the bolt hits an enemy flying to the right and the burst continues forward.
+References: Image 1 is the approved bolt sheet; row 3 is the current 4-frame impact. Redraw it as 5 frames in exactly the same style, colours and scale.
+Layout: 5 columns x 1 row, one frame per cell, read left to right, all centred at the same point.
+Frames: 1 the bright jagged flash (as row 3 frame 1); 2 the jagged ring of flame (as row 3 frame 2); 3 NEW in-between: the ring about 1.3 times larger, broken into 5 curved flame arcs with gaps, pushed slightly to the right; 4 the arcs become 4 to 6 short ember streaks flying outward and forward (as row 3 frame 3); 5 a few small fading embers and a thin Slate Gray #55565B smoke wisp (as row 3 frame 4).
+Style: identical ink, outline weight and cel shading to Image 1. Flame Orange #F28B35, Golden Yellow #F4C84A, Ivory #F5F0E5, Ink Black #171719 outline.
+Constraints: flat solid magenta #FF00FF background, no text, no grid lines, no glow halo, nothing cropped.
+Output: save to art_src/vfx/raw/vfx_impact_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

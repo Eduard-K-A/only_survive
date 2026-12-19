@@ -262,3 +262,10 @@ func aura_radius() -> float:
 	if not stats.is_elite:
 		return 0.0
 	return stats.radius_px + AURA_WIDTH_PX + AURA_PULSE_PX * (0.5 + 0.5 * sin(_aura_phase * TAU))
+
+
+## Progress 0..1 through the lunge wind-up, or -1 when not winding up (for the warning ring).
+func lunge_windup_ratio() -> float:
+	if _lunge != Lunge.WINDUP or stats.lunge_windup_s <= 0.0:
+		return -1.0
+	return 1.0 - _lunge_left_s / stats.lunge_windup_s
