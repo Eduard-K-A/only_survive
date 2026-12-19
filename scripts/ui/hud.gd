@@ -42,7 +42,7 @@ func setup(hud_model: HudModel, pause_left: bool = false) -> void:
 	model = hud_model
 	_kit = UiKit.config()
 	theme = UiKit.theme()
-	_bar_style = UiKit.frame(_kit.bar, _kit.bar_margin_px)
+	_bar_style = UiKit.frame(_kit.bar, _kit.bar_margins)
 	if pause_left:
 		_left_px = SIDE_MARGIN_PX + PAUSE_SIZE_PX + SIDE_MARGIN_PX
 	set_anchors_preset(Control.PRESET_FULL_RECT)

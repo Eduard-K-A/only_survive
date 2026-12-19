@@ -27,8 +27,37 @@ func test_theme_uses_the_inked_button_frames() -> void:
 		UiKit.theme().get_stylebox(&"normal", &"Button") as StyleBoxTexture
 	)
 	assert_object(normal.texture).is_same(c.button_default)
-	assert_float(normal.texture_margin_left).is_equal(float(c.button_margin_px))
+	assert_float(normal.texture_margin_left).is_equal(float(c.button_margins.x))
 	var disabled: StyleBoxTexture = (
 		UiKit.theme().get_stylebox(&"disabled", &"Button") as StyleBoxTexture
 	)
 	assert_object(disabled.texture).is_same(c.button_disabled)
+
+
+func test_v2_primary_uses_its_own_art() -> void:
+	var c: UiKitConfig = UiKit.config()
+	var b: Button = auto_free(Button.new())
+	UiKit.make_primary(b)
+	var normal: StyleBoxTexture = b.get_theme_stylebox(&"normal") as StyleBoxTexture
+	assert_object(normal.texture).is_same(c.button_primary_default)
+	assert_float(normal.texture_margin_top).is_equal(float(c.button_margins.y))
+
+
+func test_v2_frames_are_all_set() -> void:
+	var c: UiKitConfig = UiKit.config()
+	for t: Texture2D in [
+		c.panel_stone,
+		c.card_wide,
+		c.tab_selected,
+		c.tab_idle,
+		c.chip,
+		c.toggle_track,
+		c.knob,
+		c.joystick_base,
+		c.toast_frame,
+		c.badge,
+		c.label_parchment,
+		c.socket,
+		c.divider,
+	]:
+		assert_object(t).is_not_null()

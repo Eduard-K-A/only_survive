@@ -86,22 +86,23 @@ func _make_card(row: Dictionary) -> Button:
 	var rarity: int = int(row.get("rarity", 0))
 	var card: Button = Button.new()
 	card.custom_minimum_size = Vector2(0.0, CARD_HEIGHT_PX * UiText.scale)
-	var style: StyleBoxTexture = UiKit.frame(c.card, c.card_margin_px)
+	var style: StyleBoxTexture = UiKit.frame(c.card, c.card_margins)
 	for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed"]:
 		card.add_theme_stylebox_override(state, style)
-	var rim: NinePatchRect = NinePatchRect.new()
-	rim.texture = c.card_rim
-	rim.patch_margin_left = c.card_margin_px
-	rim.patch_margin_right = c.card_margin_px
-	rim.patch_margin_top = c.card_margin_px
-	rim.patch_margin_bottom = c.card_margin_px
-	rim.modulate = UiKit.rarity_color(rarity)
-	rim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.add_child(rim)
+	if c.card_rim != null:
+		var rim: NinePatchRect = NinePatchRect.new()
+		rim.texture = c.card_rim
+		rim.patch_margin_left = c.card_margins.x
+		rim.patch_margin_top = c.card_margins.y
+		rim.patch_margin_right = c.card_margins.z
+		rim.patch_margin_bottom = c.card_margins.w
+		rim.modulate = UiKit.rarity_color(rarity)
+		rim.set_anchors_preset(Control.PRESET_FULL_RECT)
+		rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(rim)
 	var row_box: HBoxContainer = HBoxContainer.new()
 	row_box.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var pad: float = c.card_margin_px * 0.5 + c.content_padding_px
+	var pad: float = c.card_margins.x * 0.5 + c.content_padding_px
 	row_box.offset_left = pad
 	row_box.offset_right = -pad
 	row_box.offset_top = pad

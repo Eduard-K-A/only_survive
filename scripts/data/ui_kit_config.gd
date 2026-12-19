@@ -1,26 +1,55 @@
 class_name UiKitConfig
 extends Resource
-## The approved UI kit (A-033) at game size: inked 9-slice frames, rarity colours, bar sizes and
-## fonts (balance_data.md "UI kit"). Read through UiKit; views keep no colours or sizes of
-## their own.
+## The approved UI kit (v1 A-033, v2 A-041) at game size: inked 9-slice frames, rarity
+## colours, bar sizes and fonts (balance_data.md "UI kit" and "UI kit v2"). Read through UiKit;
+## views keep no colours or sizes of their own.
 
 @export_group("Frames")
 @export var panel: Texture2D
-@export var panel_margin_px: int = 34
+## 9-slice margins are left, top, right, bottom in game px.
+@export var panel_margins: Vector4i = Vector4i(34, 34, 34, 34)
+@export var panel_stone: Texture2D
 @export var card: Texture2D
-## Light rim of the card frame alone, tinted with the rarity colour over the card.
+## Light rim of the card frame alone, tinted with the rarity colour over the card. Optional.
 @export var card_rim: Texture2D
-@export var card_margin_px: int = 36
+@export var card_margins: Vector4i = Vector4i(36, 36, 36, 36)
+## Landscape card (level-up, shop rows, item detail): arrow tip and socket on the left.
+@export var card_wide: Texture2D
+@export var card_wide_margins: Vector4i = Vector4i(120, 40, 40, 40)
 @export var button_default: Texture2D
 @export var button_pressed: Texture2D
 @export var button_disabled: Texture2D
-@export var button_margin_px: int = 35
+@export var button_margins: Vector4i = Vector4i(35, 35, 35, 35)
+## Primary action art (lantern rim). When set, primary buttons use it instead of the tint.
+@export var button_primary_default: Texture2D
+@export var button_primary_pressed: Texture2D
+@export var button_primary_disabled: Texture2D
 @export var bar: Texture2D
-@export var bar_margin_px: int = 11
+@export var bar_margins: Vector4i = Vector4i(11, 11, 11, 11)
 ## Inside the bar frame: the fill starts this far in from every edge.
 @export var bar_fill_inset_px: float = 7.0
 ## Text and icons keep this much room inside a frame's border.
 @export var content_padding_px: int = 14
+
+@export_group("Controls")
+@export var tab_selected: Texture2D
+@export var tab_idle: Texture2D
+@export var chip: Texture2D
+@export var toggle_track: Texture2D
+## Tabs, chip and toggle track share these margins.
+@export var control_margins: Vector4i = Vector4i(48, 40, 48, 40)
+## Rails with chips and bolts tile their middle instead of stretching it.
+@export var tile_rails: bool = false
+@export var knob: Texture2D
+@export var joystick_base: Texture2D
+@export var toast_frame: Texture2D
+@export var toast_margins: Vector4i = Vector4i(140, 40, 40, 40)
+@export var badge: Texture2D
+@export var label_parchment: Texture2D
+@export var label_margins: Vector4i = Vector4i(80, 40, 80, 40)
+@export var socket: Texture2D
+@export var socket_margins: Vector4i = Vector4i(48, 48, 48, 48)
+@export var divider: Texture2D
 
 @export_group("Colours")
 @export var text_primary: Color = Color("#F5F0E5")
@@ -61,9 +90,7 @@ extends Resource
 
 func validate() -> PackedStringArray:
 	var errors: PackedStringArray = []
-	for t: Texture2D in [
-		panel, card, card_rim, button_default, button_pressed, button_disabled, bar
-	]:
+	for t: Texture2D in [panel, card, button_default, button_pressed, button_disabled, bar]:
 		if t == null:
 			errors.append("a frame texture is missing")
 	if rarity_colors.size() < 4:

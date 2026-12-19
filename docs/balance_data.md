@@ -232,6 +232,29 @@ The walk clip plays at 0.3 speed so the feet do not slide at 60 px/s.
 | Camp upgrade icons | 96 px | |
 | Primary tint | #F2B27A | warms Play, Resume, Confirm, Run Again |
 
+## UI kit v2 (`UiKitConfig`, `resources/ui/ui_kit_v2.tres`), A-041
+
+Art is exported at 50 % of the 2x cuts (`tools/art/ui_v2_export.py`), so texture px = game px at 1080 wide.
+9-slice margins are left, top, right, bottom in game px (handoff §4).
+
+| Value | Number | Note |
+|---|---|---|
+| Iron and stone panel | 64 all sides | content padding 48 |
+| Tall card | 40, 120, 40, 120 | |
+| Wide card | 120, 40, 40, 40 | arrow tip and socket stay in the fixed left part |
+| Buttons (primary, secondary) | 72, 56, 72, 56 | primary uses its own lantern-rim art, no tint |
+| Bar frame | 40, 20, 40, 20 | fill inset 14 px |
+| HP bar | 420 × 56 px | |
+| XP bar height | 40 px | |
+| Boss bar | 980 × 48 px | full width under the coin row |
+| Tab, chip, toggle track | 48, 40, 48, 40 | |
+| Toast | 140, 40, 40, 40 | parchment tag in the fixed left part |
+| Parchment label | 80, 40, 80, 40 | |
+| Socket | 48 all sides | |
+| Content padding inside a frame | 8 px | on top of half the margin; 4 camp buttons must fit in one row |
+| Long rails with chips (tabs, toggle, wide card) | tile the middle, do not stretch | inspector note |
+| Minimum touch target | 96 px | text-size tabs draw at 87 px with a 96 px hit area |
+
 ## Balance targets (evaluate in P7 with `tools/sim_run.gd`)
 
 | Metric | Target |
