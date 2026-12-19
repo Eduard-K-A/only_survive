@@ -1,0 +1,8 @@
+$imagegen
+Purpose and use: fix row 1 of the attached level-up effect sheet for a top-down mobile dark-fantasy survivor roguelite.
+References: Image 1 is the current sheet. Keep row 2 (the sparkle) exactly as it is.
+Fix: in row 1 the golden light column runs off the top edge of the image in frames 2 to 5, so it is cropped. Redraw row 1 with the same 8 steps and the same look, but make the whole effect smaller so every frame fits fully inside its cell with clear magenta space above and around it: the column is at most two thirds of the row height and ends in a pointed flame tip, the ground ring sits near the bottom of the cell, and the sparks stay inside the cell. Keep all 8 frames on the same ground line and at the same scale.
+Style: identical ink, outline weight and cel shading to Image 1. Golden Yellow #F4C84A, Ivory #F5F0E5 core, small Flame Orange #F28B35 accents, Ink Black #171719 outline.
+Constraints: flat solid magenta #FF00FF background, same 8 x 2 layout and image size as Image 1, no text, no grid lines, no glow halo, nothing cropped.
+Output: save to art_src/vfx/raw/vfx_b_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.
