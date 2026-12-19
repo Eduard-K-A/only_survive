@@ -97,6 +97,11 @@ Vector parts stay native (Godot draws them): rarity tint lines, selection glow a
 
 Never stretch rivets, chips or hatching. The wide card was mocked stretched to 400 px tall; the 9-slice removes that.
 
+Inspector notes for the export step (2026-12-19; alpha checked by script: no magenta pixels, about 0.2 % soft edge on every cut):
+- The active and idle tabs, the toggle track and the wide card have chips and bolts along their long edges. Set the stretch region in a plain stretch of each rail, or use axis stretch mode "tile" for the middle, so the marks are not smeared.
+- Keep the wide card's arrow tip and icon socket entirely inside the fixed left margin (≥ 120 px display).
+- Check the badge's light centre against an icon on the phone; tint it toward bone #E5E1D7 if it competes with the hero.
+
 ## 5. Open items
 
 1. Equipment has no icons and only placeholder names (`EQ_*_NAME`). Inventory uses text and a boots outline until icons exist.
