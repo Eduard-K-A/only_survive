@@ -17,6 +17,19 @@ extends Resource
 @export var variant_a_props: Array[Texture2D] = []
 @export var variant_b_props: Array[Texture2D] = []
 @export var variant_c_props: Array[Texture2D] = []
+@export_group("Border")
+## Arena border (art plan 8a). Strips tile along each edge, alternating with the "_b" version;
+## the right side and right corners are the left ones mirrored. Empty = old edge line.
+@export var border_top: Texture2D
+@export var border_top_b: Texture2D
+@export var border_side: Texture2D
+@export var border_side_b: Texture2D
+@export var border_bottom: Texture2D
+@export var border_corner_top: Texture2D
+@export var border_corner_bottom: Texture2D
+## Neighbouring strips overlap by this much; each strip's leading end fades in.
+@export var border_overlap_px: float = 48.0
+@export_group("")
 @export_range(0.0, 1.0) var occluded_prop_alpha: float = 0.3
 
 
@@ -26,4 +39,15 @@ func validate() -> PackedStringArray:
 		errors.append("id is empty")
 	if variant_count < 1:
 		errors.append("variant_count must be >= 1")
+	if has_border():
+		for t: Texture2D in [border_top_b, border_side, border_side_b, border_bottom]:
+			if t == null:
+				errors.append("border needs all strips once border_top is set")
+				break
+		if border_overlap_px < 0.0:
+			errors.append("border_overlap_px must be >= 0")
 	return errors
+
+
+func has_border() -> bool:
+	return border_top != null

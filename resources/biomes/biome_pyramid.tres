@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BiomeData" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="BiomeData" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/biome_data.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_ground.png" id="2_ground"]
@@ -12,6 +12,13 @@
 [ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_prop_idol.png" id="10_idol"]
 [ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_prop_slabs.png" id="11_slabs"]
 [ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_prop_thorn_tree.png" id="12_thorn_tree"]
+[ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_border_top.png" id="b_top"]
+[ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_border_top_b.png" id="b_top_b"]
+[ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_border_side.png" id="b_side"]
+[ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_border_side_b.png" id="b_side_b"]
+[ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_border_bottom.png" id="b_bottom"]
+[ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_border_corner_top.png" id="b_corner_top"]
+[ext_resource type="Texture2D" path="res://assets/biomes/desert_wasteland/bio_desert_border_corner_bottom.png" id="b_corner_bottom"]
 
 [resource]
 script = ExtResource("1_script")
@@ -28,3 +35,10 @@ occluded_prop_alpha = 0.3
 variant_a_props = Array[Texture2D]([ExtResource("11_slabs"), ExtResource("5_obelisk"), ExtResource("12_thorn_tree"), ExtResource("6_rib_arch"), ExtResource("7_skull")])
 variant_b_props = Array[Texture2D]([ExtResource("10_idol"), ExtResource("9_column"), ExtResource("11_slabs"), ExtResource("12_thorn_tree")])
 variant_c_props = Array[Texture2D]([ExtResource("6_rib_arch"), ExtResource("7_skull"), ExtResource("8_spine"), ExtResource("11_slabs")])
+border_top = ExtResource("b_top")
+border_top_b = ExtResource("b_top_b")
+border_side = ExtResource("b_side")
+border_side_b = ExtResource("b_side_b")
+border_bottom = ExtResource("b_bottom")
+border_corner_top = ExtResource("b_corner_top")
+border_corner_bottom = ExtResource("b_corner_bottom")

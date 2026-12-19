@@ -13,6 +13,8 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
+- Desert Wasteland art for waves 4-6: ground, props per layout, bone scatter and sand ridges (A-035)
+- Arena border: the Haunted Forest and Desert Wasteland frame the arena with a tree wall and a canyon wall; the camera can scroll onto the band, the hero still stops at the edge (A-036)
 - The UI kit is in the game: hand-inked 9-slice buttons and panels through one shared theme, level-up cards with icons and rarity rims, a "Choose one" hint, inked HUD bars, coin and diamond icons, a fading HUD shade, and icons on camp upgrades
 - Combat effects in the game: the hero's fire bolt with muzzle flash and impact, hit sparks, death dust, heal and level-up bursts, rare item sparkle, biome wipe, and sprite warning rings for elite and Boss spawns, the elite lunge and the Boss slam
 - Combat effects art (A-030), approved: hero fire bolt flight, muzzle and impact; hit spark, death dust, heal, level-up, rare sparkle, biome wipe, elite and boss warnings

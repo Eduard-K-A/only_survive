@@ -51,6 +51,23 @@ func test_wave_4_uses_desert_art() -> void:
 	assert_int(run.biome_view.drawn_count()).is_equal(run.biome_view.props.size())
 
 
+func test_art_biomes_frame_the_arena_with_a_border() -> void:
+	var run: Run = _run()
+	var config: BalanceConfig = load("res://resources/balance_config.tres")
+	var world: Rect2 = run.arena.world_rect()
+	assert_bool(world.encloses(run.arena.rect)).is_true()
+	assert_float(run.arena.rect.position.x - world.position.x).is_equal(config.border_outside_px)
+	assert_int(run.camera.limit_left).is_equal(int(world.position.x))
+	assert_int(run.camera.limit_bottom).is_equal(int(world.end.y))
+	assert_object(run.arena.border_biome).is_same(run.biome_view.current)
+	for wave: int in [1, 4]:
+		run.biome_view.on_wave_started(wave, 31, run.player.global_position)
+		var biome: BiomeData = run.biome_view.current
+		assert_bool(biome.has_border()).is_true()
+		assert_array(biome.validate()).is_empty()
+		assert_object(run.arena.border_biome).is_same(biome)
+
+
 func test_biome_changes_at_4_and_7_and_rotates_at_10() -> void:
 	var run: Run = _run()
 	var seen: Array[StringName] = []

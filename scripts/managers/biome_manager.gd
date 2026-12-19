@@ -51,6 +51,7 @@ func on_wave_started(wave: int, run_seed: int, hero: Vector2) -> void:
 		_arena.floor_color = target
 		_arena.ground_texture = biome.ground_texture
 		_arena.ground_texture_alpha = 1.0 if biome.ground_texture != null else 0.0
+		_arena.border_biome = biome
 	elif biome != current:
 		_from = _arena.floor_color
 		_to = target
@@ -59,6 +60,7 @@ func on_wave_started(wave: int, run_seed: int, hero: Vector2) -> void:
 		_to_texture_alpha = 1.0 if biome.ground_texture != null else 0.0
 		if biome.ground_texture != null:
 			_arena.ground_texture = biome.ground_texture
+		_arena.border_biome = biome
 		EventBus.biome_changed.emit(biome.id)
 	current = biome
 	_active_prop_textures = []
