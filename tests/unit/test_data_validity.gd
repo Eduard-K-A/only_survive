@@ -68,3 +68,10 @@ func test_equipment_has_three_items_per_exposed_slot() -> void:
 			per_slot[item.slot] = per_slot.get(item.slot, 0) + 1
 	for slot: EquipmentData.Slot in EquipmentData.EXPOSED_SLOTS:
 		assert_int(per_slot.get(slot, 0)).is_equal(3)
+
+
+func test_every_equipment_item_has_an_icon() -> void:
+	for path: String in _all_paths():
+		var res: Resource = load(path)
+		if res is EquipmentData:
+			assert_object((res as EquipmentData).icon).override_failure_message(path).is_not_null()

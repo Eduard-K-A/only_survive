@@ -37,6 +37,8 @@ const DETAIL_HEIGHT: int = 360
 const CARD_SOCKET_X: float = 172.0
 const CARD_PAD: float = 30.0
 const ACTION_WIDTH: float = 300.0
+## Item icon inside a slot socket, clear of the socket rim (game px).
+const SLOT_ICON_PX: int = 130
 const SLOT_PX: int = 180
 const GEAR_HERO_PX: int = 300
 const BAG_COLUMNS: int = 4
@@ -413,9 +415,13 @@ func _fill_equipment() -> void:
 		var slot: EquipmentData.Slot = EquipmentData.EXPOSED_SLOTS[i]
 		var id: StringName = model.equipped_in(slot)
 		var item_name: String = tr("UI_EMPTY")
+		var icon: Texture2D = null
 		if catalog.equipment.has(id):
 			item_name = tr(catalog.equipment[id].name_key)
-		var cell: VBoxContainer = _slot_cell(item_name, tr(HubModel.slot_key(slot)), id == &"")
+			icon = catalog.equipment[id].icon
+		var cell: VBoxContainer = _slot_cell(
+			item_name, tr(HubModel.slot_key(slot)), id == &"", icon
+		)
 		var b: Button = cell.get_child(0) as Button
 		b.name = "Slot_%s" % EquipmentData.Slot.keys()[slot]
 		b.pressed.connect(press_slot.bind(slot))
@@ -431,12 +437,21 @@ func _fill_equipment() -> void:
 	row.add_child(right)
 
 
-## A socket button with the item name and the slot name under it.
-func _slot_cell(item_text: String, caption: String, empty: bool) -> VBoxContainer:
+## A socket button with the item icon (or its name when it has none) and a caption under it.
+func _slot_cell(
+	item_text: String, caption: String, empty: bool, icon: Texture2D = null
+) -> VBoxContainer:
 	var kit: UiKitConfig = UiKit.config()
 	var cell: VBoxContainer = VBoxContainer.new()
 	var b: Button = Button.new()
 	b.text = item_text
+	if icon != null:
+		b.text = ""
+		b.tooltip_text = item_text
+		b.icon = icon
+		b.expand_icon = true
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.add_theme_constant_override("icon_max_width", SLOT_ICON_PX)
 	b.custom_minimum_size = Vector2(SLOT_PX, SLOT_PX)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.add_theme_font_size_override("font_size", UiText.px(SMALL_FONT_SIZE))
@@ -469,7 +484,9 @@ func _fill_equip_list(slot: EquipmentData.Slot) -> void:
 	_content.add_child(grid)
 	var open: InventoryModel.Entry = null
 	for e: InventoryModel.Entry in rows:
-		var cell: VBoxContainer = _slot_cell(tr(e.item.name_key), _rarity_text(e.rarity), false)
+		var cell: VBoxContainer = _slot_cell(
+			tr(e.item.name_key), _rarity_text(e.rarity), false, e.item.icon
+		)
 		var b: Button = cell.get_child(0) as Button
 		b.name = "Item_%s" % e.item.id
 		b.add_theme_color_override("font_color", UiKit.rarity_color(e.rarity))
@@ -505,6 +522,8 @@ func _selected_socket() -> StyleBoxTexture:
 func _fill_item_detail(e: InventoryModel.Entry) -> void:
 	var card: Panel = _card(DETAIL_HEIGHT)
 	_content.add_child(card)
+	if e.item.icon != null:
+		_card_icon(card, e.item.icon)
 	var body: VBoxContainer = _card_body(card)
 	var cap: Label = _small(_rarity_text(e.rarity), UiKit.rarity_color(e.rarity))
 	body.add_child(cap)

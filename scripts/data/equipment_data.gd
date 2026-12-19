@@ -16,6 +16,7 @@ const RARITY_COUNT: int = 3
 @export var secondary_stat: StringName = &""
 @export var secondary_op: Stats.Op = Stats.Op.PCT
 @export var secondary_value: float = 0.0
+@export var icon: Texture2D
 
 
 func validate() -> PackedStringArray:

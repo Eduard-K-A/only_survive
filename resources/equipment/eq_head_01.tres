@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/equipment_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/icons/ico_eq_head_01.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_script")
@@ -13,3 +14,4 @@ primary_values = PackedFloat32Array(10.0, 20.0, 35.0)
 secondary_stat = &"hp_regen"
 secondary_op = 0
 secondary_value = 0.2
+icon = ExtResource("2_icon")

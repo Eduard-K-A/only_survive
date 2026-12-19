@@ -260,7 +260,7 @@ Art is exported at 50 % of the 2x cuts (`tools/art/ui_v2_export.py`), so texture
 | Long rails with chips (tabs, toggle, wide card) | tile the middle, do not stretch | inspector note |
 | Camp | forest ground under Ink Black at 60 %; hero 1.6× in a 560 px lantern glow (#E67A2E at 35 %) | knobs 120 px, chips 88 px, badge 72 px, best-run panel 170 px tall |
 | Shop card | wide card 230 px tall (× text size), BUY 300 × 120 px bottom right; maxed rows at 60 % opacity | price in HP red when you cannot afford it |
-| Gear | slot sockets 180 px, hero 300 px, bag 4 columns, item detail card 360 px | |
+| Gear | slot sockets 180 px with a 130 px item icon, hero 300 px, bag 4 columns, item detail card 360 px | |
 | Settings | tabs 110 px tall, toggles 240 × 110 px, sliders 480 px wide with an 80 px knob | |
 | Pause | iron panel 760 px, upgrade sockets 112 px in 5 columns, buttons under the panel | Return to camp in HP red |
 | Results | wave on parchment, score panel, NEW badge 64 px, banked chips 88 px tall | |
