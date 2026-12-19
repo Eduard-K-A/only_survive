@@ -36,6 +36,21 @@ func test_first_wave_uses_jungle() -> void:
 	assert_int(run.biome_view.z_index).is_greater(run.player.z_index)
 
 
+func test_wave_4_uses_desert_art() -> void:
+	var run: Run = _run()
+	run.biome_view.on_wave_started(4, 31, run.player.global_position)
+	var biome: BiomeData = run.biome_view.current
+	assert_str(String(biome.id)).is_equal("pyramid")
+	assert_str(biome.name_key).is_equal("BIOME_DESERT_WASTELAND_NAME")
+	assert_object(biome.ground_texture).is_not_null()
+	assert_object(biome.ground_decal).is_not_null()
+	for props: Array[Texture2D] in [
+		biome.variant_a_props, biome.variant_b_props, biome.variant_c_props
+	]:
+		assert_bool(props.is_empty()).is_false()
+	assert_int(run.biome_view.drawn_count()).is_equal(run.biome_view.props.size())
+
+
 func test_biome_changes_at_4_and_7_and_rotates_at_10() -> void:
 	var run: Run = _run()
 	var seen: Array[StringName] = []
@@ -97,4 +112,4 @@ func test_floor_cross_fades_on_change() -> void:
 	run.biome_view.tick(0.5)
 	var pyramid: BiomeData = load("res://resources/biomes/biome_pyramid.tres")
 	assert_bool(run.arena.floor_color.is_equal_approx(pyramid.ground_tint.darkened(0.72))).is_true()
-	assert_object(run.arena.ground_texture).is_null()
+	assert_object(run.arena.ground_texture).is_same(pyramid.ground_texture)

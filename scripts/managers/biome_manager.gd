@@ -10,6 +10,8 @@ const FLOOR_DARKEN: float = 0.72
 const PROP_MIN_PX: float = 18.0
 const PROP_MAX_PX: float = 46.0
 const PROP_SHAPES: int = 2
+## Every n-th prop position also gets the biome's ground decal.
+const DECAL_EVERY: int = 4
 
 var current: BiomeData
 ## Props of this wave: [position, radius, shape] per entry.
@@ -26,6 +28,7 @@ var _batch: ShapeBatch
 var _active_prop_textures: Array[Texture2D] = []
 var _prop_images: Array[Image] = []
 var _max_prop_half_extent: float = 0.0
+var _variant: int = 0
 var _from_texture_alpha: float = 0.0
 var _to_texture_alpha: float = 0.0
 
@@ -62,7 +65,8 @@ func on_wave_started(wave: int, run_seed: int, hero: Vector2) -> void:
 	_prop_images = []
 	_max_prop_half_extent = 0.0
 	if biome.ground_texture != null:
-		match _schedule.variant_for_wave(wave):
+		_variant = _schedule.variant_for_wave(wave)
+		match _variant:
 			0:
 				_active_prop_textures = biome.variant_a_props
 			1:
@@ -189,6 +193,13 @@ func _draw() -> void:
 					Color(1, 1, 1, 0.65),
 					i % 2 == 0
 				)
+	var decal: Texture2D = current.ground_decal
+	if decal != null and _variant in current.decal_variants:
+		var decal_size: Vector2 = decal.get_size()
+		for i: int in props.size():
+			if i % DECAL_EVERY == 1:
+				var at: Vector2 = props[i][0]
+				draw_texture_rect(decal, Rect2(at - decal_size / 2.0, decal_size), false)
 	for i: int in props.size():
 		var p: Array = props[i]
 		var texture: Texture2D = _active_prop_textures[int(p[2])]

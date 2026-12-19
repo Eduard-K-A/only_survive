@@ -10,6 +10,10 @@ extends Resource
 @export var prop_color: Color = Color.GRAY
 @export var ground_texture: Texture2D
 @export var ground_scatter: Texture2D
+## Optional second flat decal (the Desert's sand ridges), drawn under the props.
+@export var ground_decal: Texture2D
+## Layout variants (0 = A) that draw `ground_decal`.
+@export var decal_variants: PackedInt32Array = PackedInt32Array()
 @export var variant_a_props: Array[Texture2D] = []
 @export var variant_b_props: Array[Texture2D] = []
 @export var variant_c_props: Array[Texture2D] = []
