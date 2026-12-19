@@ -1,0 +1,7 @@
+$imagegen
+Purpose and use: fix round of an animation frame sheet for one ground pickup, the gold coin, in a top-down mobile dark-fantasy survivor roguelite; in game about 34 px tall on a dark forest floor among 150 enemies.
+References: Image 1 is the current 6 x 2 frame sheet; Image 2 is the approved gold coin design. Redraw the whole sheet with the same layout, cell order, ink style, colours and object size as Image 1, keeping every cell identical to Image 1 except the changes below. The object must stay exactly the approved design of Image 2 in every cell.
+Changes: Cells 1-6 (idle): the coin only rocks gently around its vertical axis, never edge-on: cell 1 full width; cell 2 85 percent width; cell 3 65 percent width; cell 4 65 percent width; cell 5 85 percent width; cell 6 full width. Same height in every cell; the star face is always visible. Sparkle: a small four-point white sparkle touching the object's upper right edge grows over three cells: tiny in cell 5, full size in cell 6, gone in cell 1 (cells 1-4 have no sparkle).
+Constraints: flat solid magenta #FF00FF background over the whole image, no cell borders, no grid lines, no ground shadows, no speed lines, no text, letters, numbers, runes, labels or logos, no outer glow, no scenery, nothing cropped. Cell 12 stays empty.
+Output: save to art_src/pickups/anim_raw/coin_anim_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

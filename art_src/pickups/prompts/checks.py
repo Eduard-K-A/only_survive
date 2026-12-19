@@ -7,7 +7,8 @@ H={'xp_s':28,'xp_m':36,'xp_l':46,'coin':34,'diamond':38,'heal':44,'item_common':
 PAL=[0x171719,0x303034,0x55565B,0x85868A,0xB6B5B1,0xE5E1D7,0xF5F0E5,0xFAF7EF,0x8B50D8,0x512B83,0xD94343,0x872D35,0x8CCB55,0x367D50,0x53BCEB,0x8AE5E8,0xF28B35,0xF4C84A,0x79543C,0x718D45]
 pal=np.array([[(c>>16)&255,(c>>8)&255,c&255] for c in PAL],float)
 lum=lambda x:(0.2126*x[...,0]+0.7152*x[...,1]+0.0722*x[...,2])
-img={n:np.array(Image.open(f'{CUT}/pck_{n}.png').convert('RGBA')).astype(float) for n in names}
+ANIM=len(sys.argv)>2
+img={n:np.array(Image.open(f'art_src/pickups/anim/pck_{n}_idle_00.png' if ANIM else f'{CUT}/pck_{n}.png').convert('RGBA')).astype(float) for n in names}
 ground=np.array(Image.open(sys.argv[1]).convert('RGB')).astype(float); gl=np.median(lum(ground))
 print(f'ground median luminance {gl:.0f}')
 print('asset        off-palette%  value gap  accent%  edge halo px')
@@ -50,4 +51,4 @@ for _ in range(150):
     if abs(x-W/2)<170 and abs(y-Hh/2)<200: continue
     can.alpha_composite(s,(x,y))
 hero=spr(sorted(glob.glob('assets/characters/hero/chr_hero_run_0*.png'))[0],120); can.alpha_composite(hero,(W//2-hero.width//2,Hh//2-60))
-can.convert('RGB').save('art_src/pickups/pickups_crowd_forest.png'); print('crowd still saved')
+can.convert('RGB').save('art_src/pickups/anim/pickups_anim_crowd_forest.png' if ANIM else 'art_src/pickups/pickups_crowd_forest.png'); print('crowd still saved')
