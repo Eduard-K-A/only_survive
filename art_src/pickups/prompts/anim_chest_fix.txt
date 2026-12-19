@@ -1,0 +1,7 @@
+$imagegen
+Purpose and use: fix round of an animation frame sheet for one ground pickup, the wooden treasure chest, in a top-down mobile dark-fantasy survivor roguelite; in game about 64 px tall on a dark forest floor among 150 enemies.
+References: Image 1 is the current 6 x 2 frame sheet; Image 2 is the approved wooden treasure chest design. Redraw the whole sheet with the same layout, cell order, ink style, colours and object size as Image 1, keeping every cell identical to Image 1 except the changes below. The object must stay exactly the approved design of Image 2 in every cell.
+Changes: Cell 8 (the tall landing frame): redraw it as the same chest with the same flat lid curve and box width, only about 110 percent of its normal height. Cell 11 (second magnet frame): reduce the skew so it matches cell 10, the chest stays nearly upright and only stretched sideways about 130 percent.
+Constraints: flat solid magenta #FF00FF background over the whole image, no cell borders, no grid lines, no ground shadows, no speed lines, no text, letters, numbers, runes, labels or logos, no outer glow, no scenery, nothing cropped. Cell 12 stays empty.
+Output: save to art_src/pickups/anim_raw/chest_anim_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.
