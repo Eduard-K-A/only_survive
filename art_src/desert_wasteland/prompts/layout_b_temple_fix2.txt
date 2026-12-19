@@ -1,0 +1,14 @@
+$imagegen
+Fix round for the Buried temple layout concept of the Desert Wasteland biome (top-down mobile dark-fantasy survivor roguelite, portrait 9:16 arena mock seen from the three-quarter top-down game camera). Image 1 is the current version: keep everything else exactly (composition, props, ink style, the hero, the open quiet centre). Image 2 is the locked hero: he stays unchanged in the centre, about 195 px tall, white hood and cloak with Flame Orange #F28B35 trim, glowing orange eyes, lantern in hand.
+
+Change only:
+1. The arena floor becomes sand in muted Earth Brown #79543C. Only a few broken, half-buried paving slabs remain, at the edges, covering under 20 % of the floor; the middle is open sand.
+2. Replace the two hooded statues with faceless square pillar idols of weathered stone (a block body with a plain rounded head, no hood, no face, no cloak), so nothing in the scene looks like the hero.
+3. Reduce the Golden Yellow to a few small rim highlights on the doorway and columns.
+Keep the doorway, stair, columns, toppled drums and rock edges.
+
+Style: bold thick hand-inked near-black outlines, thinner interior lines, three-value cel shading. Colour: ground muted Earth Brown #79543C, shadows Ink Black #171719 and Dark Charcoal #303034, Golden Yellow #F4C84A only as a few small rim highlights (under 5 % of the image), no green. Constraints: no sky, no horizon, no UI, no text, letters, runes or hieroglyphs, no logos, no enemies, no border.
+
+Output: overwrite art_src/desert_wasteland/layouts/bio_desert_layout_b_temple.png as a 1024x1536 PNG.
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.
