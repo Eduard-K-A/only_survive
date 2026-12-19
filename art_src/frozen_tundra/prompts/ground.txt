@@ -1,0 +1,16 @@
+$imagegen
+Original 2D seamless ground texture for a top-down mobile dark-fantasy survivor roguelite: the arena floor of the Frozen Tundra biome. It tiles in both directions behind every fight on a portrait 1080x1920 screen, under 110 px dark enemies and a 120 px pale hero, so it must stay quiet and mid-dark.
+
+References: Image 1 is the approved Snowfield layout concept; match its muted blue-gray packed snow floor in colour and texture. Image 2 is the approved Ruined Kingdom ground tile; match its low contrast, soft painted detail and how quiet it is, not its colour.
+
+Subject: flat wind-packed snow and old ice seen straight from above, a few very faint soft wind streaks in random directions, a few faint hairline ice cracks, very slight mottling. Very low contrast; no props, no footprints, no shadows from objects, no strong directional pattern.
+
+Style: hand-painted, lightly inked hairline cracks, soft and even, matching the hand-inked dark-fantasy look at low intensity.
+
+Colour: muted blue-gray around #3C4049 to #464C56 as the base, slightly darker cracks, slightly lighter streaks. Values close together. Never bright white, no cyan, no green, no orange.
+
+Constraints: seamless and tileable on all four edges, even lighting with no vignette, full-bleed, no text, letters, runes or symbols, no logos, no border.
+
+Output: save as a 1024x1024 PNG at art_src/frozen_tundra/raw/bio_tundra_ground_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

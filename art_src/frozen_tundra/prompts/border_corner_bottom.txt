@@ -1,0 +1,18 @@
+$imagegen
+Original 2D arena-border corner piece for a top-down mobile dark-fantasy survivor roguelite: the bottom-left corner of the Frozen Tundra biome arena border. It joins the top or bottom strip and the left strip. In game about 640 px square on a portrait 1080x1920 screen; the hero is about 120 px tall.
+
+References: Image 1 is the approved Snowfield layout concept with this kind of edge framing; match its ice cliffs, snow-capped rocks and ink style exactly. Image 2 is the sheet of approved Frozen Tundra props; reuse their designs and line weight.
+
+Subject: the corner where the left cliff meets the low bottom rocks: a large snow-capped boulder pile with a broken frozen tree stump, the edges leaving it upward and to the right. Solid in the bottom-left corner of the image, ragged towards the opposite corner, which stays magenta.
+
+View: three-quarter top-down view, the same camera as the layout concept.
+
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outline, thinner interior lines, slightly rough ink. Three-value grayscale cel shading, crosshatching only in deep shadows, frost-crusted weathered surfaces.
+
+Colour: stone and ice in Stone Gray #85868A, Slate Gray #55565B and Dark Charcoal #303034 with a cold blue-gray tint; snow caps a pale cool gray, never pure white; old wood and iron in dark desaturated gray-brown. Ice Cyan #8AE5E8 only for tiny tips or thin cracks, never large bright crystal faces (cyan is reserved for XP gems). Shadows Ink Black #171719. No green, no orange, no warm brown.
+
+Constraints: plain flat pure magenta #FF00FF background filling the whole image, no magenta inside the subject, no text, letters, runes, heraldry or symbols, no logos, no characters, no statues of people.
+
+Output: save as a 1024x1024 PNG at art_src/frozen_tundra/border/bio_tundra_border_corner_bottom_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

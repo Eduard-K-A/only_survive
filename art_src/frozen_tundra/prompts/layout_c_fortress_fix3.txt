@@ -1,0 +1,15 @@
+$imagegen
+Edit Image 1, the Frozen fortress layout concept for a top-down mobile dark-fantasy survivor roguelite. Keep everything else exactly as it is (walls, gate with portcullis, barrels, fallen urn, well, the hero and his size, ground colour, open centre, ink style, size 1024x1536) and change only these:
+
+(1) Remove every small bright cyan speck and crystal at the feet of the rubble and walls, or repaint them in the same desaturated blue-gray as the walls with no glow. No bright cyan anywhere in the image.
+(2) Remove the small square tiles with light tops and dark outlines scattered across the floor. Where stone should show, use only a few flush, cracked flagstone patches the same value as the snowy ground, with no near-black outline, so nothing on the floor looks like a trap, pressure plate or pickup.
+
+Style: bold thick hand-inked near-black outlines on props only, three-value cel shading, matching the rest of Image 1.
+
+Colour: muted blue-gray and gray only; orange only on the hero's lantern and hood rim. No cyan, no green.
+
+Constraints: no text, no UI, no other characters, no horizon.
+
+Output: overwrite art_src/frozen_tundra/layouts/bio_tundra_layout_c_fortress.png as a 1024x1536 PNG.
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

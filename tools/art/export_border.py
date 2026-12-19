@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageEnhance
 from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -21,6 +21,7 @@ BIOMES = {
     "forest": ("art_src/haunted_forest/border", "assets/biomes/haunted_forest"),
     "desert": ("art_src/desert_wasteland/border", "assets/biomes/desert_wasteland"),
     "ruined": ("art_src/ruined_kingdom/border", "assets/biomes/ruined_kingdom"),
+    "tundra": ("art_src/frozen_tundra/border", "assets/biomes/frozen_tundra"),
 }
 TOP_DEPTH_PX = 420  # top and side strips, art depth including the ragged edge
 BOTTOM_DEPTH_PX = 300  # lower, so it hides less of the arena
@@ -34,6 +35,12 @@ ACCENT_HUES = (0.2, 0.55)  # green to teal, as hue 0..1
 RUST_HUES = (0.02, 0.12)  # orange; the Ruined Kingdom keeps it to tiny accents
 RUST_DESATURATE = 0.35
 RUST_BIOMES = ("ruined",)
+# The Tundra border is mostly ice and snow: colour and brightness are pulled down so cyan stays
+# for XP and the snow stays darker than the hero's cloak (review 2026-12-20).
+COLOUR_BY_BIOME = {"tundra": (0.45, 0.88)}
+# Side strips whose outer columns differ (one has a dark matte edge): refill them from the rock
+# just inside, so side and side_b meet without a line (review 2026-12-20).
+OUTER_FILL_PX = {"tundra": 12}
 ACCENT_BUDGET = 0.04  # share of opaque pixels allowed to keep full accent colour
 ACCENT_DESATURATE = 0.45
 
@@ -76,6 +83,24 @@ def limit_accent(image: Image.Image) -> Image.Image:
     rgb = np.vectorize(colorsys.hsv_to_rgb, otypes=[float, float, float])(h, s, v)
     out = np.stack([*rgb, a[..., 3]], axis=-1)
     return Image.fromarray((out * 255).astype(np.uint8), "RGBA")
+
+
+def mute_colour(image: Image.Image, key: str) -> Image.Image:
+    """Scale a biome's border saturation and brightness (COLOUR_BY_BIOME); others pass through."""
+    if key not in COLOUR_BY_BIOME:
+        return image
+    colour, brightness = COLOUR_BY_BIOME[key]
+    alpha = image.getchannel("A")
+    out = ImageEnhance.Brightness(ImageEnhance.Color(image).enhance(colour)).enhance(brightness)
+    out.putalpha(alpha)
+    return out
+
+
+def fill_outer(image: Image.Image, px: int) -> Image.Image:
+    """Replace the outer `px` columns with the mirrored columns just inside them."""
+    a = np.asarray(image).copy()
+    a[:, :px] = a[:, px : 2 * px][:, ::-1]
+    return Image.fromarray(a, "RGBA")
 
 
 def trimmed(path: Path) -> Image.Image:
@@ -130,11 +155,14 @@ def main() -> None:
             # Strips only: the corners keep their one small banner accent.
             if key in RUST_BIOMES:
                 piece = mute_rust(piece)
+            piece = mute_colour(piece, key)
+            if vertical and key in OUTER_FILL_PX:
+                piece = fill_outer(piece, OUTER_FILL_PX[key])
             piece.save(d / f"bio_{key}_border_{name}.png")
         for corner in ("corner_top", "corner_bottom"):
             image = trimmed(s / f"bio_{key}_border_{corner}_raw.png")
             image = image.resize((CORNER_PX, CORNER_PX), Image.Resampling.LANCZOS)
-            limit_accent(harden(image)).save(d / f"bio_{key}_border_{corner}.png")
+            mute_colour(limit_accent(harden(image)), key).save(d / f"bio_{key}_border_{corner}.png")
 
 
 if __name__ == "__main__":

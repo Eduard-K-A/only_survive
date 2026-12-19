@@ -1,0 +1,18 @@
+$imagegen
+Original 2D arena-border piece for a top-down mobile dark-fantasy survivor roguelite: the top edge (quieter alternate) strip of the Frozen Tundra biome. The arena is a large square of muted blue-gray snow; this border frames its edge so that reaching the edge looks like frozen cliffs instead of a hard stop. In game the border band is about 360 px deep on a portrait 1080x1920 screen; the hero is about 120 px tall.
+
+References: Image 1 is the approved Snowfield layout concept with this kind of edge framing; match its ice cliffs, snow-capped rocks and ink style exactly. Image 2 is the sheet of approved Frozen Tundra props; reuse their designs and line weight.
+
+Subject: A long horizontal band that fills the top 60 % of the image from left to right: the same ice cliff but plain: just cliff, icicles and small snowy rocks at its foot, no crystals, no shrub, no landmark. Dense and solid along the image edge, ending in a ragged, irregular bottom edge with a few smaller pieces spilling onto the magenta. The left and right ends must continue seamlessly so the strip can repeat horizontally: no object cut in half at those ends, the same depth at both ends.
+
+View: three-quarter top-down view, the same camera as the layout concept.
+
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outline, thinner interior lines, slightly rough ink. Three-value grayscale cel shading, crosshatching only in deep shadows, frost-crusted weathered surfaces.
+
+Colour: stone and ice in Stone Gray #85868A, Slate Gray #55565B and Dark Charcoal #303034 with a cold blue-gray tint; snow caps a pale cool gray, never pure white; old wood and iron in dark desaturated gray-brown. Ice Cyan #8AE5E8 only for tiny tips or thin cracks, never large bright crystal faces (cyan is reserved for XP gems). Shadows Ink Black #171719. No green, no orange, no warm brown.
+
+Constraints: plain flat pure magenta #FF00FF background filling the whole image, no magenta inside the subject, no text, letters, runes, heraldry or symbols, no logos, no characters, no statues of people.
+
+Output: save as a 1536x1024 PNG at art_src/frozen_tundra/border/bio_tundra_border_top_b_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.
