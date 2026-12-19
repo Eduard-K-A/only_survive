@@ -1,0 +1,7 @@
+$imagegen
+Purpose and use: one colour fix on the attached upgrade icon sheet for a top-down mobile dark-fantasy survivor roguelite.
+References: Image 1 is the current sheet. Keep everything exactly as it is except the one change below.
+Fix: Row 3 icon 3 (Starting Damage, crossed swords in a shield): the two small yellow tick marks beside the sword hilts on the left and right must become Ivory #F5F0E5, the same as the sparks above the swords. No other change anywhere.
+Constraints: same layout, frames and image size as Image 1, flat solid magenta #FF00FF background, no text, nothing cropped.
+Output: save to art_src/icons/raw/ico_upg_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

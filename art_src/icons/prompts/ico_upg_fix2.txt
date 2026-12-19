@@ -1,0 +1,14 @@
+$imagegen
+Purpose and use: fix six icons on the attached upgrade icon sheet for a top-down mobile dark-fantasy survivor roguelite; icons are shown at 128 px and 64 px on dark panels, so every symbol must stay bold and simple.
+References: Image 1 is the current sheet. Keep every frame, every position and all other icons exactly as they are.
+Fixes:
+1. Row 1 icon 1 (Vitality): remove the white cross. Draw the plump Blood Red #D94343 heart slightly smaller, with one bold Ivory #F5F0E5 upward arrow rising from behind its top right, so it means more maximum health.
+2. Row 1 icon 2 (Armor): make the breastplate about 10 percent larger with only three broad plate sections; light planes Bone White #E5E1D7, dark planes Slate Gray #55565B, so it stands out clearly from the grey frame.
+3. Row 2 icon 2 (Sharp Edge): keep the dagger, add a bold Paper #FAF7EF edge highlight along one side of the blade and one sharp four-point white glint near the tip.
+4. Row 2 icon 4 (Patch Up): simplify the bandage roll: a clean roll silhouette with one spiral line and the bold Blood Red cross, no cloth texture.
+5. Row 3 icon 3 (Starting Damage): change the yellow burst marks above the crossed swords to three short Ivory spark marks.
+6. Row 3 icon 4 (Starting Health): keep the red heart and add a short thick horizontal health bar under it, Blood Red fill in an Ink Black outline, so it differs from Vitality.
+Style: identical ink, outline weight and cel shading to Image 1.
+Constraints: same layout, frames and image size as Image 1, flat solid magenta #FF00FF background, no text, no letters, no glow, nothing cropped; blue only on the XP crystal.
+Output: save to art_src/icons/raw/ico_upg_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

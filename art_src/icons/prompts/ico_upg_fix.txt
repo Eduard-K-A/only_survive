@@ -1,0 +1,8 @@
+$imagegen
+Purpose and use: fix one icon on the attached upgrade icon sheet for a top-down mobile dark-fantasy survivor roguelite.
+References: Image 1 is the current sheet. Keep every other icon, frame and position exactly as it is.
+Fix: Row 2, first icon (Extra Projectile) shows zigzag lightning bolts, which belong to a different skill family. Redraw only that symbol as three of the same flame-tipped fire bolts used in Row 1 icon 3 (Rapid Fire): narrow pointed spearhead flames with short tapering flame tails, fanning out upward from one point at the bottom (left, centre, right), Flame Orange #F28B35 bodies, Golden Yellow #F4C84A cores, Ivory #F5F0E5 tips. No zigzags, no lightning.
+Style: identical ink, outline weight and cel shading to Image 1.
+Constraints: same layout, frames and image size as Image 1, flat solid magenta #FF00FF background, no text, no glow, nothing cropped.
+Output: save to art_src/icons/raw/ico_upg_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

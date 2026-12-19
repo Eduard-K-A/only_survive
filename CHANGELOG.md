@@ -18,6 +18,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Pickups in the game use the approved sprites: XP gems grow with their value, coins and item tokens by rarity land, idle and stretch as they fly to the hero, and draw above enemies
 - Pickup animations approved: idle loop, landing squash and magnet stretch for all ten pickups (art only; wiring next)
 - Pickup designs approved: XP crystal (3 sizes), coin, diamond, healing heart, three item-rarity tokens and a chest (art only; animation and wiring next)
+- Upgrade icons art (A-032), approved: 9 level-up upgrades and 5 permanent camp upgrades
 - Haunted Forest props fade individually when their painted pixels cover the hero, then restore when clear; smaller muted floor-scatter marks add detail without blocking combat
 - Hero draws above the enemy crowd so its silhouette stays visible at the 150-enemy stress density, while foreground Forest props still fade on overlap
 - Haunted Forest Stage A art concepts: quiet ground, seven scenery props, edge fog and dense forest/ruins/swamp layout references (review in progress)
