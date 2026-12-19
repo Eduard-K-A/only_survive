@@ -1,0 +1,16 @@
+$imagegen
+Original 2D ground-scatter decal sheet for a top-down mobile dark-fantasy survivor roguelite, Frozen Tundra biome. The pieces are laid flat on the snow floor at about 40 % opacity to break up the tiling; each piece is small (about 20 to 60 px in game) and must never look like a pickup.
+
+References: Image 1 is the approved Snowfield layout concept; match its small stones and snow. Image 2 is the approved Ruined Kingdom ground-scatter decal; match its loose arrangement, flat look and line weight.
+
+Subject: a loose spread of about fourteen small flat pieces seen from above: flat gray stone chips, small soft snow patches, two short thin ice cracks, a couple of broken ice flakes lying flat, one frozen twig. Pieces separated, spread evenly, nothing large, nothing shiny or gem-like.
+
+Style: hand-inked, thin dark-gray outlines (not near-black), simple two-value shading, flat on the ground, no cast shadows.
+
+Colour: Slate Gray #55565B and cool pale gray only, close in value. No cyan, no orange, no green.
+
+Constraints: plain flat pure magenta #FF00FF background filling the whole image, no magenta inside the subject, no text, letters, runes, heraldry or symbols, no logos, no characters, no statues of people.
+
+Output: save as a 1536x1024 PNG at art_src/frozen_tundra/raw/bio_tundra_ground_scatter_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

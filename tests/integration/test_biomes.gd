@@ -51,6 +51,17 @@ func test_wave_7_uses_ruined_kingdom_art() -> void:
 		assert_bool(props.is_empty()).is_false()
 
 
+func test_wave_10_uses_frozen_tundra_art() -> void:
+	var run: Run = _run()
+	run.biome_view.on_wave_started(10, 31, run.player.global_position)
+	var biome: BiomeData = run.biome_view.current
+	assert_str(String(biome.id)).is_equal("tundra")
+	assert_str(biome.name_key).is_equal("BIOME_FROZEN_TUNDRA_NAME")
+	assert_object(biome.ground_texture).is_not_null()
+	assert_bool(biome.has_border()).is_true()
+	assert_array(biome.validate()).is_empty()
+
+
 func test_wave_4_uses_desert_art() -> void:
 	var run: Run = _run()
 	run.biome_view.on_wave_started(4, 31, run.player.global_position)
@@ -83,15 +94,15 @@ func test_art_biomes_frame_the_arena_with_a_border() -> void:
 		assert_object(run.arena.border_biome).is_same(biome)
 
 
-func test_biome_changes_at_4_and_7_and_rotates_at_10() -> void:
+func test_biome_changes_at_4_7_and_10_and_rotates_at_13() -> void:
 	var run: Run = _run()
 	var seen: Array[StringName] = []
 	var on_change: Callable = func(id: StringName) -> void: seen.append(id)
 	EventBus.biome_changed.connect(on_change)
-	for wave: int in range(2, 11):
+	for wave: int in range(2, 14):
 		run.biome_view.on_wave_started(wave, 31, run.player.global_position)
 	EventBus.biome_changed.disconnect(on_change)
-	assert_array(seen).is_equal([&"pyramid", &"graveyard", &"jungle"])
+	assert_array(seen).is_equal([&"pyramid", &"graveyard", &"tundra", &"jungle"])
 
 
 func test_same_seed_same_props() -> void:

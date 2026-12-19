@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/biome_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_ground.png" id="2_ground"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_ground_scatter.png" id="3_scatter"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_prop_boulder.png" id="p_boulder"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_prop_ice_cliff.png" id="p_ice_cliff"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_prop_dead_shrub.png" id="p_dead_shrub"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_prop_crystal.png" id="p_crystal"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_prop_icicle_column.png" id="p_icicle_column"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_prop_barrels.png" id="p_barrels"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_prop_urn.png" id="p_urn"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_prop_well.png" id="p_well"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_border_top.png" id="b_top"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_border_top_b.png" id="b_top_b"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_border_side.png" id="b_side"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_border_side_b.png" id="b_side_b"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_border_bottom.png" id="b_bottom"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_border_corner_top.png" id="b_corner_top"]
+[ext_resource type="Texture2D" path="res://assets/biomes/frozen_tundra/bio_tundra_border_corner_bottom.png" id="b_corner_bottom"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tundra"
+name_key = "BIOME_FROZEN_TUNDRA_NAME"
+variant_count = 3
+ground_tint = Color(0.4, 0.44, 0.5, 1)
+prop_color = Color(0.5, 0.52, 0.58, 1)
+ground_texture = ExtResource("2_ground")
+ground_scatter = ExtResource("3_scatter")
+occluded_prop_alpha = 0.3
+variant_a_props = Array[Texture2D]([ExtResource("p_ice_cliff"), ExtResource("p_boulder"), ExtResource("p_crystal"), ExtResource("p_dead_shrub")])
+variant_b_props = Array[Texture2D]([ExtResource("p_icicle_column"), ExtResource("p_crystal"), ExtResource("p_icicle_column"), ExtResource("p_boulder")])
+variant_c_props = Array[Texture2D]([ExtResource("p_barrels"), ExtResource("p_urn"), ExtResource("p_well"), ExtResource("p_ice_cliff"), ExtResource("p_crystal")])
+border_top = ExtResource("b_top")
+border_top_b = ExtResource("b_top_b")
+border_side = ExtResource("b_side")
+border_side_b = ExtResource("b_side_b")
+border_bottom = ExtResource("b_bottom")
+border_corner_top = ExtResource("b_corner_top")
+border_corner_bottom = ExtResource("b_corner_bottom")

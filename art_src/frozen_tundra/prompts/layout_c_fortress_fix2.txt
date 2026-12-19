@@ -1,0 +1,16 @@
+$imagegen
+Edit Image 1, the Frozen Tundra layout concept for a top-down mobile dark-fantasy survivor roguelite. Keep everything else exactly as it is (ground, props, framing, open centre, ink style, size 1024x1536) and change only these:
+
+(1) Scale the hero, his lantern and his shadow down together to about 120 px tall from hood tip to boots, the same size as the hero in Image 3, in the same spot; keep his design unchanged from Image 2. (2) Keep the small ice crystals between the stones muted: faces in Slate Gray with only tiny Ice Cyan tips.
+
+References: Image 2 is the locked hero. Image 3 is the approved Snowfield layout, which shows the hero at the right scale.
+
+Style: bold thick hand-inked near-black outlines, three-value cel shading, matching the rest of Image 1.
+
+Colour: Ice Cyan #8AE5E8 only for small tips and thin cracks; everything else muted blue-gray and gray. No green, no orange except the hero's lantern and hood rim.
+
+Constraints: no text, no UI, no other characters, no horizon.
+
+Output: overwrite art_src/frozen_tundra/layouts/bio_tundra_layout_c_fortress.png as a 1024x1536 PNG.
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

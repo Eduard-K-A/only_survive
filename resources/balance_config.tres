@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="BalanceConfig" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="BalanceConfig" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/balance_config.gd" id="1_script"]
 [ext_resource type="Resource" path="res://resources/biomes/biome_jungle.tres" id="2_jungle"]
 [ext_resource type="Resource" path="res://resources/biomes/biome_pyramid.tres" id="3_pyramid"]
 [ext_resource type="Resource" path="res://resources/biomes/biome_graveyard.tres" id="4_graveyard"]
+[ext_resource type="Resource" path="res://resources/biomes/biome_tundra.tres" id="5_tundra"]
 
 [resource]
 script = ExtResource("1_script")
@@ -34,7 +35,7 @@ elite_telegraph_s = 0.8
 death_exit_delay_s = 1.0
 wave_banner_s = 1.5
 wave_banner_fade_s = 0.4
-biome_order = Array[Resource]([ExtResource("2_jungle"), ExtResource("3_pyramid"), ExtResource("4_graveyard")])
+biome_order = Array[Resource]([ExtResource("2_jungle"), ExtResource("3_pyramid"), ExtResource("4_graveyard"), ExtResource("5_tundra")])
 props_per_wave = 40
 prop_safe_radius_px = 200.0
 biome_fade_s = 0.5

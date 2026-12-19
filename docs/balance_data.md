@@ -120,7 +120,7 @@ D-078 (approved 2026-12-15): the Elite becomes its own character with the values
 | Elite aura | Pulsing ring at the elite radius (1.3× base) | [C], approved 2026-12-14 |
 | Death → leave run | 1.0 s | [C], approved 2026-12-14 |
 | Toasts | 2.0 s (rare drop 3.0 s), 0.3 s fade, max 3 queued, rare never dropped | [C], approved 2026-12-14 |
-| Biomes (graybox) | 40 props per wave, kept 200 px from the hero; 0.5 s floor cross-fade; order Jungle → Pyramid → Graveyard | [C], approved 2026-12-14 |
+| Biomes (graybox) | 40 props per wave, kept 200 px from the hero; 0.5 s floor cross-fade; order Jungle → Pyramid → Graveyard → Tundra (waves 10-12, added 2026-12-20, D-083) | [C], approved 2026-12-14 |
 | Wave banner | 1.5 s on screen, last 0.4 s fading; top centre, 64 px | [C], approved 2026-12-14 |
 | Low-HP warning | HUD HP number turns to a warning below 25% of max HP | [C] |
 | Death-clip slots | 2 per live-enemy slot; when all are busy a death plays no clip | [C] |

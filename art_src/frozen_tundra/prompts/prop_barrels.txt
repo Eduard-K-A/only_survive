@@ -1,0 +1,18 @@
+$imagegen
+Original 2D game prop for a top-down mobile dark-fantasy survivor roguelite: the barrels prop of the Frozen Tundra biome. It is placed at the edges of a portrait 1080x1920 arena and drawn in game about 200 px across; the hero is about 120 px tall.
+
+References: Image 1 is the approved Frozen Tundra layout concept that shows this prop: the barrels at the right edge. Match that design. Image 2 is an approved Ruined Kingdom prop: match its line weight, cel shading, outline thickness and level of detail exactly, but not its subject or colour.
+
+Subject: Two iron-banded wooden barrels, one upright and one fallen on its side, both crusted with snow and frost, a little snow drift around them.
+
+View: three-quarter top-down view, same camera as the layout, the whole prop centred with nothing cropped, a soft contact shadow under its base.
+
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outline, thinner interior lines, slightly rough ink. Three-value grayscale cel shading, crosshatching only in deep shadows, frost-crusted weathered surfaces.
+
+Colour: stone and ice in Stone Gray #85868A, Slate Gray #55565B and Dark Charcoal #303034 with a cold blue-gray tint; snow caps a pale cool gray, never pure white; old wood and iron in dark desaturated gray-brown. Ice Cyan #8AE5E8 only for tiny tips or thin cracks, never large bright crystal faces (cyan is reserved for XP gems). Shadows Ink Black #171719. No green, no orange, no warm brown.
+
+Constraints: plain flat pure magenta #FF00FF background filling the whole image, no magenta inside the subject, no text, letters, runes, heraldry or symbols, no logos, no characters, no statues of people. One prop only, no ground plane beyond a little snow at the base.
+
+Output: save as a 1024x1024 PNG at art_src/frozen_tundra/raw/bio_tundra_prop_barrels_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

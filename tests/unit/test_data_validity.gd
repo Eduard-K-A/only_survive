@@ -49,7 +49,7 @@ func test_mvp_content_counts() -> void:
 	assert_int(counts.get("HeroData", 0)).is_equal(1)
 	assert_int(counts.get("WeaponData", 0)).is_equal(1)
 	assert_int(counts.get("EnemyData", 0)).is_equal(5)  # 3 + elite knight (D-078) + Boss (D-079)
-	assert_int(counts.get("BiomeData", 0)).is_equal(3)
+	assert_int(counts.get("BiomeData", 0)).is_equal(4)
 	assert_int(counts.get("UpgradeData", 0)).is_equal(9)  # 8 + fallback
 	assert_int(counts.get("PermanentUpgradeData", 0)).is_equal(5)
 	assert_int(counts.get("EquipmentData", 0)).is_equal(12)
