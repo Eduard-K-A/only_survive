@@ -1,11 +1,44 @@
-[gd_resource type="Resource" script_class="BiomeData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="BiomeData" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/biome_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_ground.png" id="2_ground"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_ground_scatter.png" id="3_scatter"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_ground_flagstones.png" id="4_flagstones"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_prop_wall.png" id="p_wall"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_prop_tower.png" id="p_tower"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_prop_fountain.png" id="p_fountain"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_prop_cottage.png" id="p_cottage"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_prop_well.png" id="p_well"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_prop_mausoleum.png" id="p_mausoleum"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_prop_tombs.png" id="p_tombs"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_prop_dead_tree.png" id="p_dead_tree"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_border_top.png" id="b_top"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_border_top_b.png" id="b_top_b"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_border_side.png" id="b_side"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_border_side_b.png" id="b_side_b"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_border_bottom.png" id="b_bottom"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_border_corner_top.png" id="b_corner_top"]
+[ext_resource type="Texture2D" path="res://assets/biomes/ruined_kingdom/bio_ruined_border_corner_bottom.png" id="b_corner_bottom"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"graveyard"
-name_key = "BIOME_GRAVEYARD_NAME"
+name_key = "BIOME_RUINED_KINGDOM_NAME"
 variant_count = 3
 ground_tint = Color(0.42, 0.47, 0.5, 1)
 prop_color = Color(0.5, 0.5, 0.55, 1)
+ground_texture = ExtResource("2_ground")
+ground_scatter = ExtResource("3_scatter")
+ground_decal = ExtResource("4_flagstones")
+decal_variants = PackedInt32Array(0)
+occluded_prop_alpha = 0.3
+variant_a_props = Array[Texture2D]([ExtResource("p_wall"), ExtResource("p_tower"), ExtResource("p_fountain"), ExtResource("p_wall"), ExtResource("p_dead_tree")])
+variant_b_props = Array[Texture2D]([ExtResource("p_cottage"), ExtResource("p_well"), ExtResource("p_dead_tree"), ExtResource("p_tombs")])
+variant_c_props = Array[Texture2D]([ExtResource("p_tombs"), ExtResource("p_mausoleum"), ExtResource("p_dead_tree"), ExtResource("p_tombs")])
+border_top = ExtResource("b_top")
+border_top_b = ExtResource("b_top_b")
+border_side = ExtResource("b_side")
+border_side_b = ExtResource("b_side_b")
+border_bottom = ExtResource("b_bottom")
+border_corner_top = ExtResource("b_corner_top")
+border_corner_bottom = ExtResource("b_corner_bottom")

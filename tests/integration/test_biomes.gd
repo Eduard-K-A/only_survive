@@ -36,6 +36,21 @@ func test_first_wave_uses_jungle() -> void:
 	assert_int(run.biome_view.z_index).is_greater(run.player.z_index)
 
 
+func test_wave_7_uses_ruined_kingdom_art() -> void:
+	var run: Run = _run()
+	run.biome_view.on_wave_started(7, 31, run.player.global_position)
+	var biome: BiomeData = run.biome_view.current
+	assert_str(String(biome.id)).is_equal("graveyard")
+	assert_str(biome.name_key).is_equal("BIOME_RUINED_KINGDOM_NAME")
+	assert_object(biome.ground_texture).is_not_null()
+	assert_bool(biome.has_border()).is_true()
+	assert_array(biome.validate()).is_empty()
+	for props: Array[Texture2D] in [
+		biome.variant_a_props, biome.variant_b_props, biome.variant_c_props
+	]:
+		assert_bool(props.is_empty()).is_false()
+
+
 func test_wave_4_uses_desert_art() -> void:
 	var run: Run = _run()
 	run.biome_view.on_wave_started(4, 31, run.player.global_position)
@@ -60,7 +75,7 @@ func test_art_biomes_frame_the_arena_with_a_border() -> void:
 	assert_int(run.camera.limit_left).is_equal(int(world.position.x))
 	assert_int(run.camera.limit_bottom).is_equal(int(world.end.y))
 	assert_object(run.arena.border_biome).is_same(run.biome_view.current)
-	for wave: int in [1, 4]:
+	for wave: int in [1, 4, 7]:
 		run.biome_view.on_wave_started(wave, 31, run.player.global_position)
 		var biome: BiomeData = run.biome_view.current
 		assert_bool(biome.has_border()).is_true()
