@@ -1,0 +1,18 @@
+$imagegen
+Original 2D game prop for a top-down mobile dark-fantasy survivor roguelite: the tower prop of the Ruined Kingdom biome. It is placed at the edges of a portrait 1080x1920 arena and drawn in game about 280 px across; the hero is about 120 px tall.
+
+References: Image 1 is the approved Ruined Kingdom layout concept that shows this prop: the round broken tower stump at the bottom left. Match that design. Image 2 is an approved Desert Wasteland prop: match its line weight, cel shading, outline thickness and level of detail exactly, but not its subject.
+
+Subject: The hollow stump of a round stone tower, broken off unevenly at about two storeys, a dark empty interior, loose blocks around the base.
+
+View: three-quarter top-down view, same camera as the layout, the whole prop centred with nothing cropped, a soft contact shadow under its base.
+
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outline, thinner interior lines, slightly rough ink. Three-value grayscale cel shading, crosshatching only in deep shadows, chipped and weathered surfaces.
+
+Colour: stone in Stone Gray #85868A, Slate Gray #55565B and Dark Charcoal #303034; old wood and earth in muted Earth Brown #79543C; muted orange #C2733A only for one small detail if any (a faded cloth scrap or a dim ember). Shadows Ink Black #171719. No green, no blue.
+
+Constraints: plain flat pure magenta #FF00FF background filling the whole image, no magenta inside the subject, no text, letters, runes, heraldry or symbols, no logos, no characters, no statues of people. One prop only, no ground plane beyond a little dirt at the base.
+
+Output: save as a 1024x1024 PNG at art_src/ruined_kingdom/raw/bio_ruined_prop_tower_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

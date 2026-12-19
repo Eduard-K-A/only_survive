@@ -10,6 +10,9 @@ extends Resource
 @export_group("Arena")
 ## Playable area in px, top-left at the origin; edges cannot be crossed.
 @export var arena_size: Vector2 = Vector2(3000.0, 3000.0)
+## Depth of the biome border band drawn outside the playable area (art plan 8a). The camera
+## may scroll this far past the edge; the hero may not.
+@export var border_outside_px: float = 294.0
 
 @export_group("XP")
 @export var xp_base: float = 5.0
@@ -80,6 +83,16 @@ extends Resource
 ## Pickups alive at once (architecture.md "Pooling"); when full, new XP merges into the oldest gem.
 @export var max_live_pickups: int = 300
 
+@export_group("Healing pickup")
+## D-067, balance_data.md "Healing pickup".
+@export var heal_amount: int = 20
+@export_range(0.0, 1.0) var heal_chance_common: float = 0.015
+@export_range(0.0, 1.0) var heal_chance_elite: float = 0.25
+@export_range(0.0, 1.0) var heal_chance_boss: float = 1.0
+## Hearts roll only while the hero is below this share of max HP.
+@export_range(0.0, 1.0) var heal_roll_below_hp_ratio: float = 0.9
+@export var heal_max_on_ground: int = 3
+
 @export_group("Feature flags")
 @export var healing_pickup_enabled: bool = false
 @export var upgrade_rarity_enabled: bool = false
@@ -114,6 +127,10 @@ func validate() -> PackedStringArray:
 		errors.append("biome_order needs at least one biome; prop and fade values >= 0")
 	if magnet_speed <= 0.0 or magnet_accel < 0.0 or pickup_radius_px <= 0.0 or max_live_pickups < 1:
 		errors.append("pickup values must be positive")
+	if heal_amount < 1 or heal_max_on_ground < 1:
+		errors.append("heal amount and ground cap must be >= 1")
 	if arena_size.x <= 0.0 or arena_size.y <= 0.0:
 		errors.append("arena_size must be > 0")
+	if border_outside_px < 0.0:
+		errors.append("border_outside_px must be >= 0")
 	return errors

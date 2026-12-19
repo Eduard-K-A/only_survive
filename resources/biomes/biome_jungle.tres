@@ -1,11 +1,40 @@
-[gd_resource type="Resource" script_class="BiomeData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="BiomeData" load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/biome_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_ground.png" id="2_ground"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_prop_tree.png" id="3_tree"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_prop_roots.png" id="4_roots"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_prop_mushrooms.png" id="5_mushrooms"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_prop_lantern.png" id="6_lantern"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_prop_ruin.png" id="7_ruin"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_prop_stump.png" id="8_stump"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_prop_reeds.png" id="9_reeds"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_ground_scatter.png" id="11_scatter"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_border_top.png" id="b_top"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_border_top_b.png" id="b_top_b"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_border_side.png" id="b_side"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_border_side_b.png" id="b_side_b"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_border_bottom.png" id="b_bottom"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_border_corner_top.png" id="b_corner_top"]
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_border_corner_bottom.png" id="b_corner_bottom"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"jungle"
-name_key = "BIOME_JUNGLE_NAME"
+name_key = "BIOME_HAUNTED_FOREST_NAME"
 variant_count = 3
 ground_tint = Color(0.62, 0.66, 0.42, 1)
 prop_color = Color(0.3, 0.45, 0.22, 1)
+ground_texture = ExtResource("2_ground")
+ground_scatter = ExtResource("11_scatter")
+occluded_prop_alpha = 0.3
+variant_a_props = Array[Texture2D]([ExtResource("3_tree"), ExtResource("4_roots"), ExtResource("5_mushrooms"), ExtResource("6_lantern")])
+variant_b_props = Array[Texture2D]([ExtResource("3_tree"), ExtResource("7_ruin"), ExtResource("4_roots"), ExtResource("5_mushrooms")])
+variant_c_props = Array[Texture2D]([ExtResource("8_stump"), ExtResource("9_reeds"), ExtResource("4_roots"), ExtResource("5_mushrooms")])
+border_top = ExtResource("b_top")
+border_top_b = ExtResource("b_top_b")
+border_side = ExtResource("b_side")
+border_side_b = ExtResource("b_side_b")
+border_bottom = ExtResource("b_bottom")
+border_corner_top = ExtResource("b_corner_top")
+border_corner_bottom = ExtResource("b_corner_bottom")

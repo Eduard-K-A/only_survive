@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="UiKitConfig" load_steps=27 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ui_kit_config.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_panel_iron.png" id="2_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_panel_stone.png" id="3_panel_stone"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_card_tall.png" id="4_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_card_wide.png" id="5_card_wide"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_btn_secondary_default.png" id="6_button_default"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_btn_secondary_pressed.png" id="7_button_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_btn_secondary_disabled.png" id="8_button_disabled"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_btn_primary_default.png" id="9_button_primary_default"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_btn_primary_pressed.png" id="10_button_primary_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_btn_primary_disabled.png" id="11_button_primary_disabled"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_bar_frame.png" id="12_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_tab_selected.png" id="13_tab_selected"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_tab_idle.png" id="14_tab_idle"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_chip.png" id="15_chip"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_toggle_track.png" id="16_toggle_track"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_knob.png" id="17_knob"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_joystick_base.png" id="18_joystick_base"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_toast_frame.png" id="19_toast_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_badge.png" id="20_badge"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_label_parchment.png" id="21_label_parchment"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_socket.png" id="22_socket"]
+[ext_resource type="Texture2D" path="res://assets/ui/v2/ui_divider.png" id="23_divider"]
+[ext_resource type="Texture2D" path="res://assets/icons/ico_cur_coin.png" id="24_coin"]
+[ext_resource type="Texture2D" path="res://assets/icons/ico_cur_diamond.png" id="25_diamond"]
+
+[ext_resource type="Texture2D" path="res://assets/biomes/haunted_forest/bio_forest_ground.png" id="40_ground"]
+
+[resource]
+script = ExtResource("1_script")
+panel = ExtResource("2_panel")
+panel_stone = ExtResource("3_panel_stone")
+card = ExtResource("4_card")
+card_wide = ExtResource("5_card_wide")
+button_default = ExtResource("6_button_default")
+button_pressed = ExtResource("7_button_pressed")
+button_disabled = ExtResource("8_button_disabled")
+button_primary_default = ExtResource("9_button_primary_default")
+button_primary_pressed = ExtResource("10_button_primary_pressed")
+button_primary_disabled = ExtResource("11_button_primary_disabled")
+bar = ExtResource("12_bar")
+tab_selected = ExtResource("13_tab_selected")
+tab_idle = ExtResource("14_tab_idle")
+chip = ExtResource("15_chip")
+toggle_track = ExtResource("16_toggle_track")
+knob = ExtResource("17_knob")
+joystick_base = ExtResource("18_joystick_base")
+toast_frame = ExtResource("19_toast_frame")
+badge = ExtResource("20_badge")
+label_parchment = ExtResource("21_label_parchment")
+socket = ExtResource("22_socket")
+divider = ExtResource("23_divider")
+coin_icon = ExtResource("24_coin")
+diamond_icon = ExtResource("25_diamond")
+panel_margins = Vector4i(64, 64, 64, 64)
+card_margins = Vector4i(40, 120, 40, 120)
+card_wide_margins = Vector4i(250, 40, 40, 40)
+button_margins = Vector4i(72, 56, 72, 56)
+bar_margins = Vector4i(40, 20, 40, 20)
+bar_fill_inset_px = 16.0
+content_padding_px = 8
+control_margins = Vector4i(48, 40, 48, 40)
+tile_rails = true
+toast_margins = Vector4i(140, 40, 40, 40)
+label_margins = Vector4i(80, 40, 80, 40)
+socket_margins = Vector4i(48, 48, 48, 48)
+hp_bar_size = Vector2(780, 64)
+xp_bar_height_px = 64.0
+boss_bar_size = Vector2(1032, 56)
+camp_ground = ExtResource("40_ground")

@@ -1,0 +1,18 @@
+$imagegen
+Purpose and use: fix round for the hand-inked 9-slice UI frame sheet of a top-down mobile dark-fantasy survivor roguelite (portrait 1080x1920). Corners stay fixed in game; straight edges and centres stretch.
+References: Image 1 is the current frame sheet (v1): keep its layout, 2 columns x 3 rows, frame order, proportions and flat magenta background exactly. Image 2 is the approved upgrade icon set: match its ink exactly.
+Changes, all frames:
+1. Outer outline: heavy near-black #171719 ink about 7 px thick at this scale, slightly wobbly like the icon frames, same thickness on all four sides.
+2. Corners: chipped stone rim with small nicks and flecks, like the icon frames, plus one small dark iron rivet in each corner bracket. All chips, rivets and irregular detail stay inside the corner areas; straight runs between corners stay even and clean so they stretch.
+3. Colour: flat 3-value cel bands only, no soft gradients anywhere, flat interior fills.
+4. Corners must match each other on every frame (mirror-consistent), with inner bevel lines joining the edges cleanly.
+Per frame:
+- Row 1 left PANEL: Ink Black #171719 fill, Stone Gray #85868A rim.
+- Row 1 right CARD: Dark Charcoal #303034 fill, light Ash Gray #B6B5B1 rim (it will be tinted per rarity), and a thin second inner line inside the rim so it differs from the buttons.
+- Row 2 left BUTTON default: Dark Charcoal fill, Ash Gray rim, a clear thick lower lip (raised).
+- Row 2 right BUTTON pressed: exactly the same outer size and outline as default, but NO lower lip, the inner face shifted down, Ink Black fill and a dark inner shadow band along the top of the face.
+- Row 3 left BUTTON disabled: same outer size as default, NO lip, Ink Black #171719 fill, Slate Gray #55565B rim, flat and dull.
+- Row 3 right BAR track: Ink Black fill, Stone Gray rim, empty inside.
+Constraints: flat solid magenta #FF00FF background, no text, letters, numbers, runes, icons or logos, no outer glow, no drop shadow, nothing cropped, frames axis-aligned. Keep everything else exactly.
+Output: save to art_src/ui/raw/ui_frames_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

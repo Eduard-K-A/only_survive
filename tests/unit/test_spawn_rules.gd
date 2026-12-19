@@ -15,7 +15,7 @@ func _rng(seed_value: int) -> RandomNumberGenerator:
 
 func before_test() -> void:
 	_enemies.clear()
-	for id: String in ["chaser", "runner", "tank"]:
+	for id: String in ["chaser", "runner", "tank", "elite", "boss"]:
 		_enemies[StringName(id)] = load("res://resources/enemies/enemy_%s.tres" % id)
 	_rules = SpawnRules.new(_table, _config, _rng(7))
 
@@ -97,3 +97,48 @@ func test_elite_stats() -> void:
 	assert_float(s.coin_chance).is_equal(1.0)
 	assert_int(s.coins_min).is_equal(3)
 	assert_int(s.coins_max).is_equal(5)
+
+
+func test_elite_character_keeps_its_own_values() -> void:
+	var knight: EnemyData = SpawnRules.elite_character(_enemies)
+	assert_str(String(knight.id)).is_equal("elite")
+	var s: EnemyStats = _rules.enemy_stats(knight, 1, true)
+	assert_float(s.hp).is_equal_approx(120.0, 0.001)
+	assert_float(s.contact_damage).is_equal_approx(12.0, 0.001)
+	assert_float(s.radius_px).is_equal(36.0)
+	assert_float(s.lunge_range_px).is_equal(260.0)
+	assert_int(s.xp).is_equal(15)
+	assert_int(s.coins_min).is_equal(3)
+
+
+func test_elite_character_never_in_the_normal_mix() -> void:
+	for i: int in 500:
+		assert_str(String(_rules.choose_enemy(10, _enemies))).is_not_equal("elite")
+
+
+func test_boss_opens_the_last_wave_of_each_biome() -> void:
+	var boss: EnemyData = SpawnRules.boss(_enemies)
+	assert_str(String(boss.id)).is_equal("boss")
+	var waves: Array[int] = []
+	for wave: int in range(1, 10):
+		if SpawnRules.boss_wave(boss, wave):
+			waves.append(wave)
+	assert_array(waves).is_equal([3, 6, 9])
+	assert_int(boss.boss.every_n_waves).is_equal(_config.waves_per_biome)
+	assert_bool(SpawnRules.boss_wave(null, 3)).is_false()
+
+
+func test_boss_never_in_the_normal_mix() -> void:
+	for i: int in 500:
+		assert_str(String(_rules.choose_enemy(12, _enemies))).is_not_equal("boss")
+
+
+func test_boss_stats_at_wave_three() -> void:
+	var s: EnemyStats = _rules.enemy_stats(_enemies[&"boss"], 3, false)
+	assert_float(s.hp).is_equal_approx(1500.0, 5.0)
+	assert_float(s.radius_px).is_equal(90.0)
+	assert_int(s.xp).is_equal(50)
+	assert_int(s.coins_min).is_equal(20)
+	assert_int(s.diamonds).is_equal(2)
+	assert_float(s.item_chance).is_equal(1.0)
+	assert_object(s.boss).is_not_null()

@@ -1,0 +1,16 @@
+$imagegen
+Original 2D layout concept for a top-down mobile dark-fantasy survivor roguelite: the Buried temple variant of the Desert Wasteland biome. It is a design mock of the arena seen from the three-quarter top-down game camera, portrait 1080x1920 phone screen, used to plan which props and ground the biome kit needs. The hero is about 120 px tall in the centre; enemies are about 110 px tall.
+
+References: Image 1 is the approved Haunted Forest layout concept. Match its presentation exactly: same camera angle, same density of props (sparse, kept to the edges, a large quiet open ground in the middle for combat), same hand-inked style and line weight. Do NOT copy its trees, mushrooms or green colour. Image 2 is the locked hero; draw him small in the centre at that scale, unchanged.
+
+Subject: The arena is the sunken courtyard of a sand-buried ancient temple: cracked square paving stones partly covered by drifting sand, broken columns and toppled column drums along the sides, a half-buried stone stair and an empty doorway frame at the top edge, two worn hooded guardian statues of no real culture half sunk in sand at the corners. Plain weathered stone, no carved symbols.
+
+Style: Bold thick hand-inked near-black outer outlines, thinner interior lines, slightly rough ink. Mostly three-value grayscale cel shading, crosshatching only in deep shadows. Quiet, low-contrast ground so characters stay readable on top of it; props darker and more detailed than the ground. Edges framed by larger props, centre left open.
+
+Colour: Biome accent is Golden Yellow #F4C84A and Earth Brown #79543C, used sparingly and desaturated on the ground (sand in muted Earth Brown and Stone Gray #85868A values), Golden Yellow only for small highlights. Shadows Ink Black #171719 and Dark Charcoal #303034. No green.
+
+Constraints: full-bleed scene filling the whole portrait frame, no UI, no text, no letters or letter-like runes, no hieroglyphs, no logos, no watermark, no border. Only the hero as a character, no enemies.
+
+Output: save as a 1024x1536 PNG at art_src/desert_wasteland/layouts/bio_desert_layout_b_temple.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

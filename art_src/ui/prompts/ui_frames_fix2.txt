@@ -1,0 +1,10 @@
+$imagegen
+Purpose and use: second fix round for the hand-inked 9-slice UI frame sheet (mobile dark-fantasy survivor game). Straight edges stretch in game, corners stay fixed.
+References: Image 1 is the current sheet (v2). Keep everything exactly: layout, sizes, colours, ink outline, riveted corner brackets.
+Changes only:
+1. On every frame, the straight rim runs between the corner brackets become clean even bands: remove every nick, chip and scratch from them. Chips stay only inside the corner brackets.
+2. Row 2 right (pressed button): remove the bright lower lip completely; its bottom rim is the same thickness as its top rim.
+3. Row 3 right (bar track): redraw its lower-left corner bracket to match the other three (dark rivet, same shape).
+Constraints: flat solid magenta #FF00FF background, no text, no glow, no shadow, nothing cropped. Keep everything else exactly.
+Output: save to art_src/ui/raw/ui_frames_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

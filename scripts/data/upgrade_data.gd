@@ -13,6 +13,8 @@ enum Rarity { COMMON, RARE, EPIC }
 @export var max_stacks: int = 5
 ## Applied once when picked (Vitality, fallback card).
 @export var heal_on_pick: float = 0.0
+## Card icon (A-032), shown on level-up cards and in the camp.
+@export var icon: Texture2D
 @export var rarity: Rarity = Rarity.COMMON
 ## Fallback cards are offered only when fewer than 3 normal cards are eligible.
 @export var is_fallback: bool = false

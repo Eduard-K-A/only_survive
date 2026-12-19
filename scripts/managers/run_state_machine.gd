@@ -8,6 +8,8 @@ extends RefCounted
 ##
 ## Overlays (level-up, pause) are flags, not states: while either is open the simulation and the
 ## wave timer are frozen. WAVE_TRANSITION does not freeze combat; it only stops spawning.
+## While `hold_wave` is set (the Boss is alive, D-079) the timer stops at 0:00 and the wave ends
+## once the Boss is dead.
 
 signal wave_started(wave: int)
 signal wave_completed(wave: int)
@@ -27,6 +29,8 @@ var wave_active_time_s: float = 0.0
 var transition_left_s: float = 0.0
 ## Total unfrozen time since start(), including transitions.
 var survival_time_s: float = 0.0
+## Keeps the active wave open after its timer runs out (set by the Run each tick).
+var hold_wave: bool = false
 
 var _config: BalanceConfig
 var _paused: bool = false
@@ -59,6 +63,8 @@ func tick(delta: float) -> void:
 				wave_active_time_s += remaining
 				return
 			wave_active_time_s = _config.wave_duration_s
+			if hold_wave:
+				return
 			remaining = maxf(0.0, remaining - left)
 			_complete_wave()
 		else:

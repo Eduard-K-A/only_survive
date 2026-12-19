@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/frames/elite_frames.tres" id="2_frames"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"elite"
+name_key = "ENEMY_ELITE_NAME"
+hp = 120.0
+speed = 95.0
+contact_damage = 12.0
+xp = 15
+coin_chance = 1.0
+diamond_chance = 0.1
+item_chance = 0.08
+radius_px = 36.0
+sprite_frames = ExtResource("2_frames")
+sprite_scale = 0.5
+sprite_offset_px = Vector2(-18, -81.2)
+death_fade_s = 0.3
+is_elite_character = true
+lunge_range_px = 260.0
+lunge_windup_s = 0.6
+lunge_speed = 420.0
+lunge_duration_s = 0.35
+lunge_damage_multiplier = 1.5
+lunge_cooldown_s = 3.0

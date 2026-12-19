@@ -1,0 +1,7 @@
+$imagegen
+Purpose and use: fourth fix round for the hand-inked 9-slice UI frame sheet (mobile dark-fantasy survivor game).
+References: Image 1 is the current sheet (v4). Keep everything exactly.
+Change only: Row 2 right (pressed button): make the inner shadow band along the top of its face clearly visible: a flat darker band, near-black #0E0E10, about 8 px tall, running the full width of the face just under the top rim, with a crisp lower edge (flat cel band, no gradient). Nothing else on the sheet changes.
+Constraints: flat solid magenta #FF00FF background, no text, no glow, nothing cropped. Keep everything else exactly.
+Output: save to art_src/ui/raw/ui_frames_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

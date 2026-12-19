@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://resources/enemies/frames/boss_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scripts/data/boss_data.gd" id="3_boss_script"]
+
+[sub_resource type="Resource" id="Resource_boss"]
+script = ExtResource("3_boss_script")
+every_n_waves = 3
+spawn_telegraph_s = 1.5
+spawn_rate_while_alive = 0.5
+walk_anim_speed = 0.3
+coins = 20
+diamonds = 2
+slam_range_px = 280.0
+slam_windup_s = 1.0
+slam_radius_px = 160.0
+slam_damage = 40.0
+slam_recover_s = 0.5
+slam_cooldown_s = 4.0
+charge_max_px = 700.0
+charge_windup_s = 0.8
+charge_speed = 380.0
+charge_duration_s = 0.6
+charge_damage = 30.0
+charge_cooldown_s = 7.0
+phase_two_hp_ratio = 0.5
+roar_s = 0.8
+phase_two_cooldown_multiplier = 0.7
+
+[resource]
+script = ExtResource("1_script")
+id = &"boss"
+name_key = "ENEMY_BOSS_NAME"
+hp = 1210.0
+speed = 60.0
+contact_damage = 25.0
+xp = 50
+coin_chance = 1.0
+diamond_chance = 0.0
+item_chance = 1.0
+radius_px = 90.0
+sprite_frames = ExtResource("2_frames")
+sprite_scale = 0.5
+sprite_offset_px = Vector2(-73.5, -92.9)
+death_fade_s = 0.6
+boss = SubResource("Resource_boss")

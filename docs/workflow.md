@@ -150,7 +150,7 @@ Replaced by `docs/art_bible.md` (D-066). The old cartoon palette and rules are r
 | Atlases | Max 2048×2048 |
 | Frame rates | Run 10–12 fps, idle 6–8, death 6–10 frames |
 | Pivot | Feet for characters; center for pickups/projectiles |
-| Naming | `chr_hero_run_03.png`, `enm_tank_death_05.png`, `ico_upg_magnet.png`, `ui_btn_primary_pressed.png`, `bio_jungle_prop_rock_02.png` |
+| Naming | `chr_hero_run_03.png`, `enm_tank_death_05.png`, `ico_upg_magnet.png`, `ui_btn_primary_pressed.png`, `bio_jungle_prop_rock_02.png`, `pck_coin.png` (pickups) |
 | Folders | `assets/{characters,enemies,pickups,icons,environments/<biome>,ui,vfx,audio,fonts}` + `art_src/` (layered sources, LFS) |
 
 ### 5.3 MVP asset inventory

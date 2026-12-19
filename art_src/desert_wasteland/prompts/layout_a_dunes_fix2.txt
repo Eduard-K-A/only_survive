@@ -1,0 +1,12 @@
+$imagegen
+Fix round for the Open dunes layout concept of the Desert Wasteland biome (top-down mobile dark-fantasy survivor roguelite, portrait 9:16 arena mock seen from the three-quarter top-down game camera). Image 1 is the current version: keep everything else exactly (composition, props, ink style, the hero, the open quiet centre). Image 2 is the locked hero: he stays unchanged in the centre, about 195 px tall, white hood and cloak with Flame Orange #F28B35 trim, glowing orange eyes, lantern in hand.
+
+Change only:
+1. Remove the sky, the horizon and the far dunes in the top 12 % of the image. The ground continues to the top edge as seen from above, closed by a low rock shelf with the cracked obelisk standing on the sand.
+2. Lower the contrast of the dune wind ripples across the centre by about 30 %, so the middle reads as quiet flat sand.
+
+Style: bold thick hand-inked near-black outlines, thinner interior lines, three-value cel shading. Colour: ground muted Earth Brown #79543C, shadows Ink Black #171719 and Dark Charcoal #303034, Golden Yellow #F4C84A only as a few small rim highlights (under 5 % of the image), no green. Constraints: no sky, no horizon, no UI, no text, letters, runes or hieroglyphs, no logos, no enemies, no border.
+
+Output: overwrite art_src/desert_wasteland/layouts/bio_desert_layout_a_dunes.png as a 1024x1536 PNG.
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

@@ -1,0 +1,16 @@
+$imagegen
+Original 2D ground-scatter decal sheet for a top-down mobile dark-fantasy survivor roguelite, Desert Wasteland biome. The pieces are laid flat on the sand floor at about 40 % opacity to break up the tiling; each piece is small (about 20 to 60 px in game).
+
+References: Image 1 is the approved Bone canyon layout concept; match its small bone fragments and pebbles. Image 2 is the approved Forest ground-scatter decal; match its loose arrangement, flat look and line weight.
+
+Subject: a loose spread of about fourteen small flat pieces seen from above: short broken bone fragments, two tiny knucklebones, small pebbles and flat stone chips, and a few thin sand-colour drift wisps. Pieces separated from each other, spread evenly across the image, nothing large.
+
+Style: hand-inked, thin near-black outlines, simple two-value shading, flat on the ground, no cast shadows.
+
+Colour: bone in pale Ivory and Stone Gray #85868A, pebbles Slate Gray #55565B, drift wisps muted Earth Brown #79543C. No yellow, no green.
+
+Constraints: plain flat pure magenta #FF00FF background, no magenta inside the pieces, no text, letters, runes or symbols, no logos.
+
+Output: save as a 1536x1024 PNG at art_src/desert_wasteland/raw/bio_desert_ground_scatter_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

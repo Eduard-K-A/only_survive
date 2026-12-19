@@ -3,7 +3,8 @@ extends RefCounted
 ## Everything the Hub screen shows or does, without any nodes (testable headless).
 ## The Hub scene (scripts/ui/hub.gd) only draws this model and forwards button presses.
 
-enum Tab { EQUIPMENT, UPGRADES, STATS, SETTINGS }
+## CAMP is the camp itself; the others open as their own screens over it (UI kit v2).
+enum Tab { CAMP, EQUIPMENT, UPGRADES, STATS, SETTINGS }
 
 ## Stats shown in the strip, in display order, with their label keys.
 const STAT_ROWS: Array[StringName] = [
@@ -12,7 +13,7 @@ const STAT_ROWS: Array[StringName] = [
 ## Stats that are multipliers (1.0 = 100%) and read better as percentages.
 const PERCENT_STATS: Array[StringName] = [Stats.ATTACK_SPEED, Stats.XP_GAIN, Stats.COIN_GAIN]
 
-var tab: Tab = Tab.EQUIPMENT
+var tab: Tab = Tab.CAMP
 ## Slot whose equip list is open, or -1 when none is open.
 var open_slot: int = -1
 
@@ -28,6 +29,14 @@ func _init(catalog: GameCatalog, profile: Dictionary) -> void:
 func select_tab(new_tab: Tab) -> void:
 	tab = new_tab
 	open_slot = -1
+
+
+func close_screen() -> void:
+	select_tab(Tab.CAMP)
+
+
+func is_screen_open() -> bool:
+	return tab != Tab.CAMP
 
 
 static func tab_key(t: Tab) -> String:

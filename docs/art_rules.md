@@ -12,10 +12,15 @@ the plan (docs/plans/P1-art-and-animation.md) has the details. If they disagree,
 ## Who makes the art
 - **AI image agents make the art, Claude orchestrates** (D-064): Claude writes briefs, runs the
   agents, post-processes, checks and logs.
-- **Tools** (D-068, D-071):
-  - **Codex built-in image_gen:** characters, enemies, animation parts and new poses, with the
-    reference images attached.
-  - **Figma generate_image:** props, tiles, icons, backgrounds.
+- **Tool: Codex only** (D-081, replaces the tool split of D-068/D-071):
+  - **Codex built-in image_gen** makes every image: characters, bosses, enemies, references,
+    animation poses and frames, props, tiles, icons, backgrounds, UI images. Attach the
+    reference (and the previous frame for animation) with `-i`.
+  - **Animation:** every new pose or frame is drawn by Codex. The rig (`tools/art/animate_ref.py`)
+    only registers, fits and assembles Codex frames (rig `redraw` entries); rig deformation
+    alone is not an animation. Walks are real stepping cycles (contact, down, passing per leg)
+    with the torso registered so the figure does not drift.
+  - Figma `generate_image` and other image tools are not used for art.
   - Commands and settings: docs/agent_usage.md §4.
 - **Storage:** Codex saves straight to `art_src/` (git + LFS). Figma only gets review sheets and
   images the UI needs. Krita is for small fixes, part separation and value grading.
@@ -53,7 +58,8 @@ not run tests, lint, builds or any other command."
 5. The same stickman drives every animation pose.
 
 ## Checks (D-072, D-065)
-- **asset-inspector** (UI/UX + 2D design): after every generation and every assembly step. It
+- **asset inspector** (UI/UX + 2D design), run on Codex with `tools/art/inspect.sh` (D-080; prompt
+  in `tools/art/inspector.md`): after every generation and every assembly step. It
   checks the right character, part placement, design details, readability, cutout and AI faults.
   FIX items are fixed before the next step. For animations it checks every frame at full and
   in-game size: motion principles, timing, loops, registration, and seams revealed by motion.

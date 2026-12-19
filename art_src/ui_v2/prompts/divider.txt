@@ -1,0 +1,18 @@
+$imagegen
+Original 2D UI material piece for a portrait 1080x1920 mobile dark-fantasy survivor roguelite: the divider of the version 2 UI kit, the "wanderer's field kit" look (chipped iron, worn stone, parchment, bone-white lettering, lantern light). It is drawn at 2x the size it is shown on the phone and 9-sliced in Figma and Godot.
+
+References: Image 1 shows the current approved UI frames; keep their ink weight and dark iron feel but make this piece richer, more hand-made and more detailed. Image 2 is the locked hero; the UI must feel like it belongs to his world (his lantern orange is the only warm accent, and only on primary actions).
+
+Subject: a horizontal divider ornament: a thin hand-inked iron rod with a small diamond-shaped rivet boss in the centre and short tapering spikes at both ends.
+
+View: flat, straight-on front view, no perspective.
+
+Style: Original 2D UI art for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outline, thinner interior lines, slight hand-drawn irregularity, three-value cel shading, selective crosshatching only in deep recesses, chipped and worn surfaces, sharp small highlights on metal. Ornament only at the corners.
+
+Colour: iron in Slate Gray #55565B and Stone Gray #85868A with Ash Gray #B6B5B1 highlights. No orange.
+
+Constraints: plain flat pure magenta #FF00FF background around the piece, no magenta inside it, one isolated piece centred with margin, straight edges between the corners so it can be 9-sliced (the middle of each edge must be plain and repeatable), a quiet plain centre, no text, letters, numbers, runes or symbols, no baked glow beyond the piece, no logos, no characters.
+
+Output: save as a 1536x1024 PNG at art_src/ui_v2/raw/ui_v2_divider_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

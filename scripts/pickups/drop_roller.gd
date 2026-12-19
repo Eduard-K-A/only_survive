@@ -44,11 +44,28 @@ func roll_enemy(stats: EnemyStats) -> Drop:
 			drop.coins = _rng.randi_range(stats.coins_min, stats.coins_max)
 		else:
 			drop.coins = _rewards.coin_pickup_value
-	if _rng.randf() < stats.diamond_chance:
+	if stats.diamonds > 0:
+		drop.diamonds = stats.diamonds
+	elif _rng.randf() < stats.diamond_chance:
 		drop.diamonds = 1
 	if _rng.randf() < stats.item_chance:
 		_roll_item_into(drop)
 	return drop
+
+
+## Healing pickup roll (D-067): chance by enemy kind, only while the hero is hurt enough and
+## fewer than the cap are on the ground. Seeded like every other drop.
+func roll_heal(stats: EnemyStats, config: BalanceConfig, hp_ratio: float, on_ground: int) -> bool:
+	if not config.healing_pickup_enabled or on_ground >= config.heal_max_on_ground:
+		return false
+	if hp_ratio >= config.heal_roll_below_hp_ratio:
+		return false
+	var chance: float = config.heal_chance_common
+	if stats.boss != null:
+		chance = config.heal_chance_boss
+	elif stats.is_elite:
+		chance = config.heal_chance_elite
+	return _rng.randf() < chance
 
 
 func roll_wave(wave: int) -> Drop:

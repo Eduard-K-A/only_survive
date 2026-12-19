@@ -1,0 +1,8 @@
+obelisk a_dunes
+rib_arch c_canyon
+skull c_canyon
+spine c_canyon
+column b_temple
+idol b_temple
+slabs a_dunes
+thorn_tree a_dunes

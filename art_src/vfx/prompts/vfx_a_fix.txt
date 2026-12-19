@@ -1,0 +1,8 @@
+$imagegen
+Purpose and use: fix row 3 (the heal effect) of the attached combat effects sheet for a top-down mobile dark-fantasy survivor roguelite. It plays around the hero when he picks up a healing heart.
+References: Image 1 is the current sheet. Keep rows 1 and 2 exactly as they are, same positions, same drawing.
+Fix: the heal must show the game's healing symbol so it cannot be read as damage sparks. Redraw row 3 as 6 frames: 1 a round plump Blood Red #D94343 heart with an Ivory #F5F0E5 cross on its face, small, at the centre; 2 the heart bigger with 4 bold Ivory plus-shaped sparks starting to rise around it; 3 the heart at its biggest, plus sparks higher; 4 the heart shrinks and a round Ivory ring with a thin Blood Red edge pulses outward around it; 5 heart gone, ring wider and thinner, 3 plus sparks drifting up; 6 two plus sparks fading. Make every plus spark bold and at least a fifth of the cell width so it reads when small. No thorns.
+Style: identical ink, outline weight and cel shading to Image 1. Ink Black #171719 outlines; only Blood Red and Ivory.
+Constraints: flat solid magenta #FF00FF background, same 6 x 3 layout and image size as Image 1, no text, no grid lines, no glow halo, nothing cropped.
+Output: save to art_src/vfx/raw/vfx_a_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

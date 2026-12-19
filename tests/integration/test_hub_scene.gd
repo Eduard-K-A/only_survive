@@ -36,3 +36,27 @@ func test_play_emits_play_requested() -> void:
 	hub.press_play()
 	EventBus.play_requested.disconnect(on_play)
 	assert_bool(emitted[0]).is_true()
+
+
+func test_camp_screens_close_with_the_knob_and_back() -> void:
+	var hub: Hub = auto_free(HUB_SCENE.instantiate()) as Hub
+	add_child(hub)
+	assert_int(hub.model.tab).is_equal(HubModel.Tab.CAMP)
+	assert_bool(GameFlow.hub_screen_open).is_false()
+	hub.press_tab(HubModel.Tab.UPGRADES)
+	assert_bool(GameFlow.hub_screen_open).is_true()
+	hub.press_close()
+	assert_int(hub.model.tab).is_equal(HubModel.Tab.CAMP)
+	hub.press_tab(HubModel.Tab.SETTINGS)
+	GameFlow.back_requested_in_hub.emit()
+	assert_int(hub.model.tab).is_equal(HubModel.Tab.CAMP)
+	assert_bool(GameFlow.hub_screen_open).is_false()
+
+
+func test_camp_knobs_are_full_touch_targets() -> void:
+	var hub: Hub = auto_free(HUB_SCENE.instantiate()) as Hub
+	add_child(hub)
+	for knob_name: String in ["SettingsKnob", "CloseButton"]:
+		var knob: Button = hub.find_child(knob_name, true, false) as Button
+		assert_float(knob.custom_minimum_size.x).is_greater_equal(96.0)
+		assert_float(knob.custom_minimum_size.y).is_greater_equal(96.0)

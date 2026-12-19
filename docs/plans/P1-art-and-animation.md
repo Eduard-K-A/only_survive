@@ -37,9 +37,9 @@ does badly. So (D-064) image agents draw, and Claude runs the pipeline around th
   plan), run by Claude with `codex exec`, approved references attached with `-i`. Verified
   2026-12-15: keeps a character's design from its reference. Command and settings:
   `docs/agent_usage.md` §4. Uses ChatGPT plan limits.
-- **Props, tiles, icons, backgrounds, one-off concepts: Figma `generate_image`**
-  (`gemini-3.1-flash-image`, only-you-survive file). Uses Figma AI credits; downloaded right
-  away (links expire after 7 days).
+- **Everything else too (D-081): props, tiles, icons, backgrounds, bosses, one-off concepts and
+  every animation pose/frame are made with Codex `image_gen`.** Figma `generate_image` is no
+  longer used for art; the rig only fits and assembles Codex frames.
 - **Storage:** Codex saves straight to its final path in `art_src/` (git + LFS is the archive).
   Figma gets only review sheets (lineups, comparisons, animation frame strips) and UI-bound
   images (icons, buttons, portraits); raw images, parts and frames stay in the repo.
@@ -75,7 +75,7 @@ no letters or letter-like runes, no labels, no logos, one subject only.
 |---|---|---|
 | Hero | The locked hooded lantern wanderer (bible §4b): idle, move, attack, hit, death, hub idle | Other classes (Knight, Ranger, Mage, Assassin, Druid) |
 | Enemies | Chaser, Runner, Tank, Elite (already in the game) + **Speedster, Boss** (new gameplay, Stage B needs GDD + balance values) | Biome variants of each |
-| Biomes | Game's 3 restyled: Jungle → **Haunted Forest**, Pyramid → **Desert Wasteland**, Graveyard → **Ruined Kingdom (royal graveyard)**; each with ground, 6–8 props, edge framing, ambient overlay, A/B/C layouts | Frozen Tundra, Volcanic Depths, Shadow Realm |
+| Biomes | **4 in the MVP (D-083):** the game's 3 restyled, Jungle → **Haunted Forest** (done), Pyramid → **Desert Wasteland**, Graveyard → **Ruined Kingdom (royal graveyard)**, plus a new 4th, **Frozen Tundra**; each with ground, 6–8 props, edge framing, ambient overlay, A/B/C layouts | Volcanic Depths, Shadow Realm |
 | Pickups | XP crystal S/M/L, coin, diamond, item drop by rarity, **healing pickup**, chest | Upgrade tokens |
 | Weapon / VFX | Hero projectile + muzzle + impact; hit spark, death breakup, level-up, rare sparkle, biome wipe, elite telegraph, boss telegraph | Skill families (fire, ice, lightning, poison, arcane, physical) |
 | Icons | 8 run upgrades, 5 permanent, ~12 equipment in 4 slots, 15 UI icons, rarity frames | — |
@@ -135,16 +135,16 @@ Reduce motion (7.4) will turn off trails, debris arcs, freezes and shake in Stag
 - Crowd preview: still + 10 s video of 150 animated enemies on each biome with HUD mock.
 
 ## 7. Review loop
-Brief → generate → **`asset-inspector`** → post-process / assemble → **`asset-inspector`** again → checks → **`art-reviewer`** (PASS / FIX / FAIL, max 3 fix
+Brief → generate → **asset inspector** → post-process / assemble → **asset inspector** again → checks → **`art-reviewer`** (PASS / FIX / FAIL, max 3 fix
 rounds) → developer ("approved: <set>").
 Rule (D-072): after every image generation and after every assembly (cutouts, rig pose, sheet,
-UI composition) the `asset-inspector` agent (UI/UX + 2D design) checks the result: right
+UI composition) the asset inspector (UI/UX + 2D design; on Codex via `tools/art/inspect.sh`, D-080) checks the result: right
 character, part placement, design details, readability, cutout quality, AI faults. Its FIX items
 are fixed before the next step.
 Rule (D-074), stickman first: every humanoid character starts as a plain stickman built by Claude in
 `tools/art/rigs/<name>.json` (joints, bone lengths, pivot of each part, draw order, base pose
 measured from the approved reference) and rendered as `<name>_stickman.png`, with an overlay on
-the reference. The asset-inspector checks proportions and joint placement against the
+the reference. The asset inspector checks proportions and joint placement against the
 reference before any part is generated. Parts are then generated and fitted to the stickman:
 each part is scaled to its bone length, its pivot pinned to its joint, rotated to the bone
 angle, coloured per the bible; the same stickman drives every animation pose.
@@ -163,15 +163,46 @@ and angle described; then reassemble and inspect again. Reports in `docs/art_rev
    from the approved `ref_hero.png` cut into layers (`tools/art/animate_ref.py`, rig
    `tools/art/rigs/hero.json`): idle, run, attack, hit, death, hub idle in `art_src/hero/anim/`.
    Review log `docs/art_reviews/hero-anim-2026-12-15.md`. Attack flare is runtime VFX.
-4. Common enemies (Speedster, Chaser, Runner, Tank), then Elite and Boss with telegraphs. Speedster approved 2026-12-15 (A-014; not wired, needs GDD + balance). Chaser approved 2026-12-15 (A-015).
+4. Common enemies (Speedster, Chaser, Runner, Tank), then Elite and Boss with telegraphs. Elite knight = D-078, Boss = D-079: art first; both have approved values in `balance_data.md` before code (roadmap 1.8, 1.9). Speedster approved 2026-12-15 (A-014; not wired, needs GDD + balance). Chaser approved 2026-12-15 (A-015), in game (A-016). Runner approved 2026-12-15 (A-017), in game (A-018). Chaser and Runner were both checked on the emulator by the developer. Tank in progress.
 5. Haunted Forest biome kit + crowd preview (first complete vertical slice, bible §14 gate).
 6. Pickups incl. healing, projectile and combat VFX.
-7. Icons, UI kit in Figma.
-8. Desert Wasteland and Ruined Kingdom kits; store art from approved assets.
+7. Icons, UI kit in Figma. Icons approved 2026-12-19 (A-032), kit approved 2026-12-19 (A-033), wired into the game (A-034).
+8. The other three biome kits (D-083), one at a time, each the same way as the Forest (concepts,
+   A/B/C layouts, ground, 6–8 props, scatter, crowd preview, inspector, reviewer, developer
+   approval, phone readability check), plus the four arena-border pieces (§8a):
+   1. Desert Wasteland (Pyramid restyled): layouts and kit approved 2026-12-19 (A-035)
+   2. Ruined Kingdom (Graveyard restyled): layouts and kit approved 2026-12-19 (A-037), wired into waves 7-9
+   3. Frozen Tundra (new 4th biome; needs a biome resource and schedule change in Stage B)
+9. Store art from approved assets.
 
 **Stage B** (per approved set): sprite frames in the batches, healing pickup and new enemies in
 code with GDD + `balance_data.md` values for approval, in-game animation timing (FeelConfig),
 graybox swap (6.6), theme from Figma (6.1/6.2), density check at 150 enemies.
+
+## 8a. Arena border (developer request 2026-12-19)
+Every biome frames the edge of the 3000 x 3000 arena with its own border, so reaching the edge
+looks like a canyon wall, temple ruin or tree line instead of a hard stop.
+
+- **Where:** a band of `border_px` (balance_data.md) just outside the playable rect. The hero and
+  the prop scatter stay inside the rect. The camera may scroll onto the band, so at the edge the
+  screen shows the border like the layout concepts. Enemies still spawn off screen and walk in
+  across it.
+- **Art per biome (Codex, same review loop):** four pieces, drawn from the approved layouts and
+  props:
+  - a tileable top strip (cliff or wall seen from above)
+  - a tileable side strip (the left side, mirrored for the right)
+  - a tileable bottom strip (low foreground rocks)
+  - a corner (mirrored for the other three)
+  Each strip is opaque on its outer side and has a ragged, transparent inner edge onto the
+  ground. Past the band, the screen fades to Ink Black.
+- **Code:**
+  - `BiomeData` gets the four border textures.
+  - `Arena` draws the band, tiling and mirroring, and cross-fades it on a biome change like the
+    ground.
+  - The camera limits grow by `border_px`.
+  - A biome without border art keeps the old edge line.
+- **Order:** Haunted Forest and Desert Wasteland now. Ruined Kingdom and Frozen Tundra add the
+  four pieces to their Stage A kit lists (step 8).
 
 ## 9. Audio (separate approval later)
 SFX can be synthesised or generated; music options (generated, CC0 pack logged, commissioned)

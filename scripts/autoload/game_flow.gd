@@ -3,6 +3,8 @@ extends Node
 
 ## Android Back pressed during a run; the Run opens its pause menu.
 signal back_requested_in_run
+## Android Back on the camp while one of its screens (shop, gear, settings) is open.
+signal back_requested_in_hub
 
 enum Screen { BOOT, HUB, RUN, RESULTS }
 
@@ -19,6 +21,8 @@ var last_summary: RunSummary
 var last_result: Settlement.Result
 ## True once after launch banked a run the app was killed during (D-041); the Hub shows a note.
 var recovered_on_launch: bool = false
+## Set by the Hub while a camp screen is open, so Back closes it instead of the app.
+var hub_screen_open: bool = false
 var _booted: bool = false
 var _focus_watch: WindowFocusWatch
 
@@ -80,5 +84,7 @@ func _notification(what: int) -> void:
 				back_requested_in_run.emit()
 			elif current_screen == Screen.RESULTS:
 				return_to_hub()
+			elif current_screen == Screen.HUB and hub_screen_open:
+				back_requested_in_hub.emit()
 			elif switch_scenes:
 				get_tree().quit()

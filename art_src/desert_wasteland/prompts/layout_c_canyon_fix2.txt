@@ -1,0 +1,11 @@
+$imagegen
+Fix round for the Bone canyon layout concept of the Desert Wasteland biome (top-down mobile dark-fantasy survivor roguelite, portrait 9:16 arena mock seen from the three-quarter top-down game camera). Image 1 is the current version: keep everything else exactly (composition, props, ink style, the hero, the open quiet centre). Image 2 is the locked hero: he stays unchanged in the centre, about 195 px tall, white hood and cloak with Flame Orange #F28B35 trim, glowing orange eyes, lantern in hand.
+
+Change only:
+1. Remove the sky and the distant mesas at the top. Close the top edge with the same layered rock cliff wall as the sides, seen from above, so the canyon floor is framed on three sides and continues off the bottom edge.
+
+Style: bold thick hand-inked near-black outlines, thinner interior lines, three-value cel shading. Colour: ground muted Earth Brown #79543C, shadows Ink Black #171719 and Dark Charcoal #303034, Golden Yellow #F4C84A only as a few small rim highlights (under 5 % of the image), no green. Constraints: no sky, no horizon, no UI, no text, letters, runes or hieroglyphs, no logos, no enemies, no border.
+
+Output: overwrite art_src/desert_wasteland/layouts/bio_desert_layout_c_canyon.png as a 1024x1536 PNG.
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

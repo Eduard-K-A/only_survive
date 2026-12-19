@@ -93,3 +93,11 @@ func test_rows_show_next_stack() -> void:
 	_model.check()
 	var row: Dictionary = _model.rows()[0]
 	assert_str(str(row["stack"])).starts_with("1/")
+
+
+func test_rows_carry_icon_and_rarity() -> void:
+	_level_up(1)
+	_model.check()
+	for row: Dictionary in _model.rows():
+		assert_object(row["icon"]).is_not_null()
+		assert_int(int(row["rarity"])).is_between(0, 2)
