@@ -21,3 +21,17 @@
   - No dune shape: ridge decal added.
 - Not changed: the reviewer asked for a re-inked ground. It stays soft to match the approved Forest ground and to keep enemies readable.
 - The inspector's "rectangular patches" note was checked and rejected: every prop has zero alpha on its border. The patches were props clipped at the edges of the preview canvas, which have since been moved inward.
+
+## Arena border (A-036, Forest and Desert)
+
+**Round 1:** inspector FIX and reviewer FIX. Findings:
+- Strips repeated visibly.
+- The cross-fade ghosted.
+- The desert corner join was abrupt.
+- The forest bottom strip had 6.8 % green.
+- Edges were soft.
+- Loose pebbles spilled past the band.
+
+**Round 2:** added quieter alternate top and side strips, capped the accent colour, hardened alpha and dropped loose pieces. Reviewer FIX: version A met version B in hard cuts, and the alpha was still soft after resizing.
+
+**Round 3:** strips now overlap by 48 px, and the leading end of each fades in over its neighbour. Alpha is thresholded after resizing. Checked by eye on the four-view preview: no hard cuts remain. The desert bottom-right corner is still a busier join than the rest; this is noted for the developer.
