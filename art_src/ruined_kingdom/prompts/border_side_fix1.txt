@@ -1,0 +1,18 @@
+$imagegen
+Original 2D arena-border piece for a top-down mobile dark-fantasy survivor roguelite: the left edge strip of the Ruined Kingdom biome. The arena is a large square of dark packed earth; this border frames its edge so that reaching the edge looks like the ruined walls of a fallen castle instead of a hard stop. In game the border band is about 360 px deep on a portrait 1080x1920 screen; the hero is about 120 px tall.
+
+References: Image 1 is the approved Castle courtyard layout concept with this kind of edge framing; match its walls, rubble and ink style exactly. Image 2 is the sheet of approved Ruined Kingdom props; reuse their designs and line weight. Image 3 is the approved top strip of this border: the wall blocks in this strip must be the SAME size as its blocks (small, about 8 to 10 courses of blocks across the band depth, not big chunky blocks).
+
+Subject: A long vertical band that fills the left 60 % of the image from top to bottom: a broken castle wall running down the left side with a round tower stump, a roofless cottage corner, fallen blocks and rubble at its foot. Dense and solid along the image edge, ending in a ragged, irregular right edge with a few smaller pieces spilling onto the magenta. The top and bottom ends must continue seamlessly so the strip can repeat vertically: both ends finish in a low row of loose rubble and broken blocks rather than solid wall, no object cut in half at those ends, the same depth at both ends.
+
+View: three-quarter top-down view, the same camera as the layout concept.
+
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outline, thinner interior lines, slightly rough ink. Three-value grayscale cel shading, crosshatching only in deep shadows, chipped and weathered surfaces.
+
+Colour: stone in Stone Gray #85868A, Slate Gray #55565B and Dark Charcoal #303034; old wood and earth in muted Earth Brown #79543C; muted orange #C2733A only for one small detail if any (a faded cloth scrap or a dim ember). Shadows Ink Black #171719. No green, no blue.
+
+Constraints: plain flat pure magenta #FF00FF background filling the whole image, no magenta inside the subject, no text, letters, runes, heraldry or symbols, no logos, no characters, no statues of people.
+
+Output: save as a 1024x1536 PNG at art_src/ruined_kingdom/border/bio_ruined_border_side_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

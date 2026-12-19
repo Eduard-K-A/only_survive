@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BIOMES = {
     "forest": ("art_src/haunted_forest/border", "assets/biomes/haunted_forest"),
     "desert": ("art_src/desert_wasteland/border", "assets/biomes/desert_wasteland"),
+    "ruined": ("art_src/ruined_kingdom/border", "assets/biomes/ruined_kingdom"),
 }
 TOP_DEPTH_PX = 420  # top and side strips, art depth including the ragged edge
 BOTTOM_DEPTH_PX = 300  # lower, so it hides less of the arena
@@ -30,6 +31,9 @@ ALPHA_SOLID, ALPHA_CLEAR = 200, 40  # after resizing
 ALPHA_LOW, ALPHA_HIGH = 0.3, 0.7  # alpha remapped so thin roots get crisp edges
 MIN_PIECE_PX = 600  # loose bits smaller than this (at source size) are dropped
 ACCENT_HUES = (0.2, 0.55)  # green to teal, as hue 0..1
+RUST_HUES = (0.02, 0.12)  # orange; the Ruined Kingdom keeps it to tiny accents
+RUST_DESATURATE = 0.35
+RUST_BIOMES = ("ruined",)
 ACCENT_BUDGET = 0.04  # share of opaque pixels allowed to keep full accent colour
 ACCENT_DESATURATE = 0.45
 
@@ -45,6 +49,18 @@ def crisp(image: Image.Image) -> Image.Image:
         alpha[small] = 0
     a[..., 3] = alpha * 255
     return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+def mute_rust(image: Image.Image) -> Image.Image:
+    """Pull orange rust stains on stone towards grey-brown (Ruined Kingdom review)."""
+    a = np.asarray(image).astype(np.float32) / 255
+    hsv = np.vectorize(colorsys.rgb_to_hsv, otypes=[float, float, float])
+    h, s, v = hsv(a[..., 0], a[..., 1], a[..., 2])
+    rust = (h >= RUST_HUES[0]) & (h <= RUST_HUES[1]) & (s > 0.35)
+    s = np.where(rust, s * RUST_DESATURATE, s)
+    rgb = np.vectorize(colorsys.hsv_to_rgb, otypes=[float, float, float])(h, s, v)
+    out = np.stack([*rgb, a[..., 3]], axis=-1)
+    return Image.fromarray((out * 255).astype(np.uint8), "RGBA")
 
 
 def limit_accent(image: Image.Image) -> Image.Image:
@@ -110,9 +126,11 @@ def main() -> None:
             ("side_b", TOP_DEPTH_PX, True),
             ("bottom", BOTTOM_DEPTH_PX, False),
         ):
-            strip(s / f"bio_{key}_border_{name}_raw.png", depth, vertical).save(
-                d / f"bio_{key}_border_{name}.png"
-            )
+            piece = strip(s / f"bio_{key}_border_{name}_raw.png", depth, vertical)
+            # Strips only: the corners keep their one small banner accent.
+            if key in RUST_BIOMES:
+                piece = mute_rust(piece)
+            piece.save(d / f"bio_{key}_border_{name}.png")
         for corner in ("corner_top", "corner_bottom"):
             image = trimmed(s / f"bio_{key}_border_{corner}_raw.png")
             image = image.resize((CORNER_PX, CORNER_PX), Image.Resampling.LANCZOS)

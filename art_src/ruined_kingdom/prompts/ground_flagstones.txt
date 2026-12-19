@@ -1,0 +1,16 @@
+$imagegen
+Original 2D ground decal for a top-down mobile dark-fantasy survivor roguelite, Ruined Kingdom biome: a patch of old broken courtyard flagstones laid flat into the dark earth floor, used near walls so the courtyard still reads as paved. In game about 420 px across at about 50 % opacity.
+
+References: Image 1 is the approved Castle courtyard layout concept; match its few broken flagstones near the walls. Image 2 is the approved Desert ground-scatter decal; match its flat look and line weight.
+
+Subject: an irregular cluster of about ten to fourteen dark worn square and oblong flagstones, several cracked or missing, dirt showing in the gaps, the cluster's outline ragged and thinning out at the edges. Seen straight from above, flat, no height.
+
+Style: hand-inked, thin near-black outlines, simple two-value shading, flat, no cast shadows.
+
+Colour: stones in dark Slate Gray #55565B to #4A3F38, gaps in dark Earth Brown. Low contrast. No orange, no green.
+
+Constraints: plain flat pure magenta #FF00FF background filling the whole image, no magenta inside the subject, no text, letters, runes, heraldry or symbols, no logos, no characters, no statues of people.
+
+Output: save as a 1024x1024 PNG at art_src/ruined_kingdom/raw/bio_ruined_ground_flagstones_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

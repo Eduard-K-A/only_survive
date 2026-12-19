@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BIOMES = {
     "forest": ("assets/biomes/haunted_forest", "art_src/haunted_forest/previews"),
     "desert": ("assets/biomes/desert_wasteland", "art_src/desert_wasteland/previews"),
+    "ruined": ("assets/biomes/ruined_kingdom", "art_src/ruined_kingdom/previews"),
 }
 VIEW_W, VIEW_H = 1080, 1920
 ARENA = 3000
