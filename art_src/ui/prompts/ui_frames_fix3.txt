@@ -1,0 +1,9 @@
+$imagegen
+Purpose and use: third fix round for the hand-inked 9-slice UI frame sheet (mobile dark-fantasy survivor game).
+References: Image 1 is the current sheet (v3). Keep everything exactly: layout, sizes, ink outline, clean straight rim runs, all other frames and corners.
+Changes only:
+1. Row 3 right (bar track): the lower-left corner rivet must be a dark iron rivet, identical in colour and shape to the other three bar rivets.
+2. Row 2 right (pressed button): its rim becomes light Ash Gray #B6B5B1 with Bone White #E5E1D7 highlights, the same rim colour as the default button in row 2 left. Keep its Ink Black fill, no lower lip, inner line and top shadow band.
+Constraints: flat solid magenta #FF00FF background, no text, no glow, no shadow, nothing cropped. Keep everything else exactly.
+Output: save to art_src/ui/raw/ui_frames_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

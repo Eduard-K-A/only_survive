@@ -152,3 +152,11 @@ All image generation (characters, bosses, references, props, tiles, icons, backg
 The every-fifth-wave variant built on 2026-12-16 is dropped: the Boss uses D-079 and the approved
 balance_data.md "Boss" values (waves 3, 6, 9; separate slam and charge cooldowns; invulnerable
 roar). Developer choice in chat 2026-12-17 ("Use 12-15 plan").
+
+## D-083 Four biomes in the MVP (Locked, 2026-12-17)
+The Haunted Forest is done; three more biome kits must be designed: Desert Wasteland and Ruined
+Kingdom (the planned restyles of Pyramid and Graveyard) and Frozen Tundra as a new 4th biome
+(palette and variants in art_bible.md). The run cycles 4 biomes, one every 3 waves, so the Boss
+(D-079) still closes each biome. Art first (D-065); the Tundra biome resource, schedule and
+tests follow in Stage B after approval. Volcanic Depths and Shadow Realm stay post-MVP.
+Developer choice in chat 2026-12-17.
