@@ -1,0 +1,21 @@
+$imagegen
+Purpose and use: one design sheet of ten ground pickups for a top-down mobile dark-fantasy survivor roguelite (portrait 1080x1920). In game each pickup is small, 28 to 64 px, lying on a dark charcoal-and-green forest floor among 150 enemies, so each must read instantly by silhouette and one colour.
+References: Image 1 is the locked hero; match its ink style exactly: bold thick hand-inked near-black outer outline, thinner interior lines, slightly rough ink, flat cel shading with one hard shadow shape and one small highlight on the upper plane.
+Layout: a 5 columns x 2 rows grid, one pickup centred in each cell, generous empty space between cells, all objects the same scale class except where sizes are stated, nothing touching or overlapping.
+Row 1, left to right:
+1. Small XP crystal: a bright faceted crystal shard, Lightning Blue #53BCEB with a pale highlight facet, small.
+2. Medium XP crystal: the same crystal design, larger with two extra facets.
+3. Large XP crystal: the same crystal design, largest, a cluster of three shards.
+4. Coin: a round warm Golden Yellow #F4C84A gold disc seen at a slight three-quarter tilt, a bold simple embossed mark in the centre (a plain star or simple skull shape, no letters), one sharp white glint.
+5. Diamond (premium currency): a cut gemstone, octagonal brilliant cut seen from above at three-quarter tilt, Ivory #F5F0E5 and Bone White #E5E1D7 facets with Golden Yellow #F4C84A glints, clearly different from the blue XP crystal.
+Row 2, left to right:
+6. Healing pickup: a round plump heart shape, Blood Red #D94343 with an Ivory #F5F0E5 cross on its face, soft and round so it can never be mistaken for a shot.
+7. Common item drop: a small square leather bundle tied with cord, Stone Gray #85868A and Ash Gray #B6B5B1, square silhouette.
+8. Rare item drop: a diamond-shaped (rhombus) metal emblem with a Lightning Blue #53BCEB inlaid stone, diamond silhouette, a bit larger than the common one.
+9. Epic item drop: a five-pointed star-shaped emblem with an Arcane Purple #8B50D8 core, star silhouette, larger than the rare one.
+10. Chest: a compact wooden treasure chest with iron bands, clear lid and a bold lock, Earth Brown #79543C wood and Slate Gray #55565B iron, Golden Yellow #F4C84A lock.
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outline, thinner interior lines, slightly rough ink. Three-value cel shading, crosshatching only in deep shadows. Mostly monochrome; saturated colour only for each object's accent. Three-quarter top-down view, centred in its cell.
+Colour: Ink Black #171719 outlines; only the accent colours named above; no other colours.
+Constraints: flat solid magenta #FF00FF background over the whole image, no cell borders, no grid lines, no shadows on the ground, no text, letters, numbers, runes, labels or logos, no outer glow, no scenery, nothing cropped.
+Output: save to art_src/pickups/raw/pickups_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

@@ -13,6 +13,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
+- Pickup designs approved: XP crystal (3 sizes), coin, diamond, healing heart, three item-rarity tokens and a chest (art only; animation and wiring next)
 - Haunted Forest props fade individually when their painted pixels cover the hero, then restore when clear; smaller muted floor-scatter marks add detail without blocking combat
 - Hero draws above the enemy crowd so its silhouette stays visible at the 150-enemy stress density, while foreground Forest props still fade on overlap
 - Haunted Forest Stage A art concepts: quiet ground, seven scenery props, edge fog and dense forest/ruins/swamp layout references (review in progress)
