@@ -1,0 +1,28 @@
+$imagegen
+Purpose and use: one sheet of 14 upgrade icons for a top-down mobile dark-fantasy survivor roguelite (portrait 1080x1920). In game each icon is 128 px, shown on level-up cards and in the camp upgrade screen on dark panels; each must read instantly by its one central symbol.
+References: Image 1 is the locked hero, Image 2 the approved fire bolt effect sheet. Match their ink style exactly: bold thick hand-inked near-black outline, thinner interior lines, slightly rough ink, flat 3-value cel shading.
+Layout: a grid of 5 columns x 3 rows, one icon centred in each cell, all icons the same size, generous empty space between cells; row 2 has 4 icons and its last cell is empty; row 3 has 5 icons.
+Frames: rows 1 and 2 (in-run upgrades) all share one identical frame: a rounded square plate in Dark Charcoal #303034 with a thick Stone Gray #85868A bevelled border. Row 3 (permanent camp upgrades) all share one identical frame: a heater shield plate in Dark Charcoal #303034 with a thick Ash Gray #B6B5B1 border and a small rivet at the top. The symbol sits centred, filling about 70 percent of the frame, never touching the border.
+Row 1, left to right:
+1. Vitality: a plump heart with a bold plus sign, Blood Red #D94343 heart, Ivory #F5F0E5 plus.
+2. Armor: a front-view steel breastplate, Ash Gray #B6B5B1 and Bone White #E5E1D7 metal.
+3. Rapid Fire: one fire bolt pointing up-right with three sharp chevron speed marks behind it, Flame Orange #F28B35 and Golden Yellow #F4C84A.
+4. Magnet: a horseshoe magnet, Golden Yellow #F4C84A body with Ivory tips, two small curved pull lines.
+5. Regeneration: a heart-shaped leaf sprouting from a short stem with one drop, Nature Green #718D45 with Ivory highlight.
+Row 2, left to right:
+6. Extra Projectile: three fire bolts fanning out upward from one point, Flame Orange and Golden Yellow.
+7. Sharp Edge: a short broad dagger blade pointing up with a sharp gleam on its edge, Bone White and Ivory steel, Earth Brown #79543C grip.
+8. Quick Feet: a leather boot with a small wing on its heel, Ash Gray boot, Golden Yellow wing.
+9. Patch Up: a rolled bandage with a Blood Red cross on it, Bone White cloth.
+
+Row 3, left to right:
+11. Coin Gain: a small stack of three gold coins with a glint, Golden Yellow.
+12. Movement Speed: a single bootprint with three trailing dash marks, Ash Gray and Ivory.
+13. Starting Damage: two crossed short swords, Bone White steel, Flame Orange gleam.
+14. Starting Health: a plump heart, Blood Red with an Ivory highlight.
+15. XP Gain: a bright faceted crystal, Lightning Blue #53BCEB with a pale facet.
+Style: Original 2D icon set. Bold hand-inked near-black outline, flat cel shading, one accent colour per symbol as named, no soft gradients, no blur.
+Colour: Ink Black #171719 outlines; only the colours named; blue only on the XP Gain crystal.
+Constraints: flat solid magenta #FF00FF background around the frames, no text, letters, numbers, runes or logos, no outer glow, no drop shadow, no grid lines, nothing cropped.
+Output: save to art_src/icons/raw/ico_upg_sheet_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

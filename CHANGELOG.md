@@ -12,6 +12,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Art inspections run on Codex through tools/art/inspect.sh; the art reviewer stays a Claude agent (D-080)
 
 ### Added
+- Upgrade icons art (A-032), waiting for approval: 9 level-up upgrades and 5 permanent camp upgrades
 - Haunted Forest props fade individually when their painted pixels cover the hero, then restore when clear; smaller muted floor-scatter marks add detail without blocking combat
 - Hero draws above the enemy crowd so its silhouette stays visible at the 150-enemy stress density, while foreground Forest props still fade on overlap
 - Haunted Forest Stage A art concepts: quiet ground, seven scenery props, edge fog and dense forest/ruins/swamp layout references (review in progress)
