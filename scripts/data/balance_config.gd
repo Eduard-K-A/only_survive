@@ -10,6 +10,9 @@ extends Resource
 @export_group("Arena")
 ## Playable area in px, top-left at the origin; edges cannot be crossed.
 @export var arena_size: Vector2 = Vector2(3000.0, 3000.0)
+## Depth of the biome border band drawn outside the playable area (art plan 8a). The camera
+## may scroll this far past the edge; the hero may not.
+@export var border_outside_px: float = 294.0
 
 @export_group("XP")
 @export var xp_base: float = 5.0
@@ -128,4 +131,6 @@ func validate() -> PackedStringArray:
 		errors.append("heal amount and ground cap must be >= 1")
 	if arena_size.x <= 0.0 or arena_size.y <= 0.0:
 		errors.append("arena_size must be > 0")
+	if border_outside_px < 0.0:
+		errors.append("border_outside_px must be >= 0")
 	return errors

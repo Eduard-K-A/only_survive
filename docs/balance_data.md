@@ -107,6 +107,7 @@ D-078 (approved 2026-12-15): the Elite becomes its own character with the values
 | Joystick touch zone | Bottom 40% of the safe area (floating, D-020) | [C], approved 2026-12-14 |
 | `joystick_size` setting range | 0.75–1.5 × radius | [C], approved 2026-12-14 |
 | Arena | 3000 × 3000 px, solid edges | [C], approved 2026-12-14 |
+| Arena border band | 294 px drawn past each edge (70 % of a 420 px strip); the camera may show it, the hero may not; strips overlap 48 px | art plan §8a, approved 2026-12-19 |
 | Camera | Instant follow, clamped to arena edges | [C], approved 2026-12-14 |
 
 ## Combat feedback (`BalanceConfig`), roadmap 3.3/3.4

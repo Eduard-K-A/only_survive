@@ -1,0 +1,16 @@
+$imagegen
+Original 2D ground-scatter decal sheet for a top-down mobile dark-fantasy survivor roguelite, Ruined Kingdom biome. The pieces are laid flat on the earth floor at about 40 % opacity to break up the tiling; each piece is small (about 20 to 60 px in game).
+
+References: Image 1 is the approved Collapsed village layout concept; match its small rubble and broken roof tiles. Image 2 is the approved Desert ground-scatter decal; match its loose arrangement, flat look and line weight.
+
+Subject: a loose spread of about fourteen small flat pieces seen from above: stone chips, small rubble, a few broken clay roof-tile shards, two dry dead leaves, a short splintered plank. Pieces separated from each other, spread evenly, nothing large.
+
+Style: hand-inked, thin near-black outlines, simple two-value shading, flat on the ground, no cast shadows.
+
+Colour: stone in Slate Gray #55565B and Stone Gray #85868A, tile shards and leaves in muted Earth Brown #79543C. No orange, no green.
+
+Constraints: plain flat pure magenta #FF00FF background filling the whole image, no magenta inside the subject, no text, letters, runes, heraldry or symbols, no logos, no characters, no statues of people.
+
+Output: save as a 1536x1024 PNG at art_src/ruined_kingdom/raw/bio_ruined_ground_scatter_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

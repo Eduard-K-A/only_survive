@@ -1,0 +1,16 @@
+$imagegen
+Original 2D seamless ground texture for a top-down mobile dark-fantasy survivor roguelite: the arena floor of the Desert Wasteland biome. It tiles in both directions behind every fight on a portrait 1080x1920 screen, under 110 px dark enemies and a 120 px pale hero, so it must stay quiet.
+
+References: Image 1 is the approved Bone canyon layout concept; match its cracked dry earth floor in colour and texture. Image 2 is the approved Haunted Forest ground tile; match its low contrast, soft painted detail and how quiet it is, not its colour.
+
+Subject: flat cracked dry desert earth seen straight from above, with fine hairline cracks forming large irregular plates, thin soft drifts of sand, a few tiny pebbles. Very low contrast overall; no large features, no props, no bones, no shadows from objects, no directional streaks.
+
+Style: hand-painted, lightly inked hairline cracks, soft and even, matching the hand-inked dark-fantasy look at low intensity.
+
+Colour: muted Earth Brown #79543C as the base, slightly darker Earth Brown cracks, sand drifts only slightly lighter, a little Stone Gray #85868A. Values close together. No yellow highlights, no green, no red-orange.
+
+Constraints: seamless and tileable on all four edges, even lighting with no vignette, full-bleed, no text, letters, runes or symbols, no logos, no border.
+
+Output: save as a 1024x1024 PNG at art_src/desert_wasteland/raw/bio_desert_ground_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

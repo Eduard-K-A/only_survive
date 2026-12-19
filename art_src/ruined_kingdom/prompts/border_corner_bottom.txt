@@ -1,0 +1,18 @@
+$imagegen
+Original 2D arena-border corner piece for a top-down mobile dark-fantasy survivor roguelite: the bottom-left corner of the Ruined Kingdom biome arena border. It joins the top or bottom wall strip and the left wall strip. In game about 640 px square on a portrait 1080x1920 screen; the hero is about 120 px tall.
+
+References: Image 1 is the approved Castle courtyard layout concept with this kind of edge framing; match its walls, rubble and ink style exactly. Image 2 is the sheet of approved Ruined Kingdom props; reuse their designs and line weight.
+
+Subject: the corner where the left wall meets the low bottom wall: a small crumbling crypt with a dark doorway, the walls leaving it upward and to the right, rubble and a broken iron fence. Solid in the bottom-left corner of the image, ragged towards the opposite corner, which stays magenta.
+
+View: three-quarter top-down view, the same camera as the layout concept.
+
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outline, thinner interior lines, slightly rough ink. Three-value grayscale cel shading, crosshatching only in deep shadows, chipped and weathered surfaces.
+
+Colour: stone in Stone Gray #85868A, Slate Gray #55565B and Dark Charcoal #303034; old wood and earth in muted Earth Brown #79543C; muted orange #C2733A only for one small detail if any (a faded cloth scrap or a dim ember). Shadows Ink Black #171719. No green, no blue.
+
+Constraints: plain flat pure magenta #FF00FF background filling the whole image, no magenta inside the subject, no text, letters, runes, heraldry or symbols, no logos, no characters, no statues of people.
+
+Output: save as a 1024x1024 PNG at art_src/ruined_kingdom/border/bio_ruined_border_corner_bottom_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

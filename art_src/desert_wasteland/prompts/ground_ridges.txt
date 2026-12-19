@@ -1,0 +1,16 @@
+$imagegen
+Original 2D ground decal for a top-down mobile dark-fantasy survivor roguelite, Desert Wasteland biome: a patch of low wind-blown sand ridges laid flat on the arena floor at reduced opacity, used near the edges of the Open dunes layout to suggest dunes. In game about 420 px wide on a 1080x1920 portrait screen.
+
+References: Image 1 is the approved Open dunes layout concept; match the soft wind ripples of its sand. Image 2 is the approved desert ground tile; the ridges sit on top of it and must blend in.
+
+Subject: an irregular oval patch of five to seven long parallel curved sand ripples seen from above, soft rounded crests with a thin darker shadow line on one side, fading out to nothing at every edge. Flat on the ground, no objects.
+
+Style: hand-painted with a few thin inked shadow lines, soft and quiet, low contrast.
+
+Colour: sand only slightly lighter than muted Earth Brown #79543C on the crests, slightly darker Earth Brown in the troughs. No yellow, no green, no white.
+
+Constraints: plain flat pure magenta #FF00FF background around the patch, the patch edges fade softly into the magenta, no text, letters, runes or symbols, no logos.
+
+Output: save as a 1536x1024 PNG at art_src/desert_wasteland/raw/bio_desert_ground_ridges_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

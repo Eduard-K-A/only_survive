@@ -1,0 +1,18 @@
+$imagegen
+Original 2D arena-border piece for a top-down mobile dark-fantasy survivor roguelite: the bottom-left corner piece of the Desert Wasteland biome. The arena is a large square of cracked dry Earth Brown desert earth; this border frames its edge so that reaching the edge looks like the walls of a bone canyon instead of a hard stop. In game the border band is about 360 px deep on a portrait 1080x1920 screen; the hero is about 120 px tall.
+
+References: Image 1 is the approved Desert Wasteland layout concept with this kind of edge framing; match its edge props, rock and ink style exactly. Image 2 shows approved Desert Wasteland props; reuse their designs and line weight.
+
+Subject: The bottom-left corner where the bottom border meets the left border: low boulders and a fossil spine curving round the corner where the bottom rocks meet the left cliff. The art fills the bottom edge and the left edge of the image completely, leaving the top-right area magenta with a ragged inner edge. The bottom border at the right end is about 45 % of the image deep and the left border at the top end about 60 %, so they join the strips.
+
+View: three-quarter top-down view, the same camera as the layout concept.
+
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outlines, thinner interior lines, slightly rough ink. Three-value grayscale cel shading, crosshatching only in deep shadows, weathered surfaces.
+
+Colour: Rock in Stone Gray #85868A, Slate Gray #55565B and Dark Charcoal #303034, fossil bone in pale Ivory with Stone Gray shading, sand drifts muted Earth Brown #79543C, Golden Yellow #F4C84A only as a few thin rim highlights. No green. Shadows Ink Black #171719 and Dark Charcoal #303034. No text, letters, runes or symbols.
+
+Constraints: plain flat pure magenta #FF00FF background wherever there is no border (the arena side), no magenta inside the art, no characters, no logos, no UI, no frame line.
+
+Output: save as a 1024x1024 PNG at art_src/desert_wasteland/border/bio_desert_border_corner_bottom_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

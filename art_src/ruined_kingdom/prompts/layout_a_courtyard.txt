@@ -1,0 +1,16 @@
+$imagegen
+Original 2D layout concept for a top-down mobile dark-fantasy survivor roguelite: the Castle courtyard variant of the Ruined Kingdom biome. It is a design mock of the arena seen from the three-quarter top-down game camera, portrait 1080x1920 phone screen, used to plan which props and ground the biome kit needs. The hero is about 120 px tall in the centre; enemies are about 110 px tall.
+
+References: Image 1 is the approved Haunted Forest layout concept. Match its presentation exactly: same camera angle, same density of props (sparse, kept to the edges, a large quiet open ground in the middle for combat), same hand-inked style and line weight. Do NOT copy its trees, mushrooms or green colour, and do not copy the desert. Image 2 is the locked hero; draw him small in the centre at that scale, unchanged.
+
+Subject: A ruined castle courtyard: broken crenellated wall segments and the stump of a collapsed round tower along the left and right edges, cracked and partly missing flagstone paving in the middle with earth showing through the gaps, toppled stone blocks, a dry broken fountain basin near one edge, a tattered faded banner on a leaning pole, small rubble scattered lightly.
+
+Style: Bold thick hand-inked near-black outer outlines, thinner interior lines, slightly rough ink. Mostly three-value grayscale cel shading, crosshatching only in deep shadows. Quiet, low-contrast ground so characters stay readable on top of it; props darker and more detailed than the ground. Edges framed by larger props, centre left open.
+
+Colour: Biome accent is Earth Brown #79543C and a muted orange #C2733A, used sparingly and desaturated on the ground (paving and earth in Stone Gray #85868A and muted Earth Brown values), muted orange only for small details like a dying torch ember or a faded banner. Shadows Ink Black #171719 and Dark Charcoal #303034. No green, no blue.
+
+Constraints: full-bleed scene filling the whole portrait frame, no UI, no text, no letters or letter-like runes, no heraldic symbols or real-world coats of arms, no logos, no watermark, no border, no skyline or horizon (strictly top-down three-quarter ground view). Only the hero as a character, no enemies, no statues that look like the hero.
+
+Output: save as a 1024x1536 PNG at art_src/ruined_kingdom/layouts/bio_ruined_layout_a_courtyard.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.

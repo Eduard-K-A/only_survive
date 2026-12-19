@@ -107,7 +107,7 @@ func _ready() -> void:
 	EventBus.debug_stress.connect(_debug_stress)
 
 	arena = Arena.new()
-	arena.setup(BALANCE.arena_size)
+	arena.setup(BALANCE.arena_size, BALANCE.border_outside_px)
 	add_child(arena)
 	biome_view = BiomeManager.new()
 	biome_view.setup(BALANCE, biomes, arena)
@@ -159,10 +159,12 @@ func _ready() -> void:
 	camera = Camera2D.new()
 	# Physics interpolation is on, so the camera follows in physics frames.
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
-	camera.limit_left = 0
-	camera.limit_top = 0
-	camera.limit_right = int(BALANCE.arena_size.x)
-	camera.limit_bottom = int(BALANCE.arena_size.y)
+	# The camera may show the biome border band outside the playable rect (art plan 8a).
+	var view: Rect2 = arena.world_rect()
+	camera.limit_left = int(view.position.x)
+	camera.limit_top = int(view.position.y)
+	camera.limit_right = int(view.end.x)
+	camera.limit_bottom = int(view.end.y)
 	player.add_child(camera)
 
 	var ui: CanvasLayer = CanvasLayer.new()

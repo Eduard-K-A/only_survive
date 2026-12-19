@@ -169,15 +169,40 @@ and angle described; then reassemble and inspect again. Reports in `docs/art_rev
 7. Icons, UI kit in Figma. Icons approved 2026-12-19 (A-032), kit approved 2026-12-19 (A-033), wired into the game (A-034).
 8. The other three biome kits (D-083), one at a time, each the same way as the Forest (concepts,
    A/B/C layouts, ground, 6–8 props, scatter, crowd preview, inspector, reviewer, developer
-   approval, phone readability check):
-   1. Desert Wasteland (Pyramid restyled)
-   2. Ruined Kingdom (Graveyard restyled)
+   approval, phone readability check), plus the four arena-border pieces (§8a):
+   1. Desert Wasteland (Pyramid restyled): layouts and kit approved 2026-12-19 (A-035)
+   2. Ruined Kingdom (Graveyard restyled): layouts and kit approved 2026-12-19 (A-037), wired into waves 7-9
    3. Frozen Tundra (new 4th biome; needs a biome resource and schedule change in Stage B)
 9. Store art from approved assets.
 
 **Stage B** (per approved set): sprite frames in the batches, healing pickup and new enemies in
 code with GDD + `balance_data.md` values for approval, in-game animation timing (FeelConfig),
 graybox swap (6.6), theme from Figma (6.1/6.2), density check at 150 enemies.
+
+## 8a. Arena border (developer request 2026-12-19)
+Every biome frames the edge of the 3000 x 3000 arena with its own border, so reaching the edge
+looks like a canyon wall, temple ruin or tree line instead of a hard stop.
+
+- **Where:** a band of `border_px` (balance_data.md) just outside the playable rect. The hero and
+  the prop scatter stay inside the rect. The camera may scroll onto the band, so at the edge the
+  screen shows the border like the layout concepts. Enemies still spawn off screen and walk in
+  across it.
+- **Art per biome (Codex, same review loop):** four pieces, drawn from the approved layouts and
+  props:
+  - a tileable top strip (cliff or wall seen from above)
+  - a tileable side strip (the left side, mirrored for the right)
+  - a tileable bottom strip (low foreground rocks)
+  - a corner (mirrored for the other three)
+  Each strip is opaque on its outer side and has a ragged, transparent inner edge onto the
+  ground. Past the band, the screen fades to Ink Black.
+- **Code:**
+  - `BiomeData` gets the four border textures.
+  - `Arena` draws the band, tiling and mirroring, and cross-fades it on a biome change like the
+    ground.
+  - The camera limits grow by `border_px`.
+  - A biome without border art keeps the old edge line.
+- **Order:** Haunted Forest and Desert Wasteland now. Ruined Kingdom and Frozen Tundra add the
+  four pieces to their Stage A kit lists (step 8).
 
 ## 9. Audio (separate approval later)
 SFX can be synthesised or generated; music options (generated, CC0 pack logged, commissioned)

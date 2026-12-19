@@ -1,0 +1,18 @@
+$imagegen
+Original 2D arena-border piece for a top-down mobile dark-fantasy survivor roguelite: the top edge strip of the Haunted Forest biome. The arena is a large square of dark mossy forest floor; this border frames its edge so that reaching the edge looks like the edge of a dense haunted forest instead of a hard stop. In game the border band is about 360 px deep on a portrait 1080x1920 screen; the hero is about 120 px tall.
+
+References: Image 3 is the first version of this strip: keep its style, depth and edge profile exactly but change the arrangement. Image 1 is the approved Haunted Forest layout concept with this kind of edge framing; match its edge props, rock and ink style exactly. Image 2 shows approved Haunted Forest props; reuse their designs and line weight.
+
+Subject: An alternate, quieter version of the same strip, used between repeats of the first so the edge does not look stamped. Same depth, same ragged inner-edge profile, same rock or bark style and the same ends, but a different arrangement: no big landmark (no skull, no large rib arch, no column, no lantern), just plain wall with small varied ledges, loose stones and at most one small detail. Otherwise: A long horizontal band that fills the top 60 % of the image edge to edge: a dense wall of twisted dead tree trunks and tangled roots seen from above, with dark undergrowth, a few pale mushrooms and one hanging spirit lantern. The band is dense and solid along the top edge of the image and ends in a ragged, irregular lower edge with a few smaller pieces spilling onto the magenta below it. The left and right ends must continue seamlessly so the strip can repeat side by side: no object cut in half at the left or right edge, the same height of wall at both ends.
+
+View: three-quarter top-down view, the same camera as the layout concept.
+
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outlines, thinner interior lines, slightly rough ink. Three-value grayscale cel shading, crosshatching only in deep shadows, weathered surfaces.
+
+Colour: Bark and stone in Slate Gray #55565B and Dark Charcoal #303034 with Stone Gray #85868A highlights, Nature Green #718D45 desaturated for moss and toxic-green and teal accents only on a few mushroom caps and spirit-lantern glows (under 5 % of the image). Shadows Ink Black #171719 and Dark Charcoal #303034. No text, letters, runes or symbols.
+
+Constraints: plain flat pure magenta #FF00FF background wherever there is no border (the arena side), no magenta inside the art, no characters, no logos, no UI, no frame line.
+
+Output: save as a 1536x1024 PNG at art_src/haunted_forest/border/bio_forest_border_top_b_raw.png
+
+Only generate and save the image. Do not run tests, lint, builds or any other command.
