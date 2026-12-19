@@ -241,7 +241,8 @@ Art is exported at 50 % of the 2x cuts (`tools/art/ui_v2_export.py`), so texture
 |---|---|---|
 | Iron and stone panel | 64 all sides | content padding 48 |
 | Tall card | 40, 120, 40, 120 | |
-| Wide card | 120, 40, 40, 40 | arrow tip and socket stay in the fixed left part |
+| Wide card | 250, 40, 40, 40 | arrow tip and icon socket (centre 172 px) stay in the fixed left part |
+| Level-up wide card | 300 px tall (× text size), rarity rim line 4 px inset 22 px; selected 7 px with an 18 px glow | TAKE IT 150 px tall |
 | Buttons (primary, secondary) | 72, 56, 72, 56 | primary uses its own lantern-rim art, no tint |
 | Bar frame | 40, 20, 40, 20 | fill inset 16 px |
 | HP and XP bars | 64 px tall | width fills the row left of the pause knob (136 px) |
