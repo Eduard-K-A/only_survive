@@ -262,6 +262,9 @@ Art is exported at 50 % of the 2x cuts (`tools/art/ui_v2_export.py`), so texture
 | Shop card | wide card 230 px tall (× text size), BUY 300 × 120 px bottom right; maxed rows at 60 % opacity | price in HP red when you cannot afford it |
 | Gear | slot sockets 180 px, hero 300 px, bag 4 columns, item detail card 360 px | |
 | Settings | tabs 110 px tall, toggles 240 × 110 px, sliders 480 px wide with an 80 px knob | |
+| Pause | iron panel 760 px, upgrade sockets 112 px in 5 columns, buttons under the panel | Return to camp in HP red |
+| Results | wave on parchment, score panel, NEW badge 64 px, banked chips 88 px tall | |
+| Tutorial | hint on parchment, side margins 110 px, step dots 12 px radius 44 px apart, Skip 340 × 110 px | |
 | Minimum touch target | 96 px | text-size tabs draw at 87 px with a 96 px hit area |
 
 ## Balance targets (evaluate in P7 with `tools/sim_run.gd`)

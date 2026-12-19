@@ -9,6 +9,7 @@ All notable changes to ONLY SURVIVE. Format: [Keep a Changelog](https://keepacha
 - Elite knight (D-078) and an end-of-biome Boss (D-079) added to the plan as proposals with starting values for approval
 
 ### Changed
+- Pause, Results and Tutorial on UI kit v2: pause shows the run on an iron panel with upgrade icons in sockets and the buttons under it; results put the wave on parchment, the score in a panel with NEW badges and the banked coins and diamonds as chips; the tutorial hint sits on parchment with an inked arrow and step dots
 - Shop, Gear and Settings on UI kit v2: shop rows on wide cards with icon, level, price chip and BUY; gear slots around the hero, a socket bag per slot and an item detail card with EQUIP; settings in Audio, Controls, Display and Progress sections with inked sliders, tabs for joystick side and text size, and ON/OFF toggles
 - Camp on UI kit v2: coin and diamond chips, a settings knob, the title on parchment, the hero in lantern light over the dimmed forest ground, the best run (tap for Records), PLAY, and Gear and Upgrades with a badge counting upgrades you can buy; Gear, Upgrades, Records and Settings open as their own screens with a close knob, and Android Back closes them
 - Level up on UI kit v2: three stacked wide cards with the icon in the socket and a rim line in the rarity colour; the first tap selects a card (glow), a second tap or the new TAKE IT button picks it
