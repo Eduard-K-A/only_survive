@@ -132,6 +132,22 @@ D-078 (approved 2026-12-15): the Elite becomes its own character with the values
 | Pickup size | 12 px (XP gem blue diamond, coin gold circle) | [C], approved 2026-12-14 |
 | Pickup lifetime | None, until collected or run end | [C], approved 2026-12-14 |
 | Pickups alive at once | 300; when full, new XP merges into the oldest gem | architecture.md, approved 2026-12-14 |
+| Pickup sprites (A-027/A-028) | Drawn height on screen: XP 28 / 36 / 46 px, coin 34, item common 40, rare 48, epic 58. Collision size stays 12 px | Art preview, approved 2026-12-19 |
+| XP sprite size by amount | 1 = small, 2-9 = medium, 10+ = large (a merged gem grows) | [C], approved 2026-12-19 |
+| Pickup animation | idle 8 fps loop (phase offset per pickup), land 3 frames at 12 fps on drop, magnet 2 frames at 12 fps while flying | Art plan §5, approved 2026-12-19 |
+
+### Healing pickup (D-067), approved 2026-12-19
+Kept rare so survival never depends on luck (GDD: "avoid making survival depend on random healing").
+
+| Value | Proposed | Why |
+|---|---|---|
+| Heal amount | 20 HP (20 % of base max HP), never above max HP | Same as the Vitality pick heal; one heart is a top-up, not a rescue |
+| Drop chance | 1.5 % per common enemy kill (Chaser, Runner, Tank); 25 % per Elite kill; Boss always drops 1 | About 2-4 hearts per 45 s wave at wave 5 kill rates; elites and the boss reward the risk |
+| Only when hurt | Rolls only while the hero is below 90 % HP | No wasted hearts at full health |
+| On the ground at once | At most 3; extra rolls are skipped | Stops healing stockpiles |
+| Magnet | Same as XP (900 px/s, +1800 px/s²) | One rule for all pickups |
+| Collected at full HP | Not picked up; it stays on the ground | So it is there when needed |
+| Flag | `healing_pickup_enabled` turns on with these values | D-067 |
 
 ## XP curve
 

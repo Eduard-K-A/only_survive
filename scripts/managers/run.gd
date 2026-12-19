@@ -5,6 +5,7 @@ extends Node2D
 ## Level-up cards and HUD join in 3.8-3.9.
 
 const BALANCE: BalanceConfig = preload("res://resources/balance_config.tres")
+const PICKUP_ART: PickupArt = preload("res://resources/pickups/pickup_art.tres")
 const CONTROLS: ControlsConfig = preload("res://resources/controls_config.tres")
 const WAVES: WaveTable = preload("res://resources/waves/wave_table.tres")
 const PAUSE_SCENE: PackedScene = preload("res://scenes/pause_overlay.tscn")
@@ -102,7 +103,8 @@ func _ready() -> void:
 	add_child(biome_view)
 
 	pickups = PickupSystem.new()
-	pickups.setup(BALANCE)
+	pickups.setup(BALANCE, PICKUP_ART)
+	pickups.z_index = 1  # above enemies, below the hero (art bible §5 "Approved pickup set")
 	pickups.collected.connect(_on_pickup_collected)
 	pickups.item_collected.connect(Economy.add_item)
 	add_child(pickups)
@@ -217,7 +219,11 @@ func _physics_process(delta: float) -> void:
 	)
 	weapon.step(delta, player.global_position, spawner.live_positions(), stats)
 	pickups.step(
-		delta, player.global_position, stats.get_stat(Stats.PICKUP_RADIUS), player.body_radius
+		delta,
+		player.global_position,
+		stats.get_stat(Stats.PICKUP_RADIUS),
+		player.body_radius,
+		health.hp < health.max_hp
 	)
 	health.tick(delta, stats.get_stat(Stats.HP_REGEN))
 	var contact: float = player.contact_damage()
@@ -376,6 +382,9 @@ func _on_enemy_killed(enemy: EnemyStats, at: Vector2) -> void:
 	Economy.add_diamonds(drop.diamonds)
 	if drop.item_id != &"":
 		pickups.drop_item(drop.item_id, drop.item_rarity, at)
+	var hp_ratio: float = float(health.hp) / float(maxi(health.max_hp, 1))
+	if drops.roll_heal(enemy, BALANCE, hp_ratio, pickups.heal_count()):
+		pickups.drop(PickupSystem.HEAL, BALANCE.heal_amount, at)
 
 
 ## The Boss's chain lands (D-079): hits the hero if the ring reaches the body.
@@ -420,6 +429,8 @@ func _on_pickup_collected(kind: StringName, amount: int) -> void:
 		EventBus.xp_gained.emit(xp, progress.xp, progress.xp_required())
 		tutorial.on_xp_collected()
 		level_up.check()
+	elif kind == PickupSystem.HEAL:
+		health.heal(amount)
 	else:
 		var coins: int = PickupRules.scaled(amount, stats.get_stat(Stats.COIN_GAIN))
 		Economy.add_coins(coins)

@@ -1,0 +1,7 @@
+$imagegen
+Purpose and use: fix round 4 of a pickup design sheet for a top-down mobile dark-fantasy survivor roguelite; pickups show at 28 to 64 px on a dark forest floor next to round gold coins.
+References: Image 1 is the current sheet. Redraw the whole sheet identical to Image 1 (same 5 x 2 layout, order, ink style, colours and sizes) for every object except the one change below.
+Change, object 5 (diamond, top row far right): keep the Golden Yellow #F4C84A rim and gold facet lines, but make the rim about 25 percent thinner along the two upper edges and let more Ivory #F5F0E5 face show, and make the pointed lower tip of the gem clearly sharper and slightly longer, so its silhouette is an obvious pointed gem and never a round coin.
+Constraints: flat solid magenta #FF00FF background over the whole image, no cell borders, no grid lines, no ground shadows, no text, letters, numbers, runes, labels or logos, no outer glow, no scenery, nothing cropped.
+Output: save to art_src/pickups/raw/pickups_sheet_raw_v5.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.

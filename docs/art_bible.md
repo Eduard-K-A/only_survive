@@ -117,6 +117,12 @@ Pickups: XP = bright faceted crystal (Lightning Blue, the only blue in combat be
 **healing = round, distinct red-and-ivory heart/cross symbol that cannot be mistaken for a shot**;
 chest = compact, clear lid and lock, glow only for high value; upgrade token = framed emblem with
 rarity border.
+Approved pickup set (2026-12-19, A-027): diamond = Ivory gem with a Golden Yellow rim and facet
+lines and a sharp lower point (never bone-white alone, never round); world item drops show rarity
+by shape and frame only (common square, rare rhombus with a gold bead, epic star with an Arcane
+Purple core), and **blue for rare stays in UI borders only** because blue is XP in combat. The
+chest's saturated Earth Brown wood is an allowed exception for this one jackpot pickup; biome
+kits do not copy it. Pickups draw above enemies in game.
 
 VFX: readable center; short particles for common attacks; charge-up → release → impact → fade timed
 to the real hit; shape still readable without color; fewer particles in big crowds.

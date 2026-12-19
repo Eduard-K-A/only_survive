@@ -1,0 +1,13 @@
+$imagegen
+Purpose and use: animation frame sheet for one ground pickup, the {NAME}, in a top-down mobile dark-fantasy survivor roguelite. In game it is about {SIZE} px tall on a dark forest floor; the frames play as sprite animations.
+References: Image 1 is the approved {NAME} design. Every frame must show exactly this object: same shape, colours, outline weight, interior details, ink style and proportions. Only the motion described below changes between frames. Do not redesign it.
+Layout: a 6 columns x 2 rows grid of equal square cells on one sheet, one copy of the object per cell, all copies at the same base size and centred on the same point in their cell, nothing touching the cell edges. Cell order is left to right, top row then bottom row.
+Top row, cells 1-6, idle pulse loop (plays at 8 fps, loops back to cell 1): {IDLE}
+Bottom row, cells 7-9, landing squash (plays once after it drops on the ground): cell 7 the object squashed flat, about 75 percent height and 120 percent width, bottom edge on the same baseline; cell 8 stretched tall, about 110 percent height and 92 percent width; cell 9 back to its normal shape, identical to cell 1.
+Bottom row, cells 10-11, magnet stretch (while it flies toward the hero, who is to the right): cell 10 stretched along the horizontal, about 125 percent width and 85 percent height, leaning slightly right; cell 11 stretched further, about 140 percent width and 78 percent height, with two or three short ink speed lines trailing on its left side.
+Bottom row, cell 12: leave completely empty (background only).
+Style: Original 2D asset for a top-down mobile dark-fantasy survivor roguelite. Bold thick hand-inked near-black outer outline, thinner interior lines, slightly rough ink, flat cel shading with one hard shadow shape and one small highlight on the upper plane, exactly as in Image 1.
+Colour: only the colours of Image 1 plus white for highlights and glints; Ink Black #171719 outline.
+Constraints: flat solid magenta #FF00FF background over the whole image, no cell borders, no grid lines, no ground shadows, no text, letters, numbers, runes, labels or logos, no outer glow, no scenery, nothing cropped.
+Output: save to art_src/pickups/anim_raw/{FILE}_anim_raw.png
+Only generate and save the image. Do not run tests, lint, builds or any other command.
